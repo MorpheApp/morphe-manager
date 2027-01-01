@@ -47,10 +47,6 @@
         <item quantity="one">%s lähde ei voitu päivittää</item>
         <item quantity="other">Lähteitä %s ei voitu päivittää</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Paikkauslähteet %s sovellukselle</item>
-        <item quantity="other">Paikkauslähteet %s sovellukselle</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s lähde on piilotettu tälle sovellukselle. Valitse sovellus Sovellukset-välilehdeltä ja avaa Paikkauslähteet palauttaaksesi sen</item>
         <item quantity="other">%s-lähteet on piilotettu tälle sovellukselle. Valitse sovellus Sovellukset-välilehdeltä ja avaa Paikkauslähteet palauttaaksesi ne</item>

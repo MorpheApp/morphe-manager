@@ -14,8 +14,8 @@
     </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s патч</item>
-        <item quantity="few">%s патча</item>
-        <item quantity="other">%s патчева</item>
+        <item quantity="few">%s закрпе</item>
+        <item quantity="other">%s закрпа</item>
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s универзална закрпа</item>
@@ -29,9 +29,9 @@
         <item quantity="other">%s библиотеки</item>
     </plurals>
     <plurals name="option_count">
-        <item quantity="one">%s опција патча</item>
-        <item quantity="few">%s опције патча</item>
-        <item quantity="other">%s опција патчева</item>
+        <item quantity="one">%s опција закрпе</item>
+        <item quantity="few">%s опције закрпе</item>
+        <item quantity="other">%s опција закрпа</item>
     </plurals>
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <plurals name="file_picker_item_count">
@@ -56,11 +56,6 @@
         <item quantity="one">Извор %s није могао бити ажуриран</item>
         <item quantity="few">%s извора нису могла бити ажурирана</item>
         <item quantity="other">%s извора није могло бити ажурирано</item>
-    </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Извори закрпа за %s апликацију</item>
-        <item quantity="few">Извори закрпа за %s апликације</item>
-        <item quantity="other">Извори закрпа за %s апликација</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s извор је скривен за ову апликацију. Изаберите апликацију на картици Апликације и отворите Извори закрпа да га вратите назад</item>
@@ -150,12 +145,12 @@
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">
-        <item quantity="one">%s апликација је исправљена са упозорењима</item>
-        <item quantity="few">%s апликације су исправљене са упозорењима</item>
+        <item quantity="one">%s апликација је закрпљена уз упозорења</item>
+        <item quantity="few">%s апликације су закрпљене уз упозорења</item>
         <item quantity="other">%s апликација је исправљено са упозорењима</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s апликација ће бити занемарена све док не буде имала APK из којег се може направити патч</item>
+        <item quantity="one">%s апликација ће бити изостављена све док не добије APK из којег се може закрпити</item>
         <item quantity="few">%s апликација ће бити занемарена све док не буду имале APK из којег се може направити патч</item>
         <item quantity="other">%s апликација ће бити занемарена све док не буду имале APK из којег се може направити патч</item>
     </plurals>

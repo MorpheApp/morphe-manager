@@ -15,8 +15,8 @@
         <item quantity="other">%s կարկատաններ</item>
     </plurals>
     <plurals name="universal_patch_count">
-        <item quantity="one">%s համընդհանուր կարկատում</item>
-        <item quantity="other">%s համընդհանուր կարկատում</item>
+        <item quantity="one">%s համընդհանուր պատչ</item>
+        <item quantity="other">%s համընդհանուր պատչ</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -46,10 +46,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="one">%s աղբյուրը չհաջողվեց թարմացնել</item>
         <item quantity="other">%s աղբյուրները չհաջողվեց թարմացնել</item>
-    </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Կարկատման աղբյուրներ %s հավելվածի համար</item>
-        <item quantity="other">Կարկատման աղբյուրներ %s հավելվածների համար</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s աղբյուր թաքցված է այս հավելվածի համար։ Ընտրեք հավելվածը «Հավելվածներ» ներդիրում և բացեք «Կարկատման աղբյուրներ»՝ այն հետ բերելու համար</item>

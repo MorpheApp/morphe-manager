@@ -87,14 +87,6 @@
         <item quantity="many">%s تعذر تحديث المصدر</item>
         <item quantity="other">%s تعذر تحديث المصدر</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="zero">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="one">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="two">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="few">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="many">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="other">مصدر تعديل لـ %s تطبيق</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="zero">%s مصدر مخفي لهذا التطبيق. اختر التطبيق على تبويب التطبيقات وافتح مصادر التعديل لإعادته</item>
         <item quantity="one">%s مصدر مخفي لهذا التطبيق. اختر التطبيق على تبويب التطبيقات وافتح مصادر التعديل لإعادته</item>

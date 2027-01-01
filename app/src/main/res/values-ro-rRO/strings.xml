@@ -312,7 +312,7 @@
     <string name="home_apk_helper_installed_incompatible">Versiunea instalată nu poate fi modificată</string>
     <string name="home_apk_use_saved_copy">Folosește copia salvată</string>
     <string name="home_apk_use_installed_app">Folosește aplicația instalată</string>
-    <string name="home_apk_use_saved_unsupported">Patch-urile nu acceptă această copie salvată. Patch-area va cere confirmare sau alege un alt APK</string>
+    <string name="home_apk_use_saved_unsupported">Patch-urile nu acceptă această copie salvată. Patch-area va cere confirmare sau alegeți un alt APK</string>
     <string name="home_apk_use_installed_unverified">Nu s-a putut verifica semnătura aplicației instalate, deci este posibil să fie deja patch-uită</string>
     <string name="home_unverified">Neverificat</string>
     <string name="home_install_verification_pending">Verificare instalare…</string>
@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Copiază linkul</string>
     <string name="home_download_instructions_link_copied">Link copiat</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Selectează APK-ul %s</string>
     <string name="home_file_picker_prompt_where">Browserele îl salvează de obicei în folderul Download</string>
     <string name="home_file_picker_prompt_open_apk">Deschide fișierul APK</string>
     <string name="home_recommended_version">Versiune recomandată</string>
@@ -525,6 +523,7 @@ Aplicația patch-uită nu se va instala aici. Alege în schimb un APK creat pent
     <string name="batch_patch_planning">Se pregătește coada…</string>
     <string name="batch_patch_preparing_next">Se pregătește următoarea aplicație…</string>
     <string name="batch_patch_progress_counter">Se patch-uiește aplicația %1$s din %2$s</string>
+    <string name="batch_patch_stopped_title">Patch-area a fost oprită</string>
     <string name="batch_patch_summary">%1$s patch-uit, %2$s eșuat, %3$s omis</string>
     <string name="batch_patch_saved_hint">Fișierele APK patch-uite au fost salvate. Instalează-le acum sau mai târziu din ecranul principal</string>
     <string name="batch_patch_not_kept_hint">Fișierele APK patch-uite nu sunt păstrate. Instalează-le sau exportă-le înainte de a închide acest ecran</string>
@@ -656,6 +655,7 @@ Aplicația patch-uită nu se va instala aici. Alege în schimb un APK creat pent
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">S-a întrebat în timp ce %1$s este setat pe %2$s. Modul de patch nu poate fi modificat după patch-uire</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">O aplicație este deja în curs de patch</string>
     <string name="patcher_error_copied">Eroare copiată în clipboard</string>
     <string name="patcher_error_log">Jurnal erori</string>
     <string name="patcher_error_technical">Detalii tehnice</string>
@@ -918,6 +918,8 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
     <string name="settings_appearance_color_accents_description">Folosește culoarea fiecărei aplicații și a sursei în loc de cea de accent</string>
     <string name="settings_appearance_outlines">Contururi</string>
     <string name="settings_appearance_outlines_description">Desenează un contur subțire în jurul cardurilor, panourilor și butoanelor</string>
+    <string name="settings_appearance_hide_buttons">Ascunde butoanele în timpul derulării</string>
+    <string name="settings_appearance_hide_buttons_description">Mută tab-urile și butoanele secundare din cale pe măsură ce derulezi în jos</string>
     <string name="settings_appearance_glass">Stil de sticlă</string>
     <string name="settings_appearance_blur">Efect de blur</string>
     <string name="settings_appearance_glass_solid">Solid</string>
@@ -1097,7 +1099,6 @@ Patch-urile nu sunt afectate: activați patch-urile pre-lansare pentru fiecare s
     <string name="settings_advanced_patch_options_expert_mode_notice">În mod expert, opțiunile de patch vor fi disponibile în timpul procesului de patch-are</string>
     <string name="settings_advanced_patch_options_loading">Se încarcă opțiunile de patch…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Așteptați până când sursa de patch-uri este actualizată</string>
-    <string name="settings_advanced_patch_options_load_error">Nu s-a putut încărca opțiunile de patch</string>
     <string name="settings_advanced_patch_options_no_available">Nicio opțiune disponibilă pentru acest patch</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Branding personalizat</string>
@@ -1208,7 +1209,7 @@ Dimensiunile imaginilor trebuie să fie următoarele:
     <string name="installer_unavailable_message">Instalatorul preferat (%s) este momentan indisponibil. Puteți remedia problema și reîncerca, sau folosi instalatorul standard</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_unavailable_ready">Poți reîncerca instalarea</string>
-    <string name="installer_choose_another">Alege un alt instalator</string>
+    <string name="installer_choose_another">Alegeți un alt instalator</string>
     <string name="installer_play_store_warning_title">Instalează ca Play Store?</string>
     <string name="installer_play_store_warning_message">Aplicația modificată va fi înregistrată ca fiind instalată din Google Play Store. Acest lucru poate ajuta serviciile precum Android Auto să o recunoască drept o aplicație din Play Store, dar nu este garantat pentru fiecare aplicație sau dispozitiv. Comportamentul poate varia în funcție de versiunea Android, ROM, marca dispozitivului și verificările specifice aplicației.</string>
     <string name="installer_play_store_warning_risk">Play Store poate oferi actualizări pentru aplicația modificată. Instalarea acelei actualizări va suprascrie APK-ul modificat cu versiunea originală și va elimina modificările. Dacă ți se solicită să actualizezi, atinge meniul cu trei puncte pe pagina Play Store a aplicației și alege \"Dezactivează actualizările\"</string>
@@ -1241,7 +1242,6 @@ Dimensiunile imaginilor trebuie să fie următoarele:
     <string name="installer_shizuku_status_supported">Suportat</string>
     <string name="installer_shizuku_status_running">Funcționând</string>
     <string name="installer_shizuku_status_permission">Permisiune</string>
-    <string name="installer_shizuku_status_mode">Mod</string>
     <string name="installer_shizuku_status_provider">Furnizor</string>
     <string name="installer_shizuku_status_granted">Acordat</string>
     <string name="installer_shizuku_status_missing">Lipsă</string>
@@ -1283,12 +1283,21 @@ Detalii: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe creează una odată cu primul tău patch.</string>
     <string name="settings_system_signing_key_created">Creată %s</string>
     <string name="settings_system_signing_key_fingerprint">Amprenta SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Backup realizat pe %s</string>
+    <string name="settings_system_signing_key_not_copied">Nu există nicio copie înregistrată. Exportă cheia și păstrează fișierul într-un loc sigur</string>
+    <string name="settings_system_signing_key_apps">Semnat cu această cheie</string>
+    <string name="settings_system_signing_key_other_apps">Semnat cu o altă cheie</string>
+    <string name="settings_system_signing_key_other_apps_hint">Aceste aplicații pot fi actualizate doar cu cheia cu care sunt semnate. Importați acea cheie sau dezinstalați aplicațiile mai întâi, ceea ce va șterge datele acestora</string>
+    <string name="settings_system_signing_key_replace_title">Înlocuiți cheia de semnare?</string>
+    <string name="settings_system_signing_key_replace_message">Cheia actuală nu are nicio copie în evidență. Odată înlocuită, aceasta va fi pierdută definitiv, iar aplicațiile semnate cu ea pot fi actualizate doar după dezinstalarea acestora. Exportați-o mai întâi pentru a păstra o copie</string>
+    <string name="settings_system_signing_key_replace">Înlocuire</string>
     <string name="settings_system_backup_appearance_description">Temă, culori și limbă</string>
     <string name="settings_system_backup_home_description">Grupuri, aplicații ascunse, sortare și comutatoare</string>
     <string name="settings_system_backup_patching">Aplicarea patch-urilor și instalarea</string>
     <string name="settings_system_backup_patching_description">Instalator, patcher și APK-uri salvate</string>
     <string name="settings_system_backup_updates_description">Pre-lansări și verificări de actualizare</string>
-    <string name="settings_system_backup_sources_description">Surse personalizate și token GitHub</string>
+    <string name="settings_system_backup_sources_description">Surse personalizate și token-uri de acces</string>
     <string name="settings_system_backup_patch_selections_description">Patch-urile alese pentru fiecare aplicație</string>
     <string name="settings_system_backup_signing_key_note">Cheia de semnare este salvată separat.</string>
     <string name="settings_system_import_keystore_dialog_title">Introduceți datele cheii</string>
@@ -1539,7 +1548,6 @@ Detalii: %2$s"</string>
     <string name="reset">Resetează</string>
     <string name="reset_all">Resetează tot</string>
     <string name="apply">Aplică</string>
-    <string name="confirm">Confirmă</string>
     <string name="warning">Atenție</string>
     <string name="failed">Eșuat</string>
     <string name="canceled">Anulat</string>

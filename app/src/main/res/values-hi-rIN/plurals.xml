@@ -47,10 +47,6 @@
         <item quantity="one">%s स्रोत को अपडेट नहीं किया जा सका</item>
         <item quantity="other">%s स्रोतों को अपडेट नहीं किया जा सका</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s ऐप के लिए पैच सोर्स</item>
-        <item quantity="other">%s ऐप्स के लिए पैच सोर्स</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s स्रोत इस ऐप के लिए छिपा हुआ है। इसे वापस लाने के लिए ऐप्स टैब पर ऐप का चयन करें और पैच स्रोत खोलें</item>
         <item quantity="other">इस ऐप के लिए %s स्रोत छिपे हुए हैं। उन्हें वापस लाने के लिए Apps टैब पर ऐप का चयन करें और Patch sources खोलें</item>

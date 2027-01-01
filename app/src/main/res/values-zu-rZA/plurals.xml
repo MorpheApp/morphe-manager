@@ -47,10 +47,6 @@
         <item quantity="one">u-%s akukwazanga ukubuyiselwa kwakhe</item>
         <item quantity="other">imithombo u-%s akukwazanga ukubuyiselwa kwayo</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Imithombo ye-patch yo-app olulodwa u%s</item>
-        <item quantity="other">Imithombo ye-patch yo-app u%s</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Umthombo owodwa %s ufihliwe kule app. Khetha i-app kuthabu ye-Apps bese uvula u-Patch sources ukuze ubuyise</item>
         <item quantity="other">Imithombo eyi-%s ifihliwe kule app. Khetha i-app kuthabu ye-Apps bese uvula u-Patch sources ukuze uyibuyise</item>

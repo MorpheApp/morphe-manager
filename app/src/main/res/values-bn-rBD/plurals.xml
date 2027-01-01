@@ -47,10 +47,6 @@
         <item quantity="one">%s সোর্স আপডেট করা যায়নি</item>
         <item quantity="other">%s সোর্সগুলো আপডেট করা যায়নি</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%sটি অ্যাপের জন্য প্যাচ সোর্স</item>
-        <item quantity="other">%sটি অ্যাপের জন্য প্যাচ সোর্স</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s সোর্স এই অ্যাপের জন্য গোপন করা হয়েছে। এটি ফিরিয়ে আনতে Apps ট্যাবে অ্যাপটি নির্বাচন করুন এবং Patch sources ওপেন করুন</item>
         <item quantity="other">%s সোর্সগুলো এই অ্যাপের জন্য গোপন করা হয়েছে। এগুলো ফিরিয়ে আনতে Apps ট্যাবে অ্যাপটি নির্বাচন করুন এবং Patch sources ওপেন করুন</item>

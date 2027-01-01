@@ -352,8 +352,6 @@
     <string name="home_download_instructions_copy_link">Копирай връзка</string>
     <string name="home_download_instructions_link_copied">Връзката е копирана</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Изберете APK файла на %s</string>
     <string name="home_file_picker_prompt_where">Браузърите обикновено го запазват в папка „Изтегляния“</string>
     <string name="home_file_picker_prompt_open_apk">Отваряне на APK файл</string>
     <string name="home_recommended_version">Рекомендирана версия</string>
@@ -526,6 +524,7 @@
     <string name="batch_patch_planning">Подготвя се опашката…</string>
     <string name="batch_patch_preparing_next">Подготвя се следващото приложение…</string>
     <string name="batch_patch_progress_counter">Патчване на %1$s от %2$s</string>
+    <string name="batch_patch_stopped_title">Пакетното обновяване е спряно</string>
     <string name="batch_patch_summary">%1$s пачнати, %2$s неуспешни, %3$s пропуснати</string>
     <string name="batch_patch_saved_hint">Пачнатите APK файлове са запазени. Инсталирайте ги сега или по-късно от началния екран</string>
     <string name="batch_patch_not_kept_hint">Пачнатите APK файлове не се пазят. Инсталирайте или експортирайте ги, преди да затворите този екран</string>
@@ -657,6 +656,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Попитано, докато %1$s е настроен на %2$s. Режимът на пачване не може да бъде променен след пачването</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Вече се прилага пач на приложение</string>
     <string name="patcher_error_copied">Грешка е копирана в клипборда</string>
     <string name="patcher_error_log">Дневник на грешки</string>
     <string name="patcher_error_technical">Технически детайли</string>
@@ -919,6 +919,8 @@
     <string name="settings_appearance_color_accents_description">Използва цветовете на всяко приложение и източник вместо акцентния</string>
     <string name="settings_appearance_outlines">Контури</string>
     <string name="settings_appearance_outlines_description">Изчертава тънък контур около карти, панели и бутони.</string>
+    <string name="settings_appearance_hide_buttons">Скриване на бутоните при скролване</string>
+    <string name="settings_appearance_hide_buttons_description">Премества раздела и вторичните бутони, докато скролвате надолу</string>
     <string name="settings_appearance_glass">Стъклен стил</string>
     <string name="settings_appearance_blur">Размазване</string>
     <string name="settings_appearance_glass_solid">Непрозрачно</string>
@@ -1098,7 +1100,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">В режима за експерти опциите за пачове ще бъдат налични по време на процеса на пачване</string>
     <string name="settings_advanced_patch_options_loading">Зареждане на опции за пачове…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Изчакайте източникът на пачове да се обнови</string>
-    <string name="settings_advanced_patch_options_load_error">Неуспешно зареждане на опции за пачове</string>
     <string name="settings_advanced_patch_options_no_available">Няма налични опции за пачове</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Настройки за брандиране</string>
@@ -1242,7 +1243,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">Поддържа се</string>
     <string name="installer_shizuku_status_running">Работи</string>
     <string name="installer_shizuku_status_permission">Разрешение</string>
-    <string name="installer_shizuku_status_mode">Режим</string>
     <string name="installer_shizuku_status_provider">Доставчик</string>
     <string name="installer_shizuku_status_granted">Получено</string>
     <string name="installer_shizuku_status_missing">Липсва</string>
@@ -1284,16 +1284,25 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe създава такъв с първия ви патч</string>
     <string name="settings_system_signing_key_created">Създаден %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 пръстов отпечатък</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Архивирано на %s</string>
+    <string name="settings_system_signing_key_not_copied">Все още няма записано копие. Експортирайте ключа и запазете файла на сигурно място</string>
+    <string name="settings_system_signing_key_apps">Подписани с този ключ</string>
+    <string name="settings_system_signing_key_other_apps">Подписани с друг ключ</string>
+    <string name="settings_system_signing_key_other_apps_hint">Тези приложения могат да бъдат актуализирани само с ключа, с който са подписани. Импортирайте този ключ или първо деинсталирайте приложенията, което ще изтрие данните им</string>
+    <string name="settings_system_signing_key_replace_title">Замяна на ключа за подпис?</string>
+    <string name="settings_system_signing_key_replace_message">Настоящият ключ няма запазено копие. След като бъде заменен, той ще бъде изтрит окончателно, а приложенията, подписани с него, могат да бъдат актуализирани само след деинсталиране. Първо го експортирайте, за да запазите копие</string>
+    <string name="settings_system_signing_key_replace">Замяна</string>
     <string name="settings_system_backup_appearance_description">Тема, цветове и език</string>
     <string name="settings_system_backup_home_description">Групи, скрити приложения, сортиране и превключватели</string>
     <string name="settings_system_backup_patching">Патчване и инсталиране</string>
     <string name="settings_system_backup_patching_description">Инсталатор, пачер и запазени APK файлове</string>
     <string name="settings_system_backup_updates_description">Предварителни версии и проверки за актуализации</string>
-    <string name="settings_system_backup_sources_description">Персонализирани източници и GitHub токен</string>
+    <string name="settings_system_backup_sources_description">Персонализирани източници и токени за достъп</string>
     <string name="settings_system_backup_patch_selections_description">Избрани патчове за всяко приложение</string>
     <string name="settings_system_backup_signing_key_note">Ключът за подписване се архивира отделно</string>
     <string name="settings_system_import_keystore_dialog_title">Въвеждане на данни за keystore</string>
-    <string name="settings_system_import_keystore_dialog_description">Трябва да въведете данните за keystore, за да го импортирате</string>
+    <string name="settings_system_import_keystore_dialog_description">Ще трябва да въведете данните за достъп до хранилището на ключовете, за да го импортирате</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Име на потребител (псевдоним)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Парола</string>
     <string name="settings_system_import_keystore_wrong_credentials">Невалидни данни за keystore</string>
@@ -1540,7 +1549,6 @@ morphe_header_custom_dark.png
     <string name="reset">Нулирай</string>
     <string name="reset_all">Нулиране на всичко</string>
     <string name="apply">Приложи</string>
-    <string name="confirm">Потвърдете</string>
     <string name="warning">Предупреждение</string>
     <string name="failed">Неуспешно</string>
     <string name="canceled">Отменено</string>

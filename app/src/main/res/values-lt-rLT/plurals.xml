@@ -67,12 +67,6 @@
         <item quantity="many">%s šaltinių nepavyko atnaujinti</item>
         <item quantity="other">%s šaltinių nepavyko atnaujinti</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Pataisos šaltiniai %s programai</item>
-        <item quantity="few">Pataisos šaltiniai %s programoms</item>
-        <item quantity="many">Pataisos šaltiniai %s programos</item>
-        <item quantity="other">Pataisos šaltiniai %s programų</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s šaltinis paslėptas šiai programai. Pasirinkite ją programų kortelėje ir atverkite pataisų šaltinius, kad jį grąžintumėte.</item>
         <item quantity="few">%s šaltiniai paslėpti šiai programai. Pasirinkite ją programų kortelėje ir atverkite pataisų šaltinius, kad juos grąžintumėte.</item>

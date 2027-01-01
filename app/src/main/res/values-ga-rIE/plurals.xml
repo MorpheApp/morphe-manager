@@ -77,13 +77,6 @@
         <item quantity="many">Ní raibh féidir %s fhoinse a nuashonrú</item>
         <item quantity="other">Ní raibh féidir %s fhoinse a nuashonrú</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Foinsí paiste le haghaidh %s aip</item>
-        <item quantity="two">Foinsí paiste le haghaidh %s aip</item>
-        <item quantity="few">Foinsí paiste le haghaidh %s aip</item>
-        <item quantity="many">Foinsí paiste le haghaidh %s n-aip</item>
-        <item quantity="other">Foinsí paiste le haghaidh %s aip</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Tá an fhoinse %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paisteála chun í a thabhairt ar ais.</item>
         <item quantity="two">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
@@ -92,11 +85,11 @@
         <item quantity="other">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
-        <item quantity="one">Tá an paiste %s roghnaithe déanta do leaganacha eile den app agus seans go bhfailfeadh sé</item>
-        <item quantity="two">Tá na paistí %s roghnaithe déanta do leaganacha eile den app agus seans go bhfailfidís</item>
-        <item quantity="few">Tá na paistí %s roghnaithe déanta do leaganacha eile den app agus seans go bhfailfidís</item>
-        <item quantity="many">Tá na paistí %s roghnaithe déanta do leaganacha eile den app agus seans go bhfailfidís</item>
-        <item quantity="other">Tá na paistí %s roghnaithe déanta do leaganacha eile den app agus seans go bhfailfidís</item>
+        <item quantity="one">Tá an paiste %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfeadh sé</item>
+        <item quantity="two">Tá na paistí %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfidís</item>
+        <item quantity="few">Tá na paistí %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfidís</item>
+        <item quantity="many">Tá na paistí %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfidís</item>
+        <item quantity="other">Tá na paistí %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfidís</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s fhoinse i bhfolach. Tapáil chun taispeáint.</item>
@@ -367,7 +360,7 @@
         <item quantity="two">%1$s leagan nua ón %2$s ósna</item>
         <item quantity="few">%1$s leagan nua ón %2$s ósna</item>
         <item quantity="many">%1$s leagan nua ón %2$s ósna</item>
-        <item quantity="other">%1$s leagan nua ón %2$s ósna</item>
+        <item quantity="other">%1$s leagan nua ó %2$s i leith</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d nasc cumasaithe</item>

@@ -47,10 +47,6 @@
         <item quantity="one">Não foi possível atualizar %s fonte</item>
         <item quantity="other">Não foi possível atualizar %s fontes</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Fontes de modificações para o aplicativo %s</item>
-        <item quantity="other">Fontes de modificações para os aplicativos %s</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">A fonte %s está oculta para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Fonte de modificações para trazê-la de volta</item>
         <item quantity="other">As fontes %s estão ocultas para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Fonte de modificações para trazê-las de volta</item>

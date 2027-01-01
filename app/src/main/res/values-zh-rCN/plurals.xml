@@ -37,9 +37,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="other">%s 个来源无法更新</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">适用于 %s 个应用的补丁源</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">%s个来源对此应用已隐藏。在“应用”选项卡上选择该应用并打开“修补来源”以将其恢复</item>
     </plurals>

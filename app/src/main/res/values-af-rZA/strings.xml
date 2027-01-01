@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Kon nie regstellingslêer uitvoer nie</string>
     <string name="sources_management_failed_to_open_url">Mislukking om URL oop te maak</string>
     <string name="sources_apps">Toepassings</string>
-    <string name="sources_apps_description">Afgemerkte apps kom van hierdie bron. Tik op \'n app om dit uit te los of terug te bring, vee dit om sy patches te sien. \'n App verdwyn van die tuisskerm sodra geen bron dit bring nie, tensy jy dit gepatch het</string>
+    <string name="sources_apps_description">Afgemerkte apps kom van hierdie bron. Tik op \'n app om dit uit te laat of terug te bring, vee dit om sy patches te sien. \'n App verdwyn van die tuisskerm sodra geen bron dit bring nie, tensy jy dit gepatch het</string>
     <string name="sources_apps_brought">Deur hierdie bron gebring</string>
     <string name="sources_apps_left_out">Uitgelaat uit hierdie bron</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopieer skakel</string>
     <string name="home_download_instructions_link_copied">Skakel gekopieer</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Kies die %s APK</string>
     <string name="home_file_picker_prompt_where">Blaaier stoor dit gewoonlik in die Aflaai-vouer</string>
     <string name="home_file_picker_prompt_open_apk">Open APK vyl</string>
     <string name="home_recommended_version">Aanbevole weergawe</string>
@@ -525,6 +523,7 @@ Die gepatchte toepassing sal nie hier geïnstalleer word nie. Kies eerder 'n APK
     <string name="batch_patch_planning">Besig om die tou voor te berei…</string>
     <string name="batch_patch_preparing_next">Besig om die volgende app voor te berei…</string>
     <string name="batch_patch_progress_counter">Patch tans %1$s van %2$s</string>
+    <string name="batch_patch_stopped_title">Pleistering gestaak</string>
     <string name="batch_patch_summary">%1$s gepleister, %2$s misluk, %3$s oorgeslaan</string>
     <string name="batch_patch_saved_hint">Gepleisterde APK\'s is gestoor. Installeer hulle nou of later vanaf die tuisskerm</string>
     <string name="batch_patch_not_kept_hint">Gepleisterde APK\'s word nie gehou nie. Installeer of eksporteer hulle voordat u hierdie skerm sluit</string>
@@ -656,6 +655,7 @@ Die gepatchte toepassing sal nie hier geïnstalleer word nie. Kies eerder 'n APK
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Gevra terwyl %1$s op %2$s gestel is. Die patch-modus kan nie na patching verander word nie</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">\'n Toepassing word reeds gepatch</string>
     <string name="patcher_error_copied">Fout gekopieer na knipbord</string>
     <string name="patcher_error_log">Foutlog</string>
     <string name="patcher_error_technical">Tegniese besonderhede</string>
@@ -918,6 +918,8 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <string name="settings_appearance_color_accents_description">Gebruik elke app- en bronkleur in plaas van die aksentkleur</string>
     <string name="settings_appearance_outlines">Omlyne</string>
     <string name="settings_appearance_outlines_description">Teken \'n dun randjie om kaarte, panele en knoppies</string>
+    <string name="settings_appearance_hide_buttons">Steek knoppies weg terwyl jy blaai</string>
+    <string name="settings_appearance_hide_buttons_description">Skuif tabblaaie en sekondêre knoppies uit die pad terwyl jy afblaai</string>
     <string name="settings_appearance_glass">Glasstyl</string>
     <string name="settings_appearance_blur">Vervaging</string>
     <string name="settings_appearance_glass_solid">Soliede</string>
@@ -1097,7 +1099,6 @@ Patches word nie beïnvloed nie: aktiveer voorafvrystelling-patches vir elke bro
     <string name="settings_advanced_patch_options_expert_mode_notice">In Kenner-modus sal patch opsies beskikbaar wees tydens die patch proses</string>
     <string name="settings_advanced_patch_options_loading">Laai patch opsies…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Wag totdat die patch bron opgedateer is</string>
-    <string name="settings_advanced_patch_options_load_error">Kon nie patch opsies laai nie</string>
     <string name="settings_advanced_patch_options_no_available">Geen opsies beskikbaar vir hierdie patch nie</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Pasgemaakte branding</string>
@@ -1190,7 +1191,7 @@ Die beeld-afmetings moet as volg wees:
     <string name="mount_stock_mismatch_message">Die geïnstalleerde toepassing is nie die oorspronklike een nie. Kies die oorspronklike APK of herinstalleer die standaardweergawe, en probeer dan weer om te Mount</string>
     <string name="mount_downgrade_title">Installeer \'n ouer weergawe?</string>
     <string name="mount_downgrade_message">%1$s %2$s is geïnstalleer. Die montering van hierdie patch installeer die ouer weergawe %3$s daaroor en behou die app-data</string>
-    <string name="mount_downgrade_notice">Data wat deur die nuwer weergawe gestoor is, mag dalk nie in die ouer een oopmaak nie, en die app kan dan by begin vasloop totdat die data skoongemaak is</string>
+    <string name="mount_downgrade_notice">Data wat deur die nuwer weergawe gestoor is, mag dalk nie in die ouer een oopmaak nie, en die app kan dan by die begin vasloop totdat die data skoongemaak is</string>
     <string name="installer_status_shizuku_unsupported">Die geïnstalleerde Shizuku weergawe is nie ondersteun nie</string>
     <string name="installer_action_open_shizuku">Maak Shizuku oop</string>
     <string name="installer_hint_generic">Die installasie het misluk. Probeer weer of skakel oor na \'n ander installer</string>
@@ -1241,7 +1242,6 @@ Die beeld-afmetings moet as volg wees:
     <string name="installer_shizuku_status_supported">Ondersteun</string>
     <string name="installer_shizuku_status_running">Besig</string>
     <string name="installer_shizuku_status_permission">Toestemming</string>
-    <string name="installer_shizuku_status_mode">Modus</string>
     <string name="installer_shizuku_status_provider">Verskaffer</string>
     <string name="installer_shizuku_status_granted">Verleen</string>
     <string name="installer_shizuku_status_missing">Ontbrekend</string>
@@ -1283,16 +1283,25 @@ Besonderhede: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe skep een met jou eerste pleistering</string>
     <string name="settings_system_signing_key_created">Geskep %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256-vingerafdruk</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Rugsteun gemaak op %s</string>
+    <string name="settings_system_signing_key_not_copied">Geen kopie op rekord nog nie. Voer die sleutel uit en bewaar die lêer op \'n veilige plek</string>
+    <string name="settings_system_signing_key_apps">Geteken met hierdie sleutel</string>
+    <string name="settings_system_signing_key_other_apps">Geteken met \'n ander sleutel</string>
+    <string name="settings_system_signing_key_other_apps_hint">Hierdie toepassings kan slegs opgedateer word met die sleutel waarmee hulle geteken is. Importeer daardie sleutel, of deïnstalleer eers die toepassings, wat hul data uitvee</string>
+    <string name="settings_system_signing_key_replace_title">Vervang die ondertekeningsleutel?</string>
+    <string name="settings_system_signing_key_replace_message">Die huidige sleutel het geen kopie op rekord nie. Sodra dit vervang is, is dit permanent weg, en die toepassings wat daarmee geteken is, kan slegs opgedateer word nadat hulle gedeïnstalleer is. Eksporteer dit eers om \'n kopie te hou</string>
+    <string name="settings_system_signing_key_replace">Vervang</string>
     <string name="settings_system_backup_appearance_description">Tema, kleure en taal</string>
     <string name="settings_system_backup_home_description">Groepe, verborge programme, sortering en skakelaars</string>
     <string name="settings_system_backup_patching">Pleister en installeer</string>
     <string name="settings_system_backup_patching_description">Installeerder, patcher en bewaarde APK\'s</string>
     <string name="settings_system_backup_updates_description">Voorafvrystellings en opdateringskontroles</string>
-    <string name="settings_system_backup_sources_description">Aangepaste bronne en GitHub-token</string>
+    <string name="settings_system_backup_sources_description">Pasgemaakte bronne en toegangstokens</string>
     <string name="settings_system_backup_patch_selections_description">Gekose patches vir elke app</string>
     <string name="settings_system_backup_signing_key_note">Die ondertekeningsleutel word afsonderlik gerugsteun</string>
     <string name="settings_system_import_keystore_dialog_title">Gee sleutel geloofsbriewe in</string>
-    <string name="settings_system_import_keystore_dialog_description">Jy sal die sleutel se geloofsbriewe moet invoer om dit te importeer</string>
+    <string name="settings_system_import_keystore_dialog_description">Jy sal die sleutelbewaarplaat se gegiknasie moet invoer om dit te importeer</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Gebruikersnaam (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Wagwoord</string>
     <string name="settings_system_import_keystore_wrong_credentials">Verkeerde sleutel geloofsbriewe</string>
@@ -1539,7 +1548,6 @@ Besonderhede: %2$s"</string>
     <string name="reset">Herstel</string>
     <string name="reset_all">Stel alles terug</string>
     <string name="apply">Pas toe</string>
-    <string name="confirm">Bevestig</string>
     <string name="warning">Waarskuwing</string>
     <string name="failed">Misluk</string>
     <string name="canceled">Gekanselleer</string>

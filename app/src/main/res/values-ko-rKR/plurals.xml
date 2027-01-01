@@ -37,9 +37,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="other">%s 개의 소스를 업데이트할 수 없음</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">%s 개의 앱에 대한 패치 소스</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">이 앱에 대한  %s 개의 소스가 숨겨져 있습니다. 소스를 다시 표시하려면 앱 탭에서 해당 앱을 선택한 다음, 패치 소스를 여세요</item>
     </plurals>

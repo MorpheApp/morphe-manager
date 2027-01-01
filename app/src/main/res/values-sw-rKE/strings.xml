@@ -312,7 +312,7 @@
     <string name="home_apk_helper_installed_incompatible">Toleo lililosakinishwa haliwezi kufanyiwa marekebisho</string>
     <string name="home_apk_use_saved_copy">Tumia nakala iliyohifadhiwa</string>
     <string name="home_apk_use_installed_app">Tumia programu iliyosakinishwa</string>
-    <string name="home_apk_use_saved_unsupported">Patch hizi hazisaidii nakala hii iliyohifadhiwa. Kuzipatch kutakuomba uthibitishe, au uchague APK nyingine</string>
+    <string name="home_apk_use_saved_unsupported">Viraka hivi haviungi mkono nakala hii iliyohifadhiwa. Kuipatch kutakuomba uthibitishe, au uchague APK nyingine</string>
     <string name="home_apk_use_installed_unverified">Hakuwezi kuthibitishwa saini ya programu iliyosakinishwa, kwa hivyo inaweza kuwa tayari imerekebishwa</string>
     <string name="home_unverified">Hajathibitishwa</string>
     <string name="home_install_verification_pending">Inakagua usakinishaji…</string>
@@ -342,8 +342,8 @@
     <string name="home_download_instructions_download_button_toast_4">Bado haijafika… bado haijafika… 🙈</string>
     <string name="home_download_instructions_download_button_toast_5">Sawa, naheshimu juhudi zako 🫡</string>
     <string name="home_download_instructions_download_button_toast_6">Sasa wewe ni mkaguzi rasmi wa kitufe cha Morphe 🏅</string>
-    <string name="home_download_instructions_step3">Subiri pakua ikamilike, na &lt;b&gt;usisakinishe&lt;/b&gt; APK</string>
-    <string name="home_download_instructions_step3_mount">Subiri pakua ikamilike, kisha &lt;b&gt;sakinisha APK&lt;/b&gt;</string>
+    <string name="home_download_instructions_step3">Subiri upakuaji ukamilike, na &lt;b&gt;usisakinishe&lt;/b&gt; APK</string>
+    <string name="home_download_instructions_step3_mount">Subiri upakuaji ukamilike, kisha &lt;b&gt;sakinisha APK&lt;/b&gt;</string>
     <string name="home_download_instructions_step4">Baada ya kupakua kukamilika, rudi kwenye Morphe</string>
     <string name="home_download_instructions_step4_mount">Baada ya kusakinisha APK ya asili, rudi kwenye Morphe</string>
     <string name="home_download_instructions_continue_to">Endelea kwenda %s</string>
@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Nakili kiungo</string>
     <string name="home_download_instructions_link_copied">Kiungo kimenakiliwa</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Chagua APK ya %s</string>
     <string name="home_file_picker_prompt_where">Vivinjari kwa kawaida huihifadhi kwenye folda ya Download</string>
     <string name="home_file_picker_prompt_open_apk">Fungua faili la APK</string>
     <string name="home_recommended_version">Toleo linalopendekezwa</string>
@@ -525,6 +523,7 @@ Programu iliyorekebishwa haitaidhinishwa hapa. Badala yake chagua APK iliyojengw
     <string name="batch_patch_planning">Kuandaa foleni…</string>
     <string name="batch_patch_preparing_next">Kuandaa programu inayofuata…</string>
     <string name="batch_patch_progress_counter">Inarekebisha %1$s kati ya %2$s</string>
+    <string name="batch_patch_stopped_title">Urekebishaji umesitishwa</string>
     <string name="batch_patch_summary">%1$s imerekebishwa, %2$s imefeli, %3$s imerukwa</string>
     <string name="batch_patch_saved_hint">APK zilizorekebishwa zimehifadhiwa. Zisakinishe sasa au baadaye kutoka kwenye skrini ya nyumbani</string>
     <string name="batch_patch_not_kept_hint">APK zilizorekebishwa hazihifadhiwi. Zisakinishe au uzisafirishe kabla ya kufunga skrini hii</string>
@@ -656,6 +655,7 @@ Programu iliyorekebishwa haitaidhinishwa hapa. Badala yake chagua APK iliyojengw
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Iliulizwa wakati %1$s imewekwa kuwa %2$s. Hali ya kiraka haiwezi kubadilishwa baada ya kuweka kiraka</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">App tayari inarekebishwa</string>
     <string name="patcher_error_copied">Kosa limenakiliwa kwenye ubao cha kunakili</string>
     <string name="patcher_error_log">Kumbukumbu ya makosa</string>
     <string name="patcher_error_technical">Maelezo ya kiufundi</string>
@@ -743,7 +743,7 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <string name="patcher_storage_badge_rejected">Haitumiki</string>
     <string name="batch_patch_option_paths_skipped">Faili za chaguo la patch hazipo na zirukwa: %1$s</string>
     <string name="patcher_missing_patches_title">Baadhi ya patch zimepotea</string>
-    <string name="patcher_missing_patches_description">Uteuzi ulihifadhiwa kwa programu hii unataja viraka ambavyo chanzo kilichowezeshwa hakivitoi tena. Kuendelea kutapakia programu bila viraka hivyo</string>
+    <string name="patcher_missing_patches_description">Uteuzi ulihifadhiwa kwa programu hii unataja viraka ambavyo chanzo kilichowezeshwa hakivitoi tena. Kuendelea kutaipatch programu bila viraka hivyo</string>
     <string name="patcher_missing_patches_label">Hazitolewi tena</string>
     <string name="patcher_option_paths_gone_title">Faili za chaguo la patch hazipo</string>
     <string name="patcher_option_paths_gone_description">Chaguo moja au zaidi la patch linaelekeza kwenye faili ambazo hazipo tena. Ondoa njia za patch bila hizo, au rudisha faili na ujaribu tena</string>
@@ -918,6 +918,8 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <string name="settings_appearance_color_accents_description">Inatumia rangi ya kila programu na chanzo badala ya rangi ya msisitizo</string>
     <string name="settings_appearance_outlines">Mistari ya nje</string>
     <string name="settings_appearance_outlines_description">Huchora ukingo mwembamba kuzunguka kadi, paneli na vitufe</string>
+    <string name="settings_appearance_hide_buttons">Ficha vitufe wakati wa kusogeza</string>
+    <string name="settings_appearance_hide_buttons_description">Huhamisha vichupo na vitufe vya ziada ili visikue kizuizi unaposhusha ukurasa</string>
     <string name="settings_appearance_glass">Mtindo wa kioo</string>
     <string name="settings_appearance_blur">Ufifishaji</string>
     <string name="settings_appearance_glass_solid">Imara</string>
@@ -944,7 +946,7 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <string name="settings_appearance_repatch_notice">Taarifa ya kupatch upya</string>
     <string name="settings_appearance_repatch_notice_description">Inaonyesha bango wakati programu zilizorekebishwa zinapoweza kusasishwa</string>
     <string name="settings_appearance_swipes">Kupapasa kadi</string>
-    <string name="settings_appearance_swipes_description">Chagua kile ambacho kupapasa kadi ya programu hufanya kila upande, kisha ijaribu kwenye kadi hii</string>
+    <string name="settings_appearance_swipes_description">Chagua kitendo cha kutelezesha kadi ya programu kila upande, kisha ujaribu kwenye kadi hii</string>
     <string name="settings_appearance_swipes_left">Swipe kushoto</string>
     <string name="settings_appearance_swipes_right">Swipe kulia</string>
     <string name="home_swipe_none">Hakuna</string>
@@ -1097,7 +1099,6 @@ Patch haziaathiriwi: wezesha patch za matoleo ya awali kwa kila chanzo katika or
     <string name="settings_advanced_patch_options_expert_mode_notice">Katika Hali ya utaalamu, chaguo za patch zitapatikana wakati wa mchakato wa kupatch</string>
     <string name="settings_advanced_patch_options_loading">Inapakia chaguo za patch…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Subiri hadi chanzo cha patch kisasishwe</string>
-    <string name="settings_advanced_patch_options_load_error">Imeshindwa kupakia chaguo za patch</string>
     <string name="settings_advanced_patch_options_no_available">Hakuna chaguo zinazopatikana kwa patch hii</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Utambulisho maalum</string>
@@ -1191,7 +1192,7 @@ Vipimo vya picha lazima viwe kama ifuatavyo:
     <string name="mount_downgrade_title">Sakinisha toleo la zamani?</string>
     <string name="mount_downgrade_message">%1$s %2$s imesakinishwa. Kusakinisha patch hii kutasakinisha toleo la zamani %3$s juu yake na kuhifadhi data ya programu</string>
     <string name="mount_downgrade_notice">Data iliyohifadhiwa na toleo jipya inaweza isiweze kufunguka katika toleo la zamani, na programu inaweza kufungwa ghafla wakati wa kuanza hadi data yake ifutwe</string>
-    <string name="installer_status_shizuku_unsupported">Toleo la Shizuku lililosakinishwa haliungwi</string>
+    <string name="installer_status_shizuku_unsupported">Toleo la Shizuku lililosakinishwa haliungwi mkono</string>
     <string name="installer_action_open_shizuku">Fungua Shizuku</string>
     <string name="installer_hint_generic">Usakinishaji umefeli. Jaribu tena au badilisha kwenda kwa kisakinishi kingine</string>
     <string name="installer_hint_conflict_system">Programu ya mfumo yenye jina hili la kifurushi imesakinishwa, na programu za mfumo haziwezi kufutwa. Ipatche chini ya jina lake binafsi la kifurushi, au iunganishe kwa root</string>
@@ -1241,7 +1242,6 @@ Vipimo vya picha lazima viwe kama ifuatavyo:
     <string name="installer_shizuku_status_supported">Inayoungwa mkono</string>
     <string name="installer_shizuku_status_running">Inafanya kazi</string>
     <string name="installer_shizuku_status_permission">Ruhusa</string>
-    <string name="installer_shizuku_status_mode">Hali</string>
     <string name="installer_shizuku_status_provider">Mtoa huduma</string>
     <string name="installer_shizuku_status_granted">Imekubaliwa</string>
     <string name="installer_shizuku_status_missing">Haikupatikana</string>
@@ -1283,16 +1283,25 @@ Maelezo: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe hutengeneza moja pamoja na patch yako ya kwanza</string>
     <string name="settings_system_signing_key_created">Imeundwa %s</string>
     <string name="settings_system_signing_key_fingerprint">Alama ya kidole ya SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Imehifadhiwa %s</string>
+    <string name="settings_system_signing_key_not_copied">Hakuna nakala iliyorekodiwa bado. Eksporti ufunguo na uhifadhi faili mahali salama</string>
+    <string name="settings_system_signing_key_apps">Imesainiwa kwa ufunguo huu</string>
+    <string name="settings_system_signing_key_other_apps">Imesainiwa kwa ufunguo mwingine</string>
+    <string name="settings_system_signing_key_other_apps_hint">Programu hizi zinaweza kusasishwa tu kwa ufunguo zilizosainiwa nao. Ingiza ufunguo huo, au ondoa programu kwanza, jambo ambalo litafuta data zao</string>
+    <string name="settings_system_signing_key_replace_title">Badilisha ufunguo wa usaini?</string>
+    <string name="settings_system_signing_key_replace_message">Ufunguo wa sasa hauna nakala iliyohifadhiwa. Mara utakapobadilishwa, utapotea kabisa, na programu zilizosainiwa nao zinaweza kusasishwa tu baada ya kuziondoa. Ihamishe kwanza ili kuweka nakala</string>
+    <string name="settings_system_signing_key_replace">Badilisha</string>
     <string name="settings_system_backup_appearance_description">Mandhari, rangi na lugha</string>
     <string name="settings_system_backup_home_description">Vikundi, programu zilizofichwa, upangiliaji na swichi</string>
     <string name="settings_system_backup_patching">Kupatch na kusakinisha</string>
     <string name="settings_system_backup_patching_description">Kisakinisaji, kipatchi na APK zilizohifadhiwa</string>
     <string name="settings_system_backup_updates_description">Matoleo ya awali na uhakiki wa sasisho</string>
-    <string name="settings_system_backup_sources_description">Vyanzo maalum na tokeni ya GitHub</string>
+    <string name="settings_system_backup_sources_description">Vyanzo maalum na tokeni za ufikiaji</string>
     <string name="settings_system_backup_patch_selections_description">Patch zilizochaguliwa kwa kila programu</string>
     <string name="settings_system_backup_signing_key_note">Ufunguo wa utiaji sahihi umehifadhiwa kando</string>
     <string name="settings_system_import_keystore_dialog_title">Ingiza sifa za keystore</string>
-    <string name="settings_system_import_keystore_dialog_description">Utahitaji kuingiza sifa za utambulisho za keystore ili kuimport</string>
+    <string name="settings_system_import_keystore_dialog_description">Utahitaji kuingiza sifa za ufunguo ili kuingiza hifadhi ya funguo</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Jina la mtumiaji (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Nywila</string>
     <string name="settings_system_import_keystore_wrong_credentials">Sifa za keystore si sahihi</string>
@@ -1316,7 +1325,7 @@ Maelezo: %2$s"</string>
     <string name="settings_system_auto_backup_last">Nakala ya mwisho: %s</string>
     <string name="settings_system_auto_backup_folder">Folda</string>
     <string name="settings_system_auto_backup_folder_name">Nakala za Morphe</string>
-    <string name="settings_system_auto_backup_folder_failed">Haiwezi kutumika folda hii: %s</string>
+    <string name="settings_system_auto_backup_folder_failed">Folda hii haikuweza kutumika: %s</string>
     <string name="settings_system_auto_backup_interval">Mzunguko wa nakala</string>
     <string name="settings_system_auto_backup_signing_key">Jumuisha ufunguo wa saini</string>
     <string name="settings_system_auto_backup_signing_key_description">Huhifadhi ufunguo unaotia saini programu zilizorekebishwa kando ya mipangilio</string>
@@ -1370,7 +1379,7 @@ Maelezo: %2$s"</string>
     <string name="settings_system_storage_temporary_description">Faili za kazi zilizoundwa wakati wa kupatch</string>
     <string name="settings_system_storage_clear_all">Futa kache zote</string>
     <string name="settings_system_storage_clear_all_description">Kila kache iliyoorodheshwa hapo juu</string>
-    <string name="settings_system_storage_clear_all_confirm">Kila kache hapo juu itafutwa. APKs asilia na zilizorekebishwa zitabaki</string>
+    <string name="settings_system_storage_clear_all_confirm">Kila kache hapo juu itafutwa. APKs asilia na zilizopatchwa zitabaki</string>
     <string name="settings_system_storage_cleared">Imewekwa huru %s</string>
     <string name="settings_system_storage_patch_running_warning">Patch inafanya kazi na inatumia faili hizi. Kuzifuta sasa kutasababisha kushindwa</string>
     <string name="settings_system_storage_clear_anyway">Futa hata hivyo</string>
@@ -1539,7 +1548,6 @@ Maelezo: %2$s"</string>
     <string name="reset">Weka upya</string>
     <string name="reset_all">Rudi awali zote</string>
     <string name="apply">Tumia</string>
-    <string name="confirm">Thibitisha</string>
     <string name="warning">Onyo</string>
     <string name="failed">Imeshindwa</string>
     <string name="canceled">Imefutwa</string>

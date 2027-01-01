@@ -34,8 +34,8 @@
     </plurals>
     <!-- Button that confirms the files checked in the file picker -->
     <plurals name="file_picker_select_count">
-        <item quantity="one">hautatu %s fitxategi</item>
-        <item quantity="other">hautatu %s fitxategi</item>
+        <item quantity="one">Hautatu %s fitxategi</item>
+        <item quantity="other">Hautatu %s fitxategi</item>
     </plurals>
     <!-- Button that adds every source waiting in the add source dialog -->
     <plurals name="sources_dialog_add_count">
@@ -46,10 +46,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="one">%s iturria ezin da eguneratu</item>
         <item quantity="other">%s iturriak ezin dira eguneratu</item>
-    </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Patch iturriak %s aplikaziorako</item>
-        <item quantity="other">Patch iturriak %s aplikaziorako</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s iturria ezkutatuta dago aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>

@@ -110,7 +110,7 @@
     <!-- %s is the name of the category -->
     <string name="home_category_delete_title">%s o\'chirilsinmi?</string>
     <!-- %s is the name of the category the apps fall back to -->
-    <string name="home_category_delete_moves_apps">Uning ilovalari &lt;b&gt;%s&lt;/b&gt; bo\'lib qaytadi</string>
+    <string name="home_category_delete_moves_apps">Uning ilovalari &lt;b&gt;%s&lt;/b&gt; ga qaytariladi</string>
     <string name="home_category_actions_unavailable">Ushbu kategoriya uchun harakatlar mavjud emas</string>
     <!-- Home Screen - Home Greetings -->
     <string name="home_greeting_1">Qaysi ilovani patch qilmoqchisiz?</string>
@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Havolani nusxalash</string>
     <string name="home_download_instructions_link_copied">Havola nusxalandi</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APKsini tanlang</string>
     <string name="home_file_picker_prompt_where">Brauzerlar odatda uni Yuklab olishlar papkasiga saqlaydi</string>
     <string name="home_file_picker_prompt_open_apk">APK faylini ochish</string>
     <string name="home_recommended_version">Tavsiya etilgan versiya</string>
@@ -525,6 +523,7 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <string name="batch_patch_planning">Navbat tayyorlanmoqda…</string>
     <string name="batch_patch_preparing_next">Keyingi ilova tayyorlanmoqda…</string>
     <string name="batch_patch_progress_counter">%2$s dan %1$s patchlanmoqda</string>
+    <string name="batch_patch_stopped_title">Patchlash to\'xtatildi</string>
     <string name="batch_patch_summary">%1$s ta tuzatildi, %2$s ta muvaffaqiyatsiz, %3$s ta o‘tkazib yuborildi</string>
     <string name="batch_patch_saved_hint">Patchlangan APKlar saqlandi. Ularni hozir yoki keyinroq bosh ekranidan o´rnating</string>
     <string name="batch_patch_not_kept_hint">Patchlangan APKlar saqlanmaydi. Ushbu ekranni yopishdan oldin ularni o´rnating yoki eksport qiling</string>
@@ -656,6 +655,7 @@ Patch qilingan ilova bu yerga o'rnatilmaydi. Buning o'rniga ushbu qurilma uchun 
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s %2$s ga o\'rnatilgan holatda so\'raldi. Patch jarayonidan so\'ng patch rejimini o\'zgartirib bo\'lmaydi</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Ilova allaqachon patch qilinmoqda</string>
     <string name="patcher_error_copied">Xatolik buferga kopyalandi</string>
     <string name="patcher_error_log">Xatolik jurnali</string>
     <string name="patcher_error_technical">Texnik tafsilotlar</string>
@@ -800,7 +800,7 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <string name="patcher_message_16">Raqamli limon sharbatidan quvvatni siqib chiqaryapmiz… 🍋</string>
     <string name="patcher_message_17">Ilovingizni yangi, yaxshiroq o‘ziga moslashishga undayapmiz… 🌱</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
-    <string name="patcher_message_18">Ilovaning superpozitsiyasini yamoqlanmagandan patchlanganiga o‘zgartiryapmiz… 📦⚛️</string>
+    <string name="patcher_message_18">Ilovaning holatini patchlanmagandan patchlanganiga o‘zgartiryapmiz… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
     <string name="patcher_message_19">Ilovingizda isitma bor, yagona dori – ko‘proq patchlar… 🩺🔔</string>
     <string name="patcher_message_20">Keraksiz narsalarni olib tashlamoqdamiz. Iltimos, kuting… 🗑️</string>
@@ -918,15 +918,17 @@ O‘chirish barcha ilova ma'lumotlarini butunlay o‘chirib tashlaydi"</string>
     <string name="settings_appearance_color_accents_description">Aksent o\'rniga har bir ilova va manbaning rangidan foydalanadi.</string>
     <string name="settings_appearance_outlines">Konturlar</string>
     <string name="settings_appearance_outlines_description">Kartalar, panellar va tugmalar atrofida nozik chiziq chizadi</string>
+    <string name="settings_appearance_hide_buttons">Skroll qilishda tugmalarni yashirish</string>
+    <string name="settings_appearance_hide_buttons_description">Pastga skroll qilganingizda vkladkalar va ikkilamchi tugmalarni yo\'ldan olib turadi</string>
     <string name="settings_appearance_glass">Shisha uslubi</string>
     <string name="settings_appearance_blur">Xiralashtirish</string>
     <string name="settings_appearance_glass_solid">Yaxlit</string>
-    <string name="settings_appearance_glass_solid_description">Sarlavhalar, barlar va panellar ostida aylanadigan narsalarni yashiradi</string>
+    <string name="settings_appearance_glass_solid_description">Sarlavhalar, barlar va panellar ostida suriladigan narsalarni yashiradi</string>
     <!-- Glass that blurs what is behind it -->
     <string name="settings_appearance_glass_frosted">Xira</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Suyuq</string>
-    <string name="settings_appearance_glass_liquid_description">Sarlavhalar, barlar va panellar ostida aylanadigan narsalarni linza kabi egadi</string>
+    <string name="settings_appearance_glass_liquid_description">Sarlavhalar, barlar va panellar ostida suriladigan narsalarni linza kabi egadi</string>
     <string name="settings_appearance_blur_description">Sarlavhalar, barlar va panellar ostida aylanadigan narsalarni xiralashtiradi.</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Ilova tili</string>
@@ -1097,7 +1099,6 @@ Patchlar ta'sirlanmaydi: patch manbalari ro'yxatidagi har bir manba uchun pre-re
     <string name="settings_advanced_patch_options_expert_mode_notice">Ekspert rejimida tuzatish imkoniyatlari tuzatish jarayonida mavjud bo\'ladi</string>
     <string name="settings_advanced_patch_options_loading">Tuzatish imkoniyatlari yuklanayapti…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Manba yangilanishini kutaylik…</string>
-    <string name="settings_advanced_patch_options_load_error">Tuzatish imkoniyatlarini yuklab olishda xatolik</string>
     <string name="settings_advanced_patch_options_no_available">Ushbu tuzatish uchun imkoniyatlar yo\'q</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Maxsus brending</string>
@@ -1241,7 +1242,6 @@ Tasvir o'lchamlari quyidagicha bo'lishi kerak:
     <string name="installer_shizuku_status_supported">Qo‘llab-quvvatlanadi</string>
     <string name="installer_shizuku_status_running">Ishlaydi</string>
     <string name="installer_shizuku_status_permission">Ruxsat</string>
-    <string name="installer_shizuku_status_mode">Rejim</string>
     <string name="installer_shizuku_status_provider">Ta’minlovchi</string>
     <string name="installer_shizuku_status_granted">Berilgan</string>
     <string name="installer_shizuku_status_missing">Yo‘q</string>
@@ -1283,12 +1283,21 @@ Ma’lumotlar: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe birinchi yamoqda uni yaratadi</string>
     <string name="settings_system_signing_key_created">Yaratilgan: %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 barmoq izi</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s sanasida zaxira nusxalandi</string>
+    <string name="settings_system_signing_key_not_copied">Hali nusxa mavjud emas. Kalitni eksport qiling va faylni xavfsiz joyda saqlang</string>
+    <string name="settings_system_signing_key_apps">Ushbu kalit bilan imzolangan</string>
+    <string name="settings_system_signing_key_other_apps">Boshqa kalit bilan imzolangan</string>
+    <string name="settings_system_signing_key_other_apps_hint">Ushbu ilovalarni faqat ular imzolangan kalit yordamida yangilash mumkin. O\'sha kalitni import qiling yoki avval ilovalarni o\'chirib tashlang, bu ularning ma\'lumotlarini o\'chiradi</string>
+    <string name="settings_system_signing_key_replace_title">Imzo kalitini almashtirish?</string>
+    <string name="settings_system_signing_key_replace_message">Hozirgi kalitning nusxasi mavjud emas. Almashtirilganidan keyin u butunlay yo\'qoladi va u bilan imzolangan ilovalar faqat o\'chirib tashlangandan keyin yangilanishi mumkin. Nusxasini saqlash uchun avval uni eksport qiling</string>
+    <string name="settings_system_signing_key_replace">Almashtirish</string>
     <string name="settings_system_backup_appearance_description">Mavzu, ranglar va til</string>
     <string name="settings_system_backup_home_description">Guruhlar, yashirin ilovalar, saralash va almashtirgichlar</string>
     <string name="settings_system_backup_patching">Yamash va o‘rnatish</string>
     <string name="settings_system_backup_patching_description">O‘rnatuvchi, patcher va saqlangan APK’lar</string>
     <string name="settings_system_backup_updates_description">Oldindan relizlar va yangilanish tekshiruvlari</string>
-    <string name="settings_system_backup_sources_description">Maxsus manbalar va GitHub tokeni</string>
+    <string name="settings_system_backup_sources_description">Maxsus manbalar va kirish tokenlari</string>
     <string name="settings_system_backup_patch_selections_description">Har bir ilova uchun tanlangan yamoqlar</string>
     <string name="settings_system_backup_signing_key_note">Imzolash kaliti alohida zaxiralanadi</string>
     <string name="settings_system_import_keystore_dialog_title">Keystore ma\'lumotlarini kiriting</string>
@@ -1539,7 +1548,6 @@ Ma’lumotlar: %2$s"</string>
     <string name="reset">Qayta tiklash</string>
     <string name="reset_all">Hammasini tiklash</string>
     <string name="apply">Qo\'llash</string>
-    <string name="confirm">Yaxshi</string>
     <string name="warning">Diqqat</string>
     <string name="failed">Muvaffaqiyatsizlik</string>
     <string name="canceled">Bekor qilindi</string>

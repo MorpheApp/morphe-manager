@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Αντιγραφή συνδέσμου</string>
     <string name="home_download_instructions_link_copied">Ο σύνδεσμος αντιγράφηκε</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Επιλέξτε το APK του %s</string>
     <string name="home_file_picker_prompt_where">Τα προγράμματα περιήγησης το αποθηκεύουν συνήθως στον φάκελο λήψεων</string>
     <string name="home_file_picker_prompt_open_apk">Άνοιγμα αρχείου APK</string>
     <string name="home_recommended_version">Προτεινόμενη έκδοση</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">Προετοιμασία της ουράς…</string>
     <string name="batch_patch_preparing_next">Προετοιμασία της επόμενης εφαρμογής…</string>
     <string name="batch_patch_progress_counter">Τροποποίηση %1$s από %2$s</string>
+    <string name="batch_patch_stopped_title">Η τροποποίηση σταμάτησε</string>
     <string name="batch_patch_summary">Τροποποιήσεις: %1$s, αποτυχίες: %2$s, παραλείψεις: %3$s</string>
     <string name="batch_patch_saved_hint">Τα τροποποιημένα APK αποθηκεύτηκαν. Εγκαταστήστε τα τώρα ή αργότερα από την αρχική οθόνη</string>
     <string name="batch_patch_not_kept_hint">Τα τροποποιημένα APK δεν διατηρούνται. Εγκαταστήστε ή εξαγάγετέ τα πριν κλείσετε αυτήν την οθόνη</string>
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Ρωτήθηκε ενώ το %1$s είναι ορισμένο στο %2$s. Ο τρόπος τροποποίησης δεν μπορεί να αλλάξει μετά την τροποποίηση</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Μια εφαρμογή διορθώνεται ήδη</string>
     <string name="patcher_error_copied">Το σφάλμα αντιγράφηκε στο πρόχειρο</string>
     <string name="patcher_error_log">Αρχείο καταγραφής σφαλμάτων</string>
     <string name="patcher_error_technical">Τεχνικές λεπτομέρειες</string>
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">Χρησιμοποιεί τα χρώματα κάθε εφαρμογής και πηγής αντί για το χρώμα έμφασης</string>
     <string name="settings_appearance_outlines">Περιγράμματα</string>
     <string name="settings_appearance_outlines_description">Σχεδιάζει ένα λεπτό περίγραμμα γύρω από κάρτες, τους πίνακες και τα κουμπιά</string>
+    <string name="settings_appearance_hide_buttons">Απόκρυψη κουμπιών κατά την κύλιση</string>
+    <string name="settings_appearance_hide_buttons_description">Μετακινεί τις καρτέλες και τα δευτερεύοντα κουμπιά εκτός οπτείας καθώς κάνετε κύλιση προς τα κάτω</string>
     <string name="settings_appearance_glass">Γυάλινο στυλ</string>
     <string name="settings_appearance_blur">Θάμπωμα</string>
     <string name="settings_appearance_glass_solid">Αμιγές</string>
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">Στην εξειδικευμένη λειτουργία, οι επιλογές τροποποιήσεων θα είναι διαθέσιμες κατά τη διάρκεια της τροποποίησης</string>
     <string name="settings_advanced_patch_options_loading">Φόρτωση επιλογών τροποποίησης…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Περιμένετε μέχρι να ενημερωθεί η πηγή τροποποιήσεων</string>
-    <string name="settings_advanced_patch_options_load_error">Αποτυχία φόρτωσης επιλογών τροποποίησης</string>
     <string name="settings_advanced_patch_options_no_available">Δεν διατίθενται επιλογές για αυτήν την τροποποίηση</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Προσαρμοσμένη επωνυμία</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">Υποστηρίζεται</string>
     <string name="installer_shizuku_status_running">Εκτελείται</string>
     <string name="installer_shizuku_status_permission">Άδεια</string>
-    <string name="installer_shizuku_status_mode">Λειτουργία</string>
     <string name="installer_shizuku_status_provider">Πάροχος</string>
     <string name="installer_shizuku_status_granted">Χορηγήθηκε</string>
     <string name="installer_shizuku_status_missing">Λείπει</string>
@@ -1283,16 +1283,25 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Το Morphe δημιουργεί ένα με την πρώτη σας επιδιόρθωση.</string>
     <string name="settings_system_signing_key_created">Δημιουργήθηκε %s</string>
     <string name="settings_system_signing_key_fingerprint">Αποτύπωμα SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Αντίγραφο ασφαλείας δημιουργήθηκε στις %s</string>
+    <string name="settings_system_signing_key_not_copied">Δεν υπάρχει ακόμη αντίγραφο στην Aufzeichnung. Εξάγετε το κλειδί και φυλάξτε το αρχείο σε ασφαλές μέρος</string>
+    <string name="settings_system_signing_key_apps">Υπογεγραμμένο με αυτό το κλειδί</string>
+    <string name="settings_system_signing_key_other_apps">Υπογεγραμμένο με άλλο κλειδί</string>
+    <string name="settings_system_signing_key_other_apps_hint">Αυτές οι εφαρμογές μπορούν να ενημερωθούν μόνο με το κλειδί με το οποίο υπογράφηκαν. Εισαγάγετε αυτό το κλειδί ή απεγκαταστήστε πρώτα τις εφαρμογές, πράγμα που θα διαγράψει τα δεδομένα τους</string>
+    <string name="settings_system_signing_key_replace_title">Αντικατάσταση του κλειδιού υπογραφής;</string>
+    <string name="settings_system_signing_key_replace_message">Το τρέχον κλειδί δεν έχει αντίγραφο στο αρχείο. Μόλις αντικατασταθεί, θα χαθεί οριστικά και οι εφαρμογές που υπογράφηκαν με αυτό μπορούν να ενημερωθούν μόνο μετά την απεγκατάστασή τους. Εξαγείτε το πρώτα για να διατηρήσετε ένα αντίγραφο</string>
+    <string name="settings_system_signing_key_replace">Αντικατάσταση</string>
     <string name="settings_system_backup_appearance_description">Θέμα, χρώματα και γλώσσα</string>
     <string name="settings_system_backup_home_description">Ομάδες, κρυμμένες εφαρμογές, ταξινόμηση και διακόπτες</string>
     <string name="settings_system_backup_patching">Επιδιόρθωση και εγκατάσταση</string>
     <string name="settings_system_backup_patching_description">Εγκαταστάτης, επιδιορθωτής και αποθηκευμένα APK</string>
     <string name="settings_system_backup_updates_description">Προεκδόσεις και έλεγχοι ενημερώσεων</string>
-    <string name="settings_system_backup_sources_description">Προσαρμοσμένες πηγές και διακριτικό GitHub</string>
+    <string name="settings_system_backup_sources_description">Προσαρμοσμένες πηγές και διασταλτικά πρόσβασης</string>
     <string name="settings_system_backup_patch_selections_description">Επιλεγμένες επιδιορθώσεις για κάθε εφαρμογή</string>
     <string name="settings_system_backup_signing_key_note">Το κλειδί υπογραφής λαμβάνει ξεχωριστό αντίγραφο ασφαλείας.</string>
     <string name="settings_system_import_keystore_dialog_title">Εισαγωγή διαπιστευτηρίων χώρου αποθήκευσης κλειδιών</string>
-    <string name="settings_system_import_keystore_dialog_description">Θα χρειαστεί να καταχωρίσεις τα διαπιστευτήρια της αποθήκης κλειδιών για να τα εισάγεις</string>
+    <string name="settings_system_import_keystore_dialog_description">Θα χρειαστεί να καταχωρήσετε τα διαπιστευτήρια της αποθήκης κλειδιών για να την εισαγάγετε</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Όνομα χρήστη (Ψευδώνυμο)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Κωδικός πρόσβασης</string>
     <string name="settings_system_import_keystore_wrong_credentials">Λανθασμένα διαπιστευτήρια αποθήκης κλειδιών</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">Επαναφορά</string>
     <string name="reset_all">Επαναφορά όλων</string>
     <string name="apply">Εφαρμογή</string>
-    <string name="confirm">Επιβεβαίωση</string>
     <string name="warning">Προειδοποίηση</string>
     <string name="failed">Απέτυχε</string>
     <string name="canceled">Ακυρώθηκε</string>

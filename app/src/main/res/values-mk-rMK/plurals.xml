@@ -47,10 +47,6 @@
         <item quantity="one">Изворот %s не може да се ажурира</item>
         <item quantity="other">Изворите %s не можат да се ажурираат</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Извори на поправки за %s апликација</item>
-        <item quantity="other">Извори на поправки за %s апликации</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Изворот %s е скриен за оваа апликација. Изберете ја апликацијата во табот Апликации и отворете Извори за закрпи за да го вратите</item>
         <item quantity="other">Изворите %s се скриени за оваа апликација. Изберете ја апликацијата во табот Апликации и отворете Извори за закрпи за да ги вратите</item>

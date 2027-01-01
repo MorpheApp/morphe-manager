@@ -47,10 +47,6 @@
         <item quantity="one">منبع %s به‌روزرسانی نشد</item>
         <item quantity="other">منابع %s به‌روزرسانی نشدند</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">منابع پچ برای %s برنامه</item>
-        <item quantity="other">منابع پچ برای %s برنامه</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">منبع %s برای این برنامه مخفی شده است. برنامه را در تب برنامه‌ها انتخاب و Patch sources را باز کنید تا برگردد</item>
         <item quantity="other">منابع %s برای این برنامه مخفی شده است. برنامه را در تب برنامه‌ها انتخاب و Patch sources را باز کنید تا برگردند</item>

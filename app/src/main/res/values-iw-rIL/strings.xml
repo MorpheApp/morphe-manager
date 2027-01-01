@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">העתק קישור</string>
     <string name="home_download_instructions_link_copied">הקישור הועתק</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">בחר את ה-APK של %s</string>
     <string name="home_file_picker_prompt_where">דפדפנים שומרים זאת בדרך כלל בתיקיית ההורדות</string>
     <string name="home_file_picker_prompt_open_apk">פתח קובץ APK</string>
     <string name="home_recommended_version">גרסה מומלצת</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">מכין את התור…</string>
     <string name="batch_patch_preparing_next">מכין את האפליקציה הבאה…</string>
     <string name="batch_patch_progress_counter">מתבצע תיקון %1$s מתוך %2$s</string>
+    <string name="batch_patch_stopped_title">התיקון הופסק</string>
     <string name="batch_patch_summary">%1$s תוקנו, %2$s נכשלו, %3$s דולגו</string>
     <string name="batch_patch_saved_hint">קבצי APK שעברו פריצה נשמרו. התקינו אותם כעת או מאוחר יותר ממסך הבית</string>
     <string name="batch_patch_not_kept_hint">קבצי APK שעברו פריצה לא נשמרים. התקינו או ייצאו אותם לפני סגירת מסך זה</string>
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">נשאל כאשר %1$s מוגדר ל-%2$s. לא ניתן לשנות את מצב התיקון לאחר התיקון</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">אפליקציה כבר נמצאת בתהליך תיקון</string>
     <string name="patcher_error_copied">השגיאה הועתקה ללוח</string>
     <string name="patcher_error_log">יומן שגיאות</string>
     <string name="patcher_error_technical">פרטי טכניים</string>
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">משתמש בצבע של כל אפליקציה ומקור במקום בצבע הדגש</string>
     <string name="settings_appearance_outlines">קווי מתאר</string>
     <string name="settings_appearance_outlines_description">מצייר קו מתאר דק סביב כרטיסים, פאנלים וכפתורים</string>
+    <string name="settings_appearance_hide_buttons">הסתר כפתורים בזמן גלילה</string>
+    <string name="settings_appearance_hide_buttons_description">מסיט את הלשוניות ואת הכפתורים המשניים מהדרך בעת גלילה למטה</string>
     <string name="settings_appearance_glass">סגנון זכוכית</string>
     <string name="settings_appearance_blur">טשטוש</string>
     <string name="settings_appearance_glass_solid">אטום</string>
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">במצב מומחה, אפשרויות התיקון יהיו זמינות במהלך תהליך התיקון</string>
     <string name="settings_advanced_patch_options_loading">טוען אפשרויות תיקון…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">המתן עד לעדכון מקור התיקון</string>
-    <string name="settings_advanced_patch_options_load_error">טעינת אפשרויות תיקון נכשלה</string>
     <string name="settings_advanced_patch_options_no_available">אין אפשרויות זמינות עבור תיקון זה</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">התאמה אישית</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">נתמך</string>
     <string name="installer_shizuku_status_running">פועל</string>
     <string name="installer_shizuku_status_permission">הרשאה</string>
-    <string name="installer_shizuku_status_mode">מצב</string>
     <string name="installer_shizuku_status_provider">ספק</string>
     <string name="installer_shizuku_status_granted">ניתן</string>
     <string name="installer_shizuku_status_missing">חסר</string>
@@ -1283,12 +1283,21 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe יוצר מפתח עם הטלאי הראשון שלך</string>
     <string name="settings_system_signing_key_created">נוצר ב-%s</string>
     <string name="settings_system_signing_key_fingerprint">טביעת אצבע SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">גובה ב-%s</string>
+    <string name="settings_system_signing_key_not_copied">אין עדיין עותק ברשומות. ייצא את המפתח ושמור את הקובץ במקום בטוח</string>
+    <string name="settings_system_signing_key_apps">נחתם באמצעות מפתח זה</string>
+    <string name="settings_system_signing_key_other_apps">נחתם באמצעות מפתח אחר</string>
+    <string name="settings_system_signing_key_other_apps_hint">ניתן לעדכן אפליקציות אלו רק באמצעות המפתח שבו הן נחתמו. ייבא את המפתח הזה, או הסר תחילה את האפליקציות, פעולה שמוחקת את הנתונים שלהן</string>
+    <string name="settings_system_signing_key_replace_title">להחליף את מפתח החתימה?</string>
+    <string name="settings_system_signing_key_replace_message">למפתח הנוכחי אין עותק רשום. ברגע שיוחלף, הוא יימחק לצמיתות, ואת האפליקציות שנחתמו באמצעותו ניתן יהיה לעדכן רק לאחר הסרתן. ייצא אותו תחילה כדי לשמור עותק</string>
+    <string name="settings_system_signing_key_replace">החלף</string>
     <string name="settings_system_backup_appearance_description">ערכת נושא, צבעים ושפה</string>
     <string name="settings_system_backup_home_description">קבוצות, אפליקציות מוסתרות, מיון ומתגים</string>
     <string name="settings_system_backup_patching">החלת טלאים והתקנה</string>
     <string name="settings_system_backup_patching_description">מתקין, מחיל טלאים וקבצי APK שמורים</string>
     <string name="settings_system_backup_updates_description">גרסאות טרום-שחרור ובדיקות עדכונים</string>
-    <string name="settings_system_backup_sources_description">מקורות מותאמים אישית ואסימון GitHub</string>
+    <string name="settings_system_backup_sources_description">מקורות מותאמים אישית ואסימוני גישה</string>
     <string name="settings_system_backup_patch_selections_description">הטלאים שנבחרו לכל אפליקציה</string>
     <string name="settings_system_backup_signing_key_note">מפתח החתימה מגובה בנפרד</string>
     <string name="settings_system_import_keystore_dialog_title">הזן את פרטי מאגר המפתחות</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">איפוס</string>
     <string name="reset_all">איפוס הכל</string>
     <string name="apply">החל</string>
-    <string name="confirm">אשר</string>
     <string name="warning">אזהרה</string>
     <string name="failed">נכשל</string>
     <string name="canceled">מבוטל</string>

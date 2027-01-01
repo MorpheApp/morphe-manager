@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">პატჩების ფაილის ექსპორტი ვერ მოხერხდა</string>
     <string name="sources_management_failed_to_open_url">URL-ის გახსნა ვერ მოხერხდა</string>
     <string name="sources_apps">აპლიკაციები</string>
-    <string name="sources_apps_description">მონიშნული აპლიკაციები მოდის ამ წყაროდან. შეეხეთ აპლიკაციას მის გამოსატოვებლად ან დასაბრუნებლად, გადასვით მის სანახავად პატჩების. აპლიკაცია, რომელსაც არ აქვს წყარო, ტოვებს მთავარ ეკრანს, თუ მას არ დააპატჩეთ</string>
+    <string name="sources_apps_description">მონიშნული აპლიკაციები მოდის ამ წყაროდან. შეეხეთ აპლიკაციას მის გამოსატოვებლად ან დასაბრუნებლად, გადასვით მისი პატჩების სანახავად. აპლიკაცია, რომელსაც არ აქვს წყარო, ტოვებს მთავარ ეკრანს, თუ მას არ დააპატჩეთ</string>
     <string name="sources_apps_brought">ამ წყაროს მიერ დამატებული</string>
     <string name="sources_apps_left_out">გამოტოვებულია ამ წყაროსგან</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">ბმულის კოპირება</string>
     <string name="home_download_instructions_link_copied">ბმული დაკოპირდა</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">აირჩიეთ %s APK</string>
     <string name="home_file_picker_prompt_where">ბრაუზერები, როგორც წესი, მას Download საქაღალდეში ინახავენ</string>
     <string name="home_file_picker_prompt_open_apk">გახსენით APK ფაილი</string>
     <string name="home_recommended_version">რეკომენდებული ვერსია</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">რიგის მომზადება…</string>
     <string name="batch_patch_preparing_next">შემდეგი აპლიკაციის მომზადება…</string>
     <string name="batch_patch_progress_counter">პატჩირება %1$s %2$s-დან</string>
+    <string name="batch_patch_stopped_title">პატჩინგი შეჩერდა</string>
     <string name="batch_patch_summary">%1$s პატჩირებული, %2$s ჩავარდნილი, %3$s გამოტოვებული</string>
     <string name="batch_patch_saved_hint">დაპატჩული APK-ები შენახულია. დააინსტალირეთ ისინი ახლა ან მოგვიანებით მთავარი ეკრანიდან</string>
     <string name="batch_patch_not_kept_hint">დაპატჩული APK-ები არ ინახება. დააინსტალირეთ ან მოახდინეთ მათი ექსპორტი ამ ეკრანის დახურვამდე</string>
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">მოთხოვნილია, როდესაც %1$s არის %2$s. Patch-ის რეჟიმის შეცვლა patch-ის შემდეგ შეუძლებელია</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">აპლიკაციის პატჩირება უკვე მიმდინარეობს</string>
     <string name="patcher_error_copied">შეცდომა კოპირებულია ბუფერში</string>
     <string name="patcher_error_log">შეცდომების ჟურნალი</string>
     <string name="patcher_error_technical">ტექნიკური დეტალები</string>
@@ -827,7 +827,7 @@
     <string name="install_ignore_signature">ინსტალაცია მაინც</string>
     <string name="install_ignore_signature_description">ინახავს აპლიკაციის მონაცემებს, მაგრამ მუშაობს მხოლოდ იმ შემთხვევაში, თუ root მოდული თიშავს Android-ის ხელმოწერის ვერიფიკაციას</string>
     <string name="uninstall_app_fail">აპლიკაციის წაშლა ვერ მოხერხდა: %s</string>
-    <string name="uninstall_app_unverified">დატოვებულია ადგილზე: Morphe-მა ვერ შეძლო დაადასტურებინა, რომ დაინსტალირებული აპლიკაცია არის ის ვერსია, რომელიც მან დაპატჩა</string>
+    <string name="uninstall_app_unverified">დატოვებულია ადგილზე: Morphe-მა ვერ დაადასტურა, რომ დაინსტალირებული აპლიკაცია არის მისი მიერ დაპატჩული ვერსია</string>
     <string name="launch_app_unverified">Morphe-მა ვერ შეძლო დაადასტურებინა, რომ დაინსტალირებული აპლიკაცია არის ის ვერსია, რომელიც მან დაპაჩა</string>
     <string name="uninstall_timeout">წაშლის დრო დასრულდა</string>
     <string name="save_apk_success">APK შენახულია</string>
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">იყენებს თითოეული აპლიკაციისა და წყაროს ფერს აქცენტის ნაცვლად</string>
     <string name="settings_appearance_outlines">კონტურები</string>
     <string name="settings_appearance_outlines_description">ხატავს თხელ კონტურს ბარათების, პანელებისა და ღილაკების გარშემო</string>
+    <string name="settings_appearance_hide_buttons">ღილაკების დამალვა სქროლვისას</string>
+    <string name="settings_appearance_hide_buttons_description">სქროლვისას ტაბები და მეორადი ღილაკები გვერდზე გადაინაცვლება, რათა არ წაშლილონ ხედი</string>
     <string name="settings_appearance_glass">შუშის სტილი</string>
     <string name="settings_appearance_blur">ბუნდოვანება</string>
     <string name="settings_appearance_glass_solid">მყარი</string>
@@ -1017,7 +1019,7 @@
 პატჩები ამაზე არ მოქმედებს: ჩართეთ წინასწარი პატჩები თითოეული წყაროსთვის პატჩების წყაროების სიაში"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">ავტომატური განახლებები</string>
-    <string name="settings_auto_updates_description">რას აკეთებს Morphe განახლებებთან დაკავშირებით გახსნისას. განახლება გვერდის ჩამოსწორებით pull to refresh ყოველთვის ამოწმებს სიახლეებს</string>
+    <string name="settings_auto_updates_description">რას აკეთებს Morphe განახლებებთან დაკავშირებით გახსნისას. გვერდის ჩამოთრევა (pull to refresh) ყოველთვის ამოწმებს სიახლეებს</string>
     <string name="settings_auto_updates_download">გადმოწერეთ ავტომატურად</string>
     <string name="settings_auto_updates_download_description">ამოწმებს განახლებებს Morphe-ის გახსნისას და გადმოწერს პატჩის განახლებებს ნებისმიერ ქსელში</string>
     <string name="settings_auto_updates_wifi_only">გადმოწერა მხოლოდ Wi-Fi-ით</string>
@@ -1048,7 +1050,7 @@
     <!-- Notification content -->
     <string name="notification_bundle_update_title">ხელმისაწვდომია ახალი პატჩები</string>
     <string name="notification_update_text">ვერსია %s მზად არის ჩამოსატვირთად</string>
-    <string name="notification_bundle_update_text_unversioned">დააჭირეთ Morphe-ის გასახსნელად და განსაახლებლად</string>
+    <string name="notification_bundle_update_text_unversioned">დააჭირეთ, რომ გახსნათ Morphe და განაახლოთ</string>
     <string name="notification_permission_dialog_title">შეტყობინებების დაშვება</string>
     <string name="notification_permission_dialog_description">Morphe-ს სჭირდება შეტყობინებების ნებართვა, რათა გაგაფრთხილოთ, როდესაც განახლებები ხელმისაწვდომი იქნება ფონურ რეჟიმში</string>
     <string name="notification_post_patch_dialog_title">გსურთ, რომ შეგატყობინოთ განახლებების ხელმისაწვდომობის შესახებ?</string>
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">ექსპერტის რეჟიმში პატჩის ოფციები ხელმისაწვდომი იქნება დაპატჩვის პროცესში</string>
     <string name="settings_advanced_patch_options_loading">პატჩის ოფციების ჩატვირთვა…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">დაელოდეთ პატჩის წყაროს განახლებას</string>
-    <string name="settings_advanced_patch_options_load_error">პატჩის ოფციების ჩატვირთვა ვერ მოხერხდა</string>
     <string name="settings_advanced_patch_options_no_available">ამ პატჩისთვის ოფციები არ არის ხელმისაწვდომი</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">საკუთარი ბრენდინგი</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">მხარდაჭერილია</string>
     <string name="installer_shizuku_status_running">მუშაობს</string>
     <string name="installer_shizuku_status_permission">ნებართვა</string>
-    <string name="installer_shizuku_status_mode">რეჟიმი</string>
     <string name="installer_shizuku_status_provider">პროვაიდერი</string>
     <string name="installer_shizuku_status_granted">მინიჭებული</string>
     <string name="installer_shizuku_status_missing">აკლია</string>
@@ -1283,16 +1283,25 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe შექმნის მას თქვენი პირველი პატჩის დროს</string>
     <string name="settings_system_signing_key_created">შექმნილია %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 თითის ანაბეჭდი</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">სარეზერვო ასლი შექმნილია %s</string>
+    <string name="settings_system_signing_key_not_copied">კოპირების ჩანაწერი ჯერ არ არსებობს. მოახდინეთ გასაღების ექსპორტი და შეინახეთ ფაილი უსაფრთხო ადგილას</string>
+    <string name="settings_system_signing_key_apps">ამ გასაღებისით సంతგადმოწმებულია</string>
+    <string name="settings_system_signing_key_other_apps">სხვა გასაღებისით సంతგადმოწმებულია</string>
+    <string name="settings_system_signing_key_other_apps_hint">ამ აპლიკაციების განახლება შესაძლებელია მხოლოდ იმ გასაღებით, რომლითაც ისინი არიან సంతგადმოწმებული. შემოიტანეთ ეს გასაღები, ან ჯერ წაშალეთ აპლიკაციები, რაც წაშლის მათ მონაცემებს</string>
+    <string name="settings_system_signing_key_replace_title">შეცვალოთ సంతგადმოწმების გასაღები?</string>
+    <string name="settings_system_signing_key_replace_message">მიმდინარე გასაღების ასლი არ ინახება. შეცვლის შემდეგ ის სამუდამოდ წაიშლება და მისი გასაღებით సంతგადმოწმებული აპლიკაციების განახლება მხოლოდ მათი წაშლის შემდეგ იქნება შესაძლებელი. ასლის შესანარჩუნებლად ჯერ განახორციელეთ მისი ექსპორტი</string>
+    <string name="settings_system_signing_key_replace">შეცვლა</string>
     <string name="settings_system_backup_appearance_description">თემა, ფერები და ენა</string>
     <string name="settings_system_backup_home_description">ჯგუფები, დამალული აპლიკაციები, სორტირება და გადამრთველები</string>
     <string name="settings_system_backup_patching">პატჩინგი და ინსტალაცია</string>
     <string name="settings_system_backup_patching_description">ინსტალატორი, პატჩერი და შენახული APK-ები</string>
     <string name="settings_system_backup_updates_description">წინასწარი რელიზები და განახლებების შემოწმება</string>
-    <string name="settings_system_backup_sources_description">საკუთარი წყაროები და GitHub ტოკენი</string>
+    <string name="settings_system_backup_sources_description">საკუთარი წყაროები და წვდომის ტოკენები</string>
     <string name="settings_system_backup_patch_selections_description">შერჩეული პატჩები</string>
     <string name="settings_system_backup_signing_key_note">ხელმოწერის გასაღები ცალკეა სარეზერვო ასლით დაცული</string>
     <string name="settings_system_import_keystore_dialog_title">შეიყვანეთ keystore-ის ავტორიზაციის მონაცემები</string>
-    <string name="settings_system_import_keystore_dialog_description">იმპორტისთვის დაგჭირდებათ keystore-ის ავტორიზაციის მონაცემების შეყვანა</string>
+    <string name="settings_system_import_keystore_dialog_description">შემოსატანად დაგჭირდებათ keystore-ის ავტორიზაციის მონაცემების შეყვანა</string>
     <string name="settings_system_import_keystore_dialog_alias_field">ფსევდონიმი (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">პაროლი</string>
     <string name="settings_system_import_keystore_wrong_credentials">Keystore-ის არასწორი ავტორიზაციის მონაცემები</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">გადატვირთვა</string>
     <string name="reset_all">ყველას გადაყენება</string>
     <string name="apply">გამოყენება</string>
-    <string name="confirm">დადასტურება</string>
     <string name="warning">გაფრთხილება</string>
     <string name="failed">წარუმატებელი</string>
     <string name="canceled">გაუქმდა</string>

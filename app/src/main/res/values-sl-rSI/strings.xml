@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopiraj povezavo</string>
     <string name="home_download_instructions_link_copied">Povezava kopirana</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Izberite %s APK</string>
     <string name="home_file_picker_prompt_where">Brskalniki ga običajno shranijo v mapo Prenosi</string>
     <string name="home_file_picker_prompt_open_apk">Odpri datoteko APK</string>
     <string name="home_recommended_version">Priporočena verzija</string>
@@ -525,6 +523,7 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="batch_patch_planning">Pripravljam vrsto…</string>
     <string name="batch_patch_preparing_next">Pripravljam naslednji program…</string>
     <string name="batch_patch_progress_counter">Popravljanje %1$s od %2$s</string>
+    <string name="batch_patch_stopped_title">Popravljanje je ustavljeno</string>
     <string name="batch_patch_summary">%1$s popravljenih, %2$s neuspelih, %3$s preskočenih</string>
     <string name="batch_patch_saved_hint">Popravljeni APK-ji so shranjeni. Namestite jih zdaj ali pozneje s početnega zaslona</string>
     <string name="batch_patch_not_kept_hint">Popravljeni APK-ji niso shranjeni. Pred zaprtjem tega zaslona jih namestite ali izvozite</string>
@@ -543,7 +542,7 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="batch_patch_auto_download_stopped">Samodejni prenosi APK so ustavljeni</string>
     <string name="batch_patch_auto_download_stop">Ustavi prenose</string>
     <string name="batch_patch_auto_download_kept">Preneseni APK za %s ni bil uporaben, zato je ohranjen prejšnji</string>
-    <string name="batch_patch_auto_skip_unverifiable">Ni bilo samodejno preneseno, saj se prenesene datoteke APK ne more preveriti z aplikacijskim podpisom</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ni bilo samodejno preneseno, ker prenesenega APK-ja ni mogoče preveriti s podpisom aplikacije</string>
     <string name="batch_patch_auto_skip_ignored">Ni bilo samodejno preneseno, saj je ta različica prezrta</string>
     <string name="batch_patch_auto_skip_stock_newer">Ni bilo samodejno preneseno, saj za montažo potrebujete originalno aplikacijo v podprte različici, nameščena pa je novejša</string>
     <string name="batch_patch_auto_skip_install_newer">Ni bilo samodejno preneseno, saj je popravljena aplikacija na tej napravi novejša in Android ne more nameščati starejše različice čez njo</string>
@@ -555,7 +554,7 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="batch_patch_policy_install">Namestite po končanem postopku</string>
     <string name="batch_patch_policy_install_description">Namesti vsako popravljeno aplikacijo, ko se vrstica konča. Če je izklopljeno, ostanejo APK-ji na tem zaslonu</string>
     <string name="batch_patch_policy_mount">Priklopi po zaključku</string>
-    <string name="batch_patch_policy_mount_description">Priklopi vsako popravljeno aplikacijo, ko se vrstica konča. Če je izklopljeno, ostanejo APK-ji na tem zaslonu</string>
+    <string name="batch_patch_policy_mount_description">Priklopi vsako popravljeno aplikacijo, ko se vrsta zaključi. Če je izklopljeno, ostanejo APK-ji na tem zaslonu</string>
     <string name="batch_patch_policy_install_mount">Namesti ali priklopi po zaključku</string>
     <string name="batch_patch_policy_install_mount_description">Namesti ali priklopi vsako popravljeno aplikacijo, ko se vrsta konča. Izklop pusti datoteke APK na tem zaslonu</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
@@ -606,15 +605,15 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="home_app_info_install_type_root_play_store">Namestitev prek Play Store z root pravicami</string>
     <string name="home_app_info_install_type_shizuku_play_store">Namestitev prek Shizuku in Play Store</string>
     <string name="home_app_info_patch_update_available">Na voljo je posodobitev popravkov</string>
-    <string name="home_app_info_patch_update_available_description">Za to različico so na voljo novejši popravki. Ponovno jo zakrpalite, da pridobite najnovejše popravke</string>
+    <string name="home_app_info_patch_update_available_description">Za to različico so na voljo novejši popravki. Ponovno jo zakrpajte, da pridobite najnovejše popravke</string>
     <string name="home_app_info_app_update_available">Na voljo je posodobitev aplikacije</string>
-    <string name="home_app_info_app_update_available_description">Viri popravkov podpirajo novejšo različico te aplikacije. Ponovno jo zakrpalite, da preidete nanjo</string>
+    <string name="home_app_info_app_update_available_description">Viri popravkov podpirajo novejšo različico te aplikacije. Ponovno jo zakrpajte, da preidete nanjo</string>
     <string name="home_app_info_newest_supported_version">Najnovejša podprta različica</string>
     <string name="home_app_info_version_move">Nameščena različica %1$s, najnovejša podprta različica %2$s</string>
     <string name="home_app_info_version_restore">Nameščena %1$s, popravljena %2$s</string>
     <string name="home_app_info_app_deleted_warning">Aplikacija je bila odstranjena</string>
     <string name="home_app_info_app_deleted_description">Aplikacije ni več na tej napravi. Ponovno jo zakrpalite, da jo vrnete</string>
-    <string name="home_app_info_not_patched_description">Različica brez popravkov je nadomestila tisto, ki jo je Morphe zakrpal. Ponovno jo zakrpalite, da jih vrnete</string>
+    <string name="home_app_info_not_patched_description">Različica brez popravkov je nadomestila tisto, ki jo je Morphe zakrpal. Ponovno jo zakrpajte, da jih vrnete</string>
     <string name="home_app_info_mount_replaced_description">Druga različica je zamenjala priklopljeno aplikacijo, zato popravek ne velja več. Obnovitev vrne popravljeno različico.</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play je posodobil priklopljeno aplikacijo, zato popravek ne velja več. Obnovitev vrne popravljeno različico. Izklopite samodejno posodabljanje zanjo v Google Play, da ostane popravljena.</string>
     <string name="home_app_info_mount_hidden">Aplikacija je montirana, vendar se uruchne brez popravkov, saj ne vidi montaže. Ponovno zaženite aplikacijo. Če težava ostane, v upravljalniku root- pravic izklopite razmontiranje modula ali skrivanje zanj</string>
@@ -656,6 +655,7 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Vprašano, medtem ko je %1$s nastavljeno na %2$s. Načina popravka ni mogoče spremeniti po popravku</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Aplikacija se že krpa</string>
     <string name="patcher_error_copied">Napaka je kopirana v odložišče</string>
     <string name="patcher_error_log">Dnevnik napak</string>
     <string name="patcher_error_technical">Tehnične podrobnosti</string>
@@ -717,7 +717,7 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="patcher_conflict_hint">Nameščena aplikacija je podpisana z drugim ključem, zato je Android ne more posodobiti. Najprej jo odstranite. To bo izbrisalo njene podatke</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <string name="patcher_conflict_other_key_hint">Nameščena aplikacija je že videti kot popravljena, vendar z drugim ključem za podpis. Če želite ohraniti njene podatke, uvozite ta ključ v %1$s in ponovite popravek. Brez ključa najprej odnamestite aplikacijo. To bo izbrisalo njene podatke</string>
-    <string name="patcher_conflict_newer_hint">Android ne more zamenjati nameščene aplikacije s starejšo različico. Za ohranjanje podatkov popravite isto ali novejšo različico ali pa aplikacijo najprej odnamestite</string>
+    <string name="patcher_conflict_newer_hint">Android ne more zamenjati nameščene aplikacije s starejšo različico. Za ohranjanje podatkov popravite isto ali novejšo različico ali pa aplikacijo najprej odstranite</string>
     <string name="patcher_conflict_key_installed">Nameščen ključ</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Zgrajeno za %s, zato morda ne bo delovalo tukaj. Shranite datoteko, da jo namestite na tisto napravo</string>
@@ -918,6 +918,8 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <string name="settings_appearance_color_accents_description">Namesto barve poudarka uporabi barvo vsake aplikacije in vira</string>
     <string name="settings_appearance_outlines">Obrobe</string>
     <string name="settings_appearance_outlines_description">Okoli kartic, plošč in gumbov nariše tanek rob</string>
+    <string name="settings_appearance_hide_buttons">Skrij gombe med pomikanjem</string>
+    <string name="settings_appearance_hide_buttons_description">Ko pomikate navzdol, se zavihek in sekundarni gumbi premaknejo iz poti</string>
     <string name="settings_appearance_glass">Stekleni slog</string>
     <string name="settings_appearance_blur">Zameglitev</string>
     <string name="settings_appearance_glass_solid">Trdno</string>
@@ -942,7 +944,7 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <string name="settings_appearance_greeting_phrases">Pozdravna sporočila</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Prikaži pozdravno sporočilo</string>
     <string name="settings_appearance_repatch_notice">Obvestilo o ponovnem popravljanju</string>
-    <string name="settings_appearance_repatch_notice_description">Prikaži pasico, ko so popravljene aplikacije mogoče posodobiti</string>
+    <string name="settings_appearance_repatch_notice_description">Prikaže pasico, ko je mogoče posodobiti popravljene aplikacije</string>
     <string name="settings_appearance_swipes">Povlekanje kartic</string>
     <string name="settings_appearance_swipes_description">Izberite, kaj povlekanje kartice aplikacije naredi v vsako smer, nato to preizkusite na tej kartici</string>
     <string name="settings_appearance_swipes_left">Povleci vlevo</string>
@@ -952,7 +954,7 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <string name="home_swipe_patches_description">Prikaže razpoložljive popravke za aplikacijo</string>
     <string name="home_swipe_whats_new_description">Prikaže opombe o popravkih za popravljeno aplikacijo</string>
     <string name="home_swipe_patch_description">Začne popravljanje aplikacije ali jo ponovno zgradi, če je že popravljena</string>
-    <string name="home_swipe_queue_description">Doda aplikacijo v vrstico za obdelavo, ki čaka na domačem zaslonu, dokler je ne zagnete</string>
+    <string name="home_swipe_queue_description">Doda aplikacijo v vrsto za obdelavo, ki čaka na domačem zaslonu, dokler je ne zaženete</string>
     <string name="home_swipe_open_description">Opre aplikacijo, če je nameščena</string>
     <string name="home_swipe_reinstall_description">Ponovno namešča shranjen popravljen APK po tem, ko je bila aplikacija odnameščena</string>
     <string name="home_swipe_sources_description">Izbere, kateri viri popravijo aplikacijo</string>
@@ -1071,7 +1073,7 @@ Ta nastavitev ne vpliva na popravke: omogočite predizdajne popravke za vsak vir
     <string name="settings_advanced_strip_unused_libs">Optimiziraj za arhitekturo naprave</string>
     <string name="settings_advanced_strip_unused_libs_description">Odstrani neuporabljene native knjižnice in APK razdelitve iz zakrpljenih aplikacij ter shranjenih izvirnih različic</string>
     <!-- Settings - Advanced Tab - Access Token Settings -->
-    <string name="settings_advanced_access_tokens">Žeton za dostop</string>
+    <string name="settings_advanced_access_tokens">Žetoni za dostop</string>
     <string name="settings_advanced_github_pat_summary">Odklene vire povpraševanj za združevanje in zasebnih skladišč</string>
     <string name="settings_advanced_github_pat_description">Za vire povpraševanj za združevanje, zasebna skladišča in višjo omejitev hitrosti GitHub</string>
     <string name="settings_advanced_gitlab_pat_description">Za vire v zasebnih GitLab skladiščih</string>
@@ -1097,7 +1099,6 @@ Ta nastavitev ne vpliva na popravke: omogočite predizdajne popravke za vsak vir
     <string name="settings_advanced_patch_options_expert_mode_notice">V načinu strokovnjaka bodo možnosti popravkov na voljo med procesom popravljanja</string>
     <string name="settings_advanced_patch_options_loading">Nalaganje možnosti popravkov…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Počakajte, da se vir popravkov posodobi</string>
-    <string name="settings_advanced_patch_options_load_error">Ni uspelo naložiti možnosti popravkov</string>
     <string name="settings_advanced_patch_options_no_available">Za to popravek ni na voljo nobene možnosti</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Lastna blagovna znamka</string>
@@ -1190,14 +1191,14 @@ Dimenzije slik morajo biti naslednje:
     <string name="mount_stock_mismatch_message">Nameščena aplikacija ni izvirna. Izberite izvirni APK ali ponovno nameščite tovarniško različico in nato ponovite ukaz Mount</string>
     <string name="mount_downgrade_title">Namestiti starejšo različico?</string>
     <string name="mount_downgrade_message">Nameščena je %1$s %2$s. Z uporabo tega popravka bo čez njo nameščena starejša različica %3$s, podatki aplikacije pa bodo ohranjeni</string>
-    <string name="mount_downgrade_notice">Podatki, shranjeni z novejšo različico, se v starejši morda ne bodo odprli, aplikacija pa se lahko ob zagonu sesuje, dokler podatki niso počiščeni</string>
+    <string name="mount_downgrade_notice">Podatki, shranjeni z novejšo različico, se v starejši morda ne bodo odprli, aplikacija pa se lahko ob zagonu sesuje, dokler podatki niso izbrisani</string>
     <string name="installer_status_shizuku_unsupported">Nameščena različica Shizuku ni podprta.</string>
     <string name="installer_action_open_shizuku">Odprite Shizuku</string>
     <string name="installer_hint_generic">Namestitev je zatajila. Poskusite znova ali preklopite na drug namestitveni program.</string>
     <string name="installer_hint_conflict_system">Kopija sistemske aplikacije s tem imenom paketa je nameščena, sistemskih aplikacij pa ni mogoče odstraniti. Popravite jo pod lastnim imenom paketa ali jo namestite s pravicami root</string>
     <string name="installer_hint_conflict_elsewhere">Kopija te aplikacije z drugim podpisom je nameščena za drugega uporabnika te naprave ali v drugem profilu, na primer v delovnem profilu ali zasebnem prostoru. Lahko gre tudi za aplikacijo, ki je bila odnameščena, vendar so bili njeni podatki ohranjeni. Za nadaljevanje odstranite to kopijo</string>
     <string name="installer_hint_conflict_permissions">Te aplikacije si z to aplikacijo delijo dovoljenja in imajo drugačen podpis: %s. Odstranite jih ali popravite to aplikacijo pod lastnim imenom paketa</string>
-    <string name="installer_hint_conflict_permissions_unremovable">Te aplikacije si delijo dovoljenja s to aplikacijo in so podpisane drugače: %s. Nekaterih ni mogoče odstraniti od tukaj, zato to aplikacijo zakrpajte pod lastnim imenom paketa</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Te aplikacije si delijo dovoljenja s to aplikacijo in so podpisane drugače: %s. Nekaterih ni mogoče odstraniti odtod, zato to aplikacijo zakrpajte pod lastnim imenom paketa</string>
     <string name="installer_confirm_notification_title">Potrdi namestitev</string>
     <string name="installer_confirm_notification_text">Tapnite za dokončanje namestitve popravljene aplikacije</string>
     <string name="installer_reopen">Odpri namestitveni program</string>
@@ -1241,7 +1242,6 @@ Dimenzije slik morajo biti naslednje:
     <string name="installer_shizuku_status_supported">Podprt</string>
     <string name="installer_shizuku_status_running">V teku</string>
     <string name="installer_shizuku_status_permission">Dovoljenje</string>
-    <string name="installer_shizuku_status_mode">Način</string>
     <string name="installer_shizuku_status_provider">Ponudnik</string>
     <string name="installer_shizuku_status_granted">Podeljen</string>
     <string name="installer_shizuku_status_missing">Manjkajoč</string>
@@ -1283,16 +1283,25 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe ga ustvari ob vašem prvem popravljanju.</string>
     <string name="settings_system_signing_key_created">Ustvarjen %s</string>
     <string name="settings_system_signing_key_fingerprint">Prstni odtis SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Rezervno kopiranje %s</string>
+    <string name="settings_system_signing_key_not_copied">Kopije še ni v evidencah. Izvozi ključ in datoteko shrani na varno mesto</string>
+    <string name="settings_system_signing_key_apps">Podpisano s tem ključem</string>
+    <string name="settings_system_signing_key_other_apps">Podpisano z drugim ključem</string>
+    <string name="settings_system_signing_key_other_apps_hint">Te aplikacije je mogoče posodobiti le s ključem, s katerim so podpisane. Uvozite ta ključ ali najprej odstranite aplikacije, kar izbriše njihove podatke</string>
+    <string name="settings_system_signing_key_replace_title">Zamenjati podpisni ključ?</string>
+    <string name="settings_system_signing_key_replace_message">Trenutnega ključa ni v evidencah. Ko ga zamenjate, bo trajno izpraznjen, aplikacije, podpisane z njim, pa bo mogoče posodobiti šele po njihovi odstranitvi. Najprej ga izvozite, da obdržite kopijo</string>
+    <string name="settings_system_signing_key_replace">Zamenjaj</string>
     <string name="settings_system_backup_appearance_description">Tema, barve in jezik</string>
     <string name="settings_system_backup_home_description">Skupine, skrite aplikacije, razvrščanje in stikala</string>
     <string name="settings_system_backup_patching">Popravljenje in nameščanje</string>
     <string name="settings_system_backup_patching_description">Nameščevalnik, program za popravljenje in shranjene datoteke APK</string>
     <string name="settings_system_backup_updates_description">Predizdaje in preverjanje posodobitev</string>
-    <string name="settings_system_backup_sources_description">Viri po meri in žeton GitHub</string>
+    <string name="settings_system_backup_sources_description">Po meri dodani viri in dostopni žetoni</string>
     <string name="settings_system_backup_patch_selections_description">Izbrani popravki za vsako aplikacijo</string>
     <string name="settings_system_backup_signing_key_note">Podpisni ključ se varnostno kopira posebej.</string>
     <string name="settings_system_import_keystore_dialog_title">Vnesite podatke shrambe ključev</string>
-    <string name="settings_system_import_keystore_dialog_description">Za uvoz boste morali vnesti podatke ključne datoteke.</string>
+    <string name="settings_system_import_keystore_dialog_description">Za uvoz boste morali vvesti pri credentials za shramba ključev</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Uporabniško ime (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Geslo</string>
     <string name="settings_system_import_keystore_wrong_credentials">Nepravilni podatki shrambe ključev</string>
@@ -1321,7 +1330,7 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_auto_backup_signing_key">Vključi ključ za podpis</string>
     <string name="settings_system_auto_backup_signing_key_description">Shrani ključ, ki podpisuje popravljene aplikacije, poleg nastavitev</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Rezervno kopiranje ključa za podpis?</string>
-    <string name="settings_system_auto_backup_signing_key_warning_message">Kdor koli, ki pride do te datoteke, lahko podpisuje posodobitve, ki se namestijo čez vaše popravljene aplikacije. Mappo hranite zasebno in jo delite samo s svojimi napravami</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">Kdor koli pride do te datoteke, lahko podpisuje posodobitve, ki se namestijo čez vaše popravljene aplikacije. Mapo hranite zasebno in jo delite samo s svojimi napravami</string>
     <string name="settings_system_auto_backup_footer">Kopija se shrani, ko zapustite Morphe po spremembi nečesa. Shranjeni so najnovejši %s</string>
     <string name="settings_system_auto_backup_failed">Zadnjega rezervnega kopiranja ni bilo mogoče shraniti. Ponovno izberite mappo</string>
     <string name="settings_system_import_manager_settings_fail">Ni bilo mogoče uvoziti nastavitev Morphe: %s</string>
@@ -1442,7 +1451,7 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly">Takoj odpri pomočnik</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Preskoči navodila za prenos in odpri zaupanja vreden pomočnik</string>
     <string name="settings_system_apk_download_helper_auto_batch">Samodejno prenesi APK v paketu</string>
-    <string name="settings_system_apk_download_helper_auto_batch_description">Preveri vse aplikacije v vrsti za najnovejšo različico, ki jo podpirajo njihovi popravki, ter jo prenese z prvim zaupanim pomočnikom, če je aplikacija odsotna ali zastarela</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">Preveri vse aplikacije v vrsti za najnovejšo različico, ki jo podpirajo njihovi popravki, ter jo prenese s prvim zaupanim pomožnim programom, če je aplikacija odsotna ali zastarela</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable">Samodejno naloži nepreverjene APK-je</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable_description">Naloži tudi APK-je, katerih podpisa Morphe ne more preveriti, zato spremenjena datoteka ne bi bila zaznana</string>
     <!-- File Picker -->
@@ -1539,7 +1548,6 @@ Podrobnosti: %2$s"</string>
     <string name="reset">Ponastavi</string>
     <string name="reset_all">Ponastavi vse</string>
     <string name="apply">Uporabi</string>
-    <string name="confirm">Potrdi</string>
     <string name="warning">Opozorilo</string>
     <string name="failed">Neuspelo</string>
     <string name="canceled">Preklicano</string>

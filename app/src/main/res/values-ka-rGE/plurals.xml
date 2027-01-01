@@ -47,10 +47,6 @@
         <item quantity="one">წყაროს %s განახლება ვერ მოხერხდა</item>
         <item quantity="other">წყაროების %s განახლება ვერ მოხერხდა</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">პაჩის წყაროები %s აპლიკაციისთვის</item>
-        <item quantity="other">პაჩის წყაროები %s აპლიკაციისთვის</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s წყარო დამალულია ამ აპლიკაციისთვის. აირჩიეთ აპლიკაცია აპების ჩანართზე და გახსენით პაჩის წყაროები, რომ დააბრუნოთ ის.</item>
         <item quantity="other">%s წყარო დამალულია ამ აპლიკაციისთვის. აირჩიეთ აპლიკაცია აპების ჩანართზე და გახსენით პაჩის წყაროები, რომ დააბრუნოთ ისინი.</item>

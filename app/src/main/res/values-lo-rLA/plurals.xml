@@ -37,9 +37,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="other">ບໍ່ສາມາດອັບເດດ %s ແຫຼ່ງຂໍ້ມູນໄດ້</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">ແຫຼ່ງແພັດຊ໌ສຳລັບ %s ແອັບ</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">ແຫຼ່ງທີ່ມາ %s ຖືກເຊື່ອງໄວ້ສຳລັບແອັບນີ້. ເລືອກແອັບໃນແທັບ ແອັບ ແລະ ເປີດ Patch sources ເພື່ອເອົາພວກມັນກັບຄືນມາ</item>
     </plurals>

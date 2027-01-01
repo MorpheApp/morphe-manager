@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopeeri link</string>
     <string name="home_download_instructions_link_copied">Link kopeeritud</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Vali %s APK</string>
     <string name="home_file_picker_prompt_where">Brauserid salvestavad selle tavaliselt allalaadimiste kaustasse</string>
     <string name="home_file_picker_prompt_open_apk">Ava APK-fail</string>
     <string name="home_recommended_version">Soovitatav versioon</string>
@@ -525,6 +523,7 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="batch_patch_planning">Järjekorra koostamine…</string>
     <string name="batch_patch_preparing_next">Valmistatakse ette järgmist rakendust…</string>
     <string name="batch_patch_progress_counter">Paigatakse %1$s / %2$s</string>
+    <string name="batch_patch_stopped_title">Paikamine peatatud</string>
     <string name="batch_patch_summary">%1$s paigatud, %2$s nurjus, %3$s jäeti vahele</string>
     <string name="batch_patch_saved_hint">Parandatud APK-d on salvestatud. Installi need kohe või hiljem avakuvalt ekraanilt</string>
     <string name="batch_patch_not_kept_hint">Parandatud APK-did ei hoia. Installi või eksporteeri need enne selle ekraani sulgemist</string>
@@ -569,7 +568,7 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="batch_patch_nothing_outdated">Kõik paigatud rakendused on ajakohased</string>
     <string name="batch_queue_add_action">Lisa järjekorda</string>
     <string name="batch_queue_app_added">%s lisatud järjekorda</string>
-    <string name="batch_queue_app_already_added">%s on juba järjekoras</string>
+    <string name="batch_queue_app_already_added">%s on juba järjekorras</string>
     <string name="batch_queue_finished_unseen">Kontrollige esmalt lõpetatud järjekorda ja lisage seejärel uusi rakendusi</string>
     <string name="batch_queue_pending_subtitle">Puuduta ülevaatamiseks ja alustamiseks</string>
     <string name="batch_queue_clear_title">Kas tühjendada järjekord?</string>
@@ -656,6 +655,7 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Küsitakse siis, kui %1$s on määratud väärtusele %2$s. Paikamise režiimi ei saa pärast paikamist muuta</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Ühte rakendust paigutatakse juba</string>
     <string name="patcher_error_copied">Viga kopeeriti lõikelauale</string>
     <string name="patcher_error_log">Vealogi</string>
     <string name="patcher_error_technical">Tehnilised üksikasjad</string>
@@ -716,7 +716,7 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="patcher_conflict_title">Paketi konflikt</string>
     <string name="patcher_conflict_hint">Paigaldatud rakendus on allkirjastatud teise võtmega, seega ei saa Android seda uuendada. Eemalda see esmalt. See kustutab rakenduse andmed</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
-    <string name="patcher_conflict_other_key_hint">Paigaldatud rakendus näib olevat juba paigatud, kuid teise allkirjavõtme abil. Andmete säilitamiseks importige see võtme jaotisse %1$s ja paigake uuesti. Ilma võtmetta eemaldage rakendus esmalt. See kustutab selle andmed</string>
+    <string name="patcher_conflict_other_key_hint">Paigaldatud rakendus näib olevat juba paigatud, kuid teise allkirjavõtmega allkirjastatuna. Andmete säilitamiseks importige see võti jaotisse %1$s ja paigake uuesti. Ilma võtmeta eemaldage rakendus esmalt. See kustutab selle andmed</string>
     <string name="patcher_conflict_newer_hint">Android ei saa asendada paigaldatud rakendust vanema versiooniga. Andmete säilitamiseks paigake sama või uuema versiooni või eemaldage rakendus esmalt</string>
     <string name="patcher_conflict_key_installed">Paigaldatud võtme</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
@@ -918,6 +918,8 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_color_accents_description">Kasutab rõhuvärvi asemel iga rakenduse ja allika oma värvi</string>
     <string name="settings_appearance_outlines">Piirjooned</string>
     <string name="settings_appearance_outlines_description">Joonistab kaartide, paneelide ja nuppude ümber õhukese äärise</string>
+    <string name="settings_appearance_hide_buttons">Peida nupud skrollimise ajal</string>
+    <string name="settings_appearance_hide_buttons_description">Liigutab vahelehted ja sekundaarsed nupud teele, kui skrollite allpoolse</string>
     <string name="settings_appearance_glass">Klaasistiil</string>
     <string name="settings_appearance_blur">Hägu</string>
     <string name="settings_appearance_glass_solid">Läbipaistmatu</string>
@@ -943,7 +945,7 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Kuvab tervitussõnumi</string>
     <string name="settings_appearance_repatch_notice">Uuesti paikamise teavitus</string>
     <string name="settings_appearance_repatch_notice_description">Kuvab teavituse, kui parandatud rakendusi saab uuendada</string>
-    <string name="settings_appearance_swipes">Kaardi pühkimine</string>
+    <string name="settings_appearance_swipes">Kaardi libistamised</string>
     <string name="settings_appearance_swipes_description">Valige, mida rakenduskaardi pühkimine vastavalt suunale teeb, ja proovige seda siis sellel kaardil</string>
     <string name="settings_appearance_swipes_left">Pühi vasakule</string>
     <string name="settings_appearance_swipes_right">Pühi paremale</string>
@@ -952,12 +954,12 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="home_swipe_patches_description">Kuvab rakenduse jaoks saadaval olevad pätšid</string>
     <string name="home_swipe_whats_new_description">Kuvab pätšitud rakenduse pätši märkused</string>
     <string name="home_swipe_patch_description">Alustab rakenduse pätšimist või ehitab selle uuesti, kui see on juba pätšitud</string>
-    <string name="home_swipe_queue_description">Lisab rakenduse masspaikamise järjekorda, mis ootab avakuval, kuni käivitate selle</string>
+    <string name="home_swipe_queue_description">Lisab rakenduse partiide järjekorda, mis ootab avakuval, kuni alustate</string>
     <string name="home_swipe_open_description">Avab rakenduse, kui see on installitud</string>
     <string name="home_swipe_reinstall_description">Installib salvestatud pätšitud APK-faili uuesti pärast rakenduse eemaldamist</string>
     <string name="home_swipe_sources_description">Valib, millised allikad rakendust pätšivad</string>
     <string name="home_swipe_hide_description">Peidab kaardi avalehelt</string>
-    <string name="home_swipe_delete_description">Kustutab paigatud rakenduse seadmest ja Morphe\'st</string>
+    <string name="home_swipe_delete_description">Kustutab parandatud rakenduse seadmest ja Morphe\'st</string>
     <string name="home_swipe_switch_page_description">Liigub järgmisele lehele, samal viisil kui pühkimine kaartide kõrvalt</string>
     <string name="home_swipe_none_description">Hoiab kaardi paigal, et midagi ei käivitaks kogemata</string>
     <string name="settings_appearance_more_apps_card">Kaart \'Rohkem rakendusi\'</string>
@@ -1097,7 +1099,6 @@ Paiku see ei mõjuta: luba paikade eelversioonid iga allika jaoks paikade allika
     <string name="settings_advanced_patch_options_expert_mode_notice">Eksperdirežiimis on paikamisvalikud saadaval paikamise ajal</string>
     <string name="settings_advanced_patch_options_loading">Laaditakse paikamisvalikuid…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Oota, kuni paiga allikas on uuendatud</string>
-    <string name="settings_advanced_patch_options_load_error">Paikamisvalikute laadimine ebaõnnestus</string>
     <string name="settings_advanced_patch_options_no_available">Selle paiga jaoks pole valikuid saadaval</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Kohandatud kujundus ja nimi</string>
@@ -1194,7 +1195,7 @@ Piltide mõõdud peavad olema järgmised:
     <string name="installer_status_shizuku_unsupported">Installitud Shizuku versioon ei ole toetatud</string>
     <string name="installer_action_open_shizuku">Ava Shizuku</string>
     <string name="installer_hint_generic">Installimine ebaõnnestus. Proovi uuesti või vali teine installija</string>
-    <string name="installer_hint_conflict_system">Selle paketi nimega on installitud süsteemirakendus ja süsteemirakendusi ei saa kustutada. Paigake see omaenda paketi nime alla või kasutage root-õigustega ühendamist</string>
+    <string name="installer_hint_conflict_system">Selle paketi nimega on installitud süsteemirakendus ja süsteemirakendusi ei saa kustutada. Paigake see omaenda paketi nime alla või haakige see root-õigustega</string>
     <string name="installer_hint_conflict_elsewhere">Teise digitaalse allkirjaga koopia sellest rakendusest on installitud teise seadme kasutaja või teise profiili, näiteks tööprofiili või privaatse ala, alla. See võib olla ka selline, mis on eemaldatud, kuid mille andmed on alles jäetud. Jätkamiseks eemaldage see koopia</string>
     <string name="installer_hint_conflict_permissions">Need rakendused jagavad selle rakendusega lube ja on allkirjastatud teisiti: %s. Kustutage need või paigake see rakendus omaenda paketi nime alla</string>
     <string name="installer_hint_conflict_permissions_unremovable">Need rakendused jagavad selle rakendusega õigusi ja on allkirjastatud erinevalt: %s. Mõneid ei saa siit uninstallida, seega paigandage see rakendus omaenda paketi nime alla</string>
@@ -1241,7 +1242,6 @@ Piltide mõõdud peavad olema järgmised:
     <string name="installer_shizuku_status_supported">Toetatud</string>
     <string name="installer_shizuku_status_running">Töötab</string>
     <string name="installer_shizuku_status_permission">Luba</string>
-    <string name="installer_shizuku_status_mode">Režiim</string>
     <string name="installer_shizuku_status_provider">Pakkuja</string>
     <string name="installer_shizuku_status_granted">Antud</string>
     <string name="installer_shizuku_status_missing">Puudub</string>
@@ -1283,12 +1283,21 @@ Piltide mõõdud peavad olema järgmised:
     <string name="settings_system_signing_key_missing">Morphe loob selle esimesel paikamisel</string>
     <string name="settings_system_signing_key_created">Loodud %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 sõrmejälg</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Varundatud %s</string>
+    <string name="settings_system_signing_key_not_copied">Kopeeriat ei ole veel kirjas. Eksporteerige võti ja hoidke faili turvalises kohas</string>
+    <string name="settings_system_signing_key_apps">Allkirjastatud selle võtiga</string>
+    <string name="settings_system_signing_key_other_apps">Allkirjastatud teise võtiga</string>
+    <string name="settings_system_signing_key_other_apps_hint">Neid rakendusi saab uuendada ainult võtiga, millega need on allkirjastatud. Importige see võti või uninstallige rakendused esmalt, mis kustutab nende andmed</string>
+    <string name="settings_system_signing_key_replace_title">Asendada allkirjastamisvõti?</string>
+    <string name="settings_system_signing_key_replace_message">Praegusest võtist puudub koopia. Pärast asendamist on see jäädavalt kadunud ja sellega allkirjastatud rakendusi saab uuendada alles pärast nende uninstallimist. Eksporteerige see esmalt, et säilitada koopia</string>
+    <string name="settings_system_signing_key_replace">Asenda</string>
     <string name="settings_system_backup_appearance_description">Teema, värvid ja keel</string>
     <string name="settings_system_backup_home_description">Grupid, peidetud rakendused, sortimine ja lülitid</string>
     <string name="settings_system_backup_patching">Paikamine ja installimine</string>
     <string name="settings_system_backup_patching_description">Installija, paikaja ja salvestatud APK-d</string>
     <string name="settings_system_backup_updates_description">Eelversioonid ja uuenduste kontroll</string>
-    <string name="settings_system_backup_sources_description">Kohandatud allikad ja GitHubi token</string>
+    <string name="settings_system_backup_sources_description">Kohandatud allikad ja juurdepääsusegmad</string>
     <string name="settings_system_backup_patch_selections_description">Valitud paigad iga rakenduse jaoks</string>
     <string name="settings_system_backup_signing_key_note">Allkirjavõti on varundatud eraldi</string>
     <string name="settings_system_import_keystore_dialog_title">Sisesta võtmehoidla ligipääsuandmed</string>
@@ -1539,7 +1548,6 @@ Piltide mõõdud peavad olema järgmised:
     <string name="reset">Lähtesta</string>
     <string name="reset_all">Lähtesta kõik</string>
     <string name="apply">Rakenda</string>
-    <string name="confirm">Kinnita</string>
     <string name="warning">Hoiatus</string>
     <string name="failed">Nurjus</string>
     <string name="canceled">Tühistatud</string>

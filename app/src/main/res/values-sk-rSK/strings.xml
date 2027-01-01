@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopírovať odkaz</string>
     <string name="home_download_instructions_link_copied">Odkaz skopírovaný</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Vyberte APK %s</string>
     <string name="home_file_picker_prompt_where">Prehliadače to zvyčajne uložia do priečinka Stiahnuté súbory</string>
     <string name="home_file_picker_prompt_open_apk">Otvoriť APK súbor</string>
     <string name="home_recommended_version">Odporúčaná verzia</string>
@@ -525,6 +523,7 @@ Upravená aplikácia sa sem nenainštaluje. Vyberte namiesto toho APK vytvorený
     <string name="batch_patch_planning">Pripravuje sa front…</string>
     <string name="batch_patch_preparing_next">Pripravuje sa ďalšia aplikácia…</string>
     <string name="batch_patch_progress_counter">Patchovanie %1$s z %2$s</string>
+    <string name="batch_patch_stopped_title">Plátanie zastavené</string>
     <string name="batch_patch_summary">%1$s opravených, %2$s zlyhaných, %3$s preskočených</string>
     <string name="batch_patch_saved_hint">Záplatované APK boli uložené. Nainštalujte ich teraz alebo neskôr z domovskej obrazovky</string>
     <string name="batch_patch_not_kept_hint">Záplatované APK sa neuchovávajú. Pred zatvorením tejto obrazovky ich nainštalujte alebo exportujte</string>
@@ -635,7 +634,7 @@ Upravená aplikácia sa sem nenainštaluje. Vyberte namiesto toho APK vytvorený
     <string name="app_links_all_verified">Všetky podporované odkazy sú nakonfigurované tak, aby sa otvárali v tejto aplikácii</string>
     <string name="app_links_fix">Opraviť odkazy</string>
     <string name="app_links_allow_shizuku">Povoliť prístup pre Shizuku</string>
-    <string name="app_links_shizuku_permission_hint">Povoliť aplikácii Morphe použiť Shizuku, na zapnutie týchto odkazov za vás</string>
+    <string name="app_links_shizuku_permission_hint">Povoliť aplikácii Morphe použiť Shizuku na zapnutie týchto odkazov za vás</string>
     <string name="app_links_shizuku_not_running_hint">Spustite Shizuku, aby mohla aplikácia Morphe tieto odkazy zapnúť za vás</string>
     <string name="configure">Konfigurovať</string>
     <string name="patcher_rename_title">Toto nainštaluje klon</string>
@@ -656,6 +655,7 @@ Upravená aplikácia sa sem nenainštaluje. Vyberte namiesto toho APK vytvorený
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Pýta sa, kým je %1$s nastavené na %2$s. Režim záplaty nemožno po záplatovaní zmeniť</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Aplikácia sa už patchuje</string>
     <string name="patcher_error_copied">Chyba bola skopírovaná do schránky</string>
     <string name="patcher_error_log">Záznam o chybách</string>
     <string name="patcher_error_technical">Technické detaily</string>
@@ -733,7 +733,7 @@ Odinštalovanie trvalo vymaže všetky údaje aplikácie."</string>
     <string name="patcher_storage_permission_dialog_title">Nedá sa získať prístup k ceste na úložisku</string>
     <string name="patcher_incompatible_patcher_title">Aktualizácia je potrebná</string>
     <string name="patcher_incompatible_patcher_description">Zdroj &lt;b&gt;%1$s&lt;/b&gt; vyžaduje patcher &lt;b&gt;%2$s&lt;/b&gt; alebo novší. Aktualizujte Morphe, aby ste ho mohli používať</string>
-    <string name="patcher_storage_permission_description_api30">Jedna alebo viacero možností záplat odkazuje na cesty, ktoré Morphe nemôže čítať. Udeľte prístup k úložisku a ťuknite na tlačidlo, plátanie sa spustí automaticky</string>
+    <string name="patcher_storage_permission_description_api30">Jedna alebo viacero možností záplat odkazuje na cesty, ktoré Morphe nemôže čítať. Udeľte prístup k úložisku a ťuknite na tlačidlo, potom sa plátanie spustí automaticky</string>
     <string name="patcher_storage_permission_description_legacy">Jedna alebo viacero možností záplat odkazuje na cesty, ktoré nie sú prístupné. Aktualizujte cesty v možnostiach záplat a skúste to znova</string>
     <string name="patcher_storage_permission_grant">Udeľte povolenia na prístup k úložisku</string>
     <string name="patcher_storage_permission_denied_warning">Prístup k úložisku bol zamietnutý. Udeľte povolenie na používanie tejto cesty, alebo premiestnite súbory do súkromnej zložky aplikácie</string>
@@ -918,6 +918,8 @@ Odinštalovanie trvalo vymaže všetky údaje aplikácie."</string>
     <string name="settings_appearance_color_accents_description">Používa farby každej aplikácie a zdroja namiesto akcentovej</string>
     <string name="settings_appearance_outlines">Obrysy</string>
     <string name="settings_appearance_outlines_description">Kreslí tenký okraj okolo kariet, panelov a tlačidiel</string>
+    <string name="settings_appearance_hide_buttons">Skryť tlačidlá pri scrollovaní</string>
+    <string name="settings_appearance_hide_buttons_description">Pri scrollovaní nadol presunie karty a sekundárne tlačidlá mimo cesty</string>
     <string name="settings_appearance_glass">Sklenený štýl</string>
     <string name="settings_appearance_blur">Rozmazanie</string>
     <string name="settings_appearance_glass_solid">Plné</string>
@@ -1097,7 +1099,6 @@ Záplaty tým nie sú ovplyvnené: povoľte predbežné záplaty pre každý zdr
     <string name="settings_advanced_patch_options_expert_mode_notice">V režime pre skúsených budú aj počas plátania dostupné možnosti záplat</string>
     <string name="settings_advanced_patch_options_loading">Načítavam možnosti záplat…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Počkajte, kým sa zdroj záplat aktualizuje</string>
-    <string name="settings_advanced_patch_options_load_error">Nepodarilo sa načítať možnosti záplaty</string>
     <string name="settings_advanced_patch_options_no_available">Pre túto záplatu nie sú dostupné žiadne možnosti </string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Vlastná značka</string>
@@ -1241,7 +1242,6 @@ Rozmery obrázkov musia byť nasledovné:
     <string name="installer_shizuku_status_supported">Podporované</string>
     <string name="installer_shizuku_status_running">Spustené</string>
     <string name="installer_shizuku_status_permission">Povolenie</string>
-    <string name="installer_shizuku_status_mode">Režim</string>
     <string name="installer_shizuku_status_provider">Poskytovateľ</string>
     <string name="installer_shizuku_status_granted">Udelené</string>
     <string name="installer_shizuku_status_missing">Chýbajúce</string>
@@ -1283,16 +1283,25 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe ho vytvorí pri vašom prvom patchovaní.</string>
     <string name="settings_system_signing_key_created">Vytvorené %s</string>
     <string name="settings_system_signing_key_fingerprint">Odtlačok SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Zálohované %s</string>
+    <string name="settings_system_signing_key_not_copied">Zatiaľ nebola zaznamenaná žiadna kópiou. Exportujte kľúč a uložte súbor na bezpečné miesto</string>
+    <string name="settings_system_signing_key_apps">Podpísané týmto kľúčom</string>
+    <string name="settings_system_signing_key_other_apps">Podpísané iným kľúčom</string>
+    <string name="settings_system_signing_key_other_apps_hint">Tieto aplikácie možno aktualizovať len pomocou kľúča, ktorým sú podpísané. Importujte daný kľúč alebo najprv odinštalujte aplikácie, čím sa vymažú ich údaje</string>
+    <string name="settings_system_signing_key_replace_title">Nahradiť podpisový kľúč?</string>
+    <string name="settings_system_signing_key_replace_message">Aktuálny kľúč nemá zapísanú kópiu. Po nahradení bude navždy stratený a aplikácie s ním podpísané možno bude aktualizovať až po ich odinštalovaní. Najprv ho exportujte, aby ste si uchovali kópiu</string>
+    <string name="settings_system_signing_key_replace">Nahradiť</string>
     <string name="settings_system_backup_appearance_description">Motív, farby a jazyk</string>
     <string name="settings_system_backup_home_description">Skupiny, skryté aplikácie, triedenie a prepínače</string>
     <string name="settings_system_backup_patching">Patchovanie a inštalácia</string>
     <string name="settings_system_backup_patching_description">Inštalátor, patcher a uložené APK</string>
     <string name="settings_system_backup_updates_description">Predbežné verzie a kontrola aktualizácií</string>
-    <string name="settings_system_backup_sources_description">Vlastné zdroje a token GitHubu</string>
+    <string name="settings_system_backup_sources_description">Vlastné zdroje a prístupové tokeny</string>
     <string name="settings_system_backup_patch_selections_description">Vybrané patche pre každú aplikáciu</string>
     <string name="settings_system_backup_signing_key_note">Podpisový kľúč sa zálohuje samostatne.</string>
     <string name="settings_system_import_keystore_dialog_title">Zadajte údaje pre prístup ku keystoru</string>
-    <string name="settings_system_import_keystore_dialog_description">Na importovanie budete musieť zadať údaje pre prístup ku keystoru</string>
+    <string name="settings_system_import_keystore_dialog_description">Pre import budete musieť zadať údaje k úložisku kľúčov</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Používateľské meno (alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Heslo</string>
     <string name="settings_system_import_keystore_wrong_credentials">Nesprávne údaje pre prístup ku keystoru</string>
@@ -1369,8 +1378,8 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Dočasné súbory</string>
     <string name="settings_system_storage_temporary_description">Pracovné súbory vytvorené počas patchovania</string>
     <string name="settings_system_storage_clear_all">Vymazať všetky cache</string>
-    <string name="settings_system_storage_clear_all_description">Každá vyššie uvedená cache</string>
-    <string name="settings_system_storage_clear_all_confirm">Každá vyššie uvedená cache bude vymazaná. Pôvodné a upravené súbory APK zostanú zachované</string>
+    <string name="settings_system_storage_clear_all_description">Každá vyššie uvedená vyrovnávacia pamäť</string>
+    <string name="settings_system_storage_clear_all_confirm">Každá vyššie uvedená vyrovnávacia pamäť bude vymazaná. Pôvodné a upravené súbory APK zostanú zachované</string>
     <string name="settings_system_storage_cleared">Uvoľnené miesto: %s</string>
     <string name="settings_system_storage_patch_running_warning">Prebieha záplatovanie, ktoré používa tieto súbory. Ich okamžité vymazanie spôsobí zlyhanie</string>
     <string name="settings_system_storage_clear_anyway">Vymazať aj tak</string>
@@ -1539,7 +1548,6 @@ Podrobnosti: %2$s"</string>
     <string name="reset">Obnoviť</string>
     <string name="reset_all">Obnoviť všetko</string>
     <string name="apply">Použiť</string>
-    <string name="confirm">Potvrdiť</string>
     <string name="warning">Upozornenie</string>
     <string name="failed">Zlyhalo</string>
     <string name="canceled">Zrušené</string>

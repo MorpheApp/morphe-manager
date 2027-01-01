@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Копирај врска</string>
     <string name="home_download_instructions_link_copied">Врската е копирана</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Изберете го %s APK-то</string>
     <string name="home_file_picker_prompt_where">Прелистувачите обично го зачувуваат во папката Download</string>
     <string name="home_file_picker_prompt_open_apk">Отвори APK датотека</string>
     <string name="home_recommended_version">Препорачана верзија</string>
@@ -524,8 +522,9 @@
     <string name="batch_patch_planning">Подготовка на редоследот…</string>
     <string name="batch_patch_preparing_next">Подготовка на следната апликација…</string>
     <string name="batch_patch_progress_counter">Крпење %1$s од %2$s</string>
+    <string name="batch_patch_stopped_title">Закрпувањето е запрено</string>
     <string name="batch_patch_summary">%1$s закрпени, %2$s неуспешни, %3$s прескокнати</string>
-    <string name="batch_patch_saved_hint">Зачуваните модифицирани APK датотеки се зачувани. Инсталирајте ги сега или подоцна од почетниот екран</string>
+    <string name="batch_patch_saved_hint">Модифицираните APK датотеки се зачувани. Инсталирајте ги сега или подоцна од почетниот екран</string>
     <string name="batch_patch_not_kept_hint">Модифицираните APK не се чуваат. Инсталирајте ги или извезете ги пред да го затворите овој екран</string>
     <string name="batch_patch_multiple_sources">Некои апликации комбинираат модификации од повеќе од еден извор, што може да предизвика конфликти</string>
     <string name="batch_patch_needs_apk">Нема достапен APK, прикачете датотека</string>
@@ -540,7 +539,7 @@
     <string name="batch_patch_accept_signature_done">Сепак е ставено во редот, APK не е верификувано</string>
     <string name="batch_patch_apk_selected">APK избрано</string>
     <string name="batch_patch_auto_download_stopped">Автоматското преземање на APK фајлови е запрено</string>
-    <string name="batch_patch_auto_download_stop">Запри преземање</string>
+    <string name="batch_patch_auto_download_stop">Запри преземања</string>
     <string name="batch_patch_auto_download_kept">APK датотеката преземање за %s не можеше да се користи, па затоа е зачувана претходната</string>
     <string name="batch_patch_auto_skip_unverifiable">Не е преземено автоматски, бидејќи преземениот APK не може да се провери со потписот на апликацијата</string>
     <string name="batch_patch_auto_skip_ignored">Не е преземено автоматски, бидејќи оваа верзија е игнорирана</string>
@@ -655,6 +654,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Прашано додека %1$s е поставено на %2$s. Режимот на закрпување не може да се промени по закрпувањето</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Веќе се врши закрпување на една апликација</string>
     <string name="patcher_error_copied">Грешката е копирана во клипбордот</string>
     <string name="patcher_error_log">Дневник на грешки</string>
     <string name="patcher_error_technical">Технички детали</string>
@@ -865,10 +865,10 @@
     <string name="mini_game_dino_picker_subtitle">Допрете за да прескокнете над кактуси</string>
     <string name="mini_game_dino_tap_to_start">Кликнете за да трчате</string>
     <string name="mini_game_blocks_picker_subtitle">Поклопете ги формите, исчистете ги линиите</string>
-    <string name="mini_game_blocks_tap_to_start">Допрете за да ротираш, прелисти за да се движиш, прелисти надолу за да испуштиш</string>
+    <string name="mini_game_blocks_tap_to_start">Допрете за да ротирате, прелистајте за да се движите, прелистајте надолу за да испуштите</string>
     <string name="mini_game_bricks_picker_subtitle">Одбијте ја топката, пробијте го ѕидот</string>
-    <string name="mini_game_bricks_tap_to_start">Влечи за да нишаниш, допрете за да лансираш</string>
-    <string name="mini_game_miner_picker_subtitle">Допрете за да отвориш, држи за да означиш</string>
+    <string name="mini_game_bricks_tap_to_start">Влечете за да нишанете, допрете за да лансирате</string>
+    <string name="mini_game_miner_picker_subtitle">Допрете за да отворите, држете за да означите</string>
     <string name="mini_game_pairs_picker_subtitle">Преврти ги картичките, најди го парот</string>
     <!-- Settings -->
     <string name="appearance">Изглед</string>
@@ -917,6 +917,8 @@
     <string name="settings_appearance_color_accents_description">Го користи бојата на секоја апликација и извор наместо акцентната боја</string>
     <string name="settings_appearance_outlines">Контури</string>
     <string name="settings_appearance_outlines_description">Црта тенок раб околу картичките, панелите и копчињата</string>
+    <string name="settings_appearance_hide_buttons">Криење на копчињата при скролање</string>
+    <string name="settings_appearance_hide_buttons_description">Ги поместува разледиците и секундарните копчиња од патот додека скролате надолу</string>
     <string name="settings_appearance_glass">Стил на стакло</string>
     <string name="settings_appearance_blur">Заматување</string>
     <string name="settings_appearance_glass_solid">Целосно</string>
@@ -1096,7 +1098,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">Во експертски режим опциите за поправки ќе бидат достапни за време на процесот на поправување</string>
     <string name="settings_advanced_patch_options_loading">Вчитување опции за поправки…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Почекајте додека изворот на поправки се ажурира</string>
-    <string name="settings_advanced_patch_options_load_error">Не успеа да се вчитаат опциите за поправки</string>
     <string name="settings_advanced_patch_options_no_available">Нема достапни опции за оваа поправка</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Прилагоден бренд</string>
@@ -1240,7 +1241,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">Поддржано</string>
     <string name="installer_shizuku_status_running">Во тек</string>
     <string name="installer_shizuku_status_permission">Дозвола</string>
-    <string name="installer_shizuku_status_mode">Режим</string>
     <string name="installer_shizuku_status_provider">Давлач</string>
     <string name="installer_shizuku_status_granted">Доделено</string>
     <string name="installer_shizuku_status_missing">Недостасува</string>
@@ -1282,16 +1282,25 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe ќе создаде еден со вашата прва закрпа</string>
     <string name="settings_system_signing_key_created">Создадено %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 отпечаток</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Архивирано на %s</string>
+    <string name="settings_system_signing_key_not_copied">Уште нема зачувано копија. Експортирајте го клучот и чувајте го фајлот на безбедно место</string>
+    <string name="settings_system_signing_key_apps">Потпишано со овој клуч</string>
+    <string name="settings_system_signing_key_other_apps">Потпишано со друг клуч</string>
+    <string name="settings_system_signing_key_other_apps_hint">Овие апликации можат да се ажурираат само со клучот со кој се потпишани. Внесете го тој клуч или прво деинсталирајте ги апликациите, со што ќе се избришат нивните податоци</string>
+    <string name="settings_system_signing_key_replace_title">Замена на клучот за потпис?</string>
+    <string name="settings_system_signing_key_replace_message">Тековниот клуч нема зачувана копија. Штом ќе се замени, тој ќе биде трајно избришан, а апликациите потпишани со него можат да се ажурираат само по нивната деинсталација. Прво извезете го за да задржите копија</string>
+    <string name="settings_system_signing_key_replace">Замени</string>
     <string name="settings_system_backup_appearance_description">Тема, бои и јазик</string>
     <string name="settings_system_backup_home_description">Групи, скриени апликации, сортирање и прекинувачи</string>
     <string name="settings_system_backup_patching">Крпење и инсталирање</string>
     <string name="settings_system_backup_patching_description">Инсталатор, крпење и зачувани APK</string>
     <string name="settings_system_backup_updates_description">Пред-изданија и проверки за ажурирање</string>
-    <string name="settings_system_backup_sources_description">Прилагодени извори и GitHub токен</string>
+    <string name="settings_system_backup_sources_description">Прилагодени извори и токени за пристап</string>
     <string name="settings_system_backup_patch_selections_description">Избрани крпи за секоја апликација</string>
     <string name="settings_system_backup_signing_key_note">Клучот за потпишување е зачуван посебно</string>
     <string name="settings_system_import_keystore_dialog_title">Внесете податоци за пристап до keystore</string>
-    <string name="settings_system_import_keystore_dialog_description">Ќе треба да ги внесете податоците за пристап до keystore за да го увезете</string>
+    <string name="settings_system_import_keystore_dialog_description">Ќе треба да ги внесете податоците за автентикација на складиштето на клучеви за да го увезете</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Корисничко име (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Лозинка</string>
     <string name="settings_system_import_keystore_wrong_credentials">Неправилни податоци за пристап до keystore</string>
@@ -1538,7 +1547,6 @@ morphe_header_custom_dark.png
     <string name="reset">Врати</string>
     <string name="reset_all">Ресетирај сè</string>
     <string name="apply">Примени</string>
-    <string name="confirm">Потврди</string>
     <string name="warning">Предупредување</string>
     <string name="failed">Неуспешно</string>
     <string name="canceled">Откажано</string>

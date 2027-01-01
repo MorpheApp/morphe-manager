@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Linki köçür</string>
     <string name="home_download_instructions_link_copied">Link köçürüldü</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APK Seç</string>
     <string name="home_file_picker_prompt_where">Brauzerlər adətən bunu Yükləmələr qovluğunda saxlayır</string>
     <string name="home_file_picker_prompt_open_apk">APK faylını aç</string>
     <string name="home_recommended_version">Tövsiyə olunan versiya</string>
@@ -525,6 +523,7 @@ Yamalanmış tətbiq burada quraşdırılmayacaq. Bunun əvəzinə bu cihaz üç
     <string name="batch_patch_planning">Növbə hazırlanır...</string>
     <string name="batch_patch_preparing_next">Növbəti tətbiq hazırlanır...</string>
     <string name="batch_patch_progress_counter">%2$s tətbiqdən %1$s-i yamaqlanır</string>
+    <string name="batch_patch_stopped_title">Yamama dayandırıldı</string>
     <string name="batch_patch_summary">%1$s yamaqlandı, %2$s uğursuz oldu, %3$s ötürüldü</string>
     <string name="batch_patch_saved_hint">Yamaqlanmış APK-lar saxlanıldı. Onları indi və ya daha sonra əsas ekrandan quraşdır</string>
     <string name="batch_patch_not_kept_hint">Yamaqlanmış APK-lar saxlanılmır. Bu ekranı bağlamazdan əvvəl onları quraşdır və ya ixrac et</string>
@@ -656,6 +655,7 @@ Yamalanmış tətbiq burada quraşdırılmayacaq. Bunun əvəzinə bu cihaz üç
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s %2$s olaraq təyin edildikdə soruşuldu. Yamaq rejimi yamaqlamadan sonra dəyişdirilə bilməz</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Tətbiq artıq yamalanır</string>
     <string name="patcher_error_copied">Xəta buferə köçürüldü</string>
     <string name="patcher_error_log">Xəta qeydi</string>
     <string name="patcher_error_technical">Texniki təfsilatlar</string>
@@ -918,6 +918,8 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <string name="settings_appearance_color_accents_description">Cilanın əvəzinə hər tətbiqin və mənbənin rəngini istifadə edir</string>
     <string name="settings_appearance_outlines">Cizgilər</string>
     <string name="settings_appearance_outlines_description">Kartların, panellərin və düymələrin ətrafına nazik kənar xətt çəkir</string>
+    <string name="settings_appearance_hide_buttons">Sürüşdürərkən düymələri gizlət</string>
+    <string name="settings_appearance_hide_buttons_description">Aşağı sürüşdürərkən tabları və köməkçi düymələri yoldan kənarlaşdırır</string>
     <string name="settings_appearance_glass">Şüşə üslubu</string>
     <string name="settings_appearance_blur">Bulanıqlıq</string>
     <string name="settings_appearance_glass_solid">Bütöv rəng</string>
@@ -1097,7 +1099,6 @@ Quraşdırma ləğvi bütün tətbiq məlumatını qalıcı siləcək"</string>
     <string name="settings_advanced_patch_options_expert_mode_notice">Mütəxəssis rejimində yamaq seçimləri yamaqlanma prosesi əsnasında əlçatan olacaq</string>
     <string name="settings_advanced_patch_options_loading">Yamaq seçimləri yüklənilir…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Yamaq mənbəsi yenilənənə qədər gözlə</string>
-    <string name="settings_advanced_patch_options_load_error">Yamaq seçimlərini yükləmək olmadı</string>
     <string name="settings_advanced_patch_options_no_available">Bu yamaq üçün seçim əlçatan deyil</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Fərdi markalanma</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">Dəstəklənir</string>
     <string name="installer_shizuku_status_running">İşləyir</string>
     <string name="installer_shizuku_status_permission">İcazə</string>
-    <string name="installer_shizuku_status_mode">Rejim</string>
     <string name="installer_shizuku_status_provider">Təminatçı</string>
     <string name="installer_shizuku_status_granted">Qəbul edildi</string>
     <string name="installer_shizuku_status_missing">Çatışmır</string>
@@ -1283,12 +1283,21 @@ Təfərrüatlar: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe ilk yamaqla birini yaradır</string>
     <string name="settings_system_signing_key_created">%s yaradıldı</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 barmaq izi</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s tarixində ehtiyat nüsxə yaradıldı</string>
+    <string name="settings_system_signing_key_not_copied">Hələ ki, heç bir nüsxə qeydə alınmayıb. Açarı ixrac edin və faylı təhlükəsiz bir yerdə saxlayın</string>
+    <string name="settings_system_signing_key_apps">Bu açarla imzalanıb</string>
+    <string name="settings_system_signing_key_other_apps">Başqa açarla imzalanıb</string>
+    <string name="settings_system_signing_key_other_apps_hint">Bu tətbiqlər yalnız imzalandıqları açarla yenilənə bilər. Həmin açarı idxal edin və ya tətbiqləri əvvəlcə silin, bu onların məlumatlarını təmizləyəcək</string>
+    <string name="settings_system_signing_key_replace_title">İmza açarı dəyişdirilsin?</string>
+    <string name="settings_system_signing_key_replace_message">Cari açarın qeydiyyatda nüsxəsi yoxdur. Dəyişdirildikdən sonra o, birdəfəlik itəcək və onunla imzalanmış tətbiqlər yalnız silindikdən sonra yenilənə bilər. Nüsxəsini saxlamaq üçün onu əvvəlcə ixrac edin</string>
+    <string name="settings_system_signing_key_replace">Dəyişdir</string>
     <string name="settings_system_backup_appearance_description">Kolorit, rənglər və dil</string>
     <string name="settings_system_backup_home_description">Qruplar, gizli tətbiqlər, çeşidləmə və keçiricilər</string>
     <string name="settings_system_backup_patching">Yamaqlama və quraşdırma</string>
     <string name="settings_system_backup_patching_description">Quraşdırıcı, yamaqlayıcı və saxlanılan APK-lar</string>
     <string name="settings_system_backup_updates_description">İlkin buraxılışlar və yeniləmə yoxlamaları</string>
-    <string name="settings_system_backup_sources_description">Fərdi mənbələr və GitHub token</string>
+    <string name="settings_system_backup_sources_description">Fərdi mənbələr və giriş tokenləri</string>
     <string name="settings_system_backup_patch_selections_description">Hər tətbiq üçün seçilmiş yamaqlar</string>
     <string name="settings_system_backup_signing_key_note">İmzalama açarı ayrıca nüsxələnir</string>
     <string name="settings_system_import_keystore_dialog_title">Keystore etimadnaməsini qeyd et</string>
@@ -1539,7 +1548,6 @@ Təfərrüatlar: %2$s"</string>
     <string name="reset">Qaytar</string>
     <string name="reset_all">Hamısını sıfırla</string>
     <string name="apply">Tətbiq et</string>
-    <string name="confirm">Təsdiqlə</string>
     <string name="warning">Xəbərdarlıq</string>
     <string name="failed">Uğursuz oldu</string>
     <string name="canceled">Ləğv olundu</string>

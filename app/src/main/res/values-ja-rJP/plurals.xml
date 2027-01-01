@@ -37,9 +37,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="other">%s 個のソースを更新できませんでした</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">%s 個のアプリのパッチソース</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">このアプリでは %s 個のソースが非表示になっています。再表示するには、「アプリ」タブで対象のアプリを選び、「パッチソース」を開いてください</item>
     </plurals>

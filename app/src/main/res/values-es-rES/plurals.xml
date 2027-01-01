@@ -47,10 +47,6 @@
         <item quantity="one">No se pudo actualizar la fuente %s</item>
         <item quantity="other">No se pudieron actualizar las fuentes %s</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Fuentes de parches para %s aplicación</item>
-        <item quantity="other">Fuentes de parches para %s aplicaciones</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s fuente está oculta para esta aplicación. Seleccione la aplicación en la pestaña Aplicaciones y abra Fuentes de parches para recuperarla</item>
         <item quantity="other">%s fuentes están ocultas para esta aplicación. Seleccione la aplicación en la pestaña Aplicaciones y abra Fuentes de parches para recuperarlas</item>

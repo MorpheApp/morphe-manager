@@ -47,10 +47,6 @@
         <item quantity="one">La sorgente %s non è stata aggiornata</item>
         <item quantity="other">Le sorgenti %s non sono state aggiornate</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Fonti delle modifiche per %s applicazione</item>
-        <item quantity="other">Sorgenti patch per %s app</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s sorgente è nascosta per questa app. Seleziona l\'app nella scheda App e apri Sorgenti patch per ripristinarla</item>
         <item quantity="other">%s sorgenti sono nascoste per questa app. Seleziona l\'app nella scheda App e apri Sorgenti patch per ripristinarle</item>

@@ -37,9 +37,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="other">%s nguồn không thể cập nhật</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">Nguồn vá cho %s ứng dụng</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">%s nguồn bị ẩn cho ứng dụng này. Chọn ứng dụng trong tab Ứng dụng và mở Nguồn vá để hiện lại</item>
     </plurals>

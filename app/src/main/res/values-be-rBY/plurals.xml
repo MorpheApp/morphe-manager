@@ -67,12 +67,6 @@
         <item quantity="many">%s крыніц не ўдалося абнавіць</item>
         <item quantity="other">%s крыніц не ўдалося абнавіць</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Крыніцы патчаў для %s дадатка</item>
-        <item quantity="few">Крыніцы патчаў для %s дадаткаў</item>
-        <item quantity="many">Крыніцы патчаў для %s дадаткаў</item>
-        <item quantity="other">Крыніцы патчаў для %s дадатка</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s крыніца схавана для гэтага дадатка. Выберыце дадатак на ўкладцы «Дадаткі» і адкрыйце «Крыніцы патчаў», каб вярнуць яе</item>
         <item quantity="few">%s крыніцы схаваны для гэтага дадатка. Выберыце дадатак на ўкладцы «Дадаткі» і адкрыйце «Крыніцы патчаў», каб вярнуць іх</item>

@@ -36,7 +36,7 @@
     <string name="android_11_bug_dialog_title">Pepijat Android 11</string>
     <string name="android_11_bug_dialog_description">Kebenaran pemasangan aplikasi mesti diberikan lebih awal untuk mengelakkan pepijat dalam sistem Android 11 yang akan menjejaskan pengalaman pengguna secara negatif</string>
     <string name="deep_link_add_source_title">Tambah sumber</string>
-    <string name="deep_link_add_source_message">Adakah anda mahu tambahkan sumber tampalan ini ke Morphe</string>
+    <string name="deep_link_add_source_message">Adakah anda mahu menambah sumber tampalan ini ke Morphe?</string>
     <string name="deep_link_add_source_warning">Hanya tambahkan sumber yang anda percayai</string>
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Hanya aplikasi ini ditambah. Anda boleh menambah aplikasi lain daripada senarai aplikasi sumber</string>
@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Salin pautan</string>
     <string name="home_download_instructions_link_copied">Pautan disalin</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Pilih APK %s</string>
     <string name="home_file_picker_prompt_where">Pelayar biasanya menyimpannya ke dalam folder Muat Turun</string>
     <string name="home_file_picker_prompt_open_apk">Buka fail APK</string>
     <string name="home_recommended_version">Versi yang disyorkan</string>
@@ -526,6 +524,7 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="batch_patch_planning">Menyediakan baris gilir…</string>
     <string name="batch_patch_preparing_next">Menyediakan aplikasi seterusnya…</string>
     <string name="batch_patch_progress_counter">Menampal %1$s daripada %2$s</string>
+    <string name="batch_patch_stopped_title">Penampalan dihentikan</string>
     <string name="batch_patch_summary">%1$s ditampal, %2$s gagal, %3$s dilangkau</string>
     <string name="batch_patch_saved_hint">APK yang telah ditampal telah disimpan. Pasang sekarang atau kemudian dari skrin utama</string>
     <string name="batch_patch_not_kept_hint">APK yang telah ditampal tidak disimpan. Pasang atau eksport sebelum menutup skrin ini</string>
@@ -657,6 +656,7 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Ditanya semasa %1$s ditetapkan kepada %2$s. Mod tampalan tidak boleh diubah selepas proses menampal</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Aplikasi sedang ditampal</string>
     <string name="patcher_error_copied">Ralat disalin ke papan keratan</string>
     <string name="patcher_error_log">Log ralat</string>
     <string name="patcher_error_technical">Perincian teknikal</string>
@@ -919,6 +919,8 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_color_accents_description">Menggunakan warna setiap aplikasi dan sumber dan bukannya warna aksen</string>
     <string name="settings_appearance_outlines">Garis luar</string>
     <string name="settings_appearance_outlines_description">Melukis tepi nipis di sekeliling kad, panel dan butang</string>
+    <string name="settings_appearance_hide_buttons">Sembunyikan butang semasa skrol</string>
+    <string name="settings_appearance_hide_buttons_description">Mengalihkan tab dan butang sekunder supaya tidak menghalang semasa anda skrol ke bawah</string>
     <string name="settings_appearance_glass">Gaya kaca</string>
     <string name="settings_appearance_blur">Kabur</string>
     <string name="settings_appearance_glass_solid">Pepejal</string>
@@ -1098,7 +1100,6 @@ Tampalan tidak terjejas: aktifkan tampalan prakeluaran untuk setiap sumber dalam
     <string name="settings_advanced_patch_options_expert_mode_notice">Dalam mod Pakar pilihan tampalan akan tersedia semasa proses tampalan</string>
     <string name="settings_advanced_patch_options_loading">Memuatkan pilihan tampalan…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Tunggu sehingga sumber tampalan dikemas kini</string>
-    <string name="settings_advanced_patch_options_load_error">Gagal memuatkan pilihan tampalan</string>
     <string name="settings_advanced_patch_options_no_available">Tiada pilihan yang tersedia untuk tampalan ini</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Jenama tersuai</string>
@@ -1242,7 +1243,6 @@ Dimensi imej mestilah seperti berikut:
     <string name="installer_shizuku_status_supported">Disokong</string>
     <string name="installer_shizuku_status_running">Berjalan</string>
     <string name="installer_shizuku_status_permission">Kebenaran</string>
-    <string name="installer_shizuku_status_mode">Mod</string>
     <string name="installer_shizuku_status_provider">Pembekal</string>
     <string name="installer_shizuku_status_granted">Diberikan</string>
     <string name="installer_shizuku_status_missing">Hilang</string>
@@ -1284,12 +1284,21 @@ Butiran: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe mencipta satu dengan tampalan pertama anda</string>
     <string name="settings_system_signing_key_created">Dicipta %s</string>
     <string name="settings_system_signing_key_fingerprint">Cap jari SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Sandaran dibuat pada %s</string>
+    <string name="settings_system_signing_key_not_copied">Tiada salinan dalam rekod lagi. Eksport kunci dan simpan fail di tempat yang selamat</string>
+    <string name="settings_system_signing_key_apps">Ditandatangani dengan kunci ini</string>
+    <string name="settings_system_signing_key_other_apps">Ditandatangani dengan kunci lain</string>
+    <string name="settings_system_signing_key_other_apps_hint">Apl ini hanya boleh dikemas kini dengan kunci yang digunakan untuk menandatanganinya. Import kunci tersebut, atau nyahpasang apl terlebih dahulu, yang akan memadamkan data mereka</string>
+    <string name="settings_system_signing_key_replace_title">Gantikan kunci tandatangan?</string>
+    <string name="settings_system_signing_key_replace_message">Kunci semasa tidak mempunyai salinan dalam rekod. Sebaik sahaja digantikan, ia akan hilang selama-lamanya, dan apl yang ditandatangani dengannya hanya boleh dikemas kini selepas nyahpasangnya. Export kunci tersebut terlebih dahulu untuk menyimpan salinan</string>
+    <string name="settings_system_signing_key_replace">Gantikan</string>
     <string name="settings_system_backup_appearance_description">Tema, warna dan bahasa</string>
     <string name="settings_system_backup_home_description">Kumpulan, aplikasi tersembunyi, pengisihan dan togol</string>
     <string name="settings_system_backup_patching">Tampalan dan pemasangan</string>
     <string name="settings_system_backup_patching_description">Pemasang, patcher dan APK disimpan</string>
     <string name="settings_system_backup_updates_description">Prakeluaran dan semakan kemas kini</string>
-    <string name="settings_system_backup_sources_description">Sumber tersuai dan token GitHub</string>
+    <string name="settings_system_backup_sources_description">Sumber tersuai dan token akses</string>
     <string name="settings_system_backup_patch_selections_description">Tampalan dipilih untuk setiap aplikasi</string>
     <string name="settings_system_backup_signing_key_note">Kunci penandatanganan disandarkan secara berasingan</string>
     <string name="settings_system_import_keystore_dialog_title">Masukkan kelayakan kunci simpanan</string>
@@ -1540,7 +1549,6 @@ Butiran: %2$s"</string>
     <string name="reset">Reset</string>
     <string name="reset_all">Set semula semua</string>
     <string name="apply">Guna</string>
-    <string name="confirm">Sahkan</string>
     <string name="warning">Amaran</string>
     <string name="failed">Gagal</string>
     <string name="canceled">Dibatalkan</string>

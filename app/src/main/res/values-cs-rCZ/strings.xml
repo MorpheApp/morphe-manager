@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopírovat odkaz</string>
     <string name="home_download_instructions_link_copied">Odkaz zkopírován</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Vyberte APK %s</string>
     <string name="home_file_picker_prompt_where">Prohlížeče ji obvykle ukládají do složky Stažené soubory</string>
     <string name="home_file_picker_prompt_open_apk">Otevřít APK soubor</string>
     <string name="home_recommended_version">Doporučená verze</string>
@@ -525,6 +523,7 @@ Upravená aplikace se sem nenainstaluje. Vyberte místo toho APK sestavenou pro 
     <string name="batch_patch_planning">Připravuje se fronta…</string>
     <string name="batch_patch_preparing_next">Připravuje se další aplikace…</string>
     <string name="batch_patch_progress_counter">Záplatování %1$s z %2$s</string>
+    <string name="batch_patch_stopped_title">Záplatování zastaveno</string>
     <string name="batch_patch_summary">%1$s záplatováno, %2$s selhalo, %3$s přeskočeno</string>
     <string name="batch_patch_saved_hint">Upravené soubory APK byly uloženy. Nainstalujte je nyní nebo později z domovské obrazovky</string>
     <string name="batch_patch_not_kept_hint">Upravené soubory APK nejsou uchovávány. Před zavřením této obrazovky je nainstalujte nebo exportujte</string>
@@ -656,6 +655,7 @@ Upravená aplikace se sem nenainstaluje. Vyberte místo toho APK sestavenou pro 
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Dotaz byl položen, zatímco %1$s je nastaveno na %2$s. Režim záplat nelze po záplatování změnit</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Právě probíhá patchování aplikace</string>
     <string name="patcher_error_copied">Chyba zkopírována do schránky</string>
     <string name="patcher_error_log">Protokol chyb</string>
     <string name="patcher_error_technical">Technické detaily</string>
@@ -918,12 +918,14 @@ Odinstalace trvale smaže všechna data aplikace"</string>
     <string name="settings_appearance_color_accents_description">Používá barvy jednotlivých aplikací a zdrojů místo akcentu</string>
     <string name="settings_appearance_outlines">Obrysy</string>
     <string name="settings_appearance_outlines_description">Vykresluje tenký okraj kolem karet, panelů a tlačítek.</string>
+    <string name="settings_appearance_hide_buttons">Skrýt tlačítka při posouvání</string>
+    <string name="settings_appearance_hide_buttons_description">Při posouvání dolů odsune karty a sekundární tlačítka z cesty</string>
     <string name="settings_appearance_glass">Skleněný styl</string>
     <string name="settings_appearance_blur">Rozmazání</string>
     <string name="settings_appearance_glass_solid">Plné</string>
     <string name="settings_appearance_glass_solid_description">Skryje obsah, který přejde pod záhlavami, lištami a panely</string>
     <!-- Glass that blurs what is behind it -->
-    <string name="settings_appearance_glass_frosted">Mražené</string>
+    <string name="settings_appearance_glass_frosted">Matné</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Tekuté</string>
     <string name="settings_appearance_glass_liquid_description">Zakřivuje obsah, který přejde pod záhlavami, lištami a panely jako čočka</string>
@@ -1097,7 +1099,6 @@ Záplaty tím nejsou ovlivněny: povolte předběžné záplaty pro každý zdro
     <string name="settings_advanced_patch_options_expert_mode_notice">V Expertním režimu budou možnosti záplat dostupné během procesu záplatování</string>
     <string name="settings_advanced_patch_options_loading">Načítám možnosti záplaty…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Počkejte, dokud se zdroj záplat neaktualizuje</string>
-    <string name="settings_advanced_patch_options_load_error">Nepodařilo se načíst nastavení záplaty</string>
     <string name="settings_advanced_patch_options_no_available">Pro tuto záplatu nejsou k dispozici žádná nastavení</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Vlastní značení</string>
@@ -1241,7 +1242,6 @@ Rozměry obrázků musí být následující:
     <string name="installer_shizuku_status_supported">Podporováno</string>
     <string name="installer_shizuku_status_running">Spuštěno</string>
     <string name="installer_shizuku_status_permission">Oprávnění</string>
-    <string name="installer_shizuku_status_mode">Režim</string>
     <string name="installer_shizuku_status_provider">Poskytovatel</string>
     <string name="installer_shizuku_status_granted">Udělena</string>
     <string name="installer_shizuku_status_missing">Chybí</string>
@@ -1283,12 +1283,21 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe ho vytvoří při vašem prvním záplatování.</string>
     <string name="settings_system_signing_key_created">Vytvořeno %s</string>
     <string name="settings_system_signing_key_fingerprint">Otisk SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Zálohováno %s</string>
+    <string name="settings_system_signing_key_not_copied">Kopie zatím nebyla zaznamenána. Exportujte klíč a uložte soubor na bezpečné místo</string>
+    <string name="settings_system_signing_key_apps">Podepsáno tímto klíčem</string>
+    <string name="settings_system_signing_key_other_apps">Podepsáno jiným klíčem</string>
+    <string name="settings_system_signing_key_other_apps_hint">Tyto aplikace lze aktualizovat pouze klíčem, kterým jsou podepsány. Importujte tento klíč, nebo nejprve odinstalujte aplikace, což vymaže jejich data</string>
+    <string name="settings_system_signing_key_replace_title">Nahradit podpisový klíč?</string>
+    <string name="settings_system_signing_key_replace_message">Aktuální klíč nemá v záznamech žádnou kopii. Po nahrazení bude navždy ztracen a aplikace jím podepsané lze aktualizovat až po jejich odinstalování. Pro zálohu jej nejprve exportujte</string>
+    <string name="settings_system_signing_key_replace">Nahradit</string>
     <string name="settings_system_backup_appearance_description">Motiv, barvy a jazyk</string>
     <string name="settings_system_backup_home_description">Skupiny, skryté aplikace, řazení a přepínače</string>
     <string name="settings_system_backup_patching">Záplatování a instalace</string>
     <string name="settings_system_backup_patching_description">Instalátor, nástroj pro záplatování a uložené soubory APK</string>
     <string name="settings_system_backup_updates_description">Předběžné verze a kontroly aktualizací</string>
-    <string name="settings_system_backup_sources_description">Vlastní zdroje a token GitHubu</string>
+    <string name="settings_system_backup_sources_description">Vlastní zdroje a přístupové tokeny</string>
     <string name="settings_system_backup_patch_selections_description">Vybrané záplaty pro každou aplikaci</string>
     <string name="settings_system_backup_signing_key_note">Podpisový klíč se zálohuje zvlášť.</string>
     <string name="settings_system_import_keystore_dialog_title">Zadejte přihlašovací údaje úložiště klíčů</string>
@@ -1539,7 +1548,6 @@ Podrobnosti: %2$s"</string>
     <string name="reset">Resetovat</string>
     <string name="reset_all">Resetovat vše</string>
     <string name="apply">Použít</string>
-    <string name="confirm">Potvrdit</string>
     <string name="warning">Varování</string>
     <string name="failed">Selhalo</string>
     <string name="canceled">Zrušeno</string>

@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">링크 복사</string>
     <string name="home_download_instructions_link_copied">링크 복사됨</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APK 선택</string>
     <string name="home_file_picker_prompt_where">브라우저는 일반적으로 다운로드 폴더에 저장합니다</string>
     <string name="home_file_picker_prompt_open_apk">APK 파일 열기</string>
     <string name="home_recommended_version">권장 버전</string>
@@ -525,6 +523,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="batch_patch_planning">패치 목록을 준비하는 중…</string>
     <string name="batch_patch_preparing_next">다음 앱을 준비하는 중…</string>
     <string name="batch_patch_progress_counter">%2$s 개 중 %1$s 개 패치하는 중</string>
+    <string name="batch_patch_stopped_title">패치 중단됨</string>
     <string name="batch_patch_summary">%1$s 개 패치됨, %2$s 개 실패, %3$s 개 건너뜀</string>
     <string name="batch_patch_saved_hint">패치된 APK가 저장되었습니다. 지금 설치하거나 나중에 홈 화면에서 설치하십시오</string>
     <string name="batch_patch_not_kept_hint">패치된 APK가 유지되지 않습니다. 이 화면을 닫기 전에 설치하거나 내보내십시오</string>
@@ -656,6 +655,7 @@ APK를 가져올 위치를 선택하세요"</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s가 %2$s로 설정된 상태에서 요청되었습니다. 패치 후에는 패치 모드를 변경할 수 없습니다</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">이미 앱을 패치하는 중입니다</string>
     <string name="patcher_error_copied">오류 정보를 클립보드에 복사하였습니다</string>
     <string name="patcher_error_log">오류 로그</string>
     <string name="patcher_error_technical">기술 세부 정보</string>
@@ -918,6 +918,8 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="settings_appearance_color_accents_description">강조 색상 대신 각 앱과 소스의 고유 색상을 사용합니다</string>
     <string name="settings_appearance_outlines">윤곽선</string>
     <string name="settings_appearance_outlines_description">카드, 패널 및 버튼의 가장자리에 얇은 테두리를 표시합니다</string>
+    <string name="settings_appearance_hide_buttons">스크롤 중 버튼 숨기기</string>
+    <string name="settings_appearance_hide_buttons_description">아래로 스크롤할 때 탭과 보조 버튼을 화면 밖으로 이동시킵니다</string>
     <string name="settings_appearance_glass">글래스 스타일</string>
     <string name="settings_appearance_blur">흐림</string>
     <string name="settings_appearance_glass_solid">단색</string>
@@ -1097,7 +1099,6 @@ APK를 가져올 위치를 선택하세요"</string>
     <string name="settings_advanced_patch_options_expert_mode_notice">전문가 모드에서는 패치 과정 중에 패치 옵션을 사용할 수 있습니다</string>
     <string name="settings_advanced_patch_options_loading">패치 옵션을 불러오는 중…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">패치 소스가 업데이트될 때까지 기다려 주세요</string>
-    <string name="settings_advanced_patch_options_load_error">패치 옵션을 불러올 수 없습니다</string>
     <string name="settings_advanced_patch_options_no_available">이 패치에 사용 가능한 옵션이 없습니다</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">커스텀 브랜딩</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">지원됨</string>
     <string name="installer_shizuku_status_running">실행 중</string>
     <string name="installer_shizuku_status_permission">권한</string>
-    <string name="installer_shizuku_status_mode">모드</string>
     <string name="installer_shizuku_status_provider">제공자</string>
     <string name="installer_shizuku_status_granted">부여됨</string>
     <string name="installer_shizuku_status_missing">누락됨</string>
@@ -1283,12 +1283,21 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe는 첫 번째 패치와 함께 하나를 생성합니다</string>
     <string name="settings_system_signing_key_created">%s에 생성됨</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 핑거프린트</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s에 백업됨</string>
+    <string name="settings_system_signing_key_not_copied">아직 기록된 복사본이 없습니다. 키를 내보내고 파일을 안전한 곳에 보관하세요</string>
+    <string name="settings_system_signing_key_apps">이 키로 서명됨</string>
+    <string name="settings_system_signing_key_other_apps">다른 키로 서명됨</string>
+    <string name="settings_system_signing_key_other_apps_hint">이 앱들은 서명된 키로만 업데이트할 수 있습니다. 해당 키를 가져오거나, 앱을 먼저 삭제하십시오. 삭제 시 데이터가 모두 지워집니다</string>
+    <string name="settings_system_signing_key_replace_title">서명 키를 교체하시겠습니까?</string>
+    <string name="settings_system_signing_key_replace_message">현재 키의 기록된 복사본이 없습니다. 교체하면 영구적으로 삭제되며, 해당 키로 서명된 앱은 삭제 후 업데이트만 가능합니다. 복사본을 유지하려면 먼저 내보내십시오</string>
+    <string name="settings_system_signing_key_replace">교체</string>
     <string name="settings_system_backup_appearance_description">테마, 색상 및 언어</string>
     <string name="settings_system_backup_home_description">그룹, 숨겨진 앱, 정렬 및 토글</string>
     <string name="settings_system_backup_patching">패치 및 설치</string>
     <string name="settings_system_backup_patching_description">설치 프로그램, 패처 및 저장된 APK</string>
     <string name="settings_system_backup_updates_description">Pre-releases 및 업데이트 확인</string>
-    <string name="settings_system_backup_sources_description">사용자 정의 소스 및 GitHub 토큰</string>
+    <string name="settings_system_backup_sources_description">사용자 정의 소스 및 액세스 토큰</string>
     <string name="settings_system_backup_patch_selections_description">모든 앱에 대해 선택된 패치</string>
     <string name="settings_system_backup_signing_key_note">서명키는 별도로 백업됩니다</string>
     <string name="settings_system_import_keystore_dialog_title">키 저장소 자격 증명 입력</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">초기화</string>
     <string name="reset_all">모두 초기화</string>
     <string name="apply">적용</string>
-    <string name="confirm">확인</string>
     <string name="warning">경고</string>
     <string name="failed">실패</string>
     <string name="canceled">취소됨</string>

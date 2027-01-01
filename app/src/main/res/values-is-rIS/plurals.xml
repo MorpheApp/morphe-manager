@@ -2,7 +2,7 @@
 <resources>
     <!-- Under the title of the contributors, how many are listed for the period picked -->
     <plurals name="contributor_count">
-        <item quantity="one">%s notendur</item>
+        <item quantity="one">%s notandi</item>
         <item quantity="other">%s notendur</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
@@ -47,13 +47,9 @@
         <item quantity="one">Gatu ekki uppfært %s uppspretta</item>
         <item quantity="other">Gatu ekki uppfært %s uppsprettur</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Plástrauppsprettur fyrir %s app</item>
-        <item quantity="other">Plástrauppsprettur fyrir %s öpp</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s uppspretta er falin fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Plástrauppsprettur til að færa hana aftur</item>
-        <item quantity="other">%s uppsprettur eru falnar fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Plástrauppsprettur til að færa þær aftur</item>
+        <item quantity="one">%s uppspretta er falin fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Plástrauppsprettur til að sýna hana aftur</item>
+        <item quantity="other">%s uppsprettur eru falnar fyrir þetta forrit. Veldu forritið í flipanum Forrit og opnaðu Plástrauppsprettur til að sýna þær aftur</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
         <item quantity="one">%s valinn plástur er hannaður fyrir aðrar útgáfur forritsins og gæti mistekist</item>
@@ -168,7 +164,7 @@
     </plurals>
     <plurals name="home_apps_unhide_title">
         <item quantity="one">Hætta að fela %s app?</item>
-        <item quantity="other">Hætta að fela %s apps?</item>
+        <item quantity="other">Hætta að fela %s öpp?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s falinn app</item>

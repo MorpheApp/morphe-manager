@@ -67,12 +67,6 @@
         <item quantity="many">%s источников не удалось обновить</item>
         <item quantity="other">%s источника не удалось обновить</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Источники патчей для %s приложения</item>
-        <item quantity="few">Источники патчей для %s приложений</item>
-        <item quantity="many">Источники патчей для %s приложений</item>
-        <item quantity="other">Источники патчей для %s приложений</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s источник скрыт для этого приложения. Выберите это приложение на вкладке \"Приложения\" и откройте \"Источники патчей\", чтобы вернуть его</item>
         <item quantity="few">%s источника скрыто для этого приложения. Выберите это приложение на вкладке \"Приложения\" и откройте \"Источники патчей\", чтобы вернуть их</item>

@@ -54,13 +54,8 @@
     <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
     <plurals name="home_update_failed_sources">
         <item quantity="one">לא ניתן היה לעדכן את המקור %s</item>
-        <item quantity="two">לא ניתן היה לעדכן את %s המקורות</item>
+        <item quantity="two">לא ניתן היה לעדכן %s מקורות</item>
         <item quantity="other">לא ניתן היה לעדכן את %s המקורות</item>
-    </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">מקורות תיקון עבור %s אפליקציה</item>
-        <item quantity="two">מקורות תיקון עבור %s אפליקציות</item>
-        <item quantity="other">מקורות תיקון עבור %s אפליקציות</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s המקור מוסתר עבור יישום זה. בחר את היישום בכרטיסייה \'יישומונים\' ופתח \'תיקון מקורות\' כדי להחזיר אותו</item>

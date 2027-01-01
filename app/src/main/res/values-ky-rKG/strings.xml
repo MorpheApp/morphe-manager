@@ -221,9 +221,9 @@
     <string name="sources_management_source_blocked_badge">Блоктолгон</string>
     <string name="sources_management_metadata_unavailable">Метамаалымат жок</string>
     <string name="sources_management_bundle_missing_badge">Жүктөлгөн эмес</string>
-    <string name="sources_management_metadata_unavailable_hint">Акыркы чыгарылышын текшерүү мүмкүн болгон жок. Орнотулган пакет менен патчтоо дагы деле иштейт, ал эми кийинки жаңыртуу текшерүүсү кайрадан аракет кылат</string>
+    <string name="sources_management_metadata_unavailable_hint">Акыркы чыгарылышты текшерүү ишке ашкан жок. Орнотулган топтом менен патчтоо дагы деле иштейт, ал эми кийинки жаңыртуу текшерүүсү кайрадан аракет кылат</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Патч пакетин жүктөө мүмкүн болгон жок. Булактын URL дареги ката болушу мүмкүн же файл жок</string>
-    <string name="sources_management_metadata_unavailable_hint_missing_editable">Патч топтомун жүктөө мүмкүн болгон жок. Булак URL-дареги туура эмес болушу мүмкүн же файл жок. Өзгөртүү үчүн басыңыз</string>
+    <string name="sources_management_metadata_unavailable_hint_missing_editable">Патч топтому жүктөлгөн жок. Булак URL-дареги туура эмес болушу мүмкүн же файл жок. Өзгөртүү үчүн басыңыз</string>
     <string name="sources_management_awaits_download_hint">Патч топтому азырынча жүктөлгөн эмес. Жүктөө үчүн басыңыз</string>
     <string name="sources_management_outdated_manager_badge">Morphe колдонмосун жаңыртоо</string>
     <string name="sources_management_outdated_manager_hint">Бул булак %1$s патчери үчүн түзүлгөн, бирок Morphe %2$s патчер %3$s камтыйт. Аны колдонуу үчүн Morphe\'ни жаңыртыңыз</string>
@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Шилтемени көчүрүү</string>
     <string name="home_download_instructions_link_copied">Шилтеме көчүрүлдү</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APK файлын тандаңыз</string>
     <string name="home_file_picker_prompt_where">Браузерлер аны адатта Жүктүрүүлөр папкасына сакташат</string>
     <string name="home_file_picker_prompt_open_apk">APK файлын ачуу</string>
     <string name="home_recommended_version">Сунушталган версия</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">Кезек даярдалууда…</string>
     <string name="batch_patch_preparing_next">Кийинки колдонмо даярдалууда…</string>
     <string name="batch_patch_progress_counter">%2$s ичинен %1$s патчталууда</string>
+    <string name="batch_patch_stopped_title">Патчтоо токтотулду</string>
     <string name="batch_patch_summary">%1$s патчталды, %2$s ката кетти, %3$s өткөрүлүп кетти</string>
     <string name="batch_patch_saved_hint">Патчтелген APKлар сакталды. Аларды азыр же кийин башкы экрандан орнотуңуз</string>
     <string name="batch_patch_not_kept_hint">Патчтелген APKлар сакталбайт. Бул экранды жабуудан мурун аларды орнотуңуз же экспорттоңуз</string>
@@ -585,7 +584,7 @@
     <string name="home_app_info_uninstall_title">Бул тиркемени өчүрөсүзбү?</string>
     <string name="home_app_info_uninstall_removes_data">Тиркеме жана анын маалыматтары бул түзүлүштөн өчүрүлөт</string>
     <string name="batch_uninstall_confirm_body">Тандалган колдонмолор түзмөгүңүздөн биротоло өчүрүлөт</string>
-    <string name="batch_delete_confirm_body">Бул түзүлүштөгү тиркемелер алардын маалыматтары менен бирге өчүрүлөт. Сакталган патчтелген жана түп нуска APK файлдары да өчүрүлөт</string>
+    <string name="batch_delete_confirm_body">Бул түзүлүштөгү тиркемелер алардын маалыматтары менен бирге өчүрүлөт. Сакталган патчталган жана түп нуска APK файлдары да өчүрүлөт</string>
     <string name="home_app_info_remove_app_warning">Бул төмөнкүлөрдү биротоло өчүрөт:</string>
     <string name="home_app_info_delete_item_database">Маалымат базасынын жазуусу</string>
     <string name="home_app_info_delete_item_patched_apk">Патчталган APK файлы</string>
@@ -649,13 +648,14 @@
     <string name="root_pre_patch_installer_title">Патч режимин тандаңыз</string>
     <string name="root_pre_patch_installer_description">Сиздин түзмөгүңүздө root мүмкүнчүлүгү бар. Бул колдонмо root mount үчүн патчилсин же стандарттуу орнотулсун, ошону тандаңыз</string>
     <string name="root_pre_patch_installer_mount_title">Root mount режими</string>
-    <string name="root_pre_patch_installer_mount_description">Root mount үчүн патчилгенден кийин, APK тиешелүү сток колдонмонун үстүнө монтирленет. GmsCore талап кылынбайт</string>
+    <string name="root_pre_patch_installer_mount_description">Root mount үчүн патчтайт, андан кийин APK тиешелүү стандарттык колдонмонун үстүнө монтирленет. GmsCore талап кылынбайт</string>
     <string name="root_mount_module_unmount_warning">Эгерде KernelSU\'да \"Модулдарды демейки боюнча монтаждан чыгаруу\" күйгүзүлгөн болсо, KernelSU > Superuser > монтаждаган колдонмо > Profile > Custom бөлүмүн ачып, \"Unmount modules\" функциясын өчүрүңүз. Болбосо, монтаждалган патчтелген APK күчүнө кирбеши мүмкүн, атүгүл Morphe аны монтаждалган деп көрсөтсө да</string>
     <string name="root_pre_patch_installer_standard_title">Стандарттуу орнотуу режими</string>
     <string name="root_pre_patch_installer_standard_description">GmsCore колдоосу менен кадимки APK катары патчилет. Патчилгенден кийин сиздин орноткуч жөндөөлөрүңүз колдонулат</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s бөлүмү %2$s деп коюлганда суралды. Патчтоодон кийин патч режиминин өзгөртүүгө мүмкүн эмес</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Тиркеме учурда патчтелүүдө</string>
     <string name="patcher_error_copied">Ката алмаштыргычка көчүрүлдү</string>
     <string name="patcher_error_log">Каталардын журналы</string>
     <string name="patcher_error_technical">Техникалык чоо-жайлар</string>
@@ -722,7 +722,7 @@
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s үчүн жасалган, ошондуктан бул жерде иштебеши мүмкүн. Ал түзүлүшкө орнотуу үчүн сактаңыз</string>
     <string name="patcher_installed_conflict_title">Орнотууну алып салуу талап кылынат</string>
-    <string name="patcher_installed_conflict_body">"Morphe патчтелген тиркемелерди түп нускасынан айырмаланган өзүнүн сертификаты менен кол койот. Патчтелген тиркемени орнотуу үчүн Android учурдагы версияны алып салууну талап кылат.
+    <string name="patcher_installed_conflict_body">"Morphe патчталган тиркемелерди түп нускасынан айырмаланган өзүнүн сертификаты менен кол койот. Патчталган тиркемени орнотуу үчүн Android учурдагы версияны алып салууну талап кылат.
 
 Тиркемени алып салуу бардык маалыматтарды биротоло өчүрөт"</string>
     <string name="patcher_install_error_title">Орнотуу катасы</string>
@@ -743,7 +743,7 @@
     <string name="patcher_storage_badge_rejected">Колдонулбайт</string>
     <string name="batch_patch_option_paths_skipped">Патч варианттарынын файлдары жок жана алар өткөрүлүп кетет: %1$s</string>
     <string name="patcher_missing_patches_title">Кээ бир патчтар жок болуп калды</string>
-    <string name="patcher_missing_patches_description">Бул колдонмо үчүн сакталган тандоодо учурда эч бир активдүү булак сунуштабаган патчтар бар. Улантуу патчтарсыз колдонмону патчтайт</string>
+    <string name="patcher_missing_patches_description">Бул колдонмо үчүн сакталган тандоодо азыр эч бир активдүү булак сунуштабаган патчтар бар. Улантсаңыз, колдонмо алардан тышкары патчталат</string>
     <string name="patcher_missing_patches_label">Эми сунушталбайт</string>
     <string name="patcher_option_paths_gone_title">Патч варианттарынын файлдары жок</string>
     <string name="patcher_option_paths_gone_description">Бир же бирден көп патч варианты эми жок болгон файлдарга шилтейт. Аларсыз патчтоо үчүн жолдорду алып салыңыз же файлдарды кайтарып коюп, кайра аракет кылыңыз</string>
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">Акцент түсүнүн ордуна ар бир тиркеменин жана булактын түсүн колдонот</string>
     <string name="settings_appearance_outlines">Контурлар</string>
     <string name="settings_appearance_outlines_description">Карточкалардын, панелдердин жана баскычтардын тегерегине ичке чекти сызат</string>
+    <string name="settings_appearance_hide_buttons">Скроллинг учурунда баскычтарды жашыруу</string>
+    <string name="settings_appearance_hide_buttons_description">Төмөн карай скроллинг кылганда вкладкаларды жана экинчи hjelпи баскычтарды жолдон алып салат</string>
     <string name="settings_appearance_glass">Айнек стили</string>
     <string name="settings_appearance_blur">Бүдөмдөтүү</string>
     <string name="settings_appearance_glass_solid">Катуу</string>
@@ -927,7 +929,7 @@
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">Суюк</string>
     <string name="settings_appearance_glass_liquid_description">Заголовоктордун, панелдердин жана тилкелердин астында калган мазмунду линза сыяктуу ийилтет</string>
-    <string name="settings_appearance_blur_description">Үстүңкү тилкелердин, панелдердин жана билдирүүлөрдүн астындагы мазмунду бүдөмдөтөт</string>
+    <string name="settings_appearance_blur_description">Заголовоктордун, тилкелердин жана панелдердин астында жылып өтүүчү мазмунду бүдөмдөтөт</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Тиркеменин тили</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">Эксперт режиминде патчдоо процесси учурунда патчдоо опциялары жеткиликтүү болот</string>
     <string name="settings_advanced_patch_options_loading">Патчдоо опциялары жүктөлүүдө…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Патч булагы жаңыртылгыча күтө туруңуз</string>
-    <string name="settings_advanced_patch_options_load_error">Патчдоо опцияларын жүктөө мүмкүн болгон жок</string>
     <string name="settings_advanced_patch_options_no_available">Бул патч үчүн эч кандай опциялар жок</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Ыңгайлаштырылган брендинг</string>
@@ -1211,7 +1212,7 @@ morphe_header_custom_dark.png
     <string name="installer_choose_another">Башка орноткучту тандаңыз</string>
     <string name="installer_play_store_warning_title">Play Store катары орнотуу?</string>
     <string name="installer_play_store_warning_message">Патчталган тиркеме Google Play Store\'дон орнотулган катары жазылат. Бул Android Auto сыяктуу кызматтарга аны Play Store тиркемеси катары таанууга жардам берет, бирок бул ар бир тиркеме же түзүлүш үчүн кепилдик берилбейт. Жүрүм-туруму Android версиясына, ROM\'го, түзүлүштүн брендине жана тиркеменин өзгөчө текшерүүлөрүнө жараша айырмаланышы мүмкүн</string>
-    <string name="installer_play_store_warning_risk">Play Store патчилген колдонмо үчүн жаңыртууларды сунушташы мүмкүн. Ал жаңыртууну орнотуу патчилген APK файлын түп нускасы менен алмаштырат жана патчтарды алып салат. Эгер жаңыртуу сунушталса, колдонмонун Play Store баракчасындагы үч чекитти басып, \"Жаңыртууларды өчүрүү\" дегенди тандаңыз</string>
+    <string name="installer_play_store_warning_risk">Play Store патчталган колдонмо үчүн жаңыртууларды сунушташы мүмкүн. Ал жаңыртууну орнотуу патчталган APK файлын түп нускасы менен алмаштырат жана патчтарды алып салат. Эгер жаңыртуу сунушталса, колдонмонун Play Store баракчасындагы үч чекитти басып, \"Жаңыртууларды өчүрүү\" дегенди тандаңыз</string>
     <string name="installer_play_store_warning_continue">Түшүндүм, улантуу</string>
     <string name="installer_play_store_mode">Play Store катары орнотуу</string>
     <string name="installer_play_store_mode_description">Орнотуу булагы катары Google Play Store\'ду белгилейт</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">Колдоого алынат</string>
     <string name="installer_shizuku_status_running">Иштеп жатат</string>
     <string name="installer_shizuku_status_permission">Уруксат</string>
-    <string name="installer_shizuku_status_mode">Режим</string>
     <string name="installer_shizuku_status_provider">Провайдер</string>
     <string name="installer_shizuku_status_granted">Берилди</string>
     <string name="installer_shizuku_status_missing">Жок</string>
@@ -1283,16 +1283,25 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe биринчи патчыңыз менен бирге бирөөнү түзөт</string>
     <string name="settings_system_signing_key_created">Түзүлдү %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 кол тамгасы</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s күнү резервдик көчүрмө түзүлдү</string>
+    <string name="settings_system_signing_key_not_copied">Көчүрмө табылган жок. Ачкычты экспорттоп, файлды коопсуз жерге сактаңыз</string>
+    <string name="settings_system_signing_key_apps">Бул ачкыч менен кол коюлган</string>
+    <string name="settings_system_signing_key_other_apps">Башка ачкыч менен кол коюлган</string>
+    <string name="settings_system_signing_key_other_apps_hint">Бул колдонмолорду алар кол коюлган ачкыч менен гана жаңыртууга болот. Ошол ачкычты импорттоңуз же алгач колдонмолорду өчүрүңүз, бул алардын маалыматтарын өчүрөт</string>
+    <string name="settings_system_signing_key_replace_title">Кол коюу ачкычын алмаштыруу керекпи?</string>
+    <string name="settings_system_signing_key_replace_message">Учурдагы ачкычтын көчүрмөсү жок. Алмаштырылгандан кийин, ал биротоло жоголот жана ал менен кол коюлган колдонмолорду өчүрүп салыштыбасаңыз, жаңыртуу мүмкүн эмес. Көчүрмөсүн сактоо үчүн алгач аны экспорттоңуз</string>
+    <string name="settings_system_signing_key_replace">Алмаштыруу</string>
     <string name="settings_system_backup_appearance_description">Тема, түстөр жана тил</string>
     <string name="settings_system_backup_home_description">Топтор, жашыруу колдонмолор, сүзүү жана которууларды башкаруу</string>
     <string name="settings_system_backup_patching">Патчтоо жана орнотуу</string>
     <string name="settings_system_backup_patching_description">Орноткуч, патчер жана сакталган APK-лар</string>
     <string name="settings_system_backup_updates_description">Алдын ала версиялар жана жаңыртууларды текшерүү</string>
-    <string name="settings_system_backup_sources_description">Ыңгайлаштырылган булактары жана GitHub токени</string>
+    <string name="settings_system_backup_sources_description">Ыңгайлаштырылган булактары жана мүмкүнчүлүк токендери</string>
     <string name="settings_system_backup_patch_selections_description">Ар бир колдонмо үчүн тандалган патчтар</string>
     <string name="settings_system_backup_signing_key_note">Кол коюу ачкычы өзүнчө резервдүү көчүрүлөт</string>
     <string name="settings_system_import_keystore_dialog_title">Keystore маалыматтарын киргизиңиз</string>
-    <string name="settings_system_import_keystore_dialog_description">Аны импорттоо үчүн keystore\'дун идентификациялык маалыматтарын киргизишиңиз керек</string>
+    <string name="settings_system_import_keystore_dialog_description">Аны импорттоо үчүн keystore\'дун ишенимжائزдерин киргизүү керек</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Колдонуучунун аты (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Сырсөз</string>
     <string name="settings_system_import_keystore_wrong_credentials">Keystore\'дин туура эмес идентификациялык маалыматтары</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">Калыбына келтирүү</string>
     <string name="reset_all">Баарын баштапкыга кайтаруу</string>
     <string name="apply">Колдонуу</string>
-    <string name="confirm">Ырастатуу</string>
     <string name="warning">Эскертүү</string>
     <string name="failed">Ишке ашкан жок</string>
     <string name="canceled">Жокко чыгарылды</string>

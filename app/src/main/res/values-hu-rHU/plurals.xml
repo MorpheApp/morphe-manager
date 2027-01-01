@@ -47,10 +47,6 @@
         <item quantity="one">A %s forrás nem frissíthető</item>
         <item quantity="other">A %s források nem frissíthetők</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Patch-források %s alkalmazáshoz</item>
-        <item quantity="other">Patch-források %s alkalmazáshoz</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">A(z) %s forrása rejtve van ehhez az alkalmazáshoz. Válassza ki az alkalmazást az Alkalmazások lapon és nyissa meg a Források javítása menüpontot a visszaállításhoz</item>
         <item quantity="other">A(z) %s forrásai rejtve vannak ehhez az alkalmazáshoz. Válassza ki az alkalmazást az Alkalmazások lapon és nyissa meg a Források javítása menüpontot a visszaállításhoz</item>
@@ -126,7 +122,7 @@
         <item quantity="other">%s alkalmazást figyelmeztetésekkel módosították</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s alkalmazás ki lesz hagyva, amíg nincs olyan APK-ja, amelyből patchelhető</item>
+        <item quantity="one">%s alkalmazás ki lesz hagyva, amíg nincs olyan APK-ja, amelyből módosítható</item>
         <item quantity="other">%s alkalmazás ki lesz hagyva, amíg nincs olyan APK-juk, amelyből patchelhető</item>
     </plurals>
     <plurals name="batch_queue_pending_count">

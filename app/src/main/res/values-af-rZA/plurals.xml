@@ -47,13 +47,9 @@
         <item quantity="one">%s bron kon nie opgedateer word nie</item>
         <item quantity="other">%s bronne kon nie opgedateer word nie</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Patch-bronne vir %s toep</item>
-        <item quantity="other">Patch-bronne vir %s toeps</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s bron is vir hierdie app verberg. Seleer die app op die Apps-tab en open Patch-bronne om dit weer te kry</item>
-        <item quantity="other">%s bronne is vir hierdie app verberg. Seleer die app op die Apps-tab en open Patch-bronne om hulle weer te kry</item>
+        <item quantity="one">%s bron is vir hierdie app versteek. Kies die app op die Apps-tab en open Patch-bronne om dit weer te kry</item>
+        <item quantity="other">%s bronne is vir hierdie app versteek. Kies die app op die Apps-tab en open Patch-bronne om hulle weer te kry</item>
     </plurals>
     <plurals name="expert_mode_other_versions_notice">
         <item quantity="one">%s geselekteerde patch is gemaak vir ander app-weergawes en mag misluk</item>

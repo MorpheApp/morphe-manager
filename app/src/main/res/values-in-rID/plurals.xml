@@ -37,9 +37,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="other">%s sumber tidak dapat diperbarui</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">Sumber tambalan untuk %s aplikasi</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">Sumber %s disembunyikan untuk aplikasi ini. Pilih aplikasi pada tab Apps dan buka Patch sources untuk mengembalikan mereka</item>
     </plurals>

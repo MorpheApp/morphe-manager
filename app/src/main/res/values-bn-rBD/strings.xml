@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">লিংক কপি করুন</string>
     <string name="home_download_instructions_link_copied">লিঙ্ক কপি করা হয়েছে</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APK-টি নির্বাচন করুন</string>
     <string name="home_file_picker_prompt_where">ব্রাউজারগুলো সাধারণত এটি Download ফোল্ডারে সেভ করে</string>
     <string name="home_file_picker_prompt_open_apk">APK ফাইল খুলুন</string>
     <string name="home_recommended_version">সুপারিশকৃত সংস্করণ</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">সারি প্রস্তুত করা হচ্ছে…</string>
     <string name="batch_patch_preparing_next">পরবর্তী অ্যাপ প্রস্তুত করা হচ্ছে…</string>
     <string name="batch_patch_progress_counter">%2$s-এর মধ্যে %1$s প্যাচ করা হচ্ছে</string>
+    <string name="batch_patch_stopped_title">প্যাচিং বন্ধ করা হয়েছে</string>
     <string name="batch_patch_summary">%1$s টি প্যাচ করা হয়েছে, %2$s টি ব্যর্থ হয়েছে, %3$s টি বাদ দেওয়া হয়েছে</string>
     <string name="batch_patch_saved_hint">Patched APK-গুলো সেভ করা হয়েছে। এখনই ইনস্টল করুন অথবা পরে হোম স্ক্রিন থেকে ইনস্টল করুন</string>
     <string name="batch_patch_not_kept_hint">Patched APK-গুলো রাখা হয় না। এই স্ক্রিনটি বন্ধ করার আগে সেগুলো ইনস্টল অথবা এক্সপোর্ট করুন</string>
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s যখন %2$s সেট করা থাকে তখন জিজ্ঞাসা করা হয়েছে। প্যাচ করার পরে প্যাচ মোড পরিবর্তন করা যাবে না</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">একটি অ্যাপ ইতিমধ্যেই প্যাচ করা হচ্ছে</string>
     <string name="patcher_error_copied">ত্রুটি ক্লিপবোর্ডে অনুলিপি করা হয়েছে</string>
     <string name="patcher_error_log">ত্রুটি রিপোর্ট</string>
     <string name="patcher_error_technical">প্রযুক্তি বিবরণ</string>
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">এসেন্টের পরিবর্তে প্রতিটি অ্যাপ এবং সূত্রের রং ব্যবহার করে</string>
     <string name="settings_appearance_outlines">আউটলাইন</string>
     <string name="settings_appearance_outlines_description">কার্ড, প্যানেল এবং বাটনের চারপাশে একটি পাতলা কিনারা আঁকে।</string>
+    <string name="settings_appearance_hide_buttons">স্ক্রোল করার সময় বোতামগুলি হাইড করুন</string>
+    <string name="settings_appearance_hide_buttons_description">আপনি নিচে স্ক্রোল করার সময় ট্যাব এবং সেকেন্ডারি বোতামগুলিকে সরিয়ে দেয়</string>
     <string name="settings_appearance_glass">গ্লাস স্টাইল</string>
     <string name="settings_appearance_blur">ব্লার</string>
     <string name="settings_appearance_glass_solid">সলিড</string>
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">এক্সপার্ট মোডে প্যাচ বিকল্পগুলি প্যাচিং প্রক্রিয়ার সময় উপলব্ধ থাকবে</string>
     <string name="settings_advanced_patch_options_loading">প্যাচ বিকল্পগুলি লোড করা হচ্ছে…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">প্যাচ সোর্সটি আপডেট হওয়ার জন্য অপেক্ষা করুন</string>
-    <string name="settings_advanced_patch_options_load_error">প্যাচ বিকল্পগুলি লোড করা ব্যর্থ হয়েছে</string>
     <string name="settings_advanced_patch_options_no_available">কোনো বিকল্প উপলব্ধ নেই</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">কাস্টম ব্র্যান্ডিং</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">সমর্থিত</string>
     <string name="installer_shizuku_status_running">চলমান</string>
     <string name="installer_shizuku_status_permission">অনুমতি</string>
-    <string name="installer_shizuku_status_mode">মোড</string>
     <string name="installer_shizuku_status_provider">প্রোভাইডার</string>
     <string name="installer_shizuku_status_granted"> মঞ্জুর করা হয়েছে</string>
     <string name="installer_shizuku_status_missing">অনুপলব্ধ</string>
@@ -1283,12 +1283,21 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe আপনার প্রথম প্যাচ করার সময় একটি তৈরি করে দেয়</string>
     <string name="settings_system_signing_key_created">তৈরি হয়েছে %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 ফিঙ্গারপ্রিন্ট</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s তারিখে ব্যাকআপ করা হয়েছে</string>
+    <string name="settings_system_signing_key_not_copied">এখনো কোনো কপি রেকর্ড করা হয়নি। কী-টি এক্সপোর্ট করুন এবং ফাইলটি নিরাপদ কোথাও রাখুন</string>
+    <string name="settings_system_signing_key_apps">এই কী দিয়ে স্বাক্ষরিত</string>
+    <string name="settings_system_signing_key_other_apps">অন্য কী দিয়ে স্বাক্ষরিত</string>
+    <string name="settings_system_signing_key_other_apps_hint">এই অ্যাপগুলো শুধুমাত্র সেই কী দিয়ে আপডেট করা যাবে যা দিয়ে সেগুলো স্বাক্ষরিত। সেই কী-টি আমদানি করুন, অথবা প্রথমে অ্যাপগুলো আনইনস্টল করুন, যা তাদের ডেটা মুছে ফেলবে</string>
+    <string name="settings_system_signing_key_replace_title">সাইনিং কী পরিবর্তন করবেন?</string>
+    <string name="settings_system_signing_key_replace_message">বর্তমান কী-টির কোনো কপি রেকর্ডে নেই। একবার পরিবর্তন করা হলে এটি চিরতরে চলে যাবে এবং এটি দিয়ে স্বাক্ষরিত অ্যাপগুলো আনইনস্টল করার পরেই কেবল আপডেট করা যাবে। একটি কপি রাখার জন্য প্রথমে এটি এক্সপোর্ট করুন</string>
+    <string name="settings_system_signing_key_replace">পরিবর্তন করুন</string>
     <string name="settings_system_backup_appearance_description">থিম, রঙ এবং ভাষা</string>
     <string name="settings_system_backup_home_description">গ্রুপ, লুকানো অ্যাপ, সাজানো এবং টগল</string>
     <string name="settings_system_backup_patching">প্যাচিং এবং ইনস্টল করা</string>
     <string name="settings_system_backup_patching_description">ইনস্টলার, প্যাচার এবং সংরক্ষিত APK</string>
     <string name="settings_system_backup_updates_description">প্রি-রিলিজ এবং আপডেট পরীক্ষা</string>
-    <string name="settings_system_backup_sources_description">কাস্টম সোর্স এবং GitHub টোকেন</string>
+    <string name="settings_system_backup_sources_description">কাস্টম উৎস এবং অ্যাক্সেস টোকেন</string>
     <string name="settings_system_backup_patch_selections_description">প্রতিটি অ্যাপের জন্য নির্বাচিত প্যাচ</string>
     <string name="settings_system_backup_signing_key_note">স্বাক্ষর কী আলাদাভাবে ব্যাকআপ করা হয়</string>
     <string name="settings_system_import_keystore_dialog_title">কীস্টোরের শংসাপত্র লিখুন</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">রিসেট</string>
     <string name="reset_all">সব রিসেট করুন</string>
     <string name="apply">প্রয়োগ করুন</string>
-    <string name="confirm">নিশ্চিত করুন</string>
     <string name="warning">সতর্কবার্তা</string>
     <string name="failed">ব্যর্থ</string>
     <string name="canceled">বাতিল হয়েছে</string>

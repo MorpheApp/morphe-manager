@@ -67,12 +67,6 @@
         <item quantity="many">Nie udało się zaktualizować %s źródeł</item>
         <item quantity="other">Nie udało się zaktualizować %s źródeł</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Źródła modyfikacji dla %s aplikacji</item>
-        <item quantity="few">Źródła modyfikacji dla %s aplikacji</item>
-        <item quantity="many">Źródła modyfikacji dla %s aplikacji</item>
-        <item quantity="other">Źródła modyfikacji dla %s aplikacji</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s źródło jest ukryte dla tej aplikacji. Wybierz aplikację w zakładce Aplikacje i otwórz Źródła modyfikacji, aby je przywrócić</item>
         <item quantity="few">%s źródła są ukryte dla tej aplikacji. Wybierz aplikację w zakładce Aplikacje i otwórz Źródła modyfikacji, aby je przywrócić</item>

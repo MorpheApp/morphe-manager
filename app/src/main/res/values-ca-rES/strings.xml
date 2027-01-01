@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Copia l\'enllaç</string>
     <string name="home_download_instructions_link_copied">Enllaç copiat</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Seleccioneu l\'APK de %s</string>
     <string name="home_file_picker_prompt_where">Els navegadors normalment la desen a la carpeta Descàrregues</string>
     <string name="home_file_picker_prompt_open_apk">Obre el fitxer APK</string>
     <string name="home_recommended_version">Versió recomanada</string>
@@ -525,6 +523,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="batch_patch_planning">Preparant la cua…</string>
     <string name="batch_patch_preparing_next">Preparant la propera aplicació…</string>
     <string name="batch_patch_progress_counter">Patxant %1$s de %2$s</string>
+    <string name="batch_patch_stopped_title">El patxatge s\'ha aturat</string>
     <string name="batch_patch_summary">%1$s pedaçat, %2$s fallit, %3$s ometut</string>
     <string name="batch_patch_saved_hint">Els APK amb mosaics s\'han desat. Instal·la-les ara o més tard des de la pantalla d\'inici</string>
     <string name="batch_patch_not_kept_hint">Els APK amb mosaics no es conserven. Instal·la-les o exporta-les abans de tancar aquesta pantalla</string>
@@ -656,6 +655,7 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Es pregunta mentre %1$s està configurat com a %2$s. El mode de patxat no es pot canviar després de patxar</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Ja s\'està patchejant una aplicació</string>
     <string name="patcher_error_copied">Error copiat al porta-retalls</string>
     <string name="patcher_error_log">Registre d\'errors</string>
     <string name="patcher_error_technical">Detalls tècnics</string>
@@ -918,6 +918,8 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <string name="settings_appearance_color_accents_description">Utilitza el color de cada aplicació i de la font en lloc del color d\'accent</string>
     <string name="settings_appearance_outlines">Contorns</string>
     <string name="settings_appearance_outlines_description">Dibuixa una vora fina al voltant de les targetes, els panells i els botons</string>
+    <string name="settings_appearance_hide_buttons">Ocultar els botons mentre es desplaça</string>
+    <string name="settings_appearance_hide_buttons_description">Mou les pestanyes i els botons secundaris per deixar espai mentre desplaçau cap avall</string>
     <string name="settings_appearance_glass">Estil de vidre</string>
     <string name="settings_appearance_blur">Desenfocament</string>
     <string name="settings_appearance_glass_solid">Sòlid</string>
@@ -1097,7 +1099,6 @@ Els pegats no s'en veuen afectats: activa els pegats de pre-llançament per a ca
     <string name="settings_advanced_patch_options_expert_mode_notice">En el mode Expert, les opcions de patch estaran disponibles durant el procés de patxatge</string>
     <string name="settings_advanced_patch_options_loading">Carregant opcions del patch…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Espera fins que la font del patch s\'actualitzi</string>
-    <string name="settings_advanced_patch_options_load_error">Error en carregar les opcions del patch</string>
     <string name="settings_advanced_patch_options_no_available">No hi ha opcions disponibles per a aquest patch</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Marca personalitzada</string>
@@ -1241,7 +1242,6 @@ Les dimensions de la imatge han de ser les següents:
     <string name="installer_shizuku_status_supported">Compatible</string>
     <string name="installer_shizuku_status_running">En execució</string>
     <string name="installer_shizuku_status_permission">Permís</string>
-    <string name="installer_shizuku_status_mode">Mode</string>
     <string name="installer_shizuku_status_provider">Proveïdor</string>
     <string name="installer_shizuku_status_granted">Concedit</string>
     <string name="installer_shizuku_status_missing">Falta</string>
@@ -1283,12 +1283,21 @@ Detalls: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe en crearà una amb el vostre primer pegat</string>
     <string name="settings_system_signing_key_created">Creat %s</string>
     <string name="settings_system_signing_key_fingerprint">Emprenta SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Còpia de seguretat feta el %s</string>
+    <string name="settings_system_signing_key_not_copied">Encara no hi ha cap còpia enregistrada. Exporteu la clau i guardeu el fitxer en un lloc segur</string>
+    <string name="settings_system_signing_key_apps">Signat amb aquesta clau</string>
+    <string name="settings_system_signing_key_other_apps">Signat amb una altra clau</string>
+    <string name="settings_system_signing_key_other_apps_hint">Aquestes aplicacions només es poden actualitzar amb la clau amb la qual estan signades. Importeu aquesta clau, o desinstal·leu les aplicacions primer, cosa que esborrarà les seves dades</string>
+    <string name="settings_system_signing_key_replace_title">Voleu substituir la clau de signatura?</string>
+    <string name="settings_system_signing_key_replace_message">La clau actual no té cap còpia enregistrada. Un cop substituïda, desapareixerà definitivament, i les aplicacions signades amb ella només es podran actualitzar després de desinstal·lar-les. Exporteu-la primer per conservar-ne una còpia</string>
+    <string name="settings_system_signing_key_replace">Substituir</string>
     <string name="settings_system_backup_appearance_description">Tema, colors i idioma</string>
     <string name="settings_system_backup_home_description">Grups, aplicacions ocultes, ordenació i interruptors</string>
     <string name="settings_system_backup_patching">Patxatge i instal·lació</string>
     <string name="settings_system_backup_patching_description">Instal·lador, patxador i APKs desades</string>
     <string name="settings_system_backup_updates_description">Pre-llançaments i comprovacions d\'actualitzacions</string>
-    <string name="settings_system_backup_sources_description">Fonts personalitzades i token de GitHub</string>
+    <string name="settings_system_backup_sources_description">Fonts personalitzades i tokens d\'accés</string>
     <string name="settings_system_backup_patch_selections_description">Patxes escollides per a cada aplicació</string>
     <string name="settings_system_backup_signing_key_note">La clau de signatura es fa una còpia de seguretat separatament</string>
     <string name="settings_system_import_keystore_dialog_title">Introduïu les credencials del magatzem de claus</string>
@@ -1539,7 +1548,6 @@ Detalls: %2$s"</string>
     <string name="reset">Restaurar</string>
     <string name="reset_all">Restaurar tot</string>
     <string name="apply">Aplicar</string>
-    <string name="confirm">Confirmar</string>
     <string name="warning">Avís</string>
     <string name="failed">Ha fallat</string>
     <string name="canceled">Cancel·lat</string>

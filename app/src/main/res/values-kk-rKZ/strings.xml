@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Сілтемені көшіру</string>
     <string name="home_download_instructions_link_copied">Сілтеме көшірілді</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APK файлын таңдаңыз</string>
     <string name="home_file_picker_prompt_where">Браузерлер оны әдетте Жүктеулер папкасына сақтайды</string>
     <string name="home_file_picker_prompt_open_apk">APK файлын ашу</string>
     <string name="home_recommended_version">Ұсынылған нұсқа</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">Кезек дайындалуда…</string>
     <string name="batch_patch_preparing_next">Келесі қолданба дайындалуда…</string>
     <string name="batch_patch_progress_counter">%2$s-тің %1$s бөлігі патчталуда</string>
+    <string name="batch_patch_stopped_title">Патчтау тоқтатылды</string>
     <string name="batch_patch_summary">%1$s патчтелді, %2$s сәтсіз аяқталды, %3$s өткізілді</string>
     <string name="batch_patch_saved_hint">Патчтелген APK-лар сақталды. Оларды қазір немесе кейінірек басты экраннан орнатыңыз</string>
     <string name="batch_patch_not_kept_hint">Патчтелген APK-лар сақталмайды. Осы экранды жаппас бұрын оларды орнатыңыз немесе экспорттаңыз</string>
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s мәні %2$s ретінде орнатылғанда сұралды. Патчтаудан кейін патч режимін өзгерту мүмкін емес</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Қосымшаға патч орнатылып жатыр</string>
     <string name="patcher_error_copied">Қате алмасқа көшірілді</string>
     <string name="patcher_error_log">Қателіктер журналы</string>
     <string name="patcher_error_technical">Техникалық мәліметтер</string>
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">Акценттің орнына әр қолданба мен дереккөзінің түсін қолданады</string>
     <string name="settings_appearance_outlines">Контурлар</string>
     <string name="settings_appearance_outlines_description">Карточкалар, панельдер және батырмалардың айналасына жұқа жиекті сызады</string>
+    <string name="settings_appearance_hide_buttons">Скроллинг кезінде батырмаларды жасыру</string>
+    <string name="settings_appearance_hide_buttons_description">Төмен қарай скроллинг жасағанда қойындылар мен қосымша батырмалар жолдан алынады</string>
     <string name="settings_appearance_glass">Шыны стилі</string>
     <string name="settings_appearance_blur">Бұлдырату</string>
     <string name="settings_appearance_glass_solid">Бір түсті</string>
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">Эксперт режимінде патчтау процесі кезінде патч параметрлері қолжетімді болады</string>
     <string name="settings_advanced_patch_options_loading">Патч опциялары жүктелуде…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Патч көзі жаңартылғанша күтіңіз</string>
-    <string name="settings_advanced_patch_options_load_error">Патч опцияларын жүктеу мүмкін болмады</string>
     <string name="settings_advanced_patch_options_no_available">Бұл патч үшін қолжетімді опциялар жоқ</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Жеке брендтеу</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">Қолдау көрсетіледі</string>
     <string name="installer_shizuku_status_running">Жұмыс істеп тұр</string>
     <string name="installer_shizuku_status_permission">Рұқсат</string>
-    <string name="installer_shizuku_status_mode">Режим</string>
     <string name="installer_shizuku_status_provider">Провайдер</string>
     <string name="installer_shizuku_status_granted">Рұқсат берілді</string>
     <string name="installer_shizuku_status_missing">Жоқ</string>
@@ -1283,16 +1283,25 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe алғашқы патчыңыз кезінде біреуін жасайды</string>
     <string name="settings_system_signing_key_created">Жасалды %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 саусақ ізі</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s күні резервтік көшірме жасалды</string>
+    <string name="settings_system_signing_key_not_copied">Әлі ешқандай көшірме жоқ. Кілтті экспорттап, файлды қауіпсіз жерде сақтаңыз</string>
+    <string name="settings_system_signing_key_apps">Осы кілтпен қол қойылған</string>
+    <string name="settings_system_signing_key_other_apps">Басқа кілтпен қол қойылған</string>
+    <string name="settings_system_signing_key_other_apps_hint">Бұл қолданбаларды тек олар қол қойылған кілтпен ғана жаңартуға болады. Сол кілтті импорттаңыз немесе алдымен қолданбаларды жойыңыз, бұл олардың деректерін өшіреді</string>
+    <string name="settings_system_signing_key_replace_title">Қол қою кілтін ауыстыру керек пе?</string>
+    <string name="settings_system_signing_key_replace_message">Ағымдағы кілттің көшірмесі жоқ. Ауыстырылғаннан кейін ол біржола жойылады және онымен қол қойылған қолданбаларды тек жойғаннан кейін ғана жаңартуға болады. Көшірмесін сақтау үшін алдымен оны экспорттаңыз</string>
+    <string name="settings_system_signing_key_replace">Ауыстыру</string>
     <string name="settings_system_backup_appearance_description">Тақырып, түстер және тіл</string>
     <string name="settings_system_backup_home_description">Топтар, жасырын қолданбалар, сұрыптау және ауыстырып қосу түймелері</string>
     <string name="settings_system_backup_patching">Патчтау және орнату</string>
     <string name="settings_system_backup_patching_description">Орнатқыш, патчер және сақталған APK файлдары</string>
     <string name="settings_system_backup_updates_description">Алдын ала шығарылымдар және жаңартуларды тексеру</string>
-    <string name="settings_system_backup_sources_description">Теңшелген дереккөздер және GitHub токені</string>
+    <string name="settings_system_backup_sources_description">Теңшелген дереккөздер және қолжетімділік токендері</string>
     <string name="settings_system_backup_patch_selections_description">Әрбір қолданба үшін таңдалған патчтар</string>
     <string name="settings_system_backup_signing_key_note">Қол қою кілті бөлек резервтеледі</string>
     <string name="settings_system_import_keystore_dialog_title">Keystore деректемелерін енгізіңіз</string>
-    <string name="settings_system_import_keystore_dialog_description">Оны импорттау үшін keystore деректемелерін енгізуіңіз керек</string>
+    <string name="settings_system_import_keystore_dialog_description">Оны импорттау үшін кілт қоймасының мәліметтерін енгізуіңіз керек</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Пайдаланушы есімі (Алиас)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Құпия сөз</string>
     <string name="settings_system_import_keystore_wrong_credentials">Кілт қоймасының деректемелері қате</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">Қайта орнату</string>
     <string name="reset_all">Барлығын қалпына келтіру</string>
     <string name="apply">Қолдану</string>
-    <string name="confirm">Растау</string>
     <string name="warning">Ескерту</string>
     <string name="failed">Сәтсіз аяқталды</string>
     <string name="canceled">Бас тартылды</string>

@@ -47,10 +47,6 @@
         <item quantity="one">%s kaynak güncellenemedi</item>
         <item quantity="other">%s kaynak güncellenemedi</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s uygulama için yama kaynakları</item>
-        <item quantity="other">%s uygulama için yama kaynakları</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s kaynağı bu uygulama için gizlenmiş. Geri getirmek için Uygulamalar sekmesindeki uygulamayı seçin ve Kaynakları Düzelt\'i açın</item>
         <item quantity="other">%s kaynağı bu uygulama için gizlenmiş. Geri getirmek için Uygulamalar sekmesindeki uygulamayı seçin ve Kaynakları Düzelt\'i açın</item>

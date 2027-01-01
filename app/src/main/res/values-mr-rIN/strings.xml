@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">लिंक कॉपी करा</string>
     <string name="home_download_instructions_link_copied">लिंक कॉपी केली</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APK निवडा</string>
     <string name="home_file_picker_prompt_where">ब्राउझर सामान्यत: ते Download फोल्डरमध्ये सेव्ह करतात</string>
     <string name="home_file_picker_prompt_open_apk">APK फाईल उघडा</string>
     <string name="home_recommended_version">सुचवलेली आवृत्ती</string>
@@ -524,6 +522,7 @@
     <string name="batch_patch_planning">रांग तयार करत आहे…</string>
     <string name="batch_patch_preparing_next">पुढील ॲप तयार करत आहे…</string>
     <string name="batch_patch_progress_counter">%2$s पैकी %1$s पॅचिंग करत आहे</string>
+    <string name="batch_patch_stopped_title">पॅचिंग थांबले</string>
     <string name="batch_patch_summary">%1$s पॅच केले, %2$s अयशस्वी, %3$s वगळले</string>
     <string name="batch_patch_saved_hint">पॅच केलेले APK जतन केले आहेत. ते आता किंवा नंतर होम स्क्रीनवरून इंस्टॉल करा</string>
     <string name="batch_patch_not_kept_hint">पॅच केलेले APK ठेवले जात नाहीत. ही स्क्रीन बंद करण्यापूर्वी ते इंस्टॉल किंवा एक्सपोर्ट करा</string>
@@ -655,6 +654,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s हे %2$s वर सेट असताना विचारले गेले. पॅचिंग केल्यानंतर पॅच मोड बदलला जाऊ शकत नाही</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">एका ॲपचे पॅचिंग आधीच सुरू आहे</string>
     <string name="patcher_error_copied">एरर क्लिपबोर्डवर कॉपी केला गेला</string>
     <string name="patcher_error_log">एरर लॉग</string>
     <string name="patcher_error_technical">तांत्रिक तपशील</string>
@@ -917,6 +917,8 @@
     <string name="settings_appearance_color_accents_description">ॲक्सेंटऐवजी प्रत्येक ॲप आणि स्रोताचा रंग वापरते</string>
     <string name="settings_appearance_outlines">बाह्यरेखा</string>
     <string name="settings_appearance_outlines_description">कार्डे, पॅनेल्स आणि बटणांभोवती पातळ बाह्यरेखा काढते</string>
+    <string name="settings_appearance_hide_buttons">स्क्रोल करताना बटणे लपवा</string>
+    <string name="settings_appearance_hide_buttons_description">तुम्ही खाली स्क्रोल करताना टॅब आणि दुय्यम बटणे बाजूला सरकतात</string>
     <string name="settings_appearance_glass">ग्लास स्टाईल</string>
     <string name="settings_appearance_blur">ब्लर</string>
     <string name="settings_appearance_glass_solid">सॉलिड</string>
@@ -1096,7 +1098,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">तज्ञ मोडमध्ये पॅच पर्याय पॅचिंग प्रक्रियेदरम्यान उपलब्ध असतील</string>
     <string name="settings_advanced_patch_options_loading">पॅच पर्याय लोड होत आहे…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">पॅच स्त्रोत अपडेट होण्याची प्रतीक्षा करा</string>
-    <string name="settings_advanced_patch_options_load_error">पॅच पर्याय लोड करण्यात अयशस्वी</string>
     <string name="settings_advanced_patch_options_no_available">या पॅचसाठी कोणतेही पर्याय उपलब्ध नाहीत</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">कस्टम ब्रँडिंग</string>
@@ -1240,7 +1241,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">समर्थित</string>
     <string name="installer_shizuku_status_running">चालू आहे</string>
     <string name="installer_shizuku_status_permission">परवानगी</string>
-    <string name="installer_shizuku_status_mode">मोड</string>
     <string name="installer_shizuku_status_provider">प्रोवाइडर</string>
     <string name="installer_shizuku_status_granted">मंजूर</string>
     <string name="installer_shizuku_status_missing">गहाळ</string>
@@ -1278,16 +1278,25 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">स्वाक्षरी की</string>
     <string name="settings_system_signing_key_description">पॅच केलेल्या ॲप्सवर स्वाक्षरी करणाऱ्या की चा बॅकअप घेते किंवा रिस्टोअर करते</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe पॅच करत असलेल्या प्रत्येक अॅपवर या कीने स्वाक्षरी केली जाते. एक प्रत ठेवा: त्याशिवाय, पॅच केलेले अॅप्स फक्त अनइंस्टॉल केल्यानंतरच अपडेट करता येतात</string>
+    <string name="settings_system_signing_key_dialog_description">Morphe पॅच करत असलेला प्रत्येक ॲप या कीने साईन केला जातो. एक प्रत ठेवा: त्याशिवाय, पॅच केलेले ॲप्स फक्त अनइंस्टॉल केल्यानंतरच अपडेट करता येतात</string>
     <string name="settings_system_signing_key_missing">Morphe तुमच्या पहिल्या पॅचसह एक तयार करते</string>
     <string name="settings_system_signing_key_created">%s रोजी तयार केली</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 फिंगरप्रिंट</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s ला बॅकअप घेतले</string>
+    <string name="settings_system_signing_key_not_copied">अद्याप कोणतीही प्रत नोंदवलेली नाही. की एक्सपोर्ट करा आणि फाइल सुरक्षित ठिकाणी ठेवा</string>
+    <string name="settings_system_signing_key_apps">या की ने स्वाक्षरी केलेले</string>
+    <string name="settings_system_signing_key_other_apps">दुसऱ्या की ने स्वाक्षरी केलेले</string>
+    <string name="settings_system_signing_key_other_apps_hint">ही ॲप्स फक्त त्याच की ने अपडेट केली जाऊ शकतात ज्याने त्यांना स्वाक्षरी केली आहे. ती की इम्पोर्ट करा, किंवा प्रथम ॲप्स अनइन्स्टॉल करा, ज्यामुळे त्यांचा डेटा नष्ट होईल</string>
+    <string name="settings_system_signing_key_replace_title">स्वाक्षरी की बदलायची आहे का?</string>
+    <string name="settings_system_signing_key_replace_message">सध्याच्या की ची कोणतीही प्रत उपलब्ध नाही. एकदा बदलली की, ती कायमची निघून जाईल आणि तिच्याद्वारे स्वाक्षरी केलेली ॲप्स अनइन्स्टॉल केल्यानंतरच अपडेट केली जाऊ शकतात. प्रत ठेवण्यासाठी प्रथम ती एक्सपोर्ट करा</string>
+    <string name="settings_system_signing_key_replace">बदला</string>
     <string name="settings_system_backup_appearance_description">थीम, रंग आणि भाषा</string>
     <string name="settings_system_backup_home_description">गट, लपवलेले अॅप्स, क्रमवारी आणि टॉगल</string>
     <string name="settings_system_backup_patching">पॅचिंग आणि स्थापना</string>
     <string name="settings_system_backup_patching_description">इंस्टॉलर, पॅचर आणि जतन केलेले APK</string>
     <string name="settings_system_backup_updates_description">प्री-रिलीझ आणि अपडेट तपासण्या</string>
-    <string name="settings_system_backup_sources_description">सानुकूल स्रोत आणि GitHub टोकन</string>
+    <string name="settings_system_backup_sources_description">सानुकूल स्रोत आणि ॲक्सेस टोकन्स</string>
     <string name="settings_system_backup_patch_selections_description">प्रत्येक अॅपसाठी निवडलेले पॅच</string>
     <string name="settings_system_backup_signing_key_note">स्वाक्षरी की स्वतंत्रपणे बॅकअप केली जाते</string>
     <string name="settings_system_import_keystore_dialog_title">कीस्टोर क्रेडेन्शियल्स एंटर करा</string>
@@ -1538,7 +1547,6 @@ morphe_header_custom_dark.png
     <string name="reset">रीसेट</string>
     <string name="reset_all">सर्व रिसेट करा</string>
     <string name="apply">लागू करा</string>
-    <string name="confirm">पुष्टी करा</string>
     <string name="warning">चेतावणी</string>
     <string name="failed">अयशस्वी</string>
     <string name="canceled">रद्द केले</string>

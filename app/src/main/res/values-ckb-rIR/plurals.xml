@@ -47,10 +47,6 @@
         <item quantity="one">سۆرسی %s نەتوانرا نوێبکرێتەوە</item>
         <item quantity="other">سۆرسەکانی %s نەتوانرا نوێبکرێنەوە</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">سەرچاوەکانی پین بۆ %s ئەپ</item>
-        <item quantity="other">سەرچاوەکانی پین بۆ %s ئەپ</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">سورسەکانی %s بۆ ئەم ئەپە شاردراونەتەوە. ئەپەکە لە بەشی Apps هەڵبژێرە و Patch sources بکەرەوە بۆ ئەوەی بیگەڕێنیتەوە</item>
         <item quantity="other">سورسەکانی %s بۆ ئەم ئەپە شاردراونەتەوە. ئەپەکە لە بەشی Apps هەڵبژێرە و Patch sources بکەرەوە بۆ ئەوەی بیگەڕێنیتەوە</item>

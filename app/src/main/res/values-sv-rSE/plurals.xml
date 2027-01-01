@@ -47,10 +47,6 @@
         <item quantity="one">%s källa kunde inte uppdateras</item>
         <item quantity="other">%s källor kunde inte uppdateras</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Tilläggskällor för %s app</item>
-        <item quantity="other">Tilläggskällor för %s appar</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s källa har dolts för den här appen. Välj appen i fliken Appar och öppna Tilläggskällor om du vill återställa den</item>
         <item quantity="other">%s källor har dolts för den här appen. Välj appen i fliken Appar och öppna Tilläggskällor om du vill återställa dem</item>

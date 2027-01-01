@@ -47,10 +47,6 @@
         <item quantity="one">%s manbasini yangilab bo\"lib bo\"lmadi</item>
         <item quantity="other">%s manbalarini yangilab bo\"lib bo\"lmadi</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s ta ilova uchun yamoq manbalari</item>
-        <item quantity="other">%s ta ilova uchun yamoq manbalari</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s ta manba bu ilova uchun yashirilgan. Ilovalar yorlig\'ida ilovani tanlang va uni qaytarish uchun yamoq manbalarini oching.</item>
         <item quantity="other">%s ta manba bu ilova uchun yashirilgan. Ilovalar yorlig\'ida ilovani tanlang va ularni qaytarish uchun yamoq manbalarini oching.</item>

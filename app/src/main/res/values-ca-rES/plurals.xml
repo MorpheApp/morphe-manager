@@ -47,10 +47,6 @@
         <item quantity="one">No s\'ha pogut actualitzar la font %s</item>
         <item quantity="other">No s\'han pogut actualitzar les fonts %s</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Fonts de patch per a %s aplicació</item>
-        <item quantity="other">Fonts de patch per a %s aplicacions</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">La font %s està oculta per a aquesta aplicació. Seleccioneu l\'aplicació a la pestanya d\'Aplicacions i obriu Fonts de patch per recuperar-la</item>
         <item quantity="other">Les fonts %s estan ocultes per a aquesta aplicació. Seleccioneu l\'aplicació a la pestanya d\'Aplicacions i obriu Fonts de patch per recuperar-les</item>

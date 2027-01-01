@@ -317,7 +317,7 @@
     <string name="home_unverified">असत्यापित</string>
     <string name="home_install_verification_pending">इंस्टॉल की जाँच हो रही है…</string>
     <string name="home_app_info_install_unverified">Morphe इस बात की पुष्टि नहीं कर सकता कि यह वही बिल्ड है जिसे उसने पैच किया था। इसके कार्यों को वापस लाने के लिए इसे फिर से पैच करें या सहेजे गए APK को पुनः इंस्टॉल करें</string>
-    <string name="home_app_info_no_saved_apk">कोई प्रतिलिपि APK नहीं है। पैच करना पुनः APK फ़ाइल का चयन करना आवश्यक होगा</string>
+    <string name="home_app_info_no_saved_apk">सहेजा गया कोई APK नहीं है। पैच करने के लिए APK फ़ाइल फिर से चुननी होगी</string>
     <string name="home_version_requires_android">Android %s+ की आवश्यकता है</string>
     <string name="home_apk_no_compatible_versions_title">इस डिवाइस पर समर्थित नहीं है</string>
     <string name="home_apk_no_compatible_versions_message">&lt;b&gt;%1$s&lt;/b&gt; के Android %2$s (API %3$s) के लिए कोई समर्थित संस्करण नहीं है। सभी घोषित संस्करणों के लिए उच्चतर Android संस्करण की आवश्यकता है</string>
@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">लिंक कॉपी करें</string>
     <string name="home_download_instructions_link_copied">लिंक कॉपी हो गया</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APK चुनें</string>
     <string name="home_file_picker_prompt_where">ब्राउज़र आमतौर पर इसे Download फ़ोल्डर में सहेजते हैं</string>
     <string name="home_file_picker_prompt_open_apk">APK फ़ाइल खोलें</string>
     <string name="home_recommended_version">सुझाई गई संस्करण</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">कतार तैयार की जा रही है…</string>
     <string name="batch_patch_preparing_next">अगला ऐप तैयार किया जा रहा है…</string>
     <string name="batch_patch_progress_counter">%2$s में से %1$s को पैच किया जा रहा है</string>
+    <string name="batch_patch_stopped_title">पैचिंग रुक गई</string>
     <string name="batch_patch_summary">%1$s पैच किए गए, %2$s विफल रहे, %3$s को छोड़ दिया गया</string>
     <string name="batch_patch_saved_hint">Patched APKs सहेज लिए गए हैं। उन्हें अभी या बाद में होम स्क्रीन से इंस्टॉल करें</string>
     <string name="batch_patch_not_kept_hint">Patched APKs रखे नहीं जाते हैं। इस स्क्रीन को बंद करने से पहले उन्हें इंस्टॉल या एक्सपोर्ट करें</string>
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">जब %1$s को %2$s पर सेट किया गया हो तब पूछा गया। पैचिंग के बाद पैच मोड बदला नहीं जा सकता</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">एक ऐप पहले से ही पैच किया जा रहा है</string>
     <string name="patcher_error_copied">Error copied to clipboard</string>
     <string name="patcher_error_log">त्रुटि रिपोर्ट</string>
     <string name="patcher_error_technical">तकनीकी विवरण</string>
@@ -895,7 +895,7 @@
     <string name="settings_appearance_background_random_interval_daily">दैनिक</string>
     <string name="settings_appearance_background_random_interval_3days">हर 3 दिन में</string>
     <string name="settings_appearance_parallax_effect">परालैक्स प्रभाव</string>
-    <string name="settings_appearance_parallax_effect_description">डिवाइस को झुकाने पर पृष्ठभूमि को मध्यम गति से बदलना</string>
+    <string name="settings_appearance_parallax_effect_description">डिवाइस झुकाने पर पृष्ठभूमि का सुचारू रूप से खिसकना</string>
     <string name="settings_appearance_seasonal_themes">मौसमी थीम</string>
     <string name="settings_appearance_seasonal_themes_description">छुट्टियों के दौरान उत्सवी पृष्ठभूमियाँ और शुभकामनाएँ</string>
     <!-- %1$s is a holiday background name, such as Halloween. %2$s is a date, such as November 1 -->
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">एक्सेंट रंग के बजाय प्रत्येक ऐप और स्रोत का अपना-अपना रंग उपयोग करता है</string>
     <string name="settings_appearance_outlines">आउटलाइन</string>
     <string name="settings_appearance_outlines_description">कार्ड, पैनल और बटन के चारों ओर एक पतली किनारी बनाता है</string>
+    <string name="settings_appearance_hide_buttons">स्क्रॉल करते समय बटन छिपाएं</string>
+    <string name="settings_appearance_hide_buttons_description">जब आप नीचे स्क्रॉल करते हैं तो यह टैब और सेकेंडरी बटन को रास्ते से हटा देता है</string>
     <string name="settings_appearance_glass">ग्लास स्टाइल</string>
     <string name="settings_appearance_blur">ब्लर</string>
     <string name="settings_appearance_glass_solid">सॉलिड</string>
@@ -1001,7 +1003,7 @@
     <string name="settings_appearance_app_icon_mark_color">रंगीन</string>
     <string name="settings_appearance_app_icon_mark_white">सफ़ेद</string>
     <string name="settings_appearance_app_icon_mark_black">काला</string>
-    <string name="settings_appearance_app_icon_change_dialog_title">एप्लिकेशन आइकॉन बदलें?</string>
+    <string name="settings_appearance_app_icon_change_dialog_title">ऐप आइकॉन बदलें?</string>
     <!-- %s is the name of the icon picked -->
     <string name="settings_appearance_app_icon_change_restarts">&lt;b&gt;%s&lt;/b&gt; पर स्विच करने के लिए Morphe रीस्टार्ट होगा</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">एक्सपर्ट मोड में पैच विकल्प संपादन के दौरान उपलब्ध होंगे</string>
     <string name="settings_advanced_patch_options_loading">पैच ऑप्शंस लोडिंग…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">पैच स्रोत को अपडेट होने तक प्रतीक्षा करें</string>
-    <string name="settings_advanced_patch_options_load_error">पैच ऑप्शंस लोड करने में विफल हो गया</string>
     <string name="settings_advanced_patch_options_no_available">इस पैच के लिए कोई ऑप्शंस उपलब्ध नहीं है</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">कस्टम ब्रांडिंग</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">समर्थित</string>
     <string name="installer_shizuku_status_running">चल रहा है</string>
     <string name="installer_shizuku_status_permission">अनुमति</string>
-    <string name="installer_shizuku_status_mode">मोड</string>
     <string name="installer_shizuku_status_provider">प्रदाता</string>
     <string name="installer_shizuku_status_granted">अनुदानित</string>
     <string name="installer_shizuku_status_missing">लापता</string>
@@ -1278,21 +1278,30 @@ morphe_header_custom_dark.png
     <string name="settings_system_notifications_ringtone_picker_title">एक धुन चुनें</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">साइनिंग कुंजी</string>
-    <string name="settings_system_signing_key_description">पैच्ड ऐप्स को साइन करने वाली कुंजी को बैकअप या पुनर्स्थापित करता है</string>
+    <string name="settings_system_signing_key_description">पैच्ड ऐप्स को साइन करने वाली कुंजी का बैकअप लेता है या उसे पुनर्स्थापित करता है</string>
     <string name="settings_system_signing_key_dialog_description">Morphe द्वारा पैच किया गया हर ऐप इसी कुंजी से साइन किया जाता है। इसकी एक प्रति सुरक्षित रखें: इसके बिना पैच किए गए ऐप को अपडेट करने के लिए पहले उसे अनइंस्टॉल करना होगा</string>
     <string name="settings_system_signing_key_missing">Morphe आपके पहले पैच के साथ एक बनाता है।</string>
     <string name="settings_system_signing_key_created">%s को बनाया गया</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 फ़िंगरप्रिंट</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s को बैकअप किया गया</string>
+    <string name="settings_system_signing_key_not_copied">अभी तक कोई कॉपी रिकॉर्ड में नहीं है। कुंजी को एक्सपोर्ट करें और फ़ाइल को कहीं सुरक्षित रखें</string>
+    <string name="settings_system_signing_key_apps">इस कुंजी से हस्ताक्षरित</string>
+    <string name="settings_system_signing_key_other_apps">किसी अन्य कुंजी से हस्ताक्षरित</string>
+    <string name="settings_system_signing_key_other_apps_hint">इन ऐप्स को केवल उसी कुंजी से अपडेट किया जा सकता है जिससे वे हस्ताक्षरित हैं। उस कुंजी को इम्पोर्ट करें, या पहले ऐप्स को अनइंस्टॉल करें, जिससे उनका डेटा मिट जाएगा</string>
+    <string name="settings_system_signing_key_replace_title">साइनिंग कुंजी बदलें?</string>
+    <string name="settings_system_signing_key_replace_message">वर्तमान कुंजी की कोई कॉपी रिकॉर्ड में नहीं है। एक बार बदल जाने के बाद, यह हमेशा के लिए चली जाएगी, और इससे हस्ताक्षरित ऐप्स को केवल अनइंस्टॉल करने के बाद ही अपडेट किया जा सकता है। कॉपी रखने के लिए पहले इसे एक्सपोर्ट करें</string>
+    <string name="settings_system_signing_key_replace">बदलें</string>
     <string name="settings_system_backup_appearance_description">थीम, रंग और भाषा</string>
     <string name="settings_system_backup_home_description">समूह, छिपे हुए ऐप्स, क्रमबद्धता और टॉगल</string>
     <string name="settings_system_backup_patching">पैच करना और इंस्टॉल करना</string>
     <string name="settings_system_backup_patching_description">इंस्टॉलर, पैचर और सहेजे गए APK</string>
     <string name="settings_system_backup_updates_description">प्री-रिलीज़ और अपडेट जाँच</string>
-    <string name="settings_system_backup_sources_description">कस्टम स्रोत और GitHub टोकन</string>
+    <string name="settings_system_backup_sources_description">कस्टम स्रोत और एक्सेस टोकन</string>
     <string name="settings_system_backup_patch_selections_description">हर ऐप के लिए चुने गए पैच</string>
     <string name="settings_system_backup_signing_key_note">साइनिंग कुंजी का बैकअप अलग से लिया जाता है</string>
     <string name="settings_system_import_keystore_dialog_title">कीस्टोर के क्रेडेंशियल दर्ज करें</string>
-    <string name="settings_system_import_keystore_dialog_description">इसे आयात करने के लिए कीस्टोर के क्रेडेंशियल दर्ज करने होंगे।</string>
+    <string name="settings_system_import_keystore_dialog_description">इसे आयात करने के लिए आपको कीस्टोर के क्रेडेंशियल दर्ज करने होंगे</string>
     <string name="settings_system_import_keystore_dialog_alias_field">यूज़रनेम (एलियास)</string>
     <string name="settings_system_import_keystore_dialog_password_field">पासवर्ड</string>
     <string name="settings_system_import_keystore_wrong_credentials">गलत कीस्टोर क्रेडेंशियल</string>
@@ -1410,7 +1419,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_import_source_data_fail">स्रोत डेटा आयात करने में विफल</string>
     <string name="settings_system_import_source_data_success">स्रोत डेटा सफलतापूर्वक आयात किया गया</string>
     <string name="settings_system_selected_patches_section">चयनित पैच</string>
-    <string name="settings_system_no_patches_or_options">कोई पैच या विकल्प सहेजे गए नहीं</string>
+    <string name="settings_system_no_patches_or_options">कोई पैच या विकल्प सहेजे नहीं गए</string>
     <!-- Selection panel: saved selection, sets and copies -->
     <string name="selection_panel_title">चयन</string>
     <string name="selection_panel_copy_into">%s में कॉपी करें</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">रीसेट करें</string>
     <string name="reset_all">सभी रीसेट करें</string>
     <string name="apply">लागू करें</string>
-    <string name="confirm">पुष्टि करें</string>
     <string name="warning">चेतावनी</string>
     <string name="failed">विफल</string>
     <string name="canceled">रद्द कर दिया गया</string>

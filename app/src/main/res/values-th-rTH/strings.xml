@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">คัดลอกลิงก์</string>
     <string name="home_download_instructions_link_copied">คัดลอกลิงก์แล้ว</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">เลือก APK ของ %s</string>
     <string name="home_file_picker_prompt_where">โดยปกติเบราว์เซอร์จะบันทึกไฟล์ไว้ในโฟลเดอร์ Download</string>
     <string name="home_file_picker_prompt_open_apk">เปิดไฟล์ APK</string>
     <string name="home_recommended_version">เวอร์ชันแนะนำ</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">กำลังเตรียมคิว…</string>
     <string name="batch_patch_preparing_next">กำลังเตรียมแอปถัดไป…</string>
     <string name="batch_patch_progress_counter">กำลังแพตช์ %1$s จาก %2$s</string>
+    <string name="batch_patch_stopped_title">หยุดการแพตช์แล้ว</string>
     <string name="batch_patch_summary">%1$s ถูกแพตช์, %2$s ล้มเหลว, %3$s ถูกข้าม</string>
     <string name="batch_patch_saved_hint">บันทึก APK ที่แพตช์แล้วแล้ว ติดตั้งตอนนี้หรือภายหลังได้จากหน้าจอหลัก</string>
     <string name="batch_patch_not_kept_hint">จะไม่มีการเก็บ APK ที่แพตช์แล้ว โปรดติดตั้งหรือส่งออกก่อนปิดหน้าจอนี้</string>
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">ถามในขณะที่ %1$s ถูกตั้งค่าเป็น %2$s โหมดแพตช์ไม่สามารถเปลี่ยนแปลงได้หลังการแพตช์</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">กำลังทำการแพตช์แอปพลิเคชันอยู่</string>
     <string name="patcher_error_copied">คัดลอกข้อผิดพลาดไปยังคลิปบอร์ดแล้ว</string>
     <string name="patcher_error_log">บันทึกข้อผิดพลาด</string>
     <string name="patcher_error_technical">รายละเอียดทางเทคนิค</string>
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">ใช้สีของแต่ละแอปและแหล่งที่มาแทนสีเน้น</string>
     <string name="settings_appearance_outlines">โครงร่าง</string>
     <string name="settings_appearance_outlines_description">วาดเส้นขอบบาง ๆ รอบการ์ด แผง และปุ่ม</string>
+    <string name="settings_appearance_hide_buttons">ซ่อนปุ่มขณะเลื่อน</string>
+    <string name="settings_appearance_hide_buttons_description">ย้ายแท็บและปุ่มรองออกไปให้พ้นทางขณะที่คุณเลื่อนลง</string>
     <string name="settings_appearance_glass">สไตล์แบบกระจก</string>
     <string name="settings_appearance_blur">เบลอ</string>
     <string name="settings_appearance_glass_solid">ทึบแสง</string>
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">ในการตั้งค่าแบบเชี่ยวชาญจะมีตัวเลือกแพตช์ในระหว่างกระบวนการแพตช์</string>
     <string name="settings_advanced_patch_options_loading">กำลังโหลด...</string>
     <string name="settings_advanced_patch_options_waiting_for_source">รอให้แหล่งแพตช์อัปเดตเสร็จก่อน</string>
-    <string name="settings_advanced_patch_options_load_error">ไม่สามารถโหลดตัวเลือกแพตช์ได้</string>
     <string name="settings_advanced_patch_options_no_available">ไม่มีตัวเลือกแพตช์ให้เลือก</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">แบรนด์แบบกำหนดเอง</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">รองรับ</string>
     <string name="installer_shizuku_status_running">กำลังทำงาน</string>
     <string name="installer_shizuku_status_permission">สิทธิ์</string>
-    <string name="installer_shizuku_status_mode">โหมด</string>
     <string name="installer_shizuku_status_provider">ผู้ให้บริการ</string>
     <string name="installer_shizuku_status_granted">ได้รับอนุญาต</string>
     <string name="installer_shizuku_status_missing">ขาดหายไป</string>
@@ -1283,12 +1283,21 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe จะสร้างคีย์ขึ้นมาเมื่อคุณแพตช์ครั้งแรก</string>
     <string name="settings_system_signing_key_created">สร้างเมื่อ %s</string>
     <string name="settings_system_signing_key_fingerprint">ลายนิ้วมือ SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">สำรองข้อมูลแล้วเมื่อ %s</string>
+    <string name="settings_system_signing_key_not_copied">ยังไม่มีบันทึกการคัดลอก ให้ส่งออกคีย์และเก็บไฟล์ไว้ในที่ที่ปลอดภัย</string>
+    <string name="settings_system_signing_key_apps">ลงชื่อด้วยคีย์นี้</string>
+    <string name="settings_system_signing_key_other_apps">ลงชื่อด้วยคีย์อื่น</string>
+    <string name="settings_system_signing_key_other_apps_hint">แอปเหล่านี้สามารถอัปเดตได้ด้วยคีย์ที่ใช้ลงชื่อเท่านั้น ให้นำเข้าคีย์นั้น หรือถอนการติดตั้งแอปก่อน ซึ่งจะทำให้ข้อมูลของแอปถูกลบออก</string>
+    <string name="settings_system_signing_key_replace_title">เปลี่ยนคีย์ที่ใช้ลงชื่อหรือไม่?</string>
+    <string name="settings_system_signing_key_replace_message">คีย์ปัจจุบันไม่มีสำเนาบันทึกไว้ เมื่อเปลี่ยนแล้ว คีย์นี้จะหายไปอย่างถาวร และแอปที่ลงชื่อด้วยคีย์นี้จะอัปเดตได้หลังจากถอนการติดตั้งเท่านั้น โปรดส่งออกคีย์ก่อนเพื่อเก็บสำเนาไว้</string>
+    <string name="settings_system_signing_key_replace">เปลี่ยน</string>
     <string name="settings_system_backup_appearance_description">ธีม สี และภาษา</string>
     <string name="settings_system_backup_home_description">กลุ่ม แอปที่ซ่อน การเรียงลำดับ และสวิตช์</string>
     <string name="settings_system_backup_patching">การแพตช์และการติดตั้ง</string>
     <string name="settings_system_backup_patching_description">ตัวติดตั้ง ตัวแพตช์ และ APK ที่บันทึกไว้</string>
     <string name="settings_system_backup_updates_description">เวอร์ชันก่อนเผยแพร่และการตรวจสอบอัปเดต</string>
-    <string name="settings_system_backup_sources_description">แหล่งที่มาแบบกำหนดเองและโทเค็น GitHub</string>
+    <string name="settings_system_backup_sources_description">แหล่งข้อมูลที่กำหนดเองและโทเค็นการเข้าถึง</string>
     <string name="settings_system_backup_patch_selections_description">แพตช์ที่เลือกไว้สำหรับทุกแอป</string>
     <string name="settings_system_backup_signing_key_note">คีย์เซ็นชื่อถูกสำรองไว้แยกต่างหาก</string>
     <string name="settings_system_import_keystore_dialog_title">ป้อนข้อมูลรับรองของคีย์สโตร์</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">รีเซ็ต</string>
     <string name="reset_all">รีเซ็ตทั้งหมด</string>
     <string name="apply">นำไปใช้</string>
-    <string name="confirm">ยืนยัน</string>
     <string name="warning">คำเตือน</string>
     <string name="failed">ล้มเหลว</string>
     <string name="canceled">ยกเลิกแล้ว</string>

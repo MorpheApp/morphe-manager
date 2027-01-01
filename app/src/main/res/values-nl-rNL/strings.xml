@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Link kopiëren</string>
     <string name="home_download_instructions_link_copied">Link gekopieerd</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Selecteer de %s APK</string>
     <string name="home_file_picker_prompt_where">Browsers slaan dit meestal op in de map Downloads</string>
     <string name="home_file_picker_prompt_open_apk">APK-bestand openen</string>
     <string name="home_recommended_version">Aanbevolen versie</string>
@@ -525,6 +523,7 @@ De gepatchte app kan hier niet worden geïnstalleerd. Kies in plaats daarvan een
     <string name="batch_patch_planning">De wachtrij wordt voorbereid…</string>
     <string name="batch_patch_preparing_next">De volgende app wordt voorbereid…</string>
     <string name="batch_patch_progress_counter">Patchen van %1$s van %2$s</string>
+    <string name="batch_patch_stopped_title">Patchen gestopt</string>
     <string name="batch_patch_summary">%1$s gepatcht, %2$s mislukt, %3$s overgeslagen</string>
     <string name="batch_patch_saved_hint">Gepatchte APK\'s zijn opgeslagen. Installeer ze nu of later vanaf het startscherm</string>
     <string name="batch_patch_not_kept_hint">Gepatchte APK\'s worden niet bewaard. Installeer of exporteer ze voordat u dit scherm sluit</string>
@@ -656,6 +655,7 @@ De gepatchte app kan hier niet worden geïnstalleerd. Kies in plaats daarvan een
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Gevraagd terwijl %1$s is ingesteld op %2$s. De patchmodus kan na het patchen niet meer worden gewijzigd</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Er wordt al een app gepatcht</string>
     <string name="patcher_error_copied">Fout gekopieerd naar klembord</string>
     <string name="patcher_error_log">Foutlogboek</string>
     <string name="patcher_error_technical">Technische details</string>
@@ -918,6 +918,8 @@ Deïnstalleren wist alle app-gegevens permanent."</string>
     <string name="settings_appearance_color_accents_description">Gebruikt de kleur van elke app en bron in plaats van het accent</string>
     <string name="settings_appearance_outlines">Contouren</string>
     <string name="settings_appearance_outlines_description">Tekent een dunne rand rond kaarten, panelen en knoppen</string>
+    <string name="settings_appearance_hide_buttons">Knoppen verbergen tijdens scrollen</string>
+    <string name="settings_appearance_hide_buttons_description">Verplaatst tabbladen en secundaire knoppen uit de weg terwijl u naar beneden scrollt</string>
     <string name="settings_appearance_glass">Glasstijl</string>
     <string name="settings_appearance_blur">Vervaging</string>
     <string name="settings_appearance_glass_solid">Massief</string>
@@ -1097,7 +1099,6 @@ Patches worden niet beïnvloed: schakel pre-release-patches in voor elke bron in
     <string name="settings_advanced_patch_options_expert_mode_notice">In Expertmodus zijn patchopties beschikbaar tijdens het patchproces</string>
     <string name="settings_advanced_patch_options_loading">Patchopties laden…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Wacht tot de patchbron is bijgewerkt</string>
-    <string name="settings_advanced_patch_options_load_error">Kan patchopties niet laden</string>
     <string name="settings_advanced_patch_options_no_available">Geen opties beschikbaar voor deze patch</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Aangepaste branding</string>
@@ -1241,7 +1242,6 @@ De afmetingen van de afbeelding moeten als volgt zijn:
     <string name="installer_shizuku_status_supported">Ondersteund</string>
     <string name="installer_shizuku_status_running">Bezig</string>
     <string name="installer_shizuku_status_permission">Toestemming</string>
-    <string name="installer_shizuku_status_mode">Modus</string>
     <string name="installer_shizuku_status_provider">Provider</string>
     <string name="installer_shizuku_status_granted">Verleend</string>
     <string name="installer_shizuku_status_missing">Ontbreekt</string>
@@ -1283,16 +1283,25 @@ Details: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe maakt er een bij je eerste patch.</string>
     <string name="settings_system_signing_key_created">Gemaakt op %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256-vingerafdruk</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Reservekopie gemaakt op %s</string>
+    <string name="settings_system_signing_key_not_copied">Nog geen kopie geregistreerd. Exporteer de sleutel en bewaar het bestand op een veilige plaats</string>
+    <string name="settings_system_signing_key_apps">Ondertekend met deze sleutel</string>
+    <string name="settings_system_signing_key_other_apps">Ondertekend met een andere sleutel</string>
+    <string name="settings_system_signing_key_other_apps_hint">Deze apps kunnen alleen worden bijgewerkt met de sleutel waarmee ze zijn ondertekend. Importeer die sleutel, of verwijder eerst de apps, waardoor hun gegevens worden gewist</string>
+    <string name="settings_system_signing_key_replace_title">Ondertekeningssleutel vervangen?</string>
+    <string name="settings_system_signing_key_replace_message">Van de huidige sleutel is geen kopie opgeslagen. Eenmaal vervangen, is deze definitief weg, en apps die ermee zijn ondertekend kunnen alleen worden bijgewerkt na het verwijderen ervan. Exporteer deze eerst om een kopie te bewaren</string>
+    <string name="settings_system_signing_key_replace">Vervangen</string>
     <string name="settings_system_backup_appearance_description">Thema, kleuren en taal</string>
     <string name="settings_system_backup_home_description">Groepen, verborgen apps, sorteren en schakelaars</string>
     <string name="settings_system_backup_patching">Patchen en installeren</string>
     <string name="settings_system_backup_patching_description">Installatieprogramma, patcher en opgeslagen APK\'s</string>
     <string name="settings_system_backup_updates_description">Pre-releases en updatecontroles</string>
-    <string name="settings_system_backup_sources_description">Aangepaste bronnen en GitHub-token</string>
+    <string name="settings_system_backup_sources_description">Aangepaste bronnen en toegangstokens</string>
     <string name="settings_system_backup_patch_selections_description">Gekozen patches voor elke app</string>
     <string name="settings_system_backup_signing_key_note">De ondertekeningssleutel wordt apart geback-upt.</string>
     <string name="settings_system_import_keystore_dialog_title">Voer keystore-gegevens in</string>
-    <string name="settings_system_import_keystore_dialog_description">U moet de referenties van het keystore invoeren om het te importeren</string>
+    <string name="settings_system_import_keystore_dialog_description">U moet de inloggegevens van de keystore invoeren om deze te importeren</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Gebruikersnaam (alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Wachtwoord</string>
     <string name="settings_system_import_keystore_wrong_credentials">Verkeerde keystore-gegevens</string>
@@ -1539,7 +1548,6 @@ Details: %2$s"</string>
     <string name="reset">Reset</string>
     <string name="reset_all">Alles resetten</string>
     <string name="apply">Toepassen</string>
-    <string name="confirm">Bevestigen</string>
     <string name="warning">Waarschuwing</string>
     <string name="failed">Mislukt</string>
     <string name="canceled">Geannuleerd</string>

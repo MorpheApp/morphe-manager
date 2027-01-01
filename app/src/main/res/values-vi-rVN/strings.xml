@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Sao chép liên kết</string>
     <string name="home_download_instructions_link_copied">Đã sao chép liên kết</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Chọn APK của %s</string>
     <string name="home_file_picker_prompt_where">Trình duyệt thường lưu vào thư mục Tải xuống</string>
     <string name="home_file_picker_prompt_open_apk">Mở tệp APK</string>
     <string name="home_recommended_version">Phiên bản đề xuất</string>
@@ -525,6 +523,7 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="batch_patch_planning">Đang chuẩn bị hàng chờ…</string>
     <string name="batch_patch_preparing_next">Đang chuẩn bị ứng dụng tiếp theo…</string>
     <string name="batch_patch_progress_counter">Đang vá %1$s trên %2$s</string>
+    <string name="batch_patch_stopped_title">Đã dừng vá</string>
     <string name="batch_patch_summary">%1$s đã vá, %2$s thất bại, %3$s bị bỏ qua</string>
     <string name="batch_patch_saved_hint">Các APK đã vá đã được lưu. Hãy cài đặt chúng ngay bây giờ hoặc sau đó từ màn hình chính</string>
     <string name="batch_patch_not_kept_hint">Các APK đã vá không được lưu lại. Hãy cài đặt hoặc xuất chúng trước khi đóng màn hình này</string>
@@ -656,6 +655,7 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Được hỏi khi %1$s được đặt thành %2$s. Chế độ vá không thể thay đổi sau khi vá</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Một ứng dụng đang được vá</string>
     <string name="patcher_error_copied">Đã sao chép lỗi vào bảng nhớ tạm</string>
     <string name="patcher_error_log">Nhật ký lỗi</string>
     <string name="patcher_error_technical">Chi tiết kỹ thuật</string>
@@ -918,6 +918,8 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="settings_appearance_color_accents_description">Sử dụng màu của từng ứng dụng và nguồn thay vì màu nhấn</string>
     <string name="settings_appearance_outlines">Đường viền</string>
     <string name="settings_appearance_outlines_description">Vẽ một đường viền mỏng xung quanh các thẻ, bảng và nút bấm</string>
+    <string name="settings_appearance_hide_buttons">Ẩn các nút khi cuộn</string>
+    <string name="settings_appearance_hide_buttons_description">Di chuyển các tab và nút phụ ra khỏi tầm nhìn khi bạn cuộn xuống</string>
     <string name="settings_appearance_glass">Kiểu kính</string>
     <string name="settings_appearance_blur">Làm mờ</string>
     <string name="settings_appearance_glass_solid">Đồng màu</string>
@@ -1095,7 +1097,6 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="settings_advanced_patch_options_expert_mode_notice">Trong chế độ chuyên gia, bạn có thể tùy chỉnh bản vá ngay trước khi vá</string>
     <string name="settings_advanced_patch_options_loading">Đang tải tùy chỉnh bản vá…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Chờ cho nguồn vá cập nhật xong</string>
-    <string name="settings_advanced_patch_options_load_error">Không thể tải tùy chỉnh bản vá</string>
     <string name="settings_advanced_patch_options_no_available">Không chỉnh được bản vá này</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Thương hiệu</string>
@@ -1242,7 +1243,6 @@ Kết quả thực tế có thể khác nhau tùy theo phiên bản Android, ROM
     <string name="installer_shizuku_status_supported">Được hỗ trợ</string>
     <string name="installer_shizuku_status_running">Đang chạy</string>
     <string name="installer_shizuku_status_permission">Quyền</string>
-    <string name="installer_shizuku_status_mode">Chế độ</string>
     <string name="installer_shizuku_status_provider">Nhà cung cấp</string>
     <string name="installer_shizuku_status_granted">Đã cấp</string>
     <string name="installer_shizuku_status_missing">Chưa có</string>
@@ -1284,12 +1284,21 @@ Chi tiết: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe tạo một khóa trong lần vá đầu tiên của bạn</string>
     <string name="settings_system_signing_key_created">Đã tạo %s</string>
     <string name="settings_system_signing_key_fingerprint">Dấu vân tay SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Đã sao lưu %s</string>
+    <string name="settings_system_signing_key_not_copied">Chưa có bản sao lưu nào được ghi lại. Hãy xuất khóa và lưu tệp ở nơi an toàn</string>
+    <string name="settings_system_signing_key_apps">Đã ký bằng khóa này</string>
+    <string name="settings_system_signing_key_other_apps">Đã ký bằng khóa khác</string>
+    <string name="settings_system_signing_key_other_apps_hint">Các ứng dụng này chỉ có thể được cập nhật bằng khóa mà chúng được ký. Hãy nhập khóa đó, hoặc gỡ cài đặt các ứng dụng trước, việc này sẽ xóa dữ liệu của chúng</string>
+    <string name="settings_system_signing_key_replace_title">Thay thế khóa ký?</string>
+    <string name="settings_system_signing_key_replace_message">Khóa hiện tại không có bản sao lưu. Một khi bị thay thế, nó sẽ mất vĩnh viễn và các ứng dụng được ký bằng khóa đó chỉ có thể được cập nhật sau khi gỡ cài đặt. Hãy xuất khóa trước để giữ một bản sao</string>
+    <string name="settings_system_signing_key_replace">Thay thế</string>
     <string name="settings_system_backup_appearance_description">Chủ đề, màu sắc và ngôn ngữ</string>
     <string name="settings_system_backup_home_description">Nhóm, ứng dụng ẩn, sắp xếp và công tắc</string>
     <string name="settings_system_backup_patching">Vá và cài đặt</string>
     <string name="settings_system_backup_patching_description">Trình cài đặt, trình vá và các APK đã lưu</string>
     <string name="settings_system_backup_updates_description">Bản thử nghiệm và kiểm tra cập nhật</string>
-    <string name="settings_system_backup_sources_description">Các nguồn tùy chỉnh và mã thông báo GitHub</string>
+    <string name="settings_system_backup_sources_description">Nguồn tùy chỉnh và mã thông báo truy cập</string>
     <string name="settings_system_backup_patch_selections_description">Các bản vá đã chọn cho từng ứng dụng</string>
     <string name="settings_system_backup_signing_key_note">Khóa ký được sao lưu riêng biệt</string>
     <string name="settings_system_import_keystore_dialog_title">Nhập thông tin xác thực kho khóa</string>
@@ -1540,7 +1549,6 @@ Chi tiết: %2$s"</string>
     <string name="reset">Đặt lại</string>
     <string name="reset_all">Đặt lại tất cả</string>
     <string name="apply">Áp dụng</string>
-    <string name="confirm">OK</string>
     <string name="warning">Cảnh báo</string>
     <string name="failed">Thất bại</string>
     <string name="canceled">Đã hủy</string>

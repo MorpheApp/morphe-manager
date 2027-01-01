@@ -47,10 +47,6 @@
         <item quantity="one">Hindi ma-update ang %s source</item>
         <item quantity="other">Hindi ma-update ang %s sources</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Mga pinagmumulan ng patch para sa %s app</item>
-        <item quantity="other">Mga pinagmumulan ng patch para sa %s na app</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s source ay nakatago para sa app na ito. Piliin ang app sa Apps tab at buksan Patch sources upang mabalik ito</item>
         <item quantity="other">%s sources ay nakatago para sa app na ito. Piliin ang app sa Apps tab at buksan Patch sources upang mabalik sila</item>

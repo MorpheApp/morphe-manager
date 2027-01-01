@@ -47,10 +47,6 @@
         <item quantity="one">%s дереккөзін жаңарту мүмкін болмады</item>
         <item quantity="other">%s дереккөзін жаңарту мүмкін болмады</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s қолданбасы үшін патч көздері</item>
-        <item quantity="other">%s қолданбалар үшін патч көздері</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Бұл қолданба үшін %s дереккөзі жасырылған. Оны қайтару үшін «Қолданбалар» қойындысында қолданбаны таңдаңыз және «Патч дереккөздері» бөлімін ашыңыз</item>
         <item quantity="other">Бұл қолданба үшін %s дереккөздері жасырылған. Оларды қайтару үшін «Қолданбалар» қойындысында қолданбаны таңдаңыз және «Патч дереккөздері» бөлімін ашыңыз</item>
@@ -61,7 +57,7 @@
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s көз жасырылды. Көрсету үшін түртіңіз</item>
-        <item quantity="other">%s көздер жасырылды. Көрсету үшін түртіңіз</item>
+        <item quantity="other">%s көз жасырылды. Көрсету үшін түртіңіз</item>
     </plurals>
     <plurals name="source_count">
         <item quantity="one">%s дереккөз </item>

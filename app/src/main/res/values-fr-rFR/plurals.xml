@@ -47,10 +47,6 @@
         <item quantity="one">%s source n\'a pas pu être mise à jour</item>
         <item quantity="other">%s sources n\'ont pas pu être mises à jour</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Sources de patchs pour %s application</item>
-        <item quantity="other">Sources de patchs pour %s applications</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">La source %s est masquée pour cette application. Sélectionnez l\'application dans l\'onglet \'Applications\', puis ouvrez \'Sources de patchs\' pour la réafficher</item>
         <item quantity="other">Les sources %s sont masquées pour cette application. Sélectionnez l\'application dans l\'onglet \'Applications\', puis ouvrez \'Sources de patchs\' pour les réafficher</item>

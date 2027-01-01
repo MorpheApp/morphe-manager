@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopiraj poveznicu</string>
     <string name="home_download_instructions_link_copied">Poveznica kopirana</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Odaberite %s APK</string>
     <string name="home_file_picker_prompt_where">Preglednici to obično spremaju u mapu Preuzimanja</string>
     <string name="home_file_picker_prompt_open_apk">Otvorite aplikaciju</string>
     <string name="home_recommended_version">Preporučena verzija</string>
@@ -525,6 +523,7 @@ Zakrpljena aplikacija se ovdje neće instalirati. Umjesto toga odaberite APK izg
     <string name="batch_patch_planning">Priprema reda čekanja…</string>
     <string name="batch_patch_preparing_next">Priprema sljedeće aplikacije…</string>
     <string name="batch_patch_progress_counter">Patchanje %1$s od %2$s</string>
+    <string name="batch_patch_stopped_title">Patchanje je zaustavljeno</string>
     <string name="batch_patch_summary">%1$s patchano, %2$s nije uspjelo, %3$s preskočeno</string>
     <string name="batch_patch_saved_hint">Patchani APK-ovi su spremljeni. Instalirajte ih sada ili kasnije s početnog zaslona</string>
     <string name="batch_patch_not_kept_hint">Patchani APK-ovi se ne čuvaju. Instalirajte ih ili izvezite prije zatvaranja ovog zaslona</string>
@@ -656,6 +655,7 @@ Zakrpljena aplikacija se ovdje neće instalirati. Umjesto toga odaberite APK izg
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Zapitano dok je %1$s postavljen na %2$s. Način patchanja se ne može promijeniti nakon patchanja</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Aplikacija se već zakrpljuje</string>
     <string name="patcher_error_copied">Greška kopirana u međuspremnik</string>
     <string name="patcher_error_log">Zapisnici pogrešaka</string>
     <string name="patcher_error_technical">Tehnički detalji</string>
@@ -836,7 +836,7 @@ Deinstaliranje će trajno izbrisati sve podatke aplikacije"</string>
     <string name="saved_app_launch_unavailable">Instalirajte aplikaciju prije otvaranja</string>
     <string name="package_name">Naziv paketa</string>
     <string name="failed_to_mount">Nije moguće učitati: %s</string>
-    <string name="failed_to_unmount">Nije moguće isključiti: %s</string>
+    <string name="failed_to_unmount">Nije moguće odmontirati: %s</string>
     <!-- Mini-games -->
     <string name="mini_games">Mini-igre</string>
     <string name="mini_games_description">Brze igre za popunjavanje slobodnog vremena</string>
@@ -918,6 +918,8 @@ Deinstaliranje će trajno izbrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_color_accents_description">Koristi boju svake aplikacije i izvora umjesto akcenta</string>
     <string name="settings_appearance_outlines">Obrisi</string>
     <string name="settings_appearance_outlines_description">Crta tanak obrub oko kartica, ploča i gumba.</string>
+    <string name="settings_appearance_hide_buttons">Sakrij gumbe tijekom pomicanja</string>
+    <string name="settings_appearance_hide_buttons_description">Pomiče kartice i sekundarne gumbe s puta dok se pomičete prema dolje</string>
     <string name="settings_appearance_glass">Stil stakla</string>
     <string name="settings_appearance_blur">Zamaglivanje</string>
     <string name="settings_appearance_glass_solid">Puna</string>
@@ -1097,7 +1099,6 @@ Patchevi nisu pogođeni: omogućite predizdanja patcheva za svaki izvor na popis
     <string name="settings_advanced_patch_options_expert_mode_notice">U naprednom načinu opcije patchanja će biti dostupne tijekom procesa patchanja</string>
     <string name="settings_advanced_patch_options_loading">Učitavanje opcija patchanja…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Pričekajte dok se izvor patcha ne ažurira</string>
-    <string name="settings_advanced_patch_options_load_error">Nije uspjelo učitavanje opcija patchanja</string>
     <string name="settings_advanced_patch_options_no_available">Nema dostupnih opcija za ovaj patch</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Vlastita marka </string>
@@ -1241,7 +1242,6 @@ Dimenzije slika moraju biti sljedeće:
     <string name="installer_shizuku_status_supported">Podržano</string>
     <string name="installer_shizuku_status_running">Pokrenuto</string>
     <string name="installer_shizuku_status_permission">Dopuštenje</string>
-    <string name="installer_shizuku_status_mode">Način</string>
     <string name="installer_shizuku_status_provider">Pružatelj</string>
     <string name="installer_shizuku_status_granted">Odobreno</string>
     <string name="installer_shizuku_status_missing">Nedostaje</string>
@@ -1283,12 +1283,21 @@ Detalji: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe ga stvara prilikom vašeg prvog patchanja</string>
     <string name="settings_system_signing_key_created">Stvoren %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 otisak</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Sigurnosna kopija izrađena %s</string>
+    <string name="settings_system_signing_key_not_copied">Još uvijek nema kopije u zapisu. Izvezite ključ i pohranite datoteku na sigurno mjesto</string>
+    <string name="settings_system_signing_key_apps">Potpisano ovim ključem</string>
+    <string name="settings_system_signing_key_other_apps">Potpisano drugim ključem</string>
+    <string name="settings_system_signing_key_other_apps_hint">Ove aplikacije mogu se ažurirati samo pomoću ključa kojim su potpisane. Uvezite taj ključ ili prvo deinstalirajte aplikacije, čime će se izbrisati njihovi podaci</string>
+    <string name="settings_system_signing_key_replace_title">Zamijeniti potpisni ključ?</string>
+    <string name="settings_system_signing_key_replace_message">Trenutačni ključ nema spremljenu kopiju. Nakon zamjene, on će biti trajno uklonjen, a aplikacije potpisane njime mogu se ažurirati tek nakon deinstalacije. Prvo ga izvezite kako biste sačuvali kopiju</string>
+    <string name="settings_system_signing_key_replace">Zamijeni</string>
     <string name="settings_system_backup_appearance_description">Tema, boje i jezik</string>
     <string name="settings_system_backup_home_description">Grupe, skrivene aplikacije, sortiranje i prekidači</string>
     <string name="settings_system_backup_patching">Patchanje i instaliranje</string>
     <string name="settings_system_backup_patching_description">Instalacijski program, patcher i spremljene APK datoteke</string>
     <string name="settings_system_backup_updates_description">Predizdanja i provjere ažuriranja</string>
-    <string name="settings_system_backup_sources_description">Prilagođeni izvori i GitHub token</string>
+    <string name="settings_system_backup_sources_description">Prilagođeni izvori i pristupni žetoni</string>
     <string name="settings_system_backup_patch_selections_description">Odabrani patchevi za svaku aplikaciju</string>
     <string name="settings_system_backup_signing_key_note">Sigurnosna kopija ključa za potpisivanje radi se zasebno</string>
     <string name="settings_system_import_keystore_dialog_title">Unesite vjerodajnice za pohranu ključeva</string>
@@ -1539,7 +1548,6 @@ Detalji: %2$s"</string>
     <string name="reset">Poništi</string>
     <string name="reset_all">Ponovni početak svega</string>
     <string name="apply">Primjeni</string>
-    <string name="confirm">Potvrdi</string>
     <string name="warning">Upozorenje</string>
     <string name="failed">Nije uspjelo</string>
     <string name="canceled">Otkazano</string>

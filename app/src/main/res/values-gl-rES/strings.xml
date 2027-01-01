@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Copiar enlace</string>
     <string name="home_download_instructions_link_copied">Enlace copiado</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Seleccione o APK de %s</string>
     <string name="home_file_picker_prompt_where">Os navegadores adoitan gardalo na carpeta de Descargas</string>
     <string name="home_file_picker_prompt_open_apk">Abrir arquivo APK</string>
     <string name="home_recommended_version">Versión recomendada</string>
@@ -525,6 +523,7 @@ A aplicación parcheada non se instalará aquí. Escolla en seu lugar un APK con
     <string name="batch_patch_planning">Preparando a cola…</string>
     <string name="batch_patch_preparing_next">Preparando a seguinte aplicación…</string>
     <string name="batch_patch_progress_counter">Aplicando parche %1$s de %2$s</string>
+    <string name="batch_patch_stopped_title">Detívose o parcheo</string>
     <string name="batch_patch_summary">%1$s parcheado, %2$s fallou, %3$s omitido</string>
     <string name="batch_patch_saved_hint">Os APKs parcheados gardáronse. Instálaos agora ou máis tarde desde a pantalla de inicio</string>
     <string name="batch_patch_not_kept_hint">Os APKs parcheados non se gardan. Instálaos ou expórtaos antes de pechar esta pantalla</string>
@@ -656,6 +655,7 @@ A aplicación parcheada non se instalará aquí. Escolla en seu lugar un APK con
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Preguntouse mentres %1$s estaba configurado en %2$s. O modo de parcheo non pode cambiarse despois do parcheo</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Xa se está aplicando un parche a unha aplicación</string>
     <string name="patcher_error_copied">Error copiado ao portapapeis</string>
     <string name="patcher_error_log">Rexistro de erros</string>
     <string name="patcher_error_technical">Detalles técnicos</string>
@@ -746,7 +746,7 @@ A desinstalación borrará permanentemente todos os datos da aplicación"</strin
     <string name="patcher_missing_patches_description">A selección gardada para esta aplicación nomea parches que ningunha fonte habilitada ofrece xa. Continuar aplicará os parches á aplicación sen eles</string>
     <string name="patcher_missing_patches_label">Xa non se ofrece</string>
     <string name="patcher_option_paths_gone_title">Faltan os ficheiros de opcións do parche</string>
-    <string name="patcher_option_paths_gone_description">UnUnha ou máis opcións de parche apuntan a ficheiros que xa non están. Elimina as rutas para parchear sen eles, ou recoloca os ficheiros e tenta de novo</string>
+    <string name="patcher_option_paths_gone_description">Unha ou máis opcións de parche apuntan a ficheiros que xa non están. Elimina as rutas para parchear sen eles, ou recoloca os ficheiros e tenta de novo</string>
     <string name="patcher_option_paths_rejected_title">Non se poden usar os ficheiros de opcións do parche</string>
     <string name="patcher_option_paths_rejected_description">Unha ou máis opcións do parche apuntan a ficheiros que faltan ou que non teñen o que o parche solicita. Elimina as rutas para parchear sen eles, ou correxe os ficheiros segundo describen as instrucións da opción e tenta de novo</string>
     <string name="patcher_option_paths_clear">Eliminar as rutas e continuar</string>
@@ -918,6 +918,8 @@ A desinstalación borrará permanentemente todos os datos da aplicación"</strin
     <string name="settings_appearance_color_accents_description">Usa a cor de cada aplicación e fonte en lugar da cor de acento</string>
     <string name="settings_appearance_outlines">Contornos</string>
     <string name="settings_appearance_outlines_description">Debuxa un bordo fino arredor das tarxetas, paneles e botóns</string>
+    <string name="settings_appearance_hide_buttons">Ocultar botóns ao desplazar</string>
+    <string name="settings_appearance_hide_buttons_description">Moe as pestanas e os botóns secundarios para que non molesten ao desplazar cara abaixo</string>
     <string name="settings_appearance_glass">Estilo de vidro</string>
     <string name="settings_appearance_blur">Desenfoque</string>
     <string name="settings_appearance_glass_solid">Sólido</string>
@@ -1097,7 +1099,6 @@ Os parches non se ven afectados: activa os parches pre-lanzamento para cada font
     <string name="settings_advanced_patch_options_expert_mode_notice">No modo Experto, as opcións do parche estarán disponibles durante o proceso de parcheado</string>
     <string name="settings_advanced_patch_options_loading">Cargando opcións do parche…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Agarda ata que a fonte do parche se actualice</string>
-    <string name="settings_advanced_patch_options_load_error">Erro ao cargar as opcións do parche</string>
     <string name="settings_advanced_patch_options_no_available">Non hai opcións dispoñibles para este parche</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Branding personalizado</string>
@@ -1189,14 +1190,14 @@ As dimensións da imaxe deben ser as seguintes:
     <string name="mount_stock_restore_failed_message">Android rexeitou o APK orixinal gardado. Instala a versión de fábrica correspondente e intenta montar de novo</string>
     <string name="mount_stock_mismatch_message">A aplicación instalada non é a orixinal. Escolla o APK orixinal ou reinstale a versión de fábrica, e logo intente montar de novo</string>
     <string name="mount_downgrade_title">Instalar unha versión máis antiga?</string>
-    <string name="mount_downgrade_message">%1$s %2$s está instalado. Ao montar este parche instálase a versión máis antiga %3$s sobre el e mantense os datos da aplicación</string>
+    <string name="mount_downgrade_message">%1$s %2$s está instalado. Ao montar este parche instálase a versión máis antiga %3$s sobre ela e mantense os datos da aplicación</string>
     <string name="mount_downgrade_notice">É posible que os datos gardados pola versión máis nova non se abran na máis antiga, e a aplicación pode fallar ao iniciar ata que se limpien os seus datos</string>
     <string name="installer_status_shizuku_unsupported">A versión de Shizuku instalada non é compatible</string>
     <string name="installer_action_open_shizuku">Abrir Shizuku</string>
     <string name="installer_hint_generic">A instalación fallou. Tenta de novo ou cambia a un instalador diferente</string>
     <string name="installer_hint_conflict_system">Hai instalada unha aplicación de sistema con este nome de paquete, e as aplicacións de sistema non se poden desinstalar. Patchéaa baixo un nome de paquete propio ou móntaa con root</string>
     <string name="installer_hint_conflict_elsewhere">Hai instalada unha copia desta aplicación sinada diferentemente para outro usuario deste dispositivo ou nun perfil diferente, como un perfil de traballo ou un espazo privado. Tamén pode ser unha desinstalada mantendo os seus datos. Elimina esa copia para continuar</string>
-    <string name="installer_hint_conflict_permissions">Estas aplicacións comparten permisos con esta aplicación e están asinadas de xeito diferente: %s. Desinstáleas ou patchée esta aplicación baixo un nome de paquete propio</string>
+    <string name="installer_hint_conflict_permissions">Estas aplicacións comparten permisos con esta aplicación e están asinadas de xeito diferente: %s. Desinstale estas aplicacións ou parchee esta aplicación baixo un nome de paquete propio</string>
     <string name="installer_hint_conflict_permissions_unremovable">Estas aplicacións comparten permisos con esta aplicación e están asinadas de xeito diferente: %s. Algunhas non poden desinstalarse dende aquí, así que aplica o parche a esta aplicación baixo un nome de paquete propio</string>
     <string name="installer_confirm_notification_title">Confirma a instalación</string>
     <string name="installer_confirm_notification_text">Toca para rematar a instalación da aplicación parcheada</string>
@@ -1241,7 +1242,6 @@ As dimensións da imaxe deben ser as seguintes:
     <string name="installer_shizuku_status_supported">Compatible</string>
     <string name="installer_shizuku_status_running">En execución</string>
     <string name="installer_shizuku_status_permission">Permiso</string>
-    <string name="installer_shizuku_status_mode">Modo</string>
     <string name="installer_shizuku_status_provider">Proveedor</string>
     <string name="installer_shizuku_status_granted">Concedido</string>
     <string name="installer_shizuku_status_missing">Falta</string>
@@ -1283,16 +1283,25 @@ Detalles: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe crea unha co teu primeiro parche</string>
     <string name="settings_system_signing_key_created">Creado o %s</string>
     <string name="settings_system_signing_key_fingerprint">Impressión dixital SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Copia de seguridade feita o %s</string>
+    <string name="settings_system_signing_key_not_copied">Aínda non hai ningunha copia rexistrada. Exporta a clave e garda o ficheiro nun lugar seguro</string>
+    <string name="settings_system_signing_key_apps">Asinado coa chave</string>
+    <string name="settings_system_signing_key_other_apps">Asinado cunha chave diferente</string>
+    <string name="settings_system_signing_key_other_apps_hint">Estas aplicacións só poden actualizarse coa chave coa que están asinadas. Importa esa chave, ou desinstala as aplicacións primeiro, o que borrará os seus datos</string>
+    <string name="settings_system_signing_key_replace_title">Substituir a chave de asinatura?</string>
+    <string name="settings_system_signing_key_replace_message">A chave actual non ten ningunha copia rexistrada. Unha vez substituída, desaparecerá definitivamente, e as aplicacións asinadas con ela só poden actualizarse tras desinstalalas. Expórtaa primeiro para gardar unha copia</string>
+    <string name="settings_system_signing_key_replace">Substituir</string>
     <string name="settings_system_backup_appearance_description">Tema, cores e idioma</string>
     <string name="settings_system_backup_home_description">Grupos, aplicacións ocultas, ordenación e interruptores</string>
     <string name="settings_system_backup_patching">Parcheado e instalación</string>
     <string name="settings_system_backup_patching_description">Instalador, parcheador e APKs gardados</string>
     <string name="settings_system_backup_updates_description">Pre-lanzamentos e comprobacións de actualizacións</string>
-    <string name="settings_system_backup_sources_description">Fontes personalizadas e token de GitHub</string>
+    <string name="settings_system_backup_sources_description">Fontes personalizadas e tokens de acceso</string>
     <string name="settings_system_backup_patch_selections_description">Parches elixidos para cada aplicación</string>
     <string name="settings_system_backup_signing_key_note">A clave de asinatura copíase por separado</string>
     <string name="settings_system_import_keystore_dialog_title">Introduza as credenciais do almacén de claves</string>
-    <string name="settings_system_import_keystore_dialog_description">Precisará introducir as credenciais do almacén de claves para importalo</string>
+    <string name="settings_system_import_keystore_dialog_description">Terás que introducir as credenciais do almacén de chaves para importalo</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Nome de usuario (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Contrasiña</string>
     <string name="settings_system_import_keystore_wrong_credentials">Credenciais do almacén de claves incorrectas</string>
@@ -1321,7 +1330,7 @@ Detalles: %2$s"</string>
     <string name="settings_system_auto_backup_signing_key">Incluir clave de sinaxe</string>
     <string name="settings_system_auto_backup_signing_key_description">Garda a clave que asina as aplicacións modificadas xunto cos axustes</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Facer unha copia de seguridade da clave de sinaxe?</string>
-    <string name="settings_system_auto_backup_signing_key_warning_message">Calquera que obteña este ficheiro pode asinar actualizacións que se instalen sobre as súas aplicacións modificadas. Mantendo a carpeta privada e compártaa só cos seus propios dispositivos</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">Calquera que obteña este ficheiro pode asinar actualizacións que se instalen sobre as súas aplicacións modificadas. Manteña a carpeta privada e compártea só cos seus propios dispositivos</string>
     <string name="settings_system_auto_backup_footer">Gardase unha copia cando saes de Morphe despois de cambiar algo. Mántense os %s máis recentes</string>
     <string name="settings_system_auto_backup_failed">Non se puido gardar a última copia de seguridade. Seleccione a carpeta de novo</string>
     <string name="settings_system_import_manager_settings_fail">Fallou a importación das configuracións de Morphe: %s</string>
@@ -1539,7 +1548,6 @@ Detalles: %2$s"</string>
     <string name="reset">Restablecer</string>
     <string name="reset_all">Restablecer todo</string>
     <string name="apply">Aplicar</string>
-    <string name="confirm">Confirmar</string>
     <string name="warning">Aviso</string>
     <string name="failed">Fallou</string>
     <string name="canceled">Cancelado</string>
@@ -1708,7 +1716,7 @@ Detalles: %2$s"</string>
     <string name="onboarding_step_of">%1$s de %2$s</string>
     <string name="onboarding_sources_desc">Xestiona as túas fontes de parches. Cada fonte ofrece parches que poden aplicarse ás túas aplicacións</string>
     <string name="onboarding_other_apps_desc">Fai o patch dunha aplicación que non este na lista, desde un ficheiro APK ou unha aplicación instalada no teu dispositivo</string>
-    <string name="onboarding_add_source_desc">Engade unha orixe de patch desde un enlace ou un ficheiro de paquete de patches</string>
+    <string name="onboarding_add_source_desc">Engade unha orixe de parches desde un enlace ou un ficheiro de paquete de parches</string>
     <string name="onboarding_signing_key_desc">Fai unha copia de seguridade da clave que asina as túas aplicacións parcheadas. Sen ela, só poden actualizarse despois de desinstalalas</string>
     <string name="onboarding_swipe_title">Xestos de deslize</string>
     <string name="onboarding_swipe_desc">Desliza cara á dereita nunha tarxeta de aplicación para ver os seus parches dispoñibles. Desliza cara á esquerda para ocultar a tarxeta da pantalla de inicio</string>
@@ -1716,7 +1724,7 @@ Detalles: %2$s"</string>
     <string name="onboarding_settings_desc">Personaliza Morphe: aparencia, opcións avanzadas e ferramentas do sistema</string>
     <string name="onboarding_sources_patches_desc">Toca para ver todos os parches dispoñibles desta fonte</string>
     <string name="onboarding_sources_version_desc">Toca a versión para ver o rexistro completo de cambios desta fonte</string>
-    <string name="onboarding_sources_apps_desc">Toca para ver as aplicacións que esta orixe parchea e escolle para cal delas ofrece patches</string>
+    <string name="onboarding_sources_apps_desc">Toca para ver as aplicacións que esta orixe parchea e escolle para cal delas ofrece parches</string>
     <string name="onboarding_sources_prerelease_desc">Activa isto para recibir versións de parches pre-lanzamento desta fonte</string>
     <string name="onboarding_appearance_tab_desc">Personaliza o aspecto da aplicación: tema, cor de acento e fondo</string>
     <string name="onboarding_expert_mode_desc">Activa o Modo Experto para desbloquear a selección de parches, opcións personalizadas e outras funcións avanzadas</string>

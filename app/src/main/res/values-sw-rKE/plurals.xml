@@ -47,10 +47,6 @@
         <item quantity="one">chanzo %s hakikuweza kusasishwa</item>
         <item quantity="other">vyanzo %s havikuweza kusasishwa</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Vyanzo vya patch kwa ajili ya app %s</item>
-        <item quantity="other">Vyanzo vya patch kwa ajili ya apps %s</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">chanzo %s kimefichwa kwa programu hii. Chagua programu kwenye tabo ya Programu na ufungue Vyanzo vya Patch ili kukirudisha</item>
         <item quantity="other">vyanzo %s vimefichwa kwa programu hii. Chagua programu kwenye tabo ya Programu na ufungue Vyanzo vya Patch ili kuvirudisha</item>

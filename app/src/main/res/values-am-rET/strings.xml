@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">ሊንኩን ኮፒ አድርግ</string>
     <string name="home_download_instructions_link_copied">ሊንኩ ተቀድሷል</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">የ %s APKን ይምረጡ</string>
     <string name="home_file_picker_prompt_where">ብራውዘሮች አብዛኛውን ጊዜ ፋይሉን ወደ Download ፎልደር ያስቀምጡታል</string>
     <string name="home_file_picker_prompt_open_apk">የAPK ፋይል ክፈት</string>
     <string name="home_recommended_version">የሚመከር ስሪት</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">ወረፋው እየተዘጋጀ ነው…</string>
     <string name="batch_patch_preparing_next">ቀጣዩ መተግበሪያ እየተዘጋጀ ነው…</string>
     <string name="batch_patch_progress_counter">ከ%2$s ውስጥ %1$s እየተስተካከሉ ነው</string>
+    <string name="batch_patch_stopped_title">ፓቺንግ ተቋርጧል</string>
     <string name="batch_patch_summary">%1$s ተስተካክሏል፣ %2$s አልተሳካም፣ %3$s ተዘልሏል</string>
     <string name="batch_patch_saved_hint">የተስተካከሉ APKዎች ተቀምጠዋል። አሁን ወይም ቆይተው ከዋናው ስክሪን ይጫኑዋቸው</string>
     <string name="batch_patch_not_kept_hint">የተስተካከሉ APKዎች አይቀመጡም። ይህንን ስክሪን ከመዝጋትዎ በፊት ይጫኑዋቸው ወይም ወደ ውጭ ይላኩዋቸው</string>
@@ -555,7 +554,7 @@
     <string name="batch_patch_policy_install">ሲያልቅ ይጫኑ</string>
     <string name="batch_patch_policy_install_description">ወረፋው እንደተጠናቀቀ እያንዳንዱን ፓች የተደረገ መተግበሪያ ይጭናል። ማጥፋት APKዎችን በዚህ ስክሪን ላይ ያስቀራል</string>
     <string name="batch_patch_policy_mount">ሲጠናቀቅ Mount አድርግ</string>
-    <string name="batch_patch_policy_mount_description">ወረፋው እንደተጠናቀቀ እያንዳንዱን ፓች የተደረገ መተግበሪያ ይጭናል። ማጥፋት APKዎችን በዚህ ስክሪን ላይ ያስቀራል</string>
+    <string name="batch_patch_policy_mount_description">ወረፋው እንደተጠናቀቀ እያንዳንዱን የተስተካከለ መተግበሪያ ይጭናል። ማጥፋት APKዎችን በዚህ ስክሪን ላይ ያስቀራል</string>
     <string name="batch_patch_policy_install_mount">ሲጠናቀቅ ጫን ወይም Mount አድርግ</string>
     <string name="batch_patch_policy_install_mount_description">ወረፋው እንደተጠናቀቀ እያንዳንዱን ፓች የተደረገ መተግበሪያ ይጭናል ወይም ይጭናል። ማጥፋት APKዎችን በዚህ ስክሪን ላይ ያስቀረዋል</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s ወደ %2$s ተቀይሮ ሳለ ተጠይቋል። ከፓቺንግ በኋላ የፓች ሞዱን መቀየር አይቻልም</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">አንድ መተግበሪያ ቀድሞውኑ እየተስተካከለ ነው</string>
     <string name="patcher_error_copied">ስህተቱ ወደ ክሊፕቦርድ ተቀዳ</string>
     <string name="patcher_error_log">የስህተት መዝገብ</string>
     <string name="patcher_error_technical">ቴክኒካዊ ዝርዝሮች</string>
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">ከቀለሙ ይልቅ የእያንዳንዱን መተግበሪያ እና ምንጭ ቀለም ይጠቀማል</string>
     <string name="settings_appearance_outlines">ውጫዊ መስመሮች</string>
     <string name="settings_appearance_outlines_description">በካርዶች፣ በፓነሎች እና በቁልፎች ዙሪያ ቀጭን ጠርዝ ይስላል</string>
+    <string name="settings_appearance_hide_buttons">በሚንሸራተቱበት ጊዜ ቁልፎችን ደብቅ</string>
+    <string name="settings_appearance_hide_buttons_description">ወደ ታች በሚንሸራተቱበት ጊዜ ታቦችን እና ሁለተኛ ደረጃ ቁልፎችን ያስወግዳል</string>
     <string name="settings_appearance_glass">የመስታወት ስታይል</string>
     <string name="settings_appearance_blur">ብዥታ</string>
     <string name="settings_appearance_glass_solid">ጠንካራ</string>
@@ -926,7 +928,7 @@
     <string name="settings_appearance_glass_frosted">ደብዘዝ ያለ</string>
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">ፈሳሽ</string>
-    <string name="settings_appearance_glass_liquid_description">እንደ ሌንስ ከራስጌዎች፣ ስልባዎች እና ፓነሎች በታች የሚንሸራተቱትን ያጠምማል</string>
+    <string name="settings_appearance_glass_liquid_description">እንደ ሌንስ ከራስጌዎች፣ ከአሞሌዎች እና ከፓነሎች በታች የሚንሸራተቱትን ያጠምማል</string>
     <string name="settings_appearance_blur_description">ከርዕሶች፣ ባሮች እና ፓነሎች ስር የሚንሸራተቱን ነገሮች ያብዥል</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">የመተግበሪያ ቋንቋ</string>
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">በባለሙያ ሁኔታ ውስጥ የፓች አማራጮች በፓቺንግ ሂደት ወቅት ይገኛሉ</string>
     <string name="settings_advanced_patch_options_loading">የፓች አማራጮች በመጫን ላይ ናቸው…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">የፓች ምንጩ እስኪዘመን ድረስ ይጠብቁ</string>
-    <string name="settings_advanced_patch_options_load_error">የፓች አማራጮችን ለመጫን አልተቻለም</string>
     <string name="settings_advanced_patch_options_no_available">ለዚህ ፓች የሚገኙ አማራጮች የሉም</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">ብጁ ብራንዲንግ</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">የሚደገፍ ነው</string>
     <string name="installer_shizuku_status_running">እየሰራ ነው</string>
     <string name="installer_shizuku_status_permission">ፈቃድ</string>
-    <string name="installer_shizuku_status_mode">ሞድ</string>
     <string name="installer_shizuku_status_provider">አቅራቢ</string>
     <string name="installer_shizuku_status_granted">ተሰጥቷል</string>
     <string name="installer_shizuku_status_missing">የለም</string>
@@ -1283,16 +1283,25 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe ከመጀመሪያው ፓችዎ ጋር አንድ ይፈጥራል</string>
     <string name="settings_system_signing_key_created">የተፈጠረው %s</string>
     <string name="settings_system_signing_key_fingerprint">የSHA-256 የጣት አሻራ</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">በ %s ተጠባብቆ ተቀምጧል</string>
+    <string name="settings_system_signing_key_not_copied">እስካሁን ምንም ኮፒ በመዝገብ ላይ የለም። ቁልፉን ወደ ውጭ ይላኩ እና ፋይሉን ደህንነቱ በተጠበቀ ቦታ ያስቀምጡ</string>
+    <string name="settings_system_signing_key_apps">በዚህ ቁልፍ የተፈረመ</string>
+    <string name="settings_system_signing_key_other_apps">በሌላ ቁልፍ የተፈረመ</string>
+    <string name="settings_system_signing_key_other_apps_hint">እነዚህ መተግበሪያዎች ሊዘመኑ የሚችሉት በተፈረሙበት ቁልፍ ብቻ ነው። ያንን ቁልፍ ያስመሩ፣ ወይም መጀመሪያ መተግበሪያዎቹን ያጥፉ፤ ይህም መረጃቸውን ያጠፋዋል</string>
+    <string name="settings_system_signing_key_replace_title">የፊርማ ቁልፉን መቀየር ይፈልጋሉ?</string>
+    <string name="settings_system_signing_key_replace_message">የአሁኑ ቁልፍ ምንም ዓይነት ቅጂ የለውም። አንዴ ከተቀየረ በኋላ ሙሉ በሙሉ ይጠፋል፣ እና በእሱ የተፈረሙ መተግበሪያዎች ሊዘመኑ የሚችሉት ከተጠፉ በኋላ ብቻ ነው። ቅጂውን ለማስቀመጥ በመጀመሪያ ያስመድቡት</string>
+    <string name="settings_system_signing_key_replace">ቀይር</string>
     <string name="settings_system_backup_appearance_description">ቲም፣ ቀለሞች እና ቋንቋ</string>
     <string name="settings_system_backup_home_description">ቡድኖች፣ የተደበቁ መተግበሪያዎች፣ ቅደም ተከተል እና ትግላቶች</string>
     <string name="settings_system_backup_patching">ፓቺንግ እና መጫን</string>
     <string name="settings_system_backup_patching_description">ጫኚ፣ ፓቸር እና የተቀመጡ APKዎች</string>
     <string name="settings_system_backup_updates_description">ቅድመ-ልቀቶች እና የዝማኔ ፍተሻዎች</string>
-    <string name="settings_system_backup_sources_description">ልዩ ምንጮች እና የGitHub ቶከን</string>
+    <string name="settings_system_backup_sources_description">ብጁ ምንጮች እና የ erişት டோከኖች</string>
     <string name="settings_system_backup_patch_selections_description">ለእያንዳንዱ መተግበሪያ የተመረጡ ፓቾች</string>
     <string name="settings_system_backup_signing_key_note">የፊርማ ቁልፉ በተናጠል ተጠባብቋል</string>
     <string name="settings_system_import_keystore_dialog_title">የkeystore መታወቂያዎችን ያስገቡ</string>
-    <string name="settings_system_import_keystore_dialog_description">ኬይስቶሩን ለማስገባት የኬይስቶሩን መለያ መረጃዎች ማስገባት ይኖርብዎታል</string>
+    <string name="settings_system_import_keystore_dialog_description">ለማስመጣት የኪይስቶር መለያ መረጃዎችን ማስገባት ይኖርብዎታል</string>
     <string name="settings_system_import_keystore_dialog_alias_field">የተጠቃሚ ስም (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">የይለፍ ቃል</string>
     <string name="settings_system_import_keystore_wrong_credentials">የተሳሳተ የkeystore መታወቂያ</string>
@@ -1539,7 +1548,6 @@ morphe_header_custom_dark.png
     <string name="reset">እንደገና አስጀምር</string>
     <string name="reset_all">ሁሉንም እንደገና አስጀምር</string>
     <string name="apply">ተግብር</string>
-    <string name="confirm">አረጋግጥ</string>
     <string name="warning">ማስጠንቀቂያ</string>
     <string name="failed">ተከሽፏል</string>
     <string name="canceled">ተሰርዟል</string>

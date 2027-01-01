@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">کپی پیوند</string>
     <string name="home_download_instructions_link_copied">پیوند کپی شد</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">APK %s را انتخاب کنید</string>
     <string name="home_file_picker_prompt_where">مرورگرها معمولاً آن را در پوشه Download ذخیره می‌کنند</string>
     <string name="home_file_picker_prompt_open_apk">فایل APK را باز کنید</string>
     <string name="home_recommended_version">نسخه پیشنهادی</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">در حال آماده‌سازی صف…</string>
     <string name="batch_patch_preparing_next">در حال آماده‌سازی برنامهٔ بعدی…</string>
     <string name="batch_patch_progress_counter">در حال پچ کردن %1$s از %2$s</string>
+    <string name="batch_patch_stopped_title">پچ‌کردن متوقف شد</string>
     <string name="batch_patch_summary">%1$s پچ شد، %2$s شکست خورد، %3$s رد شد</string>
     <string name="batch_patch_saved_hint">APKهای پچ‌شده ذخیره شدند. همین حالا یا بعداً از صفحه اصلی آن‌ها را نصب کنید</string>
     <string name="batch_patch_not_kept_hint">APKهای پچ‌شده ذخیره نمی‌شوند. پیش از بستن این صفحه، آن‌ها را نصب یا خروجی بگیرید</string>
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">در حالی که %1$s روی %2$s تنظیم شده است، پرسیده شد. حالت پچ پس از پچ کردن قابل تغییر نیست</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">یک اپلیکیشن در حال پچ شدن است</string>
     <string name="patcher_error_copied">خطا در کلیپ‌بورد کپی شد</string>
     <string name="patcher_error_log">گزارش خطا</string>
     <string name="patcher_error_technical">جزئیات فنی</string>
@@ -918,6 +918,8 @@
     <string name="settings_appearance_color_accents_description">استفاده از رنگ هر برنامه و منبع به جای رنگ تأکید</string>
     <string name="settings_appearance_outlines">خطوط دور</string>
     <string name="settings_appearance_outlines_description">یک لبه‌ی نازک دور کارت‌ها، پنل‌ها و دکمه‌ها می‌کشد</string>
+    <string name="settings_appearance_hide_buttons">مخفی کردن دکمه‌ها هنگام اسکرول</string>
+    <string name="settings_appearance_hide_buttons_description">با اسکرول به پایین، تب‌ها و دکمه‌های ثانویه را از مسیر خارج می‌کند</string>
     <string name="settings_appearance_glass">استایل شیشه‌ای</string>
     <string name="settings_appearance_blur">تاری</string>
     <string name="settings_appearance_glass_solid">یک‌دست</string>
@@ -1097,7 +1099,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">در حالت حرفه‌ای، گزینه‌های پچ هنگام فرایند پچ‌کردن در دسترس خواهند بود</string>
     <string name="settings_advanced_patch_options_loading">در حال بارگذاری گزینه‌های پچ…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">تا به‌روزرسانی منبع پچ صبر کنید</string>
-    <string name="settings_advanced_patch_options_load_error">بارگذاری گزینه‌های پچ ناموفق بود</string>
     <string name="settings_advanced_patch_options_no_available">برای این پچ گزینه‌ای در دسترس نیست</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">برند سفارشی</string>
@@ -1241,7 +1242,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">پشتیبانی‌شده</string>
     <string name="installer_shizuku_status_running">در حال اجرا</string>
     <string name="installer_shizuku_status_permission">مجوز</string>
-    <string name="installer_shizuku_status_mode">حالت</string>
     <string name="installer_shizuku_status_provider">ارائه‌دهنده</string>
     <string name="installer_shizuku_status_granted">اعطا‌شده</string>
     <string name="installer_shizuku_status_missing">مفقود</string>
@@ -1283,12 +1283,21 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">Morphe با اولین پچ شما یک کلید امضا ایجاد می‌کند</string>
     <string name="settings_system_signing_key_created">ایجادشده در %s</string>
     <string name="settings_system_signing_key_fingerprint">اثر انگشت SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">پشتیبان‌گیری شد در %s</string>
+    <string name="settings_system_signing_key_not_copied">هنوز کپی در سوابق موجود نیست. کلید را اکسپورت کرده و فایل را در جای امنی نگه دارید</string>
+    <string name="settings_system_signing_key_apps">امضا شده با این کلید</string>
+    <string name="settings_system_signing_key_other_apps">امضا شده با کلیدی دیگر</string>
+    <string name="settings_system_signing_key_other_apps_hint">این برنامه‌ها فقط با کلیدی که با آن امضا شده‌اند قابل به‌روزرسانی هستند. آن کلید را وارد کنید، یا ابتدا برنامه‌ها را حذف نصب کنید که باعث پاک شدن داده‌های آن‌ها می‌شود</string>
+    <string name="settings_system_signing_key_replace_title">جایگزینی کلید امضا؟</string>
+    <string name="settings_system_signing_key_replace_message">کپی از کلید فعلی در سوابق موجود نیست. پس از جایگزینی، این کلید برای همیشه از بین می‌رود و برنامه‌های امضا شده با آن تنها پس از حذف نصب قابل به‌روزرسانی هستند. برای داشتن یک نسخه پشتیبان، ابتدا آن را صادر کنید</string>
+    <string name="settings_system_signing_key_replace">جایگزین کردن</string>
     <string name="settings_system_backup_appearance_description">پوسته، رنگ‌ها و زبان</string>
     <string name="settings_system_backup_home_description">گروه‌ها، برنامه‌های مخفی، مرتب‌سازی و سوئیچ‌ها</string>
     <string name="settings_system_backup_patching">پچ کردن و نصب</string>
     <string name="settings_system_backup_patching_description">نصب‌کننده، ابزار پچ و APKهای ذخیره‌شده</string>
     <string name="settings_system_backup_updates_description">پیش‌انتشارها و بررسی‌های به‌روزرسانی</string>
-    <string name="settings_system_backup_sources_description">منابع سفارشی و توکن GitHub</string>
+    <string name="settings_system_backup_sources_description">منابع سفارشی و توکن‌های دسترسی</string>
     <string name="settings_system_backup_patch_selections_description">پچ‌های انتخاب‌شده برای هر برنامه</string>
     <string name="settings_system_backup_signing_key_note">کلید امضا به‌طور جداگانه پشتیبان‌گیری می‌شود</string>
     <string name="settings_system_import_keystore_dialog_title">ورود اطلاعات مخزن کلید</string>
@@ -1541,7 +1550,6 @@ adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="reset">بازنشانی</string>
     <string name="reset_all">بازنشانی همه</string>
     <string name="apply">اعمال</string>
-    <string name="confirm">تأیید</string>
     <string name="warning">هشدار</string>
     <string name="failed">ناموفق</string>
     <string name="canceled">لغوشده</string>

@@ -7,7 +7,7 @@
     <string name="home_unpatched_version_installed">تم تثبيت إصدار غير معدل</string>
     <string name="home_app_status_newer_version">تحديث إلى %s</string>
     <string name="home_app_status_newer_patches">تعديلات جديدة</string>
-    <string name="home_app_status_mount_hidden">التصحيح مخفي عن التطبيق</string>
+    <string name="home_app_status_mount_hidden">التعديل مخفي عن التطبيق</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">نسخ الرابط</string>
     <string name="home_download_instructions_link_copied">تم نسخ الرابط</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">اختر ملف APK الخاص بـ %s</string>
     <string name="home_file_picker_prompt_where">عادةً ما تحفظه المتصفحات في مجلد التنزيلات</string>
     <string name="home_file_picker_prompt_open_apk">فتح ملف APK</string>
     <string name="home_recommended_version">الإصدار الموصى به</string>
@@ -525,6 +523,7 @@
     <string name="batch_patch_planning">جارٍ إعداد قائمة الانتظار...</string>
     <string name="batch_patch_preparing_next">جارٍ إعداد التطبيق التالي...</string>
     <string name="batch_patch_progress_counter">جارٍ تعديل %1$s من %2$s</string>
+    <string name="batch_patch_stopped_title">توقفَ التعديل</string>
     <string name="batch_patch_summary">تم تعديل %1$s، فشل %2$s، تم تخطي %3$s</string>
     <string name="batch_patch_saved_hint">تم حفظ ملفات APK التي تم تعديلها. قم بتثبيتها الآن أو لاحقًا من الشاشة الرئيسية</string>
     <string name="batch_patch_not_kept_hint">لا يتم الاحتفاظ بملفات APK التي تم تعديلها. قم بتثبيتها أو تصديرها قبل إغلاق هذه الشاشة</string>
@@ -617,8 +616,8 @@
     <string name="home_app_info_not_patched_description">تم استبدال النسخة التي قام Morphe بتعديلها بنسخة بدون تعديلات. قم بتعديلها مرة أخرى لاستعادتها</string>
     <string name="home_app_info_mount_replaced_description">استبدل إصدار آخر التطبيق المُركَّب، لذلك لم يعد التعديل ساريًا. تعمل الاستعادة على إعادة الإصدار المعدل إلى مكانه</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">حدّث Google Play التطبيق المُركَّب، لذلك لم يعد التعديل ساريًا. تعمل الاستعادة على إعادة الإصدار المعدل إلى مكانه. أوقِف التحديث التلقائي له في Google Play لإبقائه معدلًا</string>
-    <string name="home_app_info_mount_hidden">التطبيق مثبت ولكن يعمل بدون تصحيح، لأنه لا يرى التثبيت. أعد تشغيل التطبيق. إذا استمر هذا، قم بإيقاف إلغاء تثبيت الوحدة أو إخفائها للتطبيق في مدير الروت الخاص بك</string>
-    <string name="home_app_info_mount_hidden_by_nomount">التطبيق مثبت ولكنه يفتح بدون تصحيح، لأنه موجود في قائمة استثناءات NoMount. قم بإزالته من القائمة، ثم أعد تشغيل التطبيق</string>
+    <string name="home_app_info_mount_hidden">التطبيق مثبت ولكن يعمل بدون تعديل، لأنه لا يرى التثبيت. أعد تشغيل التطبيق. إذا استمر هذا، قم بإيقاف إلغاء تثبيت الوحدة أو إخفائها للتطبيق في مدير الروت الخاص بك</string>
+    <string name="home_app_info_mount_hidden_by_nomount">التطبيق مثبت ولكنه يفتح بدون تعديل، لأنه موجود في قائمة استثناءات NoMount. قم بإزالته من القائمة، ثم أعد تشغيل التطبيق</string>
     <string name="app_links_title">روابط الويب المدعومة</string>
     <string name="app_links_description">على أندرويد 12+، تُفتح روابط النطاقات المدعومة في متصفحك افتراضيًا ما لم تتم الموافقة عليها</string>
     <string name="app_links_unverified_banner_title">روابط الويب غير الموثَّقة</string>
@@ -656,6 +655,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">تم السؤال بينما تم تعيين %1$s على %2$s. لا يمكن تغيير وضع التعديل بعد عملية التعديل</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">يتم حالياً تعديل تطبيق آخر</string>
     <string name="patcher_error_copied">تم نسخ الخطأ إلى الحافظة</string>
     <string name="patcher_error_log">سجل الأخطاء</string>
     <string name="patcher_error_technical">التفاصيل التقنية</string>
@@ -919,6 +919,8 @@
     <string name="settings_appearance_color_accents_description">يستخدم لون كل تطبيق ومصدره بدلًا من لون التمييز</string>
     <string name="settings_appearance_outlines">الخطوط المحيطة</string>
     <string name="settings_appearance_outlines_description">يرسم حافة رفيعة حول البطاقات واللوحات والأزرار</string>
+    <string name="settings_appearance_hide_buttons">إخفاء الأزرار أثناء التمرير</string>
+    <string name="settings_appearance_hide_buttons_description">ينقل علامات التبويب والأزرار الثانوية جانبًا أثناء التمرير لأسفل</string>
     <string name="settings_appearance_glass">نمط زجاجي</string>
     <string name="settings_appearance_blur">الضبابية</string>
     <string name="settings_appearance_glass_solid">لون موحد</string>
@@ -1098,7 +1100,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">في وضع الخبير، ستتوفر خيارات التعديل أثناء عملية التعديل</string>
     <string name="settings_advanced_patch_options_loading">جارٍ تحميل خيارات التعديل…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">انتظر حتى يتم تحديث مصدر التعديل</string>
-    <string name="settings_advanced_patch_options_load_error">فشل في تحميل خيارات التعديل</string>
     <string name="settings_advanced_patch_options_no_available">لا توجد خيارات متاحة لهذا التعديل</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">تخصيص الهوية</string>
@@ -1243,7 +1244,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">مدعوم</string>
     <string name="installer_shizuku_status_running">قيد التشغيل</string>
     <string name="installer_shizuku_status_permission">الإذن</string>
-    <string name="installer_shizuku_status_mode">الوضع</string>
     <string name="installer_shizuku_status_provider">المزود</string>
     <string name="installer_shizuku_status_granted">تم منحه</string>
     <string name="installer_shizuku_status_missing">مفقود</string>
@@ -1285,12 +1285,21 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">ينشئ Morphe مفتاحًا مع أول عملية تعديل تقوم بها</string>
     <string name="settings_system_signing_key_created">تم الإنشاء في %s</string>
     <string name="settings_system_signing_key_fingerprint">بصمة SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">تم النسخ الاحتياطي في %s</string>
+    <string name="settings_system_signing_key_not_copied">لا توجد نسخة مسجلة بعد. قم بتصدير المفتاح واحتفظ بالملف في مكان آمن</string>
+    <string name="settings_system_signing_key_apps">موقَّعة بهذا المفتاح</string>
+    <string name="settings_system_signing_key_other_apps">موقَّعة بمفتاح آخر</string>
+    <string name="settings_system_signing_key_other_apps_hint">يمكن تحديث هذه التطبيقات فقط باستخدام المفتاح الموقَّعة به. استورد ذلك المفتاح، أو قم بإلغاء تثبيت التطبيقات أولًا، وهو ما سيؤدي إلى مسح بياناتها</string>
+    <string name="settings_system_signing_key_replace_title">استبدال مفتاح التوقيع؟</string>
+    <string name="settings_system_signing_key_replace_message">المفتاح الحالي ليس له نسخة مسجلة. بمجرد استبداله، سيختفي نهائيًا، ولا يمكن تحديث التطبيقات الموقَّعة به إلا بعد إلغاء تثبيتها. قم بتصديره أولًا للاحتفاظ بنسخة</string>
+    <string name="settings_system_signing_key_replace">استبدال</string>
     <string name="settings_system_backup_appearance_description">المظهر، الألوان واللغة</string>
     <string name="settings_system_backup_home_description">المجموعات، التطبيقات المخفية، الفرز والمفاتيح التبديلية</string>
     <string name="settings_system_backup_patching">التعديل والتثبيت</string>
     <string name="settings_system_backup_patching_description">أداة التثبيت، أداة التعديل وملفات APK المحفوظة</string>
     <string name="settings_system_backup_updates_description">إصدارات ما قبل الإطلاق وفحوصات التحديثات</string>
-    <string name="settings_system_backup_sources_description">المصادر المخصصة ورمز GitHub</string>
+    <string name="settings_system_backup_sources_description">المصادر المخصصة ورموز الوصول</string>
     <string name="settings_system_backup_patch_selections_description">التعديلات التي تم اختيارها لكل تطبيق</string>
     <string name="settings_system_backup_signing_key_note">يتم نسخ مفتاح التوقيع احتياطيًا بشكل منفصل</string>
     <string name="settings_system_import_keystore_dialog_title">أدخل بيانات اعتماد Keystore</string>
@@ -1541,7 +1550,6 @@ morphe_header_custom_dark.png
     <string name="reset">إعادة التعيين</string>
     <string name="reset_all">إعادة تعيين الكل</string>
     <string name="apply">تطبيق</string>
-    <string name="confirm">تأكيد</string>
     <string name="warning">تحذير</string>
     <string name="failed">فشل</string>
     <string name="canceled">تم الإلغاء</string>

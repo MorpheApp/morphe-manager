@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopioi linkki</string>
     <string name="home_download_instructions_link_copied">Linkki kopioitu</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Valitse %s APK</string>
     <string name="home_file_picker_prompt_where">Selaimet tallentavat sen yleensä Lataukset-kansioon</string>
     <string name="home_file_picker_prompt_open_apk">Avaa APK-tiedosto</string>
     <string name="home_recommended_version">Suositeltu versio</string>
@@ -525,6 +523,7 @@ Muokattua sovellusta ei voida asentaa tähän. Valitse sen sijaan tälle laittee
     <string name="batch_patch_planning">Jonon valmistelu…</string>
     <string name="batch_patch_preparing_next">Seuraavan sovelluksen valmistelu…</string>
     <string name="batch_patch_progress_counter">Paikataan %1$s / %2$s</string>
+    <string name="batch_patch_stopped_title">Muokkaus keskeytyi</string>
     <string name="batch_patch_summary">%1$s korjattu, %2$s epäonnistui, %3$s ohitettu</string>
     <string name="batch_patch_saved_hint">Paikatut APK-tiedostot on tallennettu. Asenna ne nyt tai myöhemmin aloitusnäytöltä</string>
     <string name="batch_patch_not_kept_hint">Paikattuja APK-tiedostoja ei säilytetä. Asenna tai vie ne ennen tämän näytön sulkemista</string>
@@ -656,6 +655,7 @@ Muokattua sovellusta ei voida asentaa tähän. Valitse sen sijaan tälle laittee
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Kysytty, kun %1$s on asetettu arvoon %2$s. Paikkaustilaa ei voi muuttaa paikkauksen jälkeen</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Sovellusta muokataan jo parhaillaan</string>
     <string name="patcher_error_copied">Virheilmoitus kopioitu leikepöydälle</string>
     <string name="patcher_error_log">Virheloki</string>
     <string name="patcher_error_technical">Tekniset tiedot</string>
@@ -918,6 +918,8 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <string name="settings_appearance_color_accents_description">Käyttää kunkin sovelluksen ja lähteen värejä aksenttivärin sijaan</string>
     <string name="settings_appearance_outlines">Ääriviivat</string>
     <string name="settings_appearance_outlines_description">Piirtää ohuen reunan korttien, paneelien ja painikkeiden ympärille</string>
+    <string name="settings_appearance_hide_buttons">Piilota painikkeet vieritettäessä</string>
+    <string name="settings_appearance_hide_buttons_description">Siirtää välilehdet ja toissijaiset painikkeet pois tieltä, kun vierität alaspäin</string>
     <string name="settings_appearance_glass">Lasityyli</string>
     <string name="settings_appearance_blur">Sumennus</string>
     <string name="settings_appearance_glass_solid">Yhtenäinen</string>
@@ -1097,7 +1099,6 @@ Paikkaukset eivät ole vaikutuksen alaisia: ota käyttöön esijulkaisupaikkauks
     <string name="settings_advanced_patch_options_expert_mode_notice">Asiantuntijatilassa lisäosa-asetukset ovat käytettävissä muokkausprosessin aikana</string>
     <string name="settings_advanced_patch_options_loading">Ladataan lisäosa-asetuksia…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Odota, kunnes lisäosien lähde on päivitetty</string>
-    <string name="settings_advanced_patch_options_load_error">Lisäosien asetusten lataaminen epäonnistui</string>
     <string name="settings_advanced_patch_options_no_available">Asetuksia ei ole saatavilla tälle lisäosalle</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Oma brändäys</string>
@@ -1194,10 +1195,10 @@ Kuvien mittojen on oltava seuraavat:
     <string name="installer_status_shizuku_unsupported">Asennettu Shizuku-versio ei ole tuettu.</string>
     <string name="installer_action_open_shizuku">Avaa Shizuku</string>
     <string name="installer_hint_generic">Asennus epäonnistui. Yritä uudelleen tai vaihda toiseen asennukseen.</string>
-    <string name="installer_hint_conflict_system">Järjestelmäsovellus, jolla on tämä paketin nimi, on asennettu, eikä järjestelmäsovelluksia voida poistaa. Paikkaa se omalla paketin nimellään tai asenna se root-oikeuksilla</string>
+    <string name="installer_hint_conflict_system">Järjestelmäsovellus, jolla on tämä paketin nimi, on asennettu, eikä järjestelmäsovelluksia voida poistaa. Paikkaa se omalla paketin nimellään tai liitä se root-oikeuksilla</string>
     <string name="installer_hint_conflict_elsewhere">Tämän sovelluksen eri tavalla allekirjoitettu kopio on asennettu toiselle tämän laitteen käyttäjälle tai toiseen profiiliin, kuten työprofiiliin tai yksityiseen tilaan. Kyseessä voi olla myös sovellus, joka on poistettu asennuksesta, mutta jonka tiedot on säilytetty. Poista kyseinen kopio jatkaaksesi</string>
     <string name="installer_hint_conflict_permissions">Nämä sovellukset jakavat käyttöoikeuksia tämän sovelluksen kanssa ja niillä on eri allekirjoitus: %s. Poista ne tai paikkaa tämä sovellus omalla paketin nimellään</string>
-    <string name="installer_hint_conflict_permissions_unremovable">Nämä sovellukset jakavat käyttöluvat tämän sovelluksen kanssa ja on allekirjoitettu eri tavalla: %s. Joitakin ei voida poistaa täältä, joten paikkaa tämä sovellus omalla paketinimellään</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Nämä sovellukset jakavat käyttöoikeuksia tämän sovelluksen kanssa ja niillä on eri allekirjoitus: %s. Joitakin ei voida poistaa täältä, joten paikkaa tämä sovellus omalla paketin nimellään</string>
     <string name="installer_confirm_notification_title">Vahvista asennus</string>
     <string name="installer_confirm_notification_text">Napauta viimeistelläksesi paikatun sovelluksen asennuksen</string>
     <string name="installer_reopen">Avaa asennusohjelma</string>
@@ -1241,7 +1242,6 @@ Kuvien mittojen on oltava seuraavat:
     <string name="installer_shizuku_status_supported">Tuettu</string>
     <string name="installer_shizuku_status_running">Käynnissä</string>
     <string name="installer_shizuku_status_permission">Lupa</string>
-    <string name="installer_shizuku_status_mode">Tila</string>
     <string name="installer_shizuku_status_provider">Tarjoaja</string>
     <string name="installer_shizuku_status_granted">Myönnetty</string>
     <string name="installer_shizuku_status_missing">Puuttuu</string>
@@ -1283,12 +1283,21 @@ Yksityiskohdat: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe luo avaimen ensimmäisen korjauksesi yhteydessä</string>
     <string name="settings_system_signing_key_created">Luotu %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256-sormenjälki</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Varmuuskopioitu %s</string>
+    <string name="settings_system_signing_key_not_copied">Kopioita ei vielä löydy. Vie avain ja säilytä tiedosto turvallisessa paikassa</string>
+    <string name="settings_system_signing_key_apps">Allekirjoitettu tällä avaimella</string>
+    <string name="settings_system_signing_key_other_apps">Allekirjoitettu toisella avaimella</string>
+    <string name="settings_system_signing_key_other_apps_hint">Nämä sovellukset voidaan päivittää vain niillä avaimilla, joilla ne on allekirjoitettu. Tuo kyseinen avain tai poista sovellukset ensin, jolloin niiden tiedot poistetaan</string>
+    <string name="settings_system_signing_key_replace_title">Korvataanko allekirjoitusavain?</string>
+    <string name="settings_system_signing_key_replace_message">Nykyisestä avaimesta ei ole tallennettua kopiota. Kun se on korvattu, se katoaa lopullisesti, ja sen avulla allekirjoitettu sovellukset voidaan päivittää vasta uudelleenasennuksen jälkeen. Vie avain ensin, jotta saat siitä kopion</string>
+    <string name="settings_system_signing_key_replace">Korvaa</string>
     <string name="settings_system_backup_appearance_description">Teema, värit ja kieli</string>
     <string name="settings_system_backup_home_description">Ryhmät, piilotetut sovellukset, lajittelu ja kytkimet</string>
     <string name="settings_system_backup_patching">Korjaaminen ja asentaminen</string>
     <string name="settings_system_backup_patching_description">Asennusohjelma, korjausohjelma ja tallennetut APK-tiedostot</string>
     <string name="settings_system_backup_updates_description">Esijulkaisut ja päivitystarkistukset</string>
-    <string name="settings_system_backup_sources_description">Mukautetut lähteet ja GitHub-token</string>
+    <string name="settings_system_backup_sources_description">Mukautetut lähteet ja pääsytokenit</string>
     <string name="settings_system_backup_patch_selections_description">Valitut korjaukset jokaiselle sovellukselle</string>
     <string name="settings_system_backup_signing_key_note">Allekirjoitusavain varmuuskopioidaan erikseen</string>
     <string name="settings_system_import_keystore_dialog_title">Anna avainsäilön tiedot</string>
@@ -1539,7 +1548,6 @@ Yksityiskohdat: %2$s"</string>
     <string name="reset">Nollaa</string>
     <string name="reset_all">Nollaa kaikki</string>
     <string name="apply">Käytä</string>
-    <string name="confirm">Vahvista</string>
     <string name="warning">Varoitus</string>
     <string name="failed">Epäonnistui</string>
     <string name="canceled">Peruutettu</string>

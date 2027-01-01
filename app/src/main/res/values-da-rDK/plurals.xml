@@ -47,10 +47,6 @@
         <item quantity="one">%s kilde kunne ikke opdateres</item>
         <item quantity="other">%s kilder kunne ikke opdateres</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Patchkilder til %s app</item>
-        <item quantity="other">Patchkilder til %s apps</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s kilde er skjult for denne app. Vælg appen på fanen Apps, og åbn Patch sources for at få den tilbage</item>
         <item quantity="other">%s kilder er skjult for denne app. Vælg appen på fanen Apps, og åbn Patch sources for at få dem tilbage</item>

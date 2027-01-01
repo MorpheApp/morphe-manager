@@ -47,10 +47,6 @@
         <item quantity="one">%s эх сурвалжийг шинэчилж чадсангүй</item>
         <item quantity="other">%s эх сурвалжуудыг шинэчилж чадсангүй</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s апп-ын патчийн эх сурвалж</item>
-        <item quantity="other">%s апп-ын патчийн эх сурвалж</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Энэ апп-ын %s эх сурвалж нуугдсан байна. Apps таб дээр апп-аа сонгоод Patch sources-ийг нээж буцаан сэргээгээрэй</item>
         <item quantity="other">Энэ апп-ын %s эх сурвалж нуугдсан байна. Apps таб дээр апп-аа сонгоод Patch sources-ийг нээж буцаан сэргээгээрэй</item>

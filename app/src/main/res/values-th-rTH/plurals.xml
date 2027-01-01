@@ -37,9 +37,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="other">ไม่สามารถอัปเดตแหล่งที่มา %s แหล่งได้</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">แหล่งที่มาแพตช์สำหรับ %s แอป</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">แหล่งที่มา %s ถูกซ่อนไว้สำหรับแอปนี้ เลือกแอปในแท็บแอปและเปิดแหล่งที่มาแพตช์เพื่อนำกลับคืนมา</item>
     </plurals>

@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">リンクをコピー</string>
     <string name="home_download_instructions_link_copied">リンクをコピーしました</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s の APK を選択してください</string>
     <string name="home_file_picker_prompt_where">通常、APK ファイルは「Download」フォルダに保存されます</string>
     <string name="home_file_picker_prompt_open_apk">APK ファイルを開く</string>
     <string name="home_recommended_version">推奨バージョン</string>
@@ -525,6 +523,7 @@ APK ファイルの取得元を選択してください"</string>
     <string name="batch_patch_planning">キューを準備しています…</string>
     <string name="batch_patch_preparing_next">次のアプリを準備しています…</string>
     <string name="batch_patch_progress_counter">%2$s 件中 %1$s 件にパッチ適用中</string>
+    <string name="batch_patch_stopped_title">パッチ適用が停止しました</string>
     <string name="batch_patch_summary">%1$s 件にパッチを適用、%2$s 件失敗、%3$s 件スキップしました</string>
     <string name="batch_patch_saved_hint">パッチ適用済みの APK を保存しました。今すぐインストールするか、後でホーム画面からインストールしてください</string>
     <string name="batch_patch_not_kept_hint">パッチ適用済みの APK は保存されません。この画面を閉じる前にインストールまたはエクスポートしてください</string>
@@ -656,6 +655,7 @@ APK ファイルの取得元を選択してください"</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s が %2$s に設定されています。パッチ適用後にパッチモードを変更することはできません</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">アプリのパッチ処理が既に進行中です</string>
     <string name="patcher_error_copied">エラーをクリップボードにコピーしました</string>
     <string name="patcher_error_log">エラーログ</string>
     <string name="patcher_error_technical">技術的な詳細</string>
@@ -919,6 +919,8 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_appearance_color_accents_description">アクセントカラーの代わりに、各アプリやソースの色を使用します</string>
     <string name="settings_appearance_outlines">アウトライン</string>
     <string name="settings_appearance_outlines_description">カードやパネル、ボタンに細い枠線を表示します</string>
+    <string name="settings_appearance_hide_buttons">スクロール中にボタンを隠す</string>
+    <string name="settings_appearance_hide_buttons_description">下にスクロールすると、タブとサブボタンが邪魔にならない位置に移動します</string>
     <string name="settings_appearance_glass">ガラススタイル</string>
     <string name="settings_appearance_blur">ぼかし</string>
     <string name="settings_appearance_glass_solid">単色</string>
@@ -1098,7 +1100,6 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_advanced_patch_options_expert_mode_notice">エキスパート モードでは、パッチ適用の過程でパッチ オプションを設定できます</string>
     <string name="settings_advanced_patch_options_loading">パッチ オプションを読み込み中…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">パッチソースが更新されるまで待機する</string>
-    <string name="settings_advanced_patch_options_load_error">パッチ オプションの読み込みに失敗しました</string>
     <string name="settings_advanced_patch_options_no_available">このパッチに利用できるオプションはありません</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">カスタム ブランディング</string>
@@ -1242,7 +1243,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">対応</string>
     <string name="installer_shizuku_status_running">実行中</string>
     <string name="installer_shizuku_status_permission">権限</string>
-    <string name="installer_shizuku_status_mode">モード</string>
     <string name="installer_shizuku_status_provider">プロバイダー</string>
     <string name="installer_shizuku_status_granted">許可</string>
     <string name="installer_shizuku_status_missing">不明</string>
@@ -1284,12 +1284,21 @@ morphe_header_custom_dark.png
     <string name="settings_system_signing_key_missing">最初のパッチ適用時に Morphe が作成します</string>
     <string name="settings_system_signing_key_created">作成日: %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 フィンガープリント</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%sにバックアップ済み</string>
+    <string name="settings_system_signing_key_not_copied">まだ記録されたコピーがありません。キーをエクスポートし、ファイルを安全な場所に保管してください</string>
+    <string name="settings_system_signing_key_apps">このキーで署名済み</string>
+    <string name="settings_system_signing_key_other_apps">別のキーで署名済み</string>
+    <string name="settings_system_signing_key_other_apps_hint">これらのアプリは、署名に使用されたキーでのみ更新できます。そのキーをインポートするか、先にアプリをアンインストールしてください。その際、アプリのデータは消去されます</string>
+    <string name="settings_system_signing_key_replace_title">署名キーを置き換えますか？</string>
+    <string name="settings_system_signing_key_replace_message">現在のキーのコピーは記録されていません。置き換えると完全に失われ、そのキーで署名されたアプリはアンインストールした後にのみ更新可能になります。コピーを保持するには、先にエクスポートしてください</string>
+    <string name="settings_system_signing_key_replace">置き換え</string>
     <string name="settings_system_backup_appearance_description">テーマ、カラー、言語</string>
     <string name="settings_system_backup_home_description">グループ、非表示のアプリ、並べ替え、トグル</string>
     <string name="settings_system_backup_patching">パッチ適用とインストール</string>
     <string name="settings_system_backup_patching_description">インストーラー、パッチャー、保存済み APK</string>
     <string name="settings_system_backup_updates_description">プレリリース版とアップデートの確認</string>
-    <string name="settings_system_backup_sources_description">カスタム ソースと GitHub トークン</string>
+    <string name="settings_system_backup_sources_description">カスタムソースとアクセストークン</string>
     <string name="settings_system_backup_patch_selections_description">すべてのアプリで選択したパッチ</string>
     <string name="settings_system_backup_signing_key_note">署名キーは別途バックアップされます</string>
     <string name="settings_system_import_keystore_dialog_title">キーストアの資格情報を入力</string>
@@ -1540,7 +1549,6 @@ morphe_header_custom_dark.png
     <string name="reset">リセット</string>
     <string name="reset_all">すべてリセット</string>
     <string name="apply">適用</string>
-    <string name="confirm">確認</string>
     <string name="warning">警告</string>
     <string name="failed">失敗</string>
     <string name="canceled">キャンセル済み</string>

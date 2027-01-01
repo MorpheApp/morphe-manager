@@ -67,12 +67,6 @@
         <item quantity="many">Не вдалося оновити %s джерел</item>
         <item quantity="other">Не вдалося оновити %s джерела</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Джерела патчів для %s застосунку</item>
-        <item quantity="few">Джерела патчів для %s застосунків</item>
-        <item quantity="many">Джерела патчів для %s застосунків</item>
-        <item quantity="other">Джерела патчів для %s застосунку</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s джерело приховано для цього застосунку. Виберіть застосунок на вкладці \"Застосунки\" та відкрийте \"Джерела патчів\", щоб повернути його</item>
         <item quantity="few">%s джерела приховано для цього застосунку. Виберіть застосунок на вкладці \"Застосунки\" та відкрийте \"Джерела патчів\", щоб повернути їх</item>

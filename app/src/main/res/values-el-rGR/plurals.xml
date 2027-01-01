@@ -47,10 +47,6 @@
         <item quantity="one">Η πηγή %s δεν θα μπορούσε να ενημερωθεί</item>
         <item quantity="other">Οι πηγές %s δεν θα μπορούσαν να ενημερωθούν</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Πηγές τροποποιήσεων για %s εφαρμογή</item>
-        <item quantity="other">Πηγές τροποποιήσεων για %s εφαρμογές</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Αποκρύπτεται %s πηγή για αυτήν την εφαρμογή. Επιλέξτε την εφαρμογή στην καρτέλα «Εφαρμογές» και ανοίξτε τις πηγές τροποποιήσεων για να την επαναφέρετε</item>
         <item quantity="other">Αποκρύπτονται %s πηγές για αυτήν την εφαρμογή. Επιλέξτε την εφαρμογή στην καρτέλα «Εφαρμογές» και ανοίξτε τις πηγές τροποποιήσεων για να τις επαναφέρετε</item>

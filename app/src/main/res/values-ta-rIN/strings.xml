@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Home Screen -->
+    <string name="home_other_apps">மற்ற செயலிகள்</string>
+    <string name="home_other_apps_action">பிற செயலிகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="home_not_patched_yet">இன்னும் பேட்ச் செய்யப்படவில்லை</string>
+    <string name="home_unpatched_version_installed">பேட்ச் செய்யப்படாத பதிப்பு நிறுவப்பட்டுள்ளது</string>
     <string name="home_app_status_newer_version">%s க்கு புதுப்பிக்கவும்</string>
     <string name="home_app_status_newer_patches">புதிய பேட்ச்கள்</string>
     <string name="home_app_status_mount_hidden">ஆப்பிலிருந்து பேட்ச் மறைக்கப்பட்டுள்ளது</string>
@@ -9,23 +13,69 @@
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">தொலைபேசி</string>
     <string name="form_factor_automotive">ஆட்டோமோட்டிவ்</string>
+    <string name="home_no_patches_available">பேட்ச்கள் எதுவும் இல்லை</string>
     <string name="home_no_patches_for_build">இந்த ஆப்பின் %s பில்டிற்கு பேட்ச்கள் எதுவும் இல்லை</string>
     <string name="home_no_patches_for_phone_build">இந்த ஆப்பின் போன் பில்டிற்கு பேட்ச்கள் எதுவும் இல்லை</string>
+    <string name="home_app_hide_title">இந்தச் செயலியை மறைக்கவா?</string>
+    <string name="home_more_apps_title">கூடுதல் செயலிகள்</string>
+    <string name="home_more_apps_hide_title">இந்தக் கார்டை மறைக்கவா?</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Appearance > Home screen", built from the names on those screens. -->
     <string name="home_more_apps_hide_message">உங்களால் இதை எப்போது வேண்டுமானாலும் %1$s மூலம் மீண்டும் கொண்டு வர முடியும்</string>
+    <string name="home_app_hide_message">இந்தச் செயலி முகப்புத் திரையில் இருந்து மறைக்கப்படும். பட்டியலின் அடியில் உள்ள பொத்தானைப் பயன்படுத்தி மறைக்கப்பட்ட செயலிகளில் இருந்து பின்னர் மீட்டெடுக்கலாம்</string>
+    <string name="home_app_will_be_hidden">இந்தச் செயலி மறைக்கப்படும்</string>
+    <string name="home_app_hidden_named">%s மறைக்கப்பட்டது</string>
+    <string name="home_app_shown_named">%s காட்டப்பட்டது</string>
+    <string name="home_app_no_hidden">மறைக்கப்பட்ட செயலிகள் எதுவுமில்லை</string>
+    <string name="home_app_hidden_apps_title">மறைக்கப்பட்ட செயலிகள்</string>
+    <string name="home_app_hidden_apps_hint">மறைப்பை நீக்க தட்டவும்</string>
+    <string name="home_apps_unhide_message">மறைக்கப்படாத செயலிகள் முகப்புத் திரைக்குத் திரும்பும்</string>
+    <string name="home_app_patch_sources_description">இந்தச் செயலிகளைப் பேட்ச் செய்யும்போது தேர்வு செய்யப்படாத மூலங்கள் வழங்கப்படாது, அவற்றின் பேட்ச்கள் தாமாக ஒரு தேர்வில் சேராது. ஒவ்வொரு மூலமும் மற்ற எல்லா செயலிகளுக்கும் இயக்கத்திலேயே இருக்கும்</string>
+    <string name="home_app_patch_sources_mixed">%2$s-இல் %1$s-க்கு வழங்கப்படுகிறது</string>
+    <string name="home_app_patch_sources_covers">%2$s-இல் %1$s-க்கான பேட்ச்கள் உள்ளன</string>
+    <string name="home_app_patch_sources_last">ஒவ்வொரு செயலிக்கும் பேட்ச் செய்ய குறைந்தது ஒரு மூலம் இருக்க வேண்டும்</string>
+    <string name="android_11_bug_dialog_title">Android 11 பிழை</string>
+    <string name="android_11_bug_dialog_description">Android 11 அமைப்பில் உள்ள பிழையால் பயனர் அனுபவம் பாதிக்கப்படாமல் இருக்க, செயலி நிறுவல் அனுமதியை முன்கூட்டியே வழங்க வேண்டும்</string>
+    <string name="deep_link_add_source_title">மூலத்தைச் சேர்க்கவும்</string>
+    <string name="deep_link_add_source_message">இந்த பேட்ச் மூலத்தை Morphe-இல் சேர்க்க விரும்புகிறீர்களா?</string>
+    <string name="deep_link_add_source_warning">நம்பும் மூலங்களை மட்டும் சேர்க்கவும்</string>
     <!-- Shown under the app a link was opened for -->
+    <string name="deep_link_add_source_only_app">இந்தச் செயலி மட்டும் சேர்க்கப்பட்டது. மூலத்தின் செயலிப் பட்டியலிலிருந்து மற்ற செயலிகளைச் சேர்க்கலாம்</string>
     <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
+    <string name="deep_link_add_source_only_universal">அனைத்து செயலிகளுக்குமான பேட்ச்கள் மட்டுமே சேர்க்கப்படுகின்றன. மூலத்தின் செயலிப் பட்டியலிலிருந்து செயலிகளைச் சேர்க்கலாம்</string>
     <!-- Asked when the link names an app of a source that is already added -->
+    <string name="deep_link_add_source_app_back">இந்த மூலம் ஏற்கனவே சேர்க்கப்பட்டுள்ளது. ஏற்கனவே உள்ள மூலத்திலிருந்து இந்தச் செயலியைச் சேர்க்கவா?</string>
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
+    <string name="mpp_import_update_message">இது %s-இன் புதிய பதிப்பு. இதைப் புதுப்பிக்க விரும்புகிறீர்களா?</string>
+    <string name="mpp_import_unreadable">இந்தக் கோப்பைப் படிக்க முடியாது</string>
     <string name="incoming_file_not_patch_source">இந்தக் கோப்பு ஒரு பேட்ச் மூலக் கோப்பு அல்ல</string>
     <!-- Home Screen - Update Notifications -->
+    <string name="home_update_available">Morphe புதுப்பிப்பு கிடைக்கிறது</string>
+    <string name="home_update_available_subtitle">நிறுவத் தயாராக புதிய பதிப்பு</string>
     <string name="home_whats_new_subtitle">புதியவற்றை காணத் தட்டவும்</string>
     <string name="home_manager_update_failed_subtitle">என்ன தவறு நடந்தது என்று காணத் தட்டவும்</string>
+    <string name="home_blocked_source_title">தடுக்கப்பட்ட பேட்ச் மூலம் கண்டறியப்பட்டது</string>
+    <string name="home_blocked_source_subtitle">மதிப்பாய்வு செய்து நீக்க தட்டவும்</string>
+    <string name="home_metadata_errors_title">சில பேட்ச் மூலங்கள் கிடைக்கவில்லை</string>
+    <string name="home_metadata_errors_subtitle">மூலங்களை மதிப்பாய்வு செய்ய தட்டவும்</string>
+    <string name="home_outdated_manager_title">Morphe பழையதாகிவிட்டது</string>
+    <string name="home_outdated_manager_subtitle">சில பேட்ச் மூலங்களுக்கு புதிய பதிப்பு தேவை</string>
+    <string name="home_held_back_title">ஒரு பேட்ச் மூலம் Morphe-ஐ செயலிழக்கச் செய்தது</string>
+    <string name="home_held_back_subtitle">செயலி தொடங்க அனுமதிக்க அது தவிர்க்கப்பட்டது. மதிப்பாய்வு செய்ய தட்டவும்</string>
     <string name="home_source_updates_title">பேட்ச் புதுப்பிப்புகள் கிடைக்கின்றன</string>
     <string name="home_source_updates_subtitle">அவற்றை பதிவிறக்கத் தட்டவும்</string>
     <string name="home_repatch_available_subtitle">புதிய பேட்ச்கள் அல்லது ஆப் பதிப்புகள்</string>
     <string name="home_repatch_available_add_subtitle">வரிசையில் சேர்க்கத் தட்டவும்</string>
     <string name="home_update_incomplete">மேம்படுத்தல் முழுமையடையவில்லை</string>
+    <string name="home_update_error">புதுப்பிப்பு தோல்வியுற்றது</string>
+    <string name="home_update_error_subtitle">மூலங்களைப் புதுப்பிக்கும்போது ஏதோ தவறு நடந்தது</string>
+    <string name="home_updating_sources">மூலங்களைப் புதுப்பிக்கிறது…</string>
+    <string name="home_update_success">மூலங்களைப் புதுப்பித்தல் முடிந்தது</string>
+    <string name="home_update_success_subtitle">உங்கள் மூலங்கள் புதுப்பிக்கப்பட்டுள்ளன</string>
+    <string name="home_sources_are_loading">மூலங்கள் ஏற்றப்படுகின்றன, தயவுசெய்து காத்திருக்கவும்…</string>
+    <string name="home_sources_no_patches">இயக்கப்பட்ட மூலங்கள் எதிலும் பேட்ச்கள் இல்லை</string>
+    <string name="home_search_apps">செயலிகளைத் தேடுங்கள்</string>
+    <string name="list_options_title">வரிசைப்படுத்து மற்றும் வடிகட்டு</string>
+    <string name="list_options_state_description">%1$s-ன்படி வரிசைப்படுத்தப்பட்டது, %2$s-ஆல் வடிகட்டப்பட்டது</string>
     <!-- Orders every sortable list offers -->
     <string name="list_sort_manual">கைமுறை</string>
     <string name="list_sort_name_asc">பெயர் (A–Z)</string>
@@ -33,129 +83,462 @@
     <string name="home_app_filter_all">அனைத்தும்</string>
     <string name="home_app_filter_not_patched">பேட்ச் செய்யப்படவில்லை</string>
     <string name="home_app_filter_installed_not_patched">நிறுவப்பட்டது, பேட்ச் செய்யப்படவில்லை</string>
+    <string name="home_app_filter_clones">நகல்கள்</string>
+    <string name="home_app_grouping_none">எதுவுமில்லை</string>
     <string name="home_app_sort_manual_hint">ஒரு செயலியை நீண்ட நேரம் அழுத்திப் பிடித்து, பின் மறுவரிசைப்படுத்தும் பொத்தானைத் தட்டவும்</string>
     <string name="home_app_sort_recommended">பரிந்துரைக்கப்பட்டது</string>
     <string name="home_app_sort_updates_first">புதுப்பிப்புகள் முதலில்</string>
+    <string name="home_app_sort_recently_patched">சமீபத்தில் பேட்ச் செய்யப்பட்டவை</string>
+    <string name="home_no_apps_title">செயலிகள் எதுவுமில்லை</string>
+    <string name="home_no_apps_subtitle">பேட்ச் மூலத்தைச் சேர்க்கவும், அல்லது %s-இல் உள்ள ஏற்கனவே உள்ள ஒன்றை இயக்கவும்</string>
+    <string name="home_no_apps_search_subtitle">\"%s\"-க்குப் பொருந்தும் செயலிகள் எதுவுமில்லை</string>
     <!-- Heads the apps a search finds that the user left out of the sources having patches for them -->
     <string name="home_search_left_out">உங்கள் ஆதாரங்களில் விடுபட்டவை</string>
+    <string name="home_all_apps_hidden_title">அனைத்து செயலிகளும் மறைக்கப்பட்டுள்ளன</string>
+    <string name="home_all_apps_hidden_subtitle">முகப்புத் திரையில் இருந்து அனைத்து செயலிகளையும் மறைத்துள்ளீர்கள்</string>
+    <string name="home_no_apps_filter_title">இந்த வடிகட்டிக்குப் பொருந்தும் செயலிகள் இல்லை</string>
+    <string name="home_no_apps_filter_subtitle">%s-க்குப் பொருந்தியது எதுவும் இல்லை</string>
+    <string name="home_category_add">வகையைச் சேர்</string>
+    <string name="home_category_all_apps">அனைத்து செயலிகள்</string>
     <string name="home_app_grouping_categories">வகைகள்</string>
+    <string name="home_category_uncategorized">வகைப்படுத்தப்படாதவை</string>
+    <string name="home_category_new_title">புதிய வகை</string>
+    <string name="home_category_rename_title">வகையின் பெயரை மாற்று</string>
+    <string name="home_category_name">வகையின் பெயர்</string>
     <string name="home_category_name_description">முகப்புத் திரை அதன் செயலிகளை இந்தப் பெயரின் கீழ் குழுப்படுத்துகிறது</string>
+    <string name="home_category_move_to">வகைக்கு நகர்த்து</string>
     <!-- %s is the name of the category -->
+    <string name="home_category_delete_title">%s-ஐ நீக்கவா?</string>
     <!-- %s is the name of the category the apps fall back to -->
+    <string name="home_category_delete_moves_apps">அதன் செயலிகள் மீண்டும் &lt;b&gt;%s&lt;/b&gt;-க்கு மாற்றப்படும்</string>
+    <string name="home_category_actions_unavailable">இந்த வகைக்கு செயல்கள் கிடைக்கவில்லை</string>
     <!-- Home Screen - Home Greetings -->
+    <string name="home_greeting_1">எந்த செயலியை நீங்கள் பேட்ச் செய்ய விரும்புகிறீர்கள்?</string>
     <!-- Humorous hype message with light nostalgia -->
+    <string name="home_greeting_2">செயலிகளை மீண்டும் புகழ்பெற்றதாக மாற்றத் தயாரா?</string>
     <!-- "Buckle up" referring to fastening your vehicle seat belt. A light-hearted joke to build excitement -->
+    <string name="home_greeting_3">தயாராகுங்கள், இது பேட்ச் செய்யும் நேரம்</string>
     <!-- Sarcastic joke about blocking ads, intentionally over-the-top -->
+    <string name="home_greeting_4">இன்னொரு நாள், விளம்பரங்கள் தடுக்கப்பட்ட மற்றொரு சிறந்த படைப்பு</string>
     <!-- "Watch ads" refers to watching video ads in unpatched apps -->
+    <string name="home_greeting_5">விளம்பரங்களைப் பார்க்க வேண்டுமா? எனக்கும் விருப்பமில்லை</string>
     <!-- Friendly, slightly mischievous joke about controlling app behavior -->
+    <string name="home_greeting_6">உங்கள் செயலிகளைச் சரியாகச் செயல்பட வைப்போம்</string>
     <!-- Whimsical forecast-style joke, not meant literally -->
+    <string name="home_greeting_7" formatted="false">இன்றைய முன்னறிவிப்பு: 100% பேட்ச் செய்யும் வாய்ப்பு</string>
     <!-- From mediocrity to amazing -->
+    <string name="home_greeting_8">சாதாரணமானவற்றை அசத்தலானதாக மாற்றத் தயாரா?</string>
     <!-- Playful exaggeration, making patching feel heroic -->
+    <string name="home_greeting_9">இன்றிலிருந்து செயலிகளை அவற்றிலிருந்தே காப்பாற்றுகிறோம்</string>
     <!-- Light sarcasm, casual and tech-savvy humor -->
+    <string name="home_greeting_10">காஃபின் மற்றும் சிறந்த பேட்சுகளின் ஆற்றலால் இயங்குகிறது</string>
     <!-- Morning greetings (5:00–11:59) -->
+    <string name="home_greeting_morning_1">எழுந்து பேட்ச் செய்யுங்கள்</string>
+    <string name="home_greeting_morning_2">காலை வணக்கம்! செயலிகள் தானாக பேட்ச் ஆகாது</string>
     <!-- Afternoon greetings (12:00–16:59) -->
+    <string name="home_greeting_afternoon_1">மதியச் சோர்வா? எதையாவது பேட்ச் செய்யுங்கள்</string>
+    <string name="home_greeting_afternoon_2">மதிய உணவுக்குப் பின் பேட்ச் செய்வது வேறு லெவல்</string>
+    <string name="home_greeting_afternoon_3">மதியப் பணி: பேட்ச் பதிப்பு</string>
     <!-- Evening greetings (17:00–21:59) -->
+    <string name="home_greeting_evening_1">மாலை வணக்கம்! மாலை நேர பேட்ச்கள் வேறு லெவல்</string>
+    <string name="home_greeting_evening_2">ஓய்வெடுக்கப் போகிறீர்களா? முதலில் ஒரு செயலியை பேட்ச் செய்யுங்கள்</string>
+    <string name="home_greeting_evening_3">வேலை முடிந்ததா? முதலில் எதையாவது பேட்ச் செய்யுங்கள்</string>
     <!-- Late night greetings (22:00–23:59) -->
+    <string name="home_greeting_late_night_1">இன்னும் விழித்திருக்கிறீர்களா? பேட்ச் செய்ய வேண்டிய செயலிகளும் விழித்திருக்கின்றன</string>
+    <string name="home_greeting_late_night_2">நள்ளிரவு பேட்ச் அமர்வா? மரியாதை!</string>
+    <string name="home_greeting_late_night_3">இரவு ஆந்தை பயன்முறை: இயக்கப்பட்டது</string>
     <!-- Super late night greetings (0:00–4:59) -->
+    <string name="home_greeting_super_late_1">உச்சகட்ட பேட்ச் நேரம்… என்று சொல்லப்படுகிறது</string>
+    <string name="home_greeting_super_late_2">தூக்கம் வரவில்லையா? எதையாவது பேட்ச் செய்யுங்கள்</string>
+    <string name="home_greeting_super_late_3">இந்த நேரத்தில், விழித்திருந்து பேட்ச் செய்வதே சிறந்தது</string>
+    <string name="home_greeting_super_late_4">நீங்களும் சர்வர்களும், இருவரும் விழித்திருக்கிறீர்கள்</string>
+    <string name="home_greeting_super_late_5">இரவுநேரத்திலும் உற்பத்தித்திறனுடன்</string>
     <!-- Halloween greetings, shown instead of the ones above around October 31 -->
     <!-- Pun on "Trick or treat" -->
+    <string name="home_greeting_halloween_1">தந்திரமா பேட்ச்சா?</string>
+    <string name="home_greeting_halloween_2">இந்த APK-க்களில் பேய்கள் இல்லை, நாங்கள் சரிபார்த்தோம்</string>
+    <string name="home_greeting_halloween_3">பயமுறுத்தும் பருவம், புதிய பேட்ச்கள்</string>
     <!-- Pun on "Something wicked this way comes", a line from Shakespeare's Macbeth -->
+    <string name="home_greeting_halloween_4">தீய ஏதோ ஒன்று பேட்ச்களுடன் இந்தப் பக்கம் வருகிறது</string>
     <!-- Winter holiday greetings, shown instead of the ones above from late December to early January -->
+    <string name="home_greeting_winter_1">இனிய விடுமுறைகள், புதிய பேட்ச்கள்</string>
     <!-- Pun on the song "Let It Snow! Let It Snow! Let It Snow!" -->
+    <string name="home_greeting_winter_2">பனி பெய்யட்டும், பேட்ச் செய்யட்டும்</string>
+    <string name="home_greeting_winter_3">புத்தாண்டு, புதிய பேட்ச்கள்</string>
     <!-- Pun on "Dashing through the snow", the opening line of "Jingle Bells" -->
+    <string name="home_greeting_winter_4">பனியின் வழியே பேட்ச் செய்கிறோம்</string>
     <!-- New Year greetings, shown instead of the ones above on December 31 and January 1 -->
+    <string name="home_greeting_new_year_1">இனிய புத்தாண்டு!</string>
+    <string name="home_greeting_new_year_2">புதிய பேட்ச்களை நோக்கி கவுண்ட்டவுன்</string>
+    <string name="home_greeting_new_year_3">புத்தாண்டு, அதே விளம்பரமில்லா செயலிகள்</string>
     <!-- Pun on the saying "Out with the old, in with the new" -->
+    <string name="home_greeting_new_year_4">பழையவற்றுக்கு விடை, புதியவை வரட்டும்</string>
     <!-- Home Screen - Sources Management -->
+    <string name="sources_management_title">பேட்ச் மூலங்கள்</string>
+    <string name="sources_search">மூலங்களையும் பேட்ச்களையும் தேடு</string>
     <!-- Which sources the sources page lists, each with what it keeps -->
+    <string name="sources_filter_issues">கவனம் தேவை</string>
+    <string name="sources_sort_manual_hint">மறுவரிசைப்படுத்த ஒரு மூலத்தை நீண்ட நேரம் அழுத்தவும்</string>
+    <string name="sources_sort_last_updated">கடைசியாகப் புதுப்பிக்கப்பட்டது</string>
+    <string name="sources_sort_enabled_first">இயக்கப்பட்டவை முதலில்</string>
+    <string name="sources_group_categories_hint">ஒரு மூலத்தை வகைக்கு நகர்த்த, நீண்ட நேரம் அழுத்தவும்</string>
+    <string name="sources_category_name_description">மூலங்கள் பக்கம் அதன் மூலங்களை இந்தப் பெயரின் கீழ் தொகுக்கும்</string>
     <!-- %s is the name of the category the sources fall back to -->
+    <string name="sources_category_delete_moves_sources">அதன் மூலங்கள் மீண்டும் &lt;b&gt;%s&lt;/b&gt;-க்கு மாற்றப்படும்</string>
+    <string name="sources_patches_source_disabled_hint">இந்த மூலம் முடக்கப்பட்டுள்ளது. இதன் பேட்ச்கள் குறிப்புக்காகப் பட்டியலிடப்பட்டுள்ளன, அவை பயன்படுத்தப்படாது</string>
+    <string name="sources_management_open_in_browser">உலாவியில் திற</string>
+    <string name="sources_management_report_issue">சிக்கலைப் புகாரளிக்கவும்</string>
     <string name="sources_management_export_patches">பேட்ச் கோப்பை ஏற்றுமதி செய்க</string>
     <string name="sources_management_export_patches_success">பேட்ச் கோப்பு சேமிக்கப்பட்டது</string>
     <string name="sources_management_export_patches_failed">பேட்ச் கோப்பை ஏற்றுமதி செய்ய முடியவில்லை</string>
+    <string name="sources_management_failed_to_open_url">URL-ஐத் திறக்க முடியவில்லை</string>
+    <string name="sources_apps">செயலிகள்</string>
     <string name="sources_apps_description">டிக் செய்யப்பட்ட ஆப்ஸ் இந்த மூலத்திலிருந்து வருகின்றன. ஒரு ஆப்பை நீக்க அல்லது மீண்டும் கொண்டு வர அதைத் தட்டுங்கள், அதன் பேட்ச்களைப் பார்க்க அதை ஸ்வைப் செய்யுங்கள். நீங்கள் பேட்ச் செய்யாத வரை, மூலமற்ற ஒரு ஆப் ஹோம் ஸ்கிரீனை விட்டு வெளியேறும்</string>
+    <string name="sources_apps_brought">இந்த மூலத்தால் கொண்டு வரப்பட்டவை</string>
+    <string name="sources_apps_left_out">இந்த மூலத்தில் விடுபட்டவை</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
+    <string name="sources_apps_stays_patched">பேட்ச் செய்யப்பட்டதாக வைக்கப்பட்டது</string>
     <!-- Marks an app (not a patch) the source started supporting since its app list was last opened -->
+    <string name="sources_apps_new">புதியது</string>
+    <string name="sources_apps_new_apps">புதிய செயலிகளைக் கொண்டு வா</string>
     <!-- Under the Bring new apps switch in a source's app list, whichever way it is set. "It" is the patch source -->
+    <string name="sources_apps_new_apps_description">பின்னர் சேர்க்கும் செயலிகள் முகப்புத் திரையில் தோன்றும்</string>
+    <string name="sources_management_prerelease_toggle">வெளியீட்டுக்கு முந்தைய பேட்ச்கள்</string>
+    <string name="sources_management_prerelease_toggle_description">புதிய சோதனை பேட்ச் பதிப்புகளுக்கு முன்கூட்டிய அணுகலைப் பெறுகிறது</string>
+    <string name="sources_prerelease_warning_title">முன்-வெளியீட்டுப் பேட்ச்களை இயக்கவா?</string>
+    <string name="sources_prerelease_warning_message">முன்-வெளியீட்டு பில்ட்கள் இன்னும் மேம்பாட்டில் உள்ளன. பேட்ச்கள் தோல்வியடையலாம் அல்லது செயலியைப் பாதிக்கலாம், மேலும் அம்சங்கள் முன்னறிவிப்பின்றி மாறக்கூடும்</string>
     <string name="expert_mode_unstable_notice">முன்பதிவு அல்லது சோதனை முயற்சியிலான பேட்ச்கள் நிலையற்றதாக இருக்கலாம்</string>
+    <string name="sources_management_experimental_versions_toggle">சோதனை முயற்சி செயலிப் பதிப்புகள்</string>
+    <string name="sources_management_experimental_versions_toggle_description">சோதனை நிலை செயலி இலக்குகளைக் காட்டி பேட்ச் செய்யும்</string>
     <!-- Actions of the panel for several selected sources at once -->
+    <string name="sources_management_prerelease_enable">வெளியீட்டுக்கு முந்தைய பேட்ச்களை இயக்கு</string>
+    <string name="sources_management_prerelease_disable">வெளியீட்டுக்கு முந்தைய பேட்ச்களை முடக்கு</string>
+    <string name="sources_management_experimental_versions_enable">சோதனை செயலிப் பதிப்புகளை இயக்கு</string>
+    <string name="sources_management_experimental_versions_disable">சோதனை செயலிப் பதிப்புகளை முடக்கு</string>
+    <string name="sources_management_already_exists">இந்த மூலம் ஏற்கனவே சேர்க்கப்பட்டுள்ளது</string>
+    <string name="sources_management_invalid_url">தவறான மூல URL. முகவரியைச் சரிபார்த்து மீண்டும் முயலவும்</string>
+    <string name="sources_management_blocked">இந்த பேட்ச் மூலம் தடுக்கப்பட்டுள்ளது, சேர்க்க முடியாது</string>
+    <string name="sources_management_source_blocked_badge">தடுக்கப்பட்டது</string>
+    <string name="sources_management_metadata_unavailable">மெட்டாடேட்டா இல்லை</string>
     <string name="sources_management_bundle_missing_badge">பதிவிறக்கம் செய்யப்படவில்லை</string>
     <string name="sources_management_metadata_unavailable_hint">சமீபத்திய வெளியீட்டைச் சரிபார்க்க முடியவில்லை. நிறுவப்பட்ட தொகுப்பைக் கொண்டு பேட்ச் செய்வது இன்னும் செயல்படுகிறது, அடுத்த புதுப்பிப்புச் சரிபார்ப்பு மீண்டும் முயற்சிக்கும்</string>
+    <string name="sources_management_metadata_unavailable_hint_missing">பேட்ச் தொகுப்பைப் பதிவிறக்க முடியவில்லை. மூல URL தவறாக இருக்கலாம், அல்லது கோப்பு இல்லாமல் இருக்கலாம்</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">பேட்ச் பண்டிலை பதிவிறக்க முடியவில்லை. மூல URL தவறாக இருக்கலாம் அல்லது கோப்பு இல்லை. அதை மாற்ற தட்டவும்</string>
+    <string name="sources_management_awaits_download_hint">பேட்ச் தொகுப்பு இன்னும் பதிவிறக்கப்படவில்லை. பதிவிறக்க தட்டவும்</string>
+    <string name="sources_management_outdated_manager_badge">Morphe-ஐப் புதுப்பி</string>
+    <string name="sources_management_outdated_manager_hint">இந்த மூலம் பேட்சர் %1$s-க்காக உருவாக்கப்பட்டது, ஆனால் Morphe %2$s-இல் பேட்சர் %3$s உள்ளது. இதைப் பயன்படுத்த Morphe-ஐப் புதுப்பிக்கவும்</string>
+    <string name="sources_management_held_back_badge">செயலிழந்தது</string>
+    <string name="sources_management_held_back_hint">இந்த மூலம் ஏற்றப்படும்போது Morphe-ஐ செயலிழக்கச் செய்ததால் தவிர்க்கப்படுகிறது. மீண்டும் முயல புதுப்பிக்கவும் அல்லது மீண்டும் இறக்குமதி செய்யவும்</string>
+    <string name="sources_management_signed_by">கையொப்பமிட்டவர்</string>
+    <string name="sources_management_signing_key_changed_badge">திறவுகோல் மாற்றப்பட்டது</string>
+    <string name="sources_management_signing_key_changed_hint">சமீபத்திய வெளியீடு இந்த மூலம் முன்பு பயன்படுத்திய திறவுகோலால் கையொப்பமிடப்படவில்லை, எனவே நிறுவப்படவில்லை. மதிப்பாய்வு செய்ய தட்டவும்</string>
     <string name="sources_management_release_incomplete_badge">முறிந்த வெளியீடு</string>
     <string name="sources_management_release_incomplete_hint">சமீபத்திய வெளியீட்டில் Morphe ஏற்றக்கூடிய பேட்ச்கள் ஏதுமில்லை, எனவே அது நிறுவப்படவில்லை. அதன் ஆசிரியர் சரிசெய்யப்பட்ட ஒன்றை வெளியிட வேண்டும்</string>
+    <string name="sources_management_source_enabled">மூலம் இயக்கப்பட்டது</string>
+    <string name="sources_management_source_disabled">மூலம் முடக்கப்பட்டது</string>
+    <string name="sources_management_source_updating">மூலம் புதுப்பிக்கப்படுகிறது</string>
     <!-- Home Screen - Sources Dialogs -->
+    <string name="sources_dialog_display_name">காட்சிப் பெயர்</string>
+    <string name="sources_dialog_rename">பேட்ச் மூலத்தை மறுபெயரிடு</string>
     <string name="sources_dialog_renamed">%s என பெயர் மாற்றப்பட்டது</string>
     <string name="sources_dialog_change_url">பேட்ச் மூலப்பொருள் பதிவிறக்கம் செய்யப்படும் இடத்தை மாற்றவும்</string>
+    <string name="sources_dialog_duplicate_name_error">இந்தப் பெயருடன் ஒரு பேட்ச் மூலம் ஏற்கனவே உள்ளது</string>
+    <string name="sources_dialog_missing_error">இந்த பேட்ச் மூலத்தைப் புதுப்பிக்க முடியவில்லை</string>
+    <string name="sources_dialog_add_source">பேட்ச் மூலத்தைச் சேர்</string>
+    <string name="sources_dialog_delete_confirm_body">இதை மீட்டெடுக்க முடியாது</string>
+    <string name="sources_dialog_remote">தொலைநிலை</string>
+    <string name="sources_dialog_remote_url">மூல URL</string>
+    <string name="sources_dialog_remote_url_hint">ஒரு களஞ்சியம் அல்லது பேட்ச் தொகுப்பு .json இணைப்பு. ஒரே நேரத்தில் பல ஒட்டினால் அனைத்தும் சேர்க்கப்படும்</string>
+    <string name="sources_dialog_paste_no_links">கிளிப்போர்டில் இணைப்புகள் எதுவும் கிடைக்கவில்லை</string>
+    <string name="sources_dialog_local">உள்ளூர்</string>
+    <string name="sources_dialog_local_files">பேட்ச் மூலக் கோப்புகளைத் தேர்ந்தெடு</string>
+    <string name="sources_dialog_local_invalid_extension">கோப்பு .mpp நீட்டிப்பைக் கொண்டிருக்க வேண்டும்</string>
     <!-- %s is the name of the local source that another version of the same bundle replaces -->
+    <string name="sources_dialog_local_updates">புதுப்பிக்கிறது %s</string>
+    <string name="sources_dialog_url_valid">சரியான களஞ்சிய அல்லது JSON URL</string>
     <string name="sources_dialog_url_invalid">URL ஆனது GitHub, GitLab அல்லது Codeberg ரெப்போ அல்லது .json கோப்பைக் குறிக்க வேண்டும்</string>
+    <string name="sources_dialog_preinstalled">முன்நிறுவப்பட்டது</string>
+    <string name="sources_dialog_community">சமூகப் பேட்ச்கள்</string>
+    <string name="sources_dialog_choose_apps">செயலிகளைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="sources_dialog_choose_apps_description">மூலம் ஏற்றப்பட்ட பிறகு அதன் எந்தச் செயலிகளை வைத்திருப்பது என்று தேர்ந்தெடுக்கவும்</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
+    <string name="sources_dialog_community_notice_title">மூன்றாம் தரப்பு பேட்ச் மூலங்கள்</string>
+    <string name="sources_dialog_community_notice_message">"சமூகப் பேட்ச் மூலங்களை அவற்றின் சொந்த ஆசிரியர்கள் உருவாக்கிப் பராமரிக்கின்றனர். Morphe மூன்றாம் தரப்புப் பேட்ச்களை மதிப்பாய்வு செய்வதில்லை, சரிபார்ப்பதில்லை; அவற்றின் உள்ளடக்கத்துக்கோ உங்கள் சாதனத்தில் அவை செய்வதற்கோ Morphe பொறுப்பல்ல"</string>
+    <string name="sources_update_success">புதுப்பிப்பு வெற்றிகரமாக முடிந்தது</string>
+    <string name="sources_update_unavailable">புதுப்பிப்பு எதுவும் இல்லை</string>
+    <string name="sources_download_fail">மூலங்களைப் பதிவிறக்குவதில் தோல்வி: %s</string>
+    <string name="sources_download_fail_named">\'%s\'-ஐ புதுப்பிக்க முடியவில்லை. உங்கள் இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்</string>
+    <string name="sources_download_endpoint_not_found">\'%s\': பேட்ச் மெட்டாடேட்டா கிடைக்கவில்லை</string>
     <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
     <string name="sources_local_network_denied">அருகிலுள்ள சாதனங்கள் அனுமதி இல்லாமல் உங்கள் உள்ளூர் நெட்வொர்க்கில் உள்ள ஆதாரங்களை மேம்படுத்த முடியாது</string>
+    <string name="sources_signing_key_changed_named">\'%s\' புதுப்பிக்கப்படவில்லை, ஏனெனில் அதன் சமீபத்திய வெளியீடு முன்பு பயன்படுத்திய திறவுகோலால் கையொப்பமிடப்படவில்லை</string>
+    <string name="sources_signing_key_changed_local">கோப்பு இந்த மூலம் முன்பு பயன்படுத்திய திறவுகோலால் கையொப்பமிடப்படவில்லை. நம்ப, மூலத்தை நீக்கிவிட்டு கோப்பை மீண்டும் சேர்க்கவும்</string>
     <string name="sources_release_incomplete_named">\'%s\' புதுப்பிக்கப்படவில்லை, ஏனெனில் அதன் சமீபத்திய வெளியீட்டில் Morphe ஏற்றக்கூடிய பேட்ச்கள் ஏதுமில்லை</string>
     <string name="sources_release_incomplete_local">இந்தக் கோப்பில் Morphe ஏற்றக்கூடிய பேட்ச்கள் ஏதுமில்லை. இது Android ஆதரவு இல்லாமல் உருவாக்கப்பட்டிருக்கலாம்</string>
     <string name="sources_signing_key_changed">கையெழுத்துச் சாவி மாற்றப்பட்டது</string>
     <string name="sources_signing_key_missing">வெளியீடு கையொப்பமிடப்படவில்லை</string>
+    <string name="sources_signing_key_trust_message">சமீபத்திய வெளியீடு ஒரு வேறு திறவுகோலால் கையொப்பமிடப்பட்டுள்ளது. டெவலப்பர் தனது திறவுகோலை மாற்றியிருக்கலாம் அல்லது வேறு யாரோ இந்த வெளியீட்டை வெளியிட்டிருக்கலாம். டெவலப்பர் புதிய திறவுகோலை அறிவித்திருந்தால் மட்டுமே இதை நம்புங்கள்</string>
+    <string name="sources_signing_key_trust_message_unsigned">சமீபத்திய வெளியீடு கையொப்பமிடப்படவில்லை. டெவலப்பர் வெளியீடுகளைக் கையொப்பமிடுவதை நிறுத்தியிருக்கலாம் அல்லது வேறு யாரோ இந்த வெளியீட்டை வெளியிட்டிருக்கலாம். டெவலப்பர் இதை அறிவித்திருந்தால் மட்டுமே இதை நம்புங்கள்</string>
+    <string name="sources_signing_key_trusted">நம்பகமான திறவுகோல்</string>
+    <string name="sources_signing_key_new">புதிய திறவுகோல்</string>
+    <string name="sources_patch_expert_badge">நிபுணர்</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Expert mode", built from the names on those screens. -->
     <string name="sources_patch_expert_badge_tooltip">இந்த பேட்ச்-ஐ கைமுறையாகச் சேர்க்க %1$s-ஐ ஆன் செய்யவும்</string>
     <!-- Home Screen - Dialog 1: APK Availability -->
+    <string name="home_apk_availability_title">APK-ஐக் கண்டுபிடிக்க உதவி வேண்டுமா?</string>
+    <string name="home_apk_availability_dialog_simple">&lt;b&gt;%s&lt;/b&gt;-ஐ பேட்ச் செய்ய, பேட்ச் செய்யப்படாத APK பதிப்பு உங்களுக்குத் தேவை:</string>
+    <string name="home_apk_availability_dialog_expert">&lt;b&gt;%s&lt;/b&gt;-ஐ பேட்ச் செய்ய, பின்வரும் பதிப்புகளின் பேட்ச் செய்யப்படாத APK தேவை:</string>
+    <string name="home_apk_availability_recommended_label">பரிந்துரைக்கப்பட்டது</string>
+    <string name="home_apk_availability_unpatched_label">பேட்ச் செய்யப்படாதது</string>
+    <string name="home_apk_availability_incompatible_label">பொருந்தாதது</string>
     <!-- %1$s is the app name, %2$s the version of the unpatched app installed on the device, such as v21.18.164 -->
     <string name="home_apk_availability_newer_original">இந்த சாதனத்தில் உள்ள அசல் %1$s பதிப்பு %2$s ஆகும், இது பேட்ச்கள் ஆதரவை விடப் புதியது</string>
+    <string name="home_apk_availability_find">ஆம், கண்டுபிடிக்க உதவுங்கள்</string>
+    <string name="home_apk_availability_have">இல்லை, என்னிடம் ஏற்கனவே உள்ளது</string>
+    <string name="home_apk_helper_download">உதவி செயலியைப் பயன்படுத்து</string>
+    <string name="home_apk_helper_untrusted">ஓர் உதவி செயலி நிறுவப்பட்டுள்ளது, ஆனால் இன்னும் நம்பப்படவில்லை, எனவே இங்கே வழங்கப்படாது</string>
+    <string name="home_apk_helper_untrusted_action">உதவிக் கருவிகளை மதிப்பாய்வு செய்</string>
+    <string name="home_apk_helper_title">உதவி செயலி மூலம் பதிவிறக்கு</string>
+    <string name="home_apk_helper_description">கீழே உள்ள உதவி செயலியிடம் அசல் APK-ஐப் பதிவிறக்கி கோப்பைத் திருப்பித் தருமாறு Morphe கேட்கும்</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="home_apk_helper_continue">உதவியைத் திற</string>
+    <string name="home_apk_helper_warning">இந்த உதவி செயலியை நம்பினால் மட்டுமே தொடரவும். பேட்ச் செய்வதற்கு முன் அது பெறும் எதுவாக இருந்தாலும் Morphe அதன் தொகுப்பு, பதிப்பு மற்றும் கையொப்பத்தைச் சரிபார்க்கும்</string>
+    <string name="home_apk_helper_warning_unverified">இந்த உதவி செயலியை நம்பினால் மட்டுமே தொடரவும். இந்த APK-இன் கையொப்பத்தை Morphe சரிபார்க்க முடியாது, எனவே மாற்றப்பட்ட கோப்பு கண்டறியப்படாது</string>
+    <string name="home_apk_helper_no_result">உதவி செயலி APK-ஐத் திருப்பித் தரவில்லை</string>
+    <string name="home_apk_helper_no_access">உதவி செயலி, திருப்பி அனுப்பிய APK-க்கான அணுகலை வழங்கவில்லை</string>
+    <string name="home_apk_helper_no_package">நிறுவப்பட்ட எந்தச் செயலியைப் பயன்படுத்த வேண்டும் என்று உதவி செயலி குறிப்பிடவில்லை</string>
+    <string name="home_apk_helper_wrong_package">பேட்ச் செய்யப்படும் செயலிக்குப் பதிலாக வேறு செயலியை உதவி செயலி திருப்பி அனுப்பியது</string>
+    <string name="home_apk_helper_installed_unavailable">நிறுவப்பட்ட செயலியை Morphe-ஆல் பயன்படுத்த முடியவில்லை</string>
+    <string name="home_apk_helper_installed_incompatible">நிறுவப்பட்ட பதிப்பைப் பேட்ச் செய்ய முடியாது</string>
+    <string name="home_apk_use_saved_copy">சேமிக்கப்பட்ட நகலைப் பயன்படுத்து</string>
+    <string name="home_apk_use_installed_app">நிறுவப்பட்ட செயலியைப் பயன்படுத்து</string>
+    <string name="home_apk_use_saved_unsupported">பேட்ச்கள் இந்த சேமிக்கப்பட்ட நகலை ஆதரிக்காது. இதைப் பேட்ச் செய்ய உறுதிப்படுத்துமாறு கேட்கப்படும், அல்லது வேறு APK-ஐத் தேர்ந்தெடுக்கவும்</string>
+    <string name="home_apk_use_installed_unverified">நிறுவப்பட்ட செயலியின் கையொப்பத்தைச் சரிபார்க்க முடியவில்லை, எனவே அது ஏற்கனவே பேட்ச் செய்யப்பட்டிருக்கலாம்</string>
+    <string name="home_unverified">சரிபார்க்கப்படவில்லை</string>
+    <string name="home_install_verification_pending">நிறுவலைச் சரிபார்க்கிறது…</string>
     <string name="home_app_info_install_unverified">இது Morphe பேட்ச் செய்த பில்ட் என்பதை உறுதிப்படுத்த முடியவில்லை. அதன் செயல்பாடுகளை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும் அல்லது சேமிக்கப்பட்ட APK-வை மீண்டும் நிறுவவும்</string>
+    <string name="home_app_info_no_saved_apk">சேமிக்கப்பட்ட APK இல்லை. பேட்ச் செய்ய APK கோப்பை மீண்டும் தேர்ந்தெடுக்க வேண்டும்</string>
+    <string name="home_version_requires_android">Android %s+ தேவை</string>
+    <string name="home_apk_no_compatible_versions_title">இந்தச் சாதனத்தில் ஆதரிக்கப்படவில்லை</string>
+    <string name="home_apk_no_compatible_versions_message">Android %2$s (API %3$s)-க்கு ஆதரிக்கப்படும் பதிப்புகள் எதுவும் &lt;b&gt;%1$s&lt;/b&gt;-இல் இல்லை. அறிவிக்கப்பட்ட அனைத்துப் பதிப்புகளுக்கும் உயர்ந்த Android பதிப்பு தேவை</string>
     <!-- Home Screen - Dialog 2: Download Instructions -->
+    <string name="home_download_instructions_title">அசல் APK-ஐப் பதிவிறக்கவும்</string>
+    <string name="home_download_instructions_finding">பதிவிறக்கப் பக்கத்தைக் கண்டறிகிறது…</string>
+    <string name="home_download_instructions_step1">கீழே உள்ள \'%s\' பொத்தானை அழுத்தவும்</string>
+    <string name="home_download_instructions_step2_part1">இணையப் பக்கத்தில் கீழே உருட்டி, அழுத்தவும்</string>
     <string name="home_download_instructions_step2_apkcube">இணையப் பக்கத்தை கீழே நகர்த்தி, பதிப்பு &lt;b&gt;%s&lt;/b&gt;-ஐத் தேர்ந்தெடுத்து அழுத்தவும்</string>
+    <string name="home_download_instructions_step2_generic">இணையப் பக்கத்தில் கீழே உருட்டி அதன் பதிவிறக்கப் பொத்தானை அழுத்தவும்</string>
+    <string name="home_download_instructions_step2_variant">வலைப்பக்கத்தில் கீழே உருட்டி, மேலே உள்ள &lt;b&gt;APK வகையின்&lt;/b&gt; பதிவிறக்கப் பொத்தானை அழுத்தவும்</string>
+    <string name="home_download_instructions_step2_search">நீங்கள் நம்பும் இணையதளத்தின் தேடல் முடிவைத் திறக்கவும்</string>
+    <string name="home_download_instructions_step2_search_note">இந்த இணையதளங்களுக்கு Morphe உத்தரவாதம் அளிக்க முடியாது. APK கோப்புக்குப் பதிலாக தங்களின் சொந்த செயலி அங்காடியை வழங்கும் இணையதளங்களைத் தவிர்க்கவும்</string>
+    <string name="home_download_instructions_step3_search">அந்த இணையதளத்தில், மிகப் புதிய பதிப்பை அல்லாமல், &lt;b&gt;%s&lt;/b&gt; பதிப்பின் APK-ஐப் பதிவிறக்கவும்</string>
+    <string name="home_download_instructions_step3_search_any">அந்த இணையதளத்தில், செயலியின் APK-ஐப் பதிவிறக்கவும். &lt;b&gt;எந்தவொரு பதிப்பையும்&lt;/b&gt; பேட்ச் செய்யலாம்</string>
     <string name="home_download_instructions_step2_github">வெளியீடு &lt;b&gt;%s&lt;/b&gt;-ன் &lt;b&gt;Assets&lt;/b&gt; பிரிவில், &lt;b&gt;.apk&lt;/b&gt; என முடியும் கோப்பை அழுத்தவும்</string>
     <string name="home_download_instructions_step2_github_latest">புதிய வெளியீட்டின் &lt;b&gt;Assets&lt;/b&gt; பிரிவில், &lt;b&gt;.apk&lt;/b&gt; என முடியும் கோப்பை அழுத்தவும்</string>
     <string name="home_download_instructions_step2_github_note">பல APK கோப்புகள் இருந்தால், %s எனப் பெயரிடப்பட்ட அல்லது பொதுவான கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="home_download_instructions_download_button_toast">இணையதளத்தில் பதிவிறக்கு பொத்தானை அழுத்தவும், இங்கு அல்ல 😊</string>
+    <string name="home_download_instructions_download_button_toast_2">அருமை! இப்போது தொடரவும் என்பதைக் கிளிக் செய்து இணையதளத்திற்குச் செல்லுங்கள் 👆</string>
+    <string name="home_download_instructions_download_button_toast_3">பயிற்சியே முழுமையைத் தரும், நீங்கள் சரியான பாதையில் இருக்கிறீர்கள் 💪</string>
+    <string name="home_download_instructions_download_button_toast_4">இன்னும் இல்லை… இன்னும் இல்லை… 🙈</string>
+    <string name="home_download_instructions_download_button_toast_5">சரி, உங்கள் அர்ப்பணிப்பை மதிக்கிறேன் 🫡</string>
+    <string name="home_download_instructions_download_button_toast_6">இப்போது நீங்கள் அதிகாரப்பூர்வ Morphe பொத்தான் சோதனையாளர் 🏅</string>
+    <string name="home_download_instructions_step3">பதிவிறக்கம் முடியும் வரை காத்திருந்து, &lt;b&gt;APK-ஐ நிறுவாதீர்கள்&lt;/b&gt;</string>
+    <string name="home_download_instructions_step3_mount">பதிவிறக்கம் முடியும் வரை காத்திருந்து, &lt;b&gt;APK-ஐ நிறுவவும்&lt;/b&gt;</string>
+    <string name="home_download_instructions_step4">பதிவிறக்கம் முடிந்ததும், Morphe-க்குத் திரும்பவும்</string>
+    <string name="home_download_instructions_step4_mount">அசல் APK-ஐ நிறுவிய பிறகு, Morphe-க்குத் திரும்பவும்</string>
+    <string name="home_download_instructions_continue_to">%s-க்குத் தொடரவும்</string>
+    <string name="home_download_instructions_destination">பதிவிறக்கப் பக்கம்</string>
+    <string name="home_download_instructions_copy_link">இணைப்பை நகலெடு</string>
+    <string name="home_download_instructions_link_copied">இணைப்பு நகலெடுக்கப்பட்டது</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
+    <string name="home_file_picker_prompt_where">உலாவிகள் பொதுவாக அதைப் பதிவிறக்கக் கோப்புறையில் சேமிக்கும்</string>
+    <string name="home_file_picker_prompt_open_apk">APK கோப்பைத் திற</string>
+    <string name="home_recommended_version">பரிந்துரைக்கப்பட்ட பதிப்பு</string>
+    <string name="home_selected_version">தேர்ந்தெடுக்கப்பட்ட பதிப்பு</string>
+    <string name="home_select_apk_title">APK-ஐத் தேர்ந்தெடு</string>
+    <string name="home_select_apk_description">"எந்தச் செயலியுடனும் வேலை செய்யும் பேட்ச்கள்
+
+அதன் APK எங்கிருந்து எடுக்கப்பட வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்"</string>
+    <string name="home_use_installed_app">நிறுவப்பட்ட செயலியைப் பயன்படுத்து</string>
+    <string name="home_use_installed_app_description">இந்தச் சாதனத்தில் ஏற்கனவே உள்ள செயலியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="home_open_apk_file_description">சேமிப்பகத்திலிருந்து APK, APKM, APKS அல்லது XAPK கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="home_installed_app_picker_title">நிறுவப்பட்ட செயலிகள்</string>
+    <string name="home_installed_app_picker_empty">எந்த செயலியும் கிடைக்கவில்லை</string>
+    <string name="home_installed_app_picker_filter_user">பயனர் செயலிகள் மட்டும்</string>
+    <string name="home_installed_app_picker_filter_system">சிஸ்டம் செயலிகள் மட்டும்</string>
+    <string name="home_invalid_apk_unreadable">கோப்பைப் படிக்க முடியவில்லை. \'External Storage\'-க்கு பேட்டரி கட்டுப்பாடு இல்லை என்பதைச் சரிபார்க்கவும்</string>
+    <string name="home_invalid_apk_not_an_apk">தேர்ந்தெடுக்கப்பட்ட கோப்பு சரியான APK அல்ல</string>
+    <string name="home_invalid_apk_already_patched">தேர்ந்தெடுக்கப்பட்ட APK ஏற்கனவே பேட்ச் செய்யப்பட்டுள்ளது. அதற்குப் பதிலாக அசல் செயலியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="home_invalid_apk_io_error">கோப்பைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்</string>
+    <string name="home_external_apk_expert_mode_required">இந்த அம்சம் நிபுணர் பயன்முறையில் மட்டுமே கிடைக்கும்</string>
     <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
+    <string name="expert_mode_search">பேட்ச்களைத் தேடு</string>
+    <string name="expert_mode_enable_all_universal_pending">யுனிவர்சல் பேட்ச்களுக்காக மீண்டும் தட்டவும்</string>
+    <string name="expert_mode_universal_all_warning_title">அனைத்து யுனிவர்சல் பேட்ச்களையும் இயக்கவா?</string>
+    <string name="expert_mode_universal_all_warning_message">யுனிவர்சல் பேட்ச்கள் ஒன்றாகச் சோதிக்கப்படுவதில்லை. அவை அனைத்தையும் ஒரே நேரத்தில் இயக்கினால் முரண்பாடுகள், பேட்ச் தோல்வி அல்லது செயலிழப்புகள் ஏற்படலாம்</string>
     <string name="expert_mode_recommended">பரிந்துரைக்கப்பட்ட பேட்ச்கள்</string>
+    <string name="expert_mode_reset_to_default_done">பரிந்துரைக்கப்பட்ட பேட்ச்கள் பயன்படுத்தப்பட்டன</string>
     <string name="expert_mode_selected_count">%2$s இல் %1$s தேர்ந்தெடுக்கப்பட்டது</string>
     <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
     <string name="expert_mode_form_factor">%s பில்டுக்காக</string>
     <!-- The same for the phone build, named as a common noun rather than by its mark -->
     <string name="expert_mode_form_factor_mobile">போன் பில்டுக்காக</string>
     <string name="expert_mode_saved_selection">சேமிக்கப்பட்ட தேர்வு</string>
+    <string name="expert_mode_restore_saved_done">சேமித்த தேர்வு மீட்டெடுக்கப்பட்டது</string>
+    <string name="expert_mode_copy_from_bundle_no_patches">இந்தத் தொகுப்பில் பொருந்தும் பேட்ச்கள் இல்லை</string>
+    <string name="expert_mode_no_results">பேட்ச்கள் எதுவும் கண்டறியப்படவில்லை</string>
+    <string name="expert_mode_selected_only">தேர்ந்தெடுக்கப்பட்ட பேட்ச்கள் மட்டும்</string>
+    <string name="expert_mode_selected_only_on">தேர்ந்தெடுக்கப்பட்ட பேட்ச்கள் மட்டும் காட்டப்படுகின்றன</string>
+    <string name="expert_mode_selected_only_off">அனைத்துப் பேட்ச்களும் காட்டப்படுகின்றன</string>
+    <string name="expert_mode_universal_patches">யுனிவர்சல் பேட்ச்கள்</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
+    <string name="app_patches_compatible_versions">இணக்கமான பதிப்புகள்</string>
     <!-- Button under the warning about selected patches made for other app versions -->
     <string name="expert_mode_other_versions_deselect">அவற்றை தேர்வு நீக்கவும்</string>
+    <string name="expert_mode_new_patches">புதியது</string>
+    <string name="expert_mode_options_customized">தனிப்பயனாக்கப்பட்டது</string>
+    <string name="expert_mode_patch_required_by_installer">தேர்ந்தெடுத்த நிறுவல் இலக்குக்குத் தேவை</string>
     <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">எப்படியிருந்தாலும் பயன்படுத்தப்பட்டது, %s-க்குத் தேவை</string>
+    <string name="expert_mode_patch_unavailable_for_installer">தேர்ந்தெடுத்த நிறுவல் இலக்குக்குக் கிடைக்கவில்லை</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s-க்காக ஒரு APK உருவாக்கப்பட வேண்டும்</string>
+    <string name="expert_mode_multiple_sources_warning_title">பல பேட்ச் மூலங்கள் தேர்ந்தெடுக்கப்பட்டுள்ளன</string>
+    <string name="expert_mode_multiple_sources_warning_conflict">வெவ்வேறு மூலங்களின் பேட்ச்கள் ஒன்றாக வேலை செய்யும் வகையில் உருவாக்கப்படவில்லை, அவை முரண்பட்டு செயலியைச் சேதப்படுத்தலாம்</string>
     <!-- Home Screen - Home Sub-Dialogs -->
+    <string name="home_invalid_signature_title">சரிபார்க்கப்படாத APK</string>
+    <string name="home_invalid_signature_message">&lt;b&gt;%s&lt;/b&gt;-க்காக நீங்கள் தேர்ந்தெடுத்த APK, எதிர்பார்க்கப்படும் கையொப்பச் சான்றிதழுடன் பொருந்தவில்லை. இது மாற்றியமைக்கப்பட்டதாக இருக்கலாம், அல்லது நம்பகமற்ற மூலத்திலிருந்து வந்ததாக இருக்கலாம்</string>
+    <string name="home_invalid_signature_badge">இந்த APK அசலாக இருக்காது</string>
     <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt; க்காக நீங்கள் தேர்ந்தெடுத்த APK அதன் கையொப்பச் சரிபார்ப்பில் தோல்வியுற்றது. இது சேதமடைந்திருக்கலாம் அல்லது இன்னும் முழுமையாகப் பதிவிறக்கம் செய்யப்படவில்லை, எனவே மீண்டும் பதிவிறக்கவும் அல்லது மற்றொரு கோப்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="home_invalid_signature_broken_badge">இந்த APK சேதமடைந்திருக்கலாம் அல்லது முழுமையற்றதாக இருக்கலாம்</string>
     <string name="home_invalid_signature_expected">எதிர்பார்க்கப்படும் சான்றிதழ்</string>
     <string name="home_invalid_signature_actual">APK-இன் சான்றிதழ்</string>
     <string name="home_invalid_signature_none">செல்லுபடியாகும் கையொப்பம் இல்லை</string>
+    <string name="home_split_apk_warning_title">பிரிக்கப்பட்ட APK கண்டறியப்பட்டது</string>
+    <string name="home_split_apk_warning_message">"இந்தக் கோப்பு ஒரு APK தொகுப்பு
+(&lt;b&gt;APKM / APKS / XAPK&lt;/b&gt;).
+
+சிறந்த முடிவுகளுக்கு, &lt;b&gt;முழு APK&lt;/b&gt;-ஐ பேட்ச் செய்ய இந்தச் செயலி பரிந்துரைக்கிறது"</string>
+    <string name="home_split_apk_warning_pick_another">வேறொரு APK-ஐத் தேர்ந்தெடுக்கவும்</string>
     <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <string name="home_apk_download_another">மற்றொரு APK-வை பதிவிறக்கவும்</string>
     <string name="home_foreign_abi_warning_title">மற்றொரு சாதனத்திற்கான APK</string>
     <string name="home_foreign_abi_warning_message">"இந்த APK-வில் &lt;b&gt;%1$s&lt;/b&gt;க்கான நேட்டிவ் கோட் மட்டுமே உள்ளது, அதை இந்த சாதனத்தால் (&lt;b&gt;%2$s&lt;/b&gt;) இயக்க முடியாது.
 
 பேட்ச் செய்யப்பட்ட ஆப் இங்கே நிறுவப்படாது. அதற்கு பதிலாக இந்த சாதனத்திற்காக உருவாக்கப்பட்ட APK-வை தேர்வு செய்யவும்"</string>
+    <string name="home_dialog_unsupported_version_experimental_label">சோதனை முயற்சி</string>
+    <string name="home_dialog_unsupported_version_experimental_description">இந்தப் பதிப்புக்கு சோதனை முறை ஆதரவு உள்ளது; இது நிலையற்றதாகவோ முழுமையற்றதாகவோ இருக்கலாம்</string>
+    <string name="morphe_experimental_app_version_dialog_message">"இந்தப் பதிப்பின் &lt;b&gt;%s&lt;/b&gt;-க்கு ஆரம்பகால சோதனை ஆதரவு உள்ளது.
+
+🔧 பேட்ச்கள் இந்தச் செயலிப் பதிப்புக்காக மேம்படுத்தப்படும்போது, செயலியின் நடத்தையில் சீரற்ற குறைகளையோ அடையாளம் காணப்படாத பிழைகளையோ எதிர்பார்க்கவும்"</string>
     <string name="home_dialog_unsupported_version_dialog_title">ஆதரிக்கப்படாத பதிப்பு</string>
+    <string name="home_dialog_unsupported_version_dialog_description">இந்த APK பரிந்துரைக்கப்பட்ட செயலிப் பதிப்பு அல்ல. தொடர்ந்தால் செயலி சரியாக வேலை செய்யாமல் போகலாம்</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="home_dialog_unsupported_version_dialog_proceed">எப்படியும் தொடர்</string>
+    <string name="home_dialog_unsupported_version_unsupported_label">ஆதரிக்கப்படவில்லை</string>
     <string name="home_version_copy">பதிப்பை நகலெடு</string>
     <string name="home_version_copied">பதிப்பு நகலெடுக்கப்பட்டது</string>
     <!-- "Build" here refers to a specific compiled version of the app (versionCode) -->
+    <string name="home_dialog_unsupported_version_build">பில்ட் %s</string>
+    <string name="home_dialog_unsupported_version_build_mismatch_description">இது அதே பதிப்பின் வேறு பில்ட். பேட்ச்களுக்கு குறிப்பிட்ட பில்ட் தேவை</string>
+    <string name="home_dialog_wrong_package_title">தவறான பேக்கேஜ் தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="home_dialog_wrong_package_description">நீங்கள் பேட்ச் செய்ய நினைத்த செயலிக்கு தேர்ந்தெடுக்கப்பட்ட APK பொருந்தாது</string>
     <string name="home_dialog_expected_package">எதிர்பார்த்த தொகுப்பு</string>
     <string name="home_dialog_selected_package">தேர்ந்தெடுக்கப்பட்ட தொகுப்பு</string>
+    <string name="home_outdated_patches_dialog_title">பேட்ச்கள் காலாவதியாகியிருக்கலாம்</string>
     <string name="home_outdated_patches_dialog_message">புதிய பேட்ச்கள் கிடைக்கின்றன ஆனால் இன்னும் பதிவிறக்கம் செய்யப்படவில்லை</string>
+    <string name="home_outdated_patches_dialog_warning">காலாவதியான பேட்ச்களைக் கொண்டு பேட்ச் செய்தால் செயலி பழுதடையலாம்</string>
+    <string name="home_outdated_patches_dialog_update_and_patch">புதுப்பித்து &amp; பேட்ச் செய்</string>
+    <string name="home_low_disk_space_dialog_title">சேமிப்பிடம் குறைவாக உள்ளது</string>
     <!-- "%1$s" is the free storage and "%2$s" the amount patching needs, both in gigabytes. -->
+    <string name="home_low_disk_space_dialog_message">%1$s GB இலவச சேமிப்பிடம் மட்டுமே உள்ளது. சரியாக வேலை செய்ய பேட்ச் செய்வதற்கு குறைந்தது %2$s GB இலவச இடம் தேவை</string>
+    <string name="home_low_disk_space_dialog_warning">தொடர்ந்தால் \"கோப்பு கிடைக்கவில்லை\" பிழை அல்லது சிதைந்த வெளியீட்டு APK ஏற்படலாம்</string>
+    <string name="home_simple_bundle_select_title">பேட்ச் மூலத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="home_simple_bundle_select_remember">இந்தச் செயலிக்கு எப்போதும் இந்த மூலத்தைப் பயன்படுத்து</string>
     <!-- Color picker -->
+    <string name="custom_color">தனிப்பயன் நிறம்</string>
+    <string name="color_picker_shade">செறிவூட்டலும் பிரகாசமும்</string>
+    <string name="color_picker_hue">நிறச்சாயல்</string>
     <!-- Patch Options -->
+    <string name="patch_option_instructions">வழிமுறைகள்</string>
+    <string name="patch_option_enter_value">மதிப்பை உள்ளிடு</string>
+    <string name="patch_option_enter_number">எண்ணை உள்ளிடு</string>
+    <string name="patch_option_enter_decimal">தசமத்தை உள்ளிடு</string>
+    <string name="patch_option_slider_edit">சரியான மதிப்பை உள்ளிடவும்</string>
+    <string name="patch_option_slider_range_start">இருந்து</string>
+    <string name="patch_option_slider_range_end">வரை</string>
+    <string name="patch_option_list_duplicate">இந்த மதிப்பு ஏற்கனவே உள்ளது</string>
+    <string name="patch_option_list_empty">மதிப்பு காலியாக இருக்கக்கூடாது</string>
+    <string name="patch_option_required_missing">%s: தேவையான அனைத்து விருப்பங்களையும் நிரப்பவும்</string>
     <!-- Badge on a patch option whose value differs from the patch's own, which resets it when tapped -->
+    <string name="patch_option_changed">மாற்றப்பட்டது</string>
     <!-- Badge on a patch option that has to be filled in before patching -->
+    <string name="patch_option_required">தேவை</string>
     <!-- Hint under an image patch option. "%1$s" is the width and "%2$s" the height in pixels -->
+    <string name="patch_option_recommended_size">பரிந்துரைக்கப்பட்டது: %1$s×%2$s</string>
     <!-- Adaptive Icon Creator -->
+    <string name="adaptive_icon_create">தகவமைப்பு ஐகானை உருவாக்கு</string>
+    <string name="adaptive_icon_select_image">படத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="adaptive_icon_change_image">படத்தை மாற்று</string>
+    <string name="image_load_failed">இந்தப் படத்தை ஏற்ற முடியவில்லை</string>
     <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <string name="adaptive_icon_launcher">துவக்கி ஐகான்</string>
+    <string name="adaptive_icon_gesture_hint">நகர்த்த இழுக்கவும், அளவை மாற்ற கிள்ளவும்</string>
     <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
+    <string name="adaptive_icon_preview">முன்னோட்டம்</string>
     <!-- Caption under the launcher icon in its own colors -->
+    <string name="adaptive_icon_standard">நிலையான</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
+    <string name="adaptive_icon_themed">தீம் அடிப்படையிலான</string>
+    <string name="adaptive_icon_background_color">பின்னணி நிறம்</string>
+    <string name="adaptive_icon_reset_transform">நிலையையும் அளவையும் மீட்டமை</string>
+    <string name="adaptive_icon_no_transparency_warning">இந்தப் படத்தில் வெளிப்படையான பிக்சல்கள் இல்லை, எனவே தீம் மற்றும் அறிவிப்பு ஐகான்கள் Morphe லோகோவையே வைத்திருக்கும்</string>
+    <string name="adaptive_icon_created_success">தகவமைப்பு ஐகான் வெற்றிகரமாக உருவாக்கப்பட்டது</string>
+    <string name="adaptive_icon_creation_failed">தகவமைப்பு ஐகானை உருவாக்குவதில் தோல்வி</string>
+    <string name="adaptive_icon_guide">ஐகான் உருவாக்க வழிகாட்டி</string>
+    <string name="adaptive_icon_guide_png_title">வெளிப்படையான பின்னணியுடன் கூடிய PNG-ஐப் பயன்படுத்தவும்</string>
+    <string name="adaptive_icon_guide_png_body">வெளிப்படையான பின்னணியில் உள்ள லோகோ சிறப்பாக வேலை செய்யும், கீழே தேர்ந்தெடுக்கப்பட்ட பின்னணி நிறத்துடன். வெளிப்படைத்தன்மை இல்லாத படம் அதற்குப் பதிலாக முழு ஐகானையும் நிரப்பும், மேலும் தீம் மற்றும் அறிவிப்பு ஐகான்கள் Morphe லோகோவையே வைத்திருக்கும்.</string>
+    <string name="adaptive_icon_guide_safe_zones_title">பாதுகாப்பான பகுதிகள்</string>
+    <string name="adaptive_icon_guide_safe_zones_body">வெளிக்கோடு உங்கள் லாஞ்சரின் ஐகான் வடிவத்தைக் காட்டும், அதற்கு வெளியே உள்ள அனைத்தும் வெட்டப்படும். வேறு லாஞ்சர்கள் வேறு வடிவங்களைப் பயன்படுத்துகின்றன, எனவே முக்கியமான விவரங்களை அனைத்து வடிவங்களும் காட்டும் கோடிட்ட வட்டத்திற்குள் வைத்திருங்கள்.</string>
+    <string name="adaptive_icon_guide_notification_title">அறிவிப்பு ஐகான்</string>
+    <string name="adaptive_icon_guide_notification_body">கோப்பில் எந்த ஓரம் இருந்தாலும், படத்தின் தெரியும் பகுதியிலிருந்து வெட்டப்பட்டு, மற்ற நிலைப்பட்டி ஐகான்களைப் போன்ற அளவில் இருக்கும். முன்னோட்டத்திற்குக் கீழே உள்ள ஸ்லைடரால் சரிசெய்யவும். Android இதை ஒரே நிறத்தில் காட்டும்.</string>
+    <string name="adaptive_icon_guide_monochrome_title">தீம் ஐகான்</string>
+    <string name="adaptive_icon_guide_monochrome_body">லாஞ்சர் ஐகானின் அதே நிலை மற்றும் அளவில் படத்திலிருந்து வெட்டப்படுகிறது. Android 13 மற்றும் அதற்குப் பின், தீம் ஐகான்கள் இயக்கப்பட்ட லாஞ்சர்கள் வால்பேப்பரிலிருந்து அதற்கு நிறம் கொடுக்கும்.</string>
+    <string name="notification_icon_preview">அறிவிப்பு</string>
     <!-- Header Creator -->
+    <string name="header_creator_create">தனிப்பயன் தலைப்பை உருவாக்கு</string>
+    <string name="header_creator_light_theme">ஒளி தீம் தலைப்பு</string>
+    <string name="header_creator_dark_theme">இருள் தீம் தலைப்பு</string>
+    <string name="header_creator_success">தலைப்பு வெற்றிகரமாக உருவாக்கப்பட்டது</string>
+    <string name="header_creator_failed">தலைப்பை உருவாக்குவதில் தோல்வி</string>
+    <string name="header_creator_guide">தலைப்பு உருவாக்க வழிகாட்டி</string>
+    <string name="header_creator_guide_image_title">படத் தேவைகள்</string>
+    <string name="header_creator_guide_image_body">வெளிப்படையான பின்னணி கொண்ட PNG ஆப் பட்டியுடன் கலக்கும். கோப்பில் லோகோவைச் சுற்றியுள்ள ஓரங்கள் புறக்கணிக்கப்படும், எனவே அது நிலையான லோகோவின் அளவிலும் இடத்திலும் தொடங்கும்.</string>
+    <string name="header_creator_guide_themes_title">ஒளி மற்றும் இருண்ட தீம்கள்</string>
+    <string name="header_creator_guide_themes_body">பெரும்பாலான செயலிகளுக்கு ஒளி மற்றும் இருண்ட தீம்களுக்குத் தனித்தனி படங்கள் தேவை. சில செயலிகள் (YouTube Music போன்றவை) இருண்ட தீமை மட்டுமே பயன்படுத்துவதால், அந்தப் பகுதி மட்டுமே காட்டப்படுகிறது.</string>
+    <string name="header_creator_guide_positioning_title">நிலைப்படுத்தல் மற்றும் அளவிடல்</string>
+    <string name="header_creator_guide_positioning_body">எடிட்டரில் படத்தை இழுத்து கிள்ளவும், அல்லது ஸ்லைடரால் அளவை மாற்றவும். கோடிட்ட பெட்டி நிலையான லோகோ இருக்கும் இடத்தைக் குறிக்கும், படம் அதனுடன் வரிசையாகும்போது வழிகாட்டிகள் தோன்றும்.</string>
     <!-- Batch patching -->
+    <string name="batch_patch_action">தேர்ந்தெடுத்தவற்றைப் பேட்ச் செய்</string>
+    <string name="batch_patch_title">தொகுதி பேட்ச்</string>
+    <string name="batch_patch_planning">வரிசை தயாராகிறது…</string>
+    <string name="batch_patch_preparing_next">அடுத்த செயலி தயாராகிறது…</string>
+    <string name="batch_patch_progress_counter">%2$s-இல் %1$s பேட்ச் செய்யப்படுகிறது</string>
+    <string name="batch_patch_stopped_title">பேட்ச் செய்தல் நிறுத்தப்பட்டது</string>
+    <string name="batch_patch_summary">%1$s பேட்ச் செய்யப்பட்டது, %2$s தோல்வியுற்றது, %3$s தவிர்க்கப்பட்டது</string>
     <string name="batch_patch_saved_hint">பேட்ச் செய்யப்பட்ட APK-க்கள் சேமிக்கப்பட்டுள்ளன. அவற்றை இப்பொழுதோ அல்லது பின்னர் முகப்புத் திரையிலிருந்தோ நிறுவவும்</string>
     <string name="batch_patch_not_kept_hint">பேட்ச் செய்யப்பட்ட APK-க்கள் சேமிக்கப்படாது. இந்தத் திரையை மூடுவதற்கு முன் அவற்றை நிறுவவும் அல்லது ஏற்றுமதி செய்யவும்</string>
+    <string name="batch_patch_multiple_sources">சில செயலிகள் ஒன்றுக்கும் மேற்பட்ட மூலங்களிலிருந்து பேட்ச்களை இணைக்கின்றன, இது மோதல்களை ஏற்படுத்தலாம்</string>
+    <string name="batch_patch_needs_apk">APK இல்லை, ஒரு கோப்பை இணைக்கவும்</string>
+    <string name="batch_patch_wrong_package">இணைக்கப்பட்ட கோப்பு %s-க்கு சொந்தமானது</string>
+    <string name="batch_patch_version_mismatch">பதிப்பு %s பேட்ச்களால் ஆதரிக்கப்படவில்லை</string>
+    <string name="batch_patch_source_saved">அசல் சேமிக்கப்பட்டது</string>
+    <string name="batch_patch_source_installed">நிறுவப்பட்ட செயலி</string>
+    <string name="batch_patch_source_file">இணைக்கப்பட்ட கோப்பு</string>
+    <string name="batch_patch_source_unavailable">APK-ஐ தயார்படுத்த முடியவில்லை</string>
+    <string name="batch_patch_force_version">எப்படியும் பேட்ச் செய்</string>
+    <string name="batch_patch_force_version_done">எப்படியும் வரிசையில் சேர்க்கப்பட்டது, செயலி உடையலாம்</string>
+    <string name="batch_patch_accept_signature_done">எப்படியும் வரிசையில் சேர்க்கப்பட்டது, APK சரிபார்க்கப்படவில்லை</string>
+    <string name="batch_patch_apk_selected">APK தேர்ந்தெடுக்கப்பட்டது</string>
     <string name="batch_patch_auto_download_stopped">தானியங்கி APK பதிவிறக்கங்கள் நிறுத்தப்பட்டன</string>
     <string name="batch_patch_auto_download_stop">பதிவிறக்கங்களை நிறுத்து</string>
     <string name="batch_patch_auto_download_kept">%s க்காகப் பதிவிறக்கம் செய்யப்பட்ட APK-வை பயன்படுத்த முடியவில்லை, எனவே முந்தையது அப்படியே வைக்கப்பட்டுள்ளது</string>
@@ -163,60 +546,219 @@
     <string name="batch_patch_auto_skip_ignored">இந்த பதிப்பு புறக்கணிக்கப்பட்டுள்ளதால், தானாகப் பதிவிறக்கம் செய்யப்படவில்லை</string>
     <string name="batch_patch_auto_skip_stock_newer">ஒரு மவுண்டிற்கு ஆதரவு அளிக்கப்பட்ட பதிப்பில் ஸ்டாக் செயலி தேவை, ஆனால் நிறுவப்பட்ட பதிப்பு புதியது என்பதால், தானாகப் பதிவிறக்கம் செய்யப்படவில்லை</string>
     <string name="batch_patch_auto_skip_install_newer">இந்தக் கருவியில் உள்ள பேட்ச் செய்யப்பட்ட செயலி புதியது மற்றும் ஆண்ட்ராய்டால் அதன் மேல் பழைய பதிப்பை நிறுவ முடியாது என்பதால், தானாகப் பதிவிறக்கம் செய்யப்படவில்லை</string>
+    <string name="batch_patch_edit_patches">பேட்ச்களைத் தேர்ந்தெடு</string>
+    <string name="batch_patch_state_no_apk">APK இல்லை</string>
+    <string name="batch_patch_state_no_patches">பேட்ச்கள் இல்லை</string>
+    <string name="batch_patch_state_no_selection">எதுவும் தேர்ந்தெடுக்கப்படவில்லை</string>
+    <string name="batch_patch_no_selection">கிடைக்கும் பேட்ச்களில் எதுவும் தேர்ந்தெடுக்கப்படவில்லை</string>
+    <string name="batch_patch_policy_install">முடித்தவுடன் நிறுவு</string>
     <string name="batch_patch_policy_install_description">வரிசை முடிந்ததும் ஒவ்வொரு பேட்ச் செய்யப்பட்ட ஆப்பையும் நிறுவும். ஆஃப் செய்தால் APK-க்கள் இந்தத் திரையிலேயே இருக்கும்</string>
+    <string name="batch_patch_policy_mount">முடிந்ததும் மவுண்ட் செய்</string>
     <string name="batch_patch_policy_mount_description">வரிசை முடிந்ததும் ஒவ்வொரு பேட்ச் செய்யப்பட்ட ஆப்பையும் மவுண்ட் செய்யும். ஆஃப் செய்தால் APK-க்கள் இந்தத் திரையிலேயே இருக்கும்</string>
+    <string name="batch_patch_policy_install_mount">முடிந்ததும் நிறுவு அல்லது மவுண்ட் செய்</string>
     <string name="batch_patch_policy_install_mount_description">வரிசை முடிந்தவுடன் ஒவ்வொரு பேட்ச் செய்யப்பட்ட ஆப்பையும் நிறுவும் அல்லது மவுண்ட் செய்யும். ஆஃப் செய்தால் APK-க்கள் இந்தத் திரையிலேயே இருக்கும்</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="batch_patch_start">தொடங்கு</string>
+    <string name="batch_patch_stop_title">தொகுதி பேட்ச் செய்வதை நிறுத்த வேண்டுமா?</string>
     <string name="batch_patch_stop_description">தற்போதைய ஆப் மற்றும் வரிசையில் உள்ள மற்றவை ரத்து செய்யப்படும்</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="batch_patch_install_all">அனைத்தும் நிறுவு</string>
+    <string name="batch_patch_install_failed">நிறுவல் தோல்வியுற்றது</string>
+    <string name="batch_patch_in_progress">தொகுதி பேட்ச் ஏற்கனவே இயங்குகிறது</string>
+    <string name="batch_patch_nothing_outdated">பேட்ச் செய்யப்பட்ட ஒவ்வொரு செயலியும் புதுப்பிக்கப்பட்டுள்ளது</string>
+    <string name="batch_queue_add_action">வரிசையில் சேர்க்கவும்</string>
     <string name="batch_queue_app_added">%s வரிசையில் சேர்க்கப்பட்டது</string>
     <string name="batch_queue_app_already_added">%s ஏற்கனவே வரிசையில் உள்ளது</string>
     <string name="batch_queue_finished_unseen">முதலில் முடிந்த வரிசையைச் சரிபார்க்கவும், பின்னர் புதிய செயலிகளைச் சேர்க்கவும்</string>
+    <string name="batch_queue_pending_subtitle">மதிப்பாய்வு செய்ய தட்டவும், பின்னர் தொடங்கவும்</string>
+    <string name="batch_queue_clear_title">வரிசையை அழிக்கவா?</string>
+    <string name="batch_queue_clear_description">அனைத்து செயலிகளும் வரிசையிலிருந்து நீக்கப்படும்</string>
     <string name="batch_queue_keep_title">வரிசையைத் தக்கவைக்க வேண்டுமா?</string>
     <string name="batch_queue_keep_description">நீங்கள் தொடங்கும் வரை வரிசை ஹோம் ஸ்கிரீனில் காத்திருக்கும்</string>
     <string name="batch_queue_keep">தக்கவை</string>
+    <string name="shortcut_repatch_short">மீண்டும் பேட்ச் செய்</string>
+    <string name="shortcut_repatch_long">காலாவதியான செயலிகளை மீண்டும் பேட்ச் செய்</string>
+    <string name="shortcut_check_updates_short">புதுப்பிப்புகளைச் சரிபார்</string>
+    <string name="shortcut_check_updates_long">பேட்ச் புதுப்பிப்புகளைச் சரிபார்</string>
     <!-- Home Screen - App Info Screen -->
+    <string name="home_app_info_uninstall_title">இந்தச் செயலியை நிறுவல் நீக்கவா?</string>
+    <string name="home_app_info_uninstall_removes_data">செயலியும் அதன் தரவும் இந்தச் சாதனத்திலிருந்து அகற்றப்படும்</string>
+    <string name="batch_uninstall_confirm_body">தேர்ந்தெடுத்த செயலிகள் உங்கள் சாதனத்திலிருந்து நிரந்தரமாக நீக்கப்படும்</string>
     <string name="batch_delete_confirm_body">இந்த சாதனத்தில் இன்னும் இருக்கும் செயலிகள் அவற்றின் தரவுகளுடன் நீக்கப்படும். சேமிக்கப்பட்ட பேட்ச் செய்யப்பட்ட மற்றும் அசல் APK-களும் நீக்கப்படும்</string>
+    <string name="home_app_info_remove_app_warning">இது நிரந்தரமாக நீக்கும்:</string>
+    <string name="home_app_info_delete_item_database">தரவுத்தளப் பதிவு</string>
+    <string name="home_app_info_delete_item_patched_apk">பேட்ச் செய்யப்பட்ட APK கோப்பு</string>
+    <string name="home_app_info_delete_item_original_apk">அசல் APK கோப்பு</string>
+    <string name="home_app_info_delete_preservation_note">எதிர்காலத்தில் பேட்ச் செய்வதற்காக உங்கள் பேட்ச் தேர்வும் விருப்பங்களும் வைக்கப்படும்</string>
+    <string name="home_app_info_patches_name_default">பேட்ச்கள்</string>
+    <string name="home_app_info_patches_name_fallback">பெயரிடப்படாதது</string>
+    <string name="home_app_info_patches_source_removed">பேட்ச் மூலம் நீக்கப்பட்டது</string>
+    <string name="home_app_info_patches_replace_fail">பேட்ச்களை இறக்குமதி செய்வதில் தோல்வி: %s</string>
+    <string name="home_app_info_repatch_no_original_apk">அசல் APK கிடைக்கவில்லை. இந்த செயலியை மீண்டும் பேட்ச் செய்ய முடியாது</string>
+    <string name="home_app_info_original_package_name">அசல் பேக்கேஜ் பெயர்</string>
+    <string name="home_app_info_applied_patches">பயன்படுத்தப்பட்ட பேட்ச்கள்</string>
+    <string name="home_app_info_patch_source_used">பயன்படுத்தப்பட்ட பேட்ச் மூலம்</string>
+    <string name="home_app_info_install_type_custom_installer">தனிப்பயன் நிறுவி</string>
+    <string name="home_app_info_install_type_system_installer">சிஸ்டம் நிறுவி</string>
+    <string name="home_app_info_install_type_play_store">Play Store நிறுவல்</string>
     <string name="home_app_info_install_type_root">ரூட் நிறுவல்</string>
+    <string name="home_app_info_install_type_root_play_store">ரூட் Play Store நிறுவல்</string>
+    <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store நிறுவல்</string>
+    <string name="home_app_info_patch_update_available">பேட்ச் புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="home_app_info_patch_update_available_description">இந்த பதிப்பிற்கு புதிய பேட்ச்கள் வந்துள்ளன. சமீபத்திய திருத்தங்களைப் பெற மீண்டும் பேட்ச் செய்யவும்</string>
+    <string name="home_app_info_app_update_available">செயலி புதுப்பிப்பு கிடைக்கிறது</string>
     <string name="home_app_info_app_update_available_description">பேட்ச் ஆதாரங்கள் இந்த செயலியின் புதிய பதிப்பை ஆதரிக்கின்றன. அதற்கு மாற மீண்டும் பேட்ச் செய்யவும்</string>
+    <string name="home_app_info_newest_supported_version">சமீபத்திய ஆதரவு பதிப்பு</string>
+    <string name="home_app_info_version_move">நிறுவப்பட்டது %1$s, சமீபத்திய ஆதரவு பதிப்பு %2$s</string>
+    <string name="home_app_info_version_restore">நிறுவப்பட்டது %1$s, பேட்ச் செய்யப்பட்டது %2$s</string>
+    <string name="home_app_info_app_deleted_warning">செயலி நிறுவல் நீக்கப்பட்டது</string>
     <string name="home_app_info_app_deleted_description">இந்த செயலி இனி இந்த சாதனத்தில் இல்லை. அதை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும்</string>
     <string name="home_app_info_not_patched_description">Morphe பேட்ச் செய்த பதிப்பிற்கு பதிலாக பேட்ச்கள் இல்லாத ஒரு பதிப்பு வந்துள்ளது. அவற்றை மீண்டும் கொண்டுவர மீண்டும் பேட்ச் செய்யவும்</string>
+    <string name="home_app_info_mount_replaced_description">மவுண்ட் செய்யப்பட்ட செயலியை வேறொரு பதிப்பு மாற்றியதால், பேட்ச் இனி பொருந்தாது. மீட்டெடுத்தல் பேட்ச் செய்யப்பட்ட பதிப்பை மீண்டும் வைக்கும்</string>
+    <string name="home_app_info_mount_replaced_by_play_store_description">மவுண்ட் செய்யப்பட்ட செயலியை Google Play புதுப்பித்ததால், பேட்ச் இனி பொருந்தாது. மீட்டெடுத்தல் பேட்ச் செய்யப்பட்ட பதிப்பை மீண்டும் வைக்கும். பேட்ச் செய்யப்பட்டதாக வைத்திருக்க, Google Play-யில் அதற்கான தானியங்கி மேம்படுத்தலை நிறுத்துங்கள்</string>
     <string name="home_app_info_mount_hidden">ஆப் மவுண்ட் செய்யப்பட்டுள்ளது, ஆனால் மவுண்ட்டை அது பார்க்காததால் பேட்ச் செய்யப்படாமல் இயங்குகிறது. ஆப்பை மீண்டும் தொடங்கவும். இது தொடர்ந்தால், உங்கள் ரூட் மேனேஜரில் அதற்கான மாடியூல் அன்பவுண்டிங் அல்லது ஹைடிங் வசதியை ஆஃப் செய்யவும்</string>
     <string name="home_app_info_mount_hidden_by_nomount">ஆப் மவுண்ட் செய்யப்பட்டுள்ளது, ஆனால் அது NoMount-ன் விலக்கு பட்டியலில் இருப்பதால் பேட்ச் செய்யப்படாமல் திறக்கிறது. அந்தப் பட்டியலிலிருந்து அதை நீக்கிவிட்டு, பின்னர் ஆப்பை மீண்டும் தொடங்கவும்</string>
+    <string name="app_links_title">ஆதரிக்கப்படும் இணைய இணைப்புகள்</string>
+    <string name="app_links_description">Android 12+-இல், அங்கீகரிக்கப்பட்டாலன்றி ஆதரிக்கப்படும் டொமைன்களின் இணைப்புகள் இயல்பாக உங்கள் உலாவியில் திறக்கும்</string>
+    <string name="app_links_unverified_banner_title">இணைய இணைப்புகள் சரிபார்க்கப்படவில்லை</string>
+    <string name="app_links_unverified_banner_description">ஆதரிக்கப்படும் இணைய இணைப்புகள் தற்போது இந்தச் செயலிக்குப் பதிலாக உங்கள் உலாவியில் திறக்கின்றன</string>
+    <string name="app_links_enable_auto">தானாக இயக்கு</string>
+    <string name="app_links_enable_auto_in_progress">இணைப்புகளை இயக்குகிறது…</string>
     <string name="app_links_disable_all_in_progress">இணைப்புகளை முடக்குகிறது…</string>
+    <string name="app_links_open_settings">இணைப்பு அமைப்புகளைத் திற</string>
+    <string name="app_links_repair_success">செயலி இணைப்புகள் வெற்றிகரமாக இயக்கப்பட்டன</string>
+    <string name="app_links_repair_failed">செயலி இணைப்புகளைத் தானாக இயக்க முடியவில்லை</string>
     <string name="app_links_disable_success">செயலி இணைப்புகள் முடக்கப்பட்டது</string>
     <string name="app_links_disable_failed">செயலி இணைப்புகளை முடக்க முடியவில்லை</string>
     <string name="app_links_change_failed">ஆப் இணைப்புகளை மாற்ற முடியவில்லை</string>
+    <string name="app_links_all_verified">ஆதரிக்கப்படும் அனைத்து இணைப்புகளும் இந்தச் செயலியில் திறக்குமாறு அமைக்கப்பட்டுள்ளன</string>
+    <string name="app_links_fix">இணைப்புகளைச் சரிசெய்</string>
     <string name="app_links_allow_shizuku">Shizuku அணுகலை அனுமதிக்கவும்</string>
     <string name="app_links_shizuku_permission_hint">இந்த இணைப்புகளை உங்களுக்காக இயக்க Shizuku-வை பயன்படுத்த Morphe-ஐ அனுமதிக்கவும்</string>
     <string name="app_links_shizuku_not_running_hint">இந்த இணைப்புகளை உங்களுக்காக இயக்க Morphe-க்கு அனுமதி வழங்க Shizuku-வைத் தொடங்கவும்</string>
+    <string name="configure">கட்டமைக்கவும்</string>
+    <string name="patcher_rename_title">இது ஒரு நகலை நிறுவும்</string>
+    <string name="patcher_rename_description">பேட்ச்கள் இந்தச் செயலியை அதன் சொந்த தொகுப்புப் பெயரில் உருவாக்கியுள்ளன, எனவே இதை நிறுவுவது &lt;b&gt;%s&lt;/b&gt;-ஐ புதுப்பிக்காமல் அதனருகே ஒரு நகலைச் சேர்க்கும்</string>
+    <string name="patcher_rename_result_package">இதன் பெயரில் நிறுவப்படும்</string>
+    <string name="patcher_rename_replaces">அந்தப் பெயரில் ஒரு செயலி ஏற்கனவே நிறுவப்பட்டுள்ளது, அது மாற்றப்படும்</string>
+    <string name="home_app_info_apk_size">APK அளவு</string>
+    <string name="home_app_info_cpu_arch">CPU கட்டமைப்பு</string>
     <!-- Home Screen - Root Mode -->
+    <string name="root_install_apk_required">ரூட் பயன்முறைக்கு, பேட்ச் செய்வதற்கு முன் அசல் APK சாதனத்தில் நிறுவப்பட்டிருக்க வேண்டும்</string>
+    <string name="root_pre_patch_installer_title">பேட்ச் பயன்முறையைத் தேர்ந்தெடு</string>
+    <string name="root_pre_patch_installer_description">உங்கள் சாதனத்தில் ரூட் அணுகல் உள்ளது. இந்தச் செயலியை ரூட் மவுண்டுக்காக பேட்ச் செய்ய வேண்டுமா அல்லது நிலையான நிறுவலுக்காக பேட்ச் செய்ய வேண்டுமா எனத் தேர்ந்தெடுக்கவும்</string>
+    <string name="root_pre_patch_installer_mount_title">ரூட் மவுண்ட் பயன்முறை</string>
+    <string name="root_pre_patch_installer_mount_description">ரூட் மவுண்டுக்காக பேட்ச் செய்து, பொருந்தும் ஸ்டாக் செயலியின் மேல் APK-ஐ மவுண்ட் செய்யும். GmsCore தேவையில்லை</string>
+    <string name="root_mount_module_unmount_warning">KernelSU-ல் \"Unmount modules by default\" இயக்கப்பட்டிருந்தால், KernelSU &gt; Superuser &gt; நீங்கள் மவுண்ட் செய்த செயலி &gt; Profile &gt; Custom ஆகியவற்றைத் திறந்து \"Unmount modules\" விருப்பத்தை அணைக்கவும். இல்லையெனில், Morphe மவுண்ட் செய்யப்பட்டதாகக் காட்டினாலும், பேட்ச் செய்யப்பட்ட APK செயல்படாமல் போகலாம்</string>
+    <string name="root_pre_patch_installer_standard_title">நிலையான நிறுவல் பயன்முறை</string>
+    <string name="root_pre_patch_installer_standard_description">GmsCore ஆதரவுடன் ஒரு சாதாரண APK-ஆக பேட்ச் செய்யும். பேட்ச் செய்த பிறகு உங்கள் நிறுவி அமைப்பு பயன்படுத்தப்படும்</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s ஆனது %2$s என அமைக்கப்பட்டிருக்கும் போது கேட்கப்பட்டது. பேட்ச் செய்த பிறகு பேட்ச் பயன்முறையை மாற்ற முடியாது</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">ஒரு செயலி ஏற்கனவே பேட்ச் செய்யப்படுகிறது</string>
+    <string name="patcher_error_copied">பிழை கிளிப்போர்டில் நகலெடுக்கப்பட்டது</string>
+    <string name="patcher_error_log">பிழை பதிவு</string>
+    <string name="patcher_error_technical">தொழில்நுட்ப விவரங்கள்</string>
+    <string name="patcher_error_dialog_diagnostics">கண்டறிதல்</string>
     <!-- Titles of the cards the expert log shows in place of the raw start and success log lines -->
+    <string name="patcher_card_started">பேட்ச் செய்தல் தொடங்கியது</string>
+    <string name="patcher_card_succeeded">பேட்ச் செய்தல் வெற்றிகரமாக முடிந்தது</string>
     <!-- Field labels, shown in a column beside their values. Keep them short, a long one is cut off rather than wrapped -->
+    <string name="patcher_field_app">செயலி</string>
+    <string name="patcher_field_package">தொகுப்பு</string>
+    <string name="patcher_field_failed_patch">தோல்வியுற்ற பேட்ச்</string>
+    <string name="patcher_field_source">மூலம்</string>
+    <string name="patcher_field_split">பிரிக்கப்பட்ட APK</string>
+    <string name="patcher_field_manager">மேலாளர்</string>
+    <string name="patcher_field_runtime">ரன்டைம்</string>
     <!-- Native code libraries (.so files) packed inside the APK -->
+    <string name="patcher_field_libraries">நூலகங்கள்</string>
+    <string name="patcher_field_android">ஆண்ட்ராய்டு</string>
+    <string name="patcher_field_device">சாதனம்</string>
     <!-- Free and total RAM of the device, never its storage -->
+    <string name="patcher_field_memory">நினைவகம்</string>
+    <string name="patcher_field_storage">சேமிப்பு</string>
     <!-- Size of the patched APK, once patching finished -->
+    <string name="patcher_field_output_size">வெளியீட்டு அளவு</string>
     <!-- How long patching took -->
+    <string name="patcher_field_time">நேரம்</string>
     <!-- Average and peak heap the patcher held while it ran -->
+    <string name="patcher_field_memory_average">சராசரி நினைவகம்</string>
+    <string name="patcher_field_memory_max">அதிகபட்ச நினைவகம்</string>
     <!-- Fastest read or write rate reached while patching, in data per second -->
+    <string name="patcher_field_io_peak">சேமிப்பக I/O உச்சம்</string>
+    <string name="patcher_field_value_unknown">தெரியவில்லை</string>
     <!-- Value of "Libraries": the libraries this device cannot use were dropped from the patched APK -->
+    <string name="patcher_field_value_stripped">நீக்கப்பட்டது</string>
     <!-- Value of "Libraries": every library was left in the patched APK -->
+    <string name="patcher_field_value_kept">வைக்கப்பட்டது</string>
+    <string name="patcher_logs_waiting">பதிவு வெளியீட்டிற்காகக் காத்திருக்கிறது…</string>
+    <string name="patcher_logs_lost">செயலி மறுதொடக்கங்களுக்குப் பிறகு பதிவு வெளியீடு வைக்கப்படாது</string>
+    <string name="patcher_long_step_warning">இந்தப் படி சிறிது நேரம் எடுக்கலாம். தயவுசெய்து காத்திருக்கவும்…</string>
+    <string name="patcher_installing_subtitle">கிட்டத்தட்ட தயார்! 🎸</string>
     <string name="patcher_awaiting_installer_subtitle">சிஸ்டம் இன்ஸ்டாலருக்காக காத்திருக்கிறது</string>
+    <string name="patcher_success_title">அனைத்தும் முடிந்தது! 🎉</string>
+    <string name="patcher_success_subtitle">உங்கள் செயலி பேட்ச் செய்யப்பட்டு நிறுவப்பட்டது!</string>
+    <string name="patcher_mounted_subtitle">உங்கள் செயலி பேட்ச் செய்யப்பட்டு மவுண்ட் செய்யப்பட்டது!</string>
+    <string name="patcher_complete_title">பேட்ச் செய்தல் முடிந்தது! ✨</string>
+    <string name="patcher_failed_title">ஐயோ! ஏதோ தவறாகிவிட்டது</string>
+    <string name="patcher_failed_dialog_title">பேட்ச் செய்தல் தோல்வியடைந்தது</string>
+    <string name="patcher_error_details">பிழை விவரங்கள்</string>
     <string name="patcher_report_title">பேட்ச் அறிக்கை</string>
     <string name="patcher_report_warnings">எச்சரிக்கைகள்</string>
     <string name="patcher_report_no_warnings">எச்சரிக்கைகள் இல்லை</string>
-    <string name="patcher_conflict_hint">நிறுவப்பட்ட செயலி வேறு சாவி கொண்டு கையொப்பமிடப்பட்டுள்ளது, எனவே ஆண்ட்ராய்டால் அதை மேம்படுத்த முடியாது. முதலில் அதை நிறுவல் நீக்கம் செய்யவும். இது அதன் தரவுகளை அழித்துவிடும்</string>
+    <string name="patcher_change_patches">பேட்ச்களை மாற்று</string>
+    <string name="patcher_unknown_error">அறியப்படாத பிழை ஏற்பட்டது</string>
+    <string name="patcher_split_step_extracting">ஸ்பிளிட் APK-களைப் பிரித்தெடுக்கிறது</string>
+    <string name="patcher_split_step_merging">%s ஒன்றிணைக்கப்படுகிறது</string>
+    <string name="patcher_split_step_writing">ஒன்றிணைக்கப்பட்ட APK-ஐ எழுதுகிறது</string>
+    <string name="patcher_split_step_finalizing">ஒன்றிணைக்கப்பட்ட APK-ஐ இறுதிசெய்கிறது</string>
+    <string name="patcher_conflict_title">பேக்கேஜ் முரண்பாடு</string>
+    <string name="patcher_conflict_hint">நிறுவப்பட்ட செயலி வேறு திறவுகோல் கொண்டு கையொப்பமிடப்பட்டுள்ளது, எனவே ஆண்ட்ராய்டால் அதை மேம்படுத்த முடியாது. முதலில் அதை நிறுவல் நீக்கம் செய்யவும். இது அதன் தரவுகளை அழித்துவிடும்</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <string name="patcher_conflict_other_key_hint">நிறுவப்பட்ட ஆப் ஏற்கனவே பேட்ச் செய்யப்பட்டது போல் தெரிகிறது, ஆனால் வேறு கையொப்பத் திறவுகோலுடன் உள்ளது. அதன் தரவைப் பேண, அந்தத் திறவுகோலை %1$s-இல் இறக்குமதி செய்து மீண்டும் பேட்ச் செய்யவும். திறவுகோல் இல்லையெனில், முதலில் ஆப்பினை நீக்கவும். இது அதன் தரவை அழித்துவிடும்</string>
     <string name="patcher_conflict_newer_hint">நிறுவப்பட்ட ஆப்பை பழைய பதிப்பால் Android-ஆல் மாற்ற முடியாது. அதன் தரவைப் பேண, அதே பதிப்பையோ அல்லது புதிய பதிப்பையோ பேட்ச் செய்யவும், அல்லது முதலில் அதை நிறுவி நீக்கவும்</string>
     <string name="patcher_conflict_key_installed">நிறுவப்பட்ட திறவுகோல்</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">இது %s காக உருவாக்கப்பட்டது, எனவே இங்கே தொடங்காமல் இருக்கலாம். அந்த சாதனத்தில் நிறுவுவதற்கு இதைச் சேமிக்கவும்</string>
+    <string name="patcher_installed_conflict_title">நிறுவல் நீக்கம் தேவை</string>
+    <string name="patcher_installed_conflict_body">"பேட்ச் செய்யப்பட்ட செயலிகளை Morphe தனக்கான சான்றிதழுடன் கையொப்பமிடுகிறது; இது அசலிலிருந்து வேறுபட்டது. பேட்ச் செய்யப்பட்ட செயலியை நிறுவும் முன், ஏற்கனவே உள்ள பதிப்பை Android நீக்கக் கோருகிறது.
+
+நிறுவல் நீக்கினால் அனைத்து செயலித் தரவும் நிரந்தரமாக அழிக்கப்படும்"</string>
+    <string name="patcher_install_error_title">நிறுவல் பிழை</string>
+    <string name="patcher_mount_error_title">மவுண்ட் பிழை</string>
+    <string name="patcher_install_error_subtitle">நிறுவல் நீக்கிவிட்டு மீண்டும் நிறுவ முயலவும்</string>
+    <string name="patcher_ready_to_mount_subtitle">மவுண்ட் செய்ய கீழே உள்ள பொத்தானை அழுத்தவும்</string>
+    <string name="patcher_patches_excluded_for_installer">இந்த நிறுவல் முறைக்குக் கிடைக்கவில்லை, விலக்கப்பட்டது: %s</string>
+    <string name="patcher_storage_permission_dialog_title">சேமிப்பகப் பாதையை அணுக முடியவில்லை</string>
+    <string name="patcher_incompatible_patcher_title">புதுப்பிப்பு தேவை</string>
+    <string name="patcher_incompatible_patcher_description">மூலம் &lt;b&gt;%1$s&lt;/b&gt; பேட்சர் &lt;b&gt;%2$s&lt;/b&gt; அல்லது புதியதைத் தேவைப்படுத்துகிறது. அதைப் பயன்படுத்த Morphe-ஐப் புதுப்பிக்கவும்</string>
+    <string name="patcher_storage_permission_description_api30">ஒன்று அல்லது அதற்கு மேற்பட்ட பேட்ச் விருப்பங்கள் Morphe படிக்க முடியாத பாதைகளைச் சுட்டுகின்றன. சேமிப்பக அணுகலை வழங்கி பொத்தானைத் தட்டவும், பிறகு பேட்ச் செய்தல் தானாகத் தொடங்கும்</string>
+    <string name="patcher_storage_permission_description_legacy">ஒன்று அல்லது அதற்கு மேற்பட்ட பேட்ச் விருப்பங்கள் அணுக முடியாத பாதைகளைச் சுட்டுகின்றன. பேட்ச் விருப்பங்களில் பாதைகளை மாற்றி மீண்டும் முயலவும்</string>
+    <string name="patcher_storage_permission_grant">சேமிப்பக அனுமதியை வழங்கு</string>
+    <string name="patcher_storage_permission_denied_warning">சேமிப்பக அனுமதி மறுக்கப்பட்டது. இந்தப் பாதையைப் பயன்படுத்த அனுமதியை வழங்கவும், அல்லது கோப்புகளை செயலியின் தனிப்பட்ட கோப்பகத்திற்கு நகர்த்தவும்</string>
+    <string name="patcher_storage_permission_open_settings">சேமிப்பக அமைப்புகளைத் திற</string>
+    <string name="patcher_storage_badge_denied">அனுமதி மறுக்கப்பட்டது</string>
+    <string name="patcher_storage_badge_missing">கண்டுபிடிக்கப்படவில்லை</string>
+    <string name="patcher_storage_badge_rejected">பயன்படுத்த முடியாது</string>
+    <string name="batch_patch_option_paths_skipped">பேட்ச் விருப்பக் கோப்புகள் காணவில்லை, அவை தவிர்க்கப்படும்: %1$s</string>
+    <string name="patcher_missing_patches_title">சில பேட்ச்கள் இல்லை</string>
+    <string name="patcher_missing_patches_description">இந்தச் செயலிக்கான சேமிக்கப்பட்ட தேர்வு, இனி இயக்கப்பட்ட எந்த மூலமும் வழங்காத பேட்ச்களைக் குறிப்பிடுகிறது. தொடர்ந்தால் அவை இல்லாமல் செயலி பேட்ச் செய்யப்படும்</string>
+    <string name="patcher_missing_patches_label">இனி வழங்கப்படுவதில்லை</string>
+    <string name="patcher_option_paths_gone_title">பேட்ச் விருப்பக் கோப்புகள் காணவில்லை</string>
+    <string name="patcher_option_paths_gone_description">ஒன்று அல்லது அதற்கு மேற்பட்ட பேட்ச் விருப்பங்கள் இனி இல்லாத கோப்புகளைச் சுட்டுகின்றன. அவை இல்லாமல் பேட்ச் செய்ய பாதைகளை நீக்கவும், அல்லது கோப்புகளை மீண்டும் வைத்து முயற்சிக்கவும்</string>
+    <string name="patcher_option_paths_rejected_title">பேட்ச் விருப்பக் கோப்புகளைப் பயன்படுத்த முடியாது</string>
+    <string name="patcher_option_paths_rejected_description">ஒன்று அல்லது அதற்கு மேற்பட்ட பேட்ச் விருப்பங்கள் காணாமல் போன கோப்புகளையோ, பேட்ச் கேட்பதைக் கொண்டிராத கோப்புகளையோ சுட்டுகின்றன. அந்தப் பாதைகளை நீக்கிவிட்டு பேட்ச் செய்யவும், அல்லது விருப்ப வழிமுறைகளில் உள்ளபடி கோப்புகளைச் சரிசெய்து மீண்டும் முயலவும்</string>
+    <string name="patcher_option_paths_clear">பாதைகளை நீக்கிவிட்டுத் தொடரவும்</string>
+    <string name="patcher_storage_permission_hint">குறிப்பு: கோப்புகளை /Android/data/app.morphe.manager/files/ க்கு நகர்த்தவும் - கூடுதல் அனுமதிகள் தேவையில்லை</string>
     <!-- Patcher Screen - Patcher Steps -->
+    <string name="patcher_step_group_preparing">தயார்படுத்துகிறது</string>
+    <string name="patcher_step_load_patches">பேட்ச்கள் ஏற்றப்படுகின்றன</string>
+    <string name="patcher_step_prepare_split_apk">பிரிக்கப்பட்ட APK-வை இணைக்கிறது</string>
+    <string name="patcher_step_unpack">APK கோப்பைப் படிக்கிறது</string>
+    <string name="patcher_step_group_saving">சேமிக்கிறது</string>
+    <string name="patcher_step_write_patched">பேட்ச் செய்யப்பட்ட APK கோப்பை எழுதுகிறது</string>
+    <string name="patcher_step_sign_apk">பேட்ச் செய்யப்பட்ட APK கோப்பிற்கு கையொப்பமிடுகிறது</string>
     <!-- Patcher Screen - Patcher Tasks -->
     <string name="patcher_task_decoding_dex">DEX கோப்புகளைப் படிக்கிறது</string>
     <string name="patcher_task_extracting_resources">வளங்களை வெளியே எடுக்கிறது</string>
@@ -226,27 +768,88 @@
     <string name="patcher_task_compiling_resources">வளங்களை தொகுக்கிறது</string>
     <string name="patcher_task_writing_apk">APK கோப்பை எழுதுகிறது</string>
     <!-- Battery optimization pre-flight dialog -->
+    <string name="battery_optimization_dialog_title">பின்னணி பேட்ச் பாதுகாப்பு</string>
+    <string name="battery_optimization_dialog_description">சில சாதனங்கள் செயலி சிறியதாக்கப்படும்போது பேட்சரை நிறுத்தலாம். பேட்ச் செய்தல் நம்பகமாக முடிவடைய, பேட்டரி கட்டுப்பாடுகள் இல்லாமல் Morphe இயங்க அனுமதிக்கவும்</string>
+    <string name="battery_optimization_not_now">இப்போது வேண்டாம்</string>
     <!-- Patcher Screen - Patcher Worker -->
+    <string name="patcher_notification_title">பேட்ச் செய்யப்படுகிறது…</string>
+    <string name="patcher_notification_text">பேட்சருக்குத் திரும்ப தட்டவும்</string>
+    <string name="patcher_stop_title">பேட்ச் செய்வதை நிறுத்தவா?</string>
+    <string name="patcher_stop_discards">இதுவரையிலான முன்னேற்றம் நிராகரிக்கப்படும், எதுவும் நிறுவப்படாது</string>
     <!-- Keeps the run going, the way out of a dialog that asks whether to stop it -->
+    <string name="patcher_keep_patching">பேட்ச் செய்வதைத் தொடர்</string>
     <!-- Patcher Screen - Patcher Messages -->
+    <string name="patcher_message_1">உங்கள் செயலியை ஒரு அற்புதமான ஒன்றாக மாற்றுகிறோம்… 🏆</string>
+    <string name="patcher_message_2">பழைய செயலிகளுக்குப் புதிய நுணுக்கங்களைக் கற்றுக்கொடுக்கிறோம்… 🎩</string>
+    <string name="patcher_message_3">உங்கள் செயலிக்கு டிஜிட்டல் மேம்பாடு செய்கிறோம்… 🔧</string>
+    <string name="patcher_message_4">டிஜிட்டல் மாயாஜாலத்தைத் தயார் செய்கிறோம்… ☕</string>
+    <string name="patcher_message_5">ஒரு காபி இடைவேளை எடுத்துக் கொள்ளுங்கள்… ☕</string>
+    <string name="patcher_message_6">வெளியே பாருங்கள், வானிலை இதமாக இருக்கிறது… 🌤️</string>
+    <string name="patcher_message_7">1 மற்றும் 0-களைச் சரிசெய்கிறோம்... 🤖</string>
+    <string name="patcher_message_8">சிக்கலான டிஜிட்டல் வலைகளை அவிழ்க்கிறோம்… 🍝</string>
     <!-- Morphe patches fix YouTube bugs that Google still has not fixed. -->
+    <string name="patcher_message_9">பேட்ச் செய்யப்படாத செயலியில் உள்ள பிழைகளைச் சரிசெய்கிறோம்… 🪲</string>
+    <string name="patcher_message_10">சிறந்த பேட்சுகளுக்காகக் காத்திருப்பது பலன் தரும்… ⏳</string>
+    <string name="patcher_message_11">பிக்சல்கள் ஜொலிக்கும் வரை மெருகூட்டுகிறோம்… 💎</string>
+    <string name="patcher_message_12">கேப்டன் \"Patching in progress\" என்ற குறியை அணைக்கும் வரை தயவுசெய்து அமர்ந்திருக்கவும்… 💺✈️</string>
+    <string name="patcher_message_13">உங்கள் பேட்ச் செய்யப்பட்ட செயலியைச் சூடாகவும் புத்தம் புதியதாகவும் தயார் செய்கிறோம்… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
+    <string name="patcher_message_14">bytecode உடன் மரியாதையாகப் பேச்சுவார்த்தை நடத்துகிறோம்… 🤝</string>
     <!-- Space flight communications callout. -->
+    <string name="patcher_message_15">அனைத்து அமைப்புகளும் சரியாக உள்ளன… பேட்ச் பாதை நிலையானது… 🚀</string>
+    <string name="patcher_message_16">டிஜிட்டல் எலுமிச்சையிலிருந்து சாறு பிழிவது போல, கூடுதல் சக்தியைப் பிழிகிறோம்… 🍋</string>
+    <string name="patcher_message_17">புதிய மற்றும் சிறந்த வடிவத்தை ஏற்றுக்கொள்ளும்படி செயலியை ஊக்குவிக்கிறோம்… 🌱</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
+    <string name="patcher_message_18">செயலியின் நிலையைப் பேட்ச் செய்யப்படாததிலிருந்து பேட்ச் செய்யப்பட்டதாக மாற்றுகிறோம்… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
+    <string name="patcher_message_19">உங்கள் செயலிக்குக் காய்ச்சல் உள்ளது, அதற்கான ஒரே மருந்து கூடுதல் பேட்ச்கள் மட்டுமே… 🩺🔔</string>
+    <string name="patcher_message_20">தேவையற்றவை நீக்கப்படுகின்றன. தயவுசெய்து காத்திருக்கவும்… 🗑️</string>
     <!-- Expert patcher Screen -->
+    <string name="patching_app">செயலியைப் பேட்ச் செய்கிறது</string>
+    <string name="memory_usage">நினைவகப் பயன்பாடு</string>
+    <string name="cpu_usage">CPU பயன்பாடு</string>
+    <string name="storage_io_usage">சேமிப்பு I/O</string>
     <!-- Patcher Screen - Other hidden strings -->
+    <string name="applying_patches">பேட்ச்கள் பயன்படுத்தப்படுகின்றன</string>
+    <string name="failed_to_execute_patch">%s-ஐப் பயன்படுத்த முடியவில்லை</string>
+    <string name="plugin_activity_dialog_body">இந்த செருகுநிரலைத் தொடர பயனர் தொடர்பு தேவை</string>
+    <string name="patcher_process_killed_message">நினைவகத்தை விடுவிக்க, பொதுவாக, முடிவதற்கு முன் கணினி பேட்சரை நிறுத்தியது. மற்ற செயலிகளை மூடிவிட்டு மீண்டும் முயலவும்</string>
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
     <string name="patcher_interrupted_message">பேட்ச் செய்த வேலை முடிவதற்கு முன்பே Morphe மூடப்பட்டது. மீண்டும் முயற்சிக்கவும்</string>
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <string name="patcher_process_crashed_message">பேட்சர் முடிவடைவதற்கு முன்பே செயலிழந்தது. இது மீண்டும் நடந்தால், %1$s-ஐ ஆஃப் செய்து லாக் உடன் பிரச்சனையைப் புகாரளிக்கவும்</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
+    <string name="patcher_out_of_memory_message">%1$s MB நினைவக அளவுடன் பேட்சரின் நினைவகம் தீர்ந்துவிட்டது. இந்தச் செயலி தேர்ந்தெடுக்கப்பட்ட பேட்ச்களுக்கு மிகப் பெரியது. குறைவான பேட்ச் மூலங்களைக் கொண்டு பேட்ச் செய்யவும், அல்லது குறைவான பேட்ச்களைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="install_app_success">வெற்றிகரமாக நிறுவப்பட்டது</string>
     <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">செயலி நிறுவப்பட்டது, ஆனால் பேட்ச் செய்யப்பட்ட செயலிகளில் அதை Morphe-ஆல் சேர்க்க முடியவில்லை</string>
+    <string name="install_app_fail">செயலியை நிறுவ முடியவில்லை: %s</string>
+    <string name="install_ignore_signature">எப்படியும் நிறுவு</string>
+    <string name="install_ignore_signature_description">செயலி தரவை வைத்திருக்கும், ஆனால் ரூட் தொகுதி ஆண்ட்ராய்டின் கையொப்பச் சரிபார்ப்பை முடக்கினால் மட்டுமே வேலை செய்யும்</string>
+    <string name="uninstall_app_fail">செயலியை நீக்க முடியவில்லை: %s</string>
+    <string name="uninstall_app_unverified">அப்படியே விடப்பட்டது: நிறுவப்பட்ட செயலி, Morphe பேட்ச் செய்த உருவாக்கம்தான் என்பதை Morphe சரிபார்க்க முடியவில்லை</string>
+    <string name="launch_app_unverified">நிறுவப்பட்ட செயலி, Morphe பேட்ச் செய்த உருவாக்கம்தான் என்பதை Morphe சரிபார்க்க முடியவில்லை</string>
+    <string name="uninstall_timeout">நீக்கும் நேரம் முடிந்தது</string>
+    <string name="save_apk_success">APK சேமிக்கப்பட்டது</string>
+    <string name="saved_app_export_failed">பேட்ச் செய்யப்பட்ட செயலியை ஏற்றுமதி செய்ய முடியவில்லை</string>
+    <string name="saved_app_removed_toast">சேமிக்கப்பட்ட பேட்ச் செய்யப்பட்ட செயலி அகற்றப்பட்டது</string>
+    <string name="saved_app_launch_unavailable">திறப்பதற்கு முன் செயலியை நிறுவவும்</string>
+    <string name="package_name">பேக்கேஜ் பெயர்</string>
+    <string name="failed_to_mount">மவுண்ட் செய்ய முடியவில்லை: %s</string>
+    <string name="failed_to_unmount">மவுண்ட் நீக்க முடியவில்லை: %s</string>
     <!-- Mini-games -->
     <string name="mini_games">மினி-கேம்கள்</string>
     <string name="mini_games_description">ஓய்வு நேரத்தை கழிக்க விரைவான விளையாட்டுகள்</string>
     <!-- Short label of the patcher button that opens the mini-games, shared with Cancel and Copy in one row -->
     <string name="mini_games_short">விளையாட்டுகள்</string>
+    <string name="mini_game_score">மதிப்பெண் %s</string>
+    <string name="mini_game_best">சிறந்தது %s</string>
+    <string name="mini_game_new_record">புதிய சாதனை!</string>
+    <string name="mini_game_game_over">விளையாட்டு முடிந்தது</string>
+    <string name="mini_game_try_again">மீண்டும் முயற்சி செய்</string>
+    <string name="mini_game_paused">இடைநிறுத்தப்பட்டது</string>
+    <string name="mini_game_resume">தொடர்</string>
+    <string name="mini_game_restart">மீண்டும் தொடங்கவும்</string>
     <string name="mini_game_pause">நிறுத்து</string>
     <string name="mini_game_score_label">மதிப்பெண்</string>
     <string name="mini_game_best_label">சிறந்தது</string>
@@ -255,12 +858,70 @@
     <string name="mini_game_lines">வரிகள்</string>
     <string name="mini_game_lives">உயிர்கள்</string>
     <string name="mini_game_flags">கொடிகள்</string>
+    <string name="mini_game_2048_picker_subtitle">ஒன்றிணைக்க கட்டங்களை நகர்த்தவும்</string>
+    <string name="mini_game_flappy_picker_subtitle">குழாய்கள் வழியாகப் பறக்க தட்டவும்</string>
+    <string name="mini_game_flappy_tap_to_start">பறக்க தட்டவும்</string>
+    <string name="mini_game_snake_picker_subtitle">உணவை உண்ணுங்கள், உங்களையே முட்டிக்கொள்ளாதீர்கள்</string>
+    <string name="mini_game_snake_swipe_to_start">தொடங்க ஸ்வைப் செய்யவும்</string>
+    <string name="mini_game_dino_picker_subtitle">கள்ளிச்செடிகளின் மேல் குதிக்க தட்டவும்</string>
+    <string name="mini_game_dino_tap_to_start">ஓட தட்டவும்</string>
+    <string name="mini_game_blocks_picker_subtitle">வடிவங்களைப் பொருத்துங்கள், வரிகளை அழிக்கவும்</string>
+    <string name="mini_game_blocks_tap_to_start">சுழற்ற தட்டவும், நகர்த்த ஸ்வைப் செய்யவும், கீழே விட கீழ் நோக்கி ஸ்வைப் செய்யவும்</string>
+    <string name="mini_game_bricks_picker_subtitle">பந்தைத் துள்ளவிடுங்கள், சுவரை உடையுங்கள்</string>
+    <string name="mini_game_bricks_tap_to_start">குறிபார்க்க இழுக்கவும், ஏவ தட்டவும்</string>
+    <string name="mini_game_miner_picker_subtitle">திறக்க தட்டவும், கொடியிட அழுத்திப் பிடிக்கவும்</string>
+    <string name="mini_game_pairs_picker_subtitle">அட்டைகளைப் புரட்டி, ஜோடியைக் கண்டுபிடிக்கவும்</string>
     <!-- Settings -->
+    <string name="appearance">தோற்றம்</string>
+    <string name="system">சிஸ்டம்</string>
     <string name="automatic">தானியங்கி</string>
     <!-- Settings - Appearance Tab - Background animation -->
+    <string name="settings_appearance_background">பின்னணி அனிமேஷன்</string>
+    <string name="settings_appearance_background_description">செயலியின் திரைகளுக்குப் பின்னால் இயங்கும் அனிமேஷன்</string>
+    <string name="settings_appearance_background_circles">வட்டங்கள்</string>
+    <string name="settings_appearance_background_rings">வளையங்கள்</string>
+    <string name="settings_appearance_background_mesh">மெஷ்</string>
+    <string name="settings_appearance_background_space">விண்வெளி</string>
+    <string name="settings_appearance_background_shapes">வடிவங்கள்</string>
+    <string name="settings_appearance_background_snow">பனி</string>
+    <string name="settings_appearance_background_grid">கிரிட்</string>
+    <string name="settings_appearance_background_particles">துகள்கள்</string>
+    <string name="settings_appearance_background_lava">லாவா லேம்ப்</string>
+    <string name="settings_appearance_background_halloween">ஹாலோவீன்</string>
+    <string name="settings_appearance_background_fireworks">வானவேடிக்கை</string>
+    <string name="settings_appearance_background_none">எதுவுமில்லை</string>
+    <string name="settings_appearance_background_random">ரேண்டம்</string>
+    <string name="settings_appearance_background_random_interval_launch">தொடங்கும்போது</string>
+    <string name="settings_appearance_background_random_interval_daily">தினசரி</string>
+    <string name="settings_appearance_background_random_interval_3days">ஒவ்வொரு 3 நாட்களுக்கும்</string>
+    <string name="settings_appearance_parallax_effect">பேரலாக்ஸ் விளைவு</string>
+    <string name="settings_appearance_parallax_effect_description">சாதனத்தை சாய்க்கும்போது பின்னணி மென்மையாக நகரும்</string>
+    <string name="settings_appearance_seasonal_themes">பருவகால தீம்கள்</string>
+    <string name="settings_appearance_seasonal_themes_description">விடுமுறை நாட்களில் பண்டிகை பின்னணிகளும் வாழ்த்துகளும்</string>
     <!-- %1$s is a holiday background name, such as Halloween. %2$s is a date, such as November 1 -->
+    <string name="settings_appearance_seasonal_background_notice">பருவகால தீம்கள் இயக்கத்தில் இருக்கும்போது %1$s பின்னணி %2$s வரை இயக்கத்தில் இருக்கும்</string>
     <!-- Settings - Appearance Tab - Theme -->
+    <string name="settings_appearance_display">காட்சி</string>
+    <string name="settings_appearance_effects">எஃபெக்ட்கள்</string>
+    <string name="settings_appearance_theme">தீம்</string>
+    <string name="settings_appearance_theme_mode">தீம் பயன்முறை</string>
+    <string name="settings_appearance_system">சிஸ்டம்</string>
+    <string name="settings_appearance_light">ஒளி</string>
+    <string name="settings_appearance_dark">இருள்</string>
+    <string name="settings_appearance_dynamic">Material You</string>
+    <string name="settings_appearance_monochrome">ஒற்றை வண்ணம்</string>
+    <string name="settings_appearance_color_style">நிற ஸ்டைல்</string>
+    <string name="settings_appearance_accent_color">அக்சென்ட் நிறம்</string>
+    <string name="settings_appearance_pure_black">முழு கருப்பு</string>
+    <string name="settings_appearance_pure_black_description">உண்மையான கருப்புப் பின்னணிகளைப் பயன்படுத்துகிறது</string>
+    <string name="settings_appearance_color_accents">செயலி மற்றும் மூல நிறங்கள்</string>
+    <string name="settings_appearance_color_accents_description">உச்சரிப்பு நிறத்திற்குப் பதிலாக ஒவ்வொரு செயலி மற்றும் மூலத்தின் நிறத்தைப் பயன்படுத்தும்</string>
+    <string name="settings_appearance_outlines">வெளிக்கோடுகள்</string>
+    <string name="settings_appearance_outlines_description">கார்டுகள், பேனல்கள் மற்றும் பொத்தான்களைச் சுற்றி மெல்லிய விளிம்பை வரையும்</string>
+    <string name="settings_appearance_hide_buttons">ஸ்க்ரோல் செய்யும்போது பட்டன்களை மறைக்கவும்</string>
+    <string name="settings_appearance_hide_buttons_description">நீங்கள் கீழே ஸ்க்ரோல் செய்யும்போது டேப்கள் மற்றும் இரண்டாம் நிலை பட்டன்களை வழிவிலக்குகிறது</string>
     <string name="settings_appearance_glass">கண்ணாடி நடை</string>
+    <string name="settings_appearance_blur">மங்கல்</string>
     <string name="settings_appearance_glass_solid">திடமான</string>
     <string name="settings_appearance_glass_solid_description">தலைப்புகள், பட்டைகள் மற்றும் பேனல்களுக்கு கீழ் உருளும் பகுதிகளை மறைக்கிறது</string>
     <!-- Glass that blurs what is behind it -->
@@ -268,12 +929,21 @@
     <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <string name="settings_appearance_glass_liquid">திரவ</string>
     <string name="settings_appearance_glass_liquid_description">ஒரு லென்ஸ் போல தலைப்புகள், பட்டைகள் மற்றும் பேனல்களுக்கு கீழ் உருளும் பகுதிகளை வளைக்கிறது</string>
+    <string name="settings_appearance_blur_description">தலைப்புகள், பட்டிகள் மற்றும் பேனல்களுக்குக் கீழே உருளும் உள்ளடக்கத்தை மங்கலாக்கும்</string>
     <!-- Settings - Appearance Tab - Language Selector -->
+    <string name="settings_appearance_app_language">செயலியின் மொழி</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">உள்ளடக்கத்தை மொழிபெயர்க்கவும்</string>
     <string name="settings_appearance_translation_language_automatic_description">செயலியின் மொழி, அல்லது செயலி ஆங்கிலத்தில் இருக்கும்போது சாதனத்தின் மொழி</string>
+    <string name="settings_appearance_translate">Morphe-ஐ மொழிபெயர்க்க உதவுங்கள்</string>
+    <string name="settings_appearance_translations_info_title">சில மொழிகளுக்கான மொழிபெயர்ப்புகள் விடுபட்டிருக்கலாம் அல்லது முழுமையடையாமல் இருக்கலாம்</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
+    <string name="settings_appearance_ui_scale">இடைமுக அளவு</string>
     <!-- Settings - Appearance Tab - Home Screen Section -->
+    <string name="settings_appearance_home_screen">முகப்புத் திரை</string>
+    <string name="settings_appearance_greeting_phrases">வரவேற்பு வாக்கியங்கள்</string>
+    <string name="settings_appearance_greeting_phrases_subtitle">வரவேற்புச் செய்தியைக் காட்டும்</string>
+    <string name="settings_appearance_repatch_notice">மீண்டும் பேட்ச் அறிவிப்பு</string>
     <string name="settings_appearance_repatch_notice_description">பேட்ச் செய்யப்பட்ட ஆப்-களைப் புதுப்பிக்க முடியும் போது ஒரு பேனரைக் காண்பிக்கும்</string>
     <string name="settings_appearance_swipes">கார்டு ஸ்வைப்கள்</string>
     <string name="settings_appearance_swipes_description">செயலி கார்டை ஸ்வைப் செய்யும்போது ஒவ்வொரு திசையிலும் என்ன நடக்க வேண்டும் என்பதைத் தேர்ந்தெடுத்து, பின்னர் இந்த கார்டில் முயற்சி செய்து பாருங்கள்</string>
@@ -292,12 +962,61 @@
     <string name="home_swipe_delete_description">பேட்ச் செய்யப்பட்ட செயலியை சாதனத்திலிருந்தும் Morphe-இலிருந்தும் நீக்குகிறது</string>
     <string name="home_swipe_switch_page_description">அட்டைகளுக்கு அருகில் ஸ்வைப் செய்வது போலவே, அடுத்த பக்கத்திற்கு மாறுகிறது</string>
     <string name="home_swipe_none_description">தவறுதலாக எதுவும் தூண்டப்படாமல் இருக்க, அட்டையை அப்படியே வைத்திருக்கும்</string>
+    <string name="settings_appearance_more_apps_card">கூடுதல் செயலிகள் கார்டு</string>
+    <string name="settings_appearance_more_apps_card_description">சமூகப் பேட்ச்களுக்கு இட்டுச் செல்லும் கார்டை செயலிகளுக்குக் கீழே காட்டும்</string>
+    <string name="settings_appearance_app_card_colors">கார்டு வண்ணங்கள்</string>
+    <string name="settings_appearance_app_card_colors_default">இயல்புநிலை</string>
+    <string name="settings_appearance_app_card_colors_default_description">ஒவ்வொரு செயலிக்கும் மூலத்துக்கும் தனித்தனி வண்ணம் கொடுக்கவும்</string>
+    <string name="settings_appearance_app_card_colors_accent">முக்கிய நிறம்</string>
+    <string name="settings_appearance_app_card_colors_accent_description">செயலி மற்றும் மூல கார்டுகளுக்கு செயலியின் முதன்மை வண்ணத்தைப் பயன்படுத்தவும்</string>
+    <string name="settings_appearance_app_card_colors_gradient">சாய்வு</string>
+    <string name="settings_appearance_app_card_colors_gradient_description">செயலி கார்டுகளுக்கு ஒரு தனிப்பயன் சாய்வைப் பயன்படுத்தவும்; மூல கார்டுகளுக்கு அது ஒரே வண்ணமாகக் கலக்கப்படும்</string>
+    <string name="settings_appearance_app_card_colors_solid">திட நிறம்</string>
+    <string name="settings_appearance_app_card_colors_solid_description">செயலி மற்றும் மூல கார்டுகளுக்கு ஒரு தனிப்பயன் வண்ணத்தைப் பயன்படுத்தவும்</string>
+    <string name="settings_appearance_app_card_colors_start">தொடக்க நிறம்</string>
+    <string name="settings_appearance_app_card_colors_middle">நடு நிறம்</string>
+    <string name="settings_appearance_app_card_colors_end">இறுதி நிறம்</string>
+    <string name="settings_appearance_app_card_colors_solid_color">திட நிறம்</string>
+    <string name="settings_appearance_app_card_colors_bundle">செயலித் தொகுப்பு நிறம்</string>
+    <string name="settings_appearance_app_card_colors_bundle_description">ஒவ்வொரு செயலி அல்லது மூலத்தின் சொந்த வண்ணத்தையும் இங்கே பயன்படுத்தவும், அது தானாகவே பொருந்தும் வகையில் நிழலிடப்படும்</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
+    <string name="settings_appearance_app_icon_selector_title">செயலி ஐகான்</string>
+    <string name="settings_appearance_app_icon_selector_description">Morphe முகப்புத் திரையிலும் ஆப் டிராயரிலும் எப்படித் தெரிகிறது</string>
+    <string name="settings_appearance_app_icon_default">இயல்புநிலை</string>
+    <string name="settings_appearance_app_icon_light_2">ஸ்கை</string>
+    <string name="settings_appearance_app_icon_light_3">சூரிய அஸ்தமனம்</string>
+    <string name="settings_appearance_app_icon_light_4">லாவெண்டர்</string>
+    <string name="settings_appearance_app_icon_light_5">கிளேசியர்</string>
+    <string name="settings_appearance_app_icon_light_6">மூடுபனி</string>
+    <string name="settings_appearance_app_icon_light_7">மணல்</string>
+    <string name="settings_appearance_app_icon_dark_1">டீல்</string>
+    <string name="settings_appearance_app_icon_dark_2">வெறுமை</string>
+    <string name="settings_appearance_app_icon_dark_3">ப்ளம்</string>
+    <string name="settings_appearance_app_icon_dark_4">நள்ளிரவு</string>
+    <string name="settings_appearance_app_icon_dark_5">ஸ்லேட்</string>
+    <string name="settings_appearance_app_icon_accent_1">அரோரா</string>
+    <string name="settings_appearance_app_icon_accent_2">மை</string>
+    <string name="settings_appearance_app_icon_accent_3">காகிதம்</string>
+    <string name="settings_appearance_app_icon_accent_4">அந்தி</string>
+    <string name="settings_appearance_app_icon_background">பின்னணி</string>
+    <string name="settings_appearance_app_icon_mark">லோகோ</string>
+    <string name="settings_appearance_app_icon_mark_color">நிறம்</string>
+    <string name="settings_appearance_app_icon_mark_white">வெள்ளை</string>
+    <string name="settings_appearance_app_icon_mark_black">கருப்பு</string>
+    <string name="settings_appearance_app_icon_change_dialog_title">செயலி ஐகானை மாற்றவா?</string>
     <!-- %s is the name of the icon picked -->
+    <string name="settings_appearance_app_icon_change_restarts">&lt;b&gt;%s&lt;/b&gt;-க்கு மாற Morphe மறுதொடக்கம் செய்யும்</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="settings_appearance_app_icon_change_dialog_confirm">ஐகானை மாற்று</string>
     <!-- Settings - Advanced Tab - Updates Section -->
+    <string name="settings_advanced_updates_manager_prereleases">முன்-வெளியீட்டுப் புதுப்பிப்புகள்</string>
     <!-- "Morphe" here is the app itself, not the patches. Do not translate this as pre-release patches -->
+    <string name="settings_advanced_updates_manager_prereleases_description">புதிய Morphe பதிப்புகளுக்கான முன்கூட்டிய அணுகல்</string>
+    <string name="settings_advanced_updates_prerelease_warning_title">முன்-வெளியீட்டுப் புதுப்பிப்புகளை இயக்கவா?</string>
     <!-- Shown before pre-release updates are turned on for the app itself. Patches have their own toggle in each patch source -->
+    <string name="settings_advanced_updates_prerelease_warning_message">"Morphe-இன் முன்-வெளியீட்டுப் பதிப்புகள் இன்னும் மேம்பாட்டில் உள்ளன, நிலையற்றவையாக இருக்கலாம்.
+
+பேட்ச்கள் பாதிக்கப்படாது: பேட்ச் மூலங்களின் பட்டியலில் உள்ள ஒவ்வொரு மூலத்திற்கும் முன்-வெளியீட்டுப் பேட்ச்களை இயக்கவும்"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">தானியங்கி புதுப்பிப்புகள்</string>
     <string name="settings_auto_updates_description">Morphe திறக்கும்போது புதுப்பிப்புகளைப் பற்றி என்ன செய்கிறது. pull to refresh எப்போதும் சரிபார்க்கும்</string>
@@ -309,16 +1028,56 @@
     <string name="settings_auto_updates_check_only_description">கிடைக்கக்கூடிய புதுப்பிப்புகளைக் காண்பிக்கும் மற்றும் நீங்கள் தட்டும்போது அவற்றை பதிவிறக்கும்</string>
     <string name="settings_auto_updates_off">சரிபார்க்க வேண்டாம்</string>
     <string name="settings_auto_updates_off_description">நீங்கள் புதுப்பிக்க இழுக்கும்போது மட்டுமே சரிபார்க்கும்</string>
+    <string name="settings_advanced_updates_background_notifications">பின்னணி புதுப்பிப்பு அறிவிப்புகள்</string>
+    <string name="settings_advanced_updates_background_notifications_description">பின்னணியில் அவ்வப்போது புதுப்பிப்புகளைச் சரிபார்த்து, கிடைக்கும்போது அறிவிக்கும்</string>
+    <string name="settings_advanced_updates_background_notifications_description_fcm">செயலி மூடப்பட்டிருந்தாலும், புதிய வெளியீடுகளுக்கான புஷ் அறிவிப்புகள்</string>
+    <string name="settings_system_notifications_categories">அறிவிப்பு வகைகள்</string>
+    <string name="settings_system_notifications_categories_description">எந்தப் புதுப்பிப்புகள் உங்களுக்கு அறிவிக்க வேண்டும் என்பதை சிஸ்டம் அமைப்புகளில் தேர்ந்தெடுக்கவும்</string>
+    <string name="settings_advanced_update_interval">சரிபார்க்கும் அதிர்வெண்</string>
+    <string name="settings_advanced_update_interval_hourly">ஒவ்வொரு மணிநேரமும்</string>
+    <string name="settings_advanced_update_interval_daily">தினசரி</string>
+    <string name="settings_advanced_update_interval_weekly">வாரந்தோறும்</string>
+    <string name="settings_advanced_update_interval_monthly">மாதந்தோறும்</string>
+    <string name="settings_advanced_update_interval_battery_warning">Xiaomi, Huawei, Samsung மற்றும் OnePlus போன்ற பின்னணி செயலிகளைக் கட்டுப்படுத்தும் சாதனங்களில் பின்னணிச் சரிபார்ப்புகள் சரியாக இயங்காமல் போகலாம்</string>
+    <string name="settings_advanced_external_batch_patch">வெளிப்புறத் தூண்டுதல்களை அனுமதி</string>
+    <string name="settings_advanced_external_batch_patch_description">ஆட்டோமேஷன் செயலிகள் தொகுதி பேட்ச்சிங்கைத் தொடங்க அனுமதிக்கும்</string>
     <string name="settings_appearance_games_button">விளையாட்டுகள் பொத்தான்</string>
     <string name="settings_appearance_games_button_description">பேட்ச் செய்யும் போதும் மற்றும் முடிவின் போதும் மினி-விளையாட்டுகளுக்கான பொத்தானைக் காட்டுகிறது</string>
+    <string name="external_batch_patch_title">தொகுதி பேட்ச்சைத் தொடங்கவா?</string>
+    <string name="external_batch_patch_description">%s, Morphe செயலிகளைப் பேட்ச் செய்து நிறுவ விரும்புகிறது</string>
+    <string name="external_batch_patch_trust_caller">இந்தச் செயலியை எப்போதும் அனுமதி</string>
+    <string name="external_batch_patch_unknown_caller">அறியப்படாத ஒரு செயலி</string>
     <!-- Notification content -->
+    <string name="notification_bundle_update_title">புதிய பேட்ச்கள் கிடைக்கின்றன</string>
+    <string name="notification_update_text">பதிப்பு %s பதிவிறக்கத் தயாராக உள்ளது</string>
+    <string name="notification_bundle_update_text_unversioned">Morphe-ஐத் திறந்து புதுப்பிக்க தட்டவும்</string>
+    <string name="notification_permission_dialog_title">அறிவிப்புகளை அனுமதி</string>
+    <string name="notification_permission_dialog_description">பின்னணியில் புதுப்பிப்புகள் கிடைக்கும்போது உங்களுக்கு அறிவிக்க Morphe-க்கு அறிவிப்பு அனுமதி தேவை</string>
+    <string name="notification_post_patch_dialog_title">புதுப்பிப்புகள் கிடைக்கும்போது அறிவிப்பு பெற விரும்புகிறீர்களா?</string>
+    <string name="notification_channel_manager_updates">Morphe புதுப்பிப்புகள்</string>
+    <string name="notification_channel_manager_updates_description">புதிய Morphe வெளியீடுகள் பற்றிய அறிவிப்புகள்</string>
+    <string name="notification_channel_patch_updates">பேட்ச் புதுப்பிப்புகள்</string>
+    <string name="notification_channel_patch_updates_description">புதிய பேட்ச் வெளியீடுகள் பற்றிய அறிவிப்புகள்</string>
+    <string name="notification_channel_patcher_description">Morphe பின்னணியில் ஒரு செயலியைப் பேட்ச் செய்யும்போது காட்டப்படும்</string>
     <string name="notification_channel_patching_results">பேட்ச் செய்யும் முடிவுகள்</string>
     <string name="notification_channel_patching_results_description">Morphe பின்னணியில் இருக்கும்போது, பேட்ச் செய்தல் முடிந்தாலோ அல்லது நிறுவல் உங்களுக்காகக் காத்திருக்கும்போதோ</string>
+    <string name="notification_channel_mounted_apps">மவுண்ட் செய்யப்பட்ட செயலிகள்</string>
+    <string name="notification_channel_mounted_apps_description">மவுண்ட் செய்யப்பட்ட செயலியை வேறொரு பதிப்பு மாற்றி, அதன் பேட்ச் இனி பொருந்தாதபோது</string>
+    <string name="notification_mount_replaced_title">%1$s இனி பேட்ச் செய்யப்படவில்லை</string>
+    <string name="notification_mount_replaced_text">பேட்ச் செய்யப்பட்ட v%2$s-ஐ v%1$s மாற்றியது. மீட்டெடுக்க Morphe-ஐத் திறக்கவும்</string>
     <!-- Settings - Advanced Tab - Expert settings Section -->
+    <string name="settings_advanced_expert_mode">நிபுணர் பயன்முறை</string>
+    <string name="settings_advanced_expert_mode_description">மேம்பட்ட பேட்ச்சிங் அமைப்புகள் மற்றும் பேட்ச் விருப்பங்களைத் திறக்கும்</string>
+    <string name="settings_advanced_expert_mode_dialog_title">நிபுணர் பயன்முறையை இயக்கவா?</string>
+    <string name="settings_advanced_expert_mode_dialog_message">நிபுணர் பயன்முறை பேட்ச்கள் பயன்படுத்தப்படும் விதத்தின் மீது அதிக கட்டுப்பாட்டை அளிக்கிறது, ஆனால் நிபுணர் பயன்முறையில் அமைப்புகளைத் தவறாக உள்ளமைத்தால் செயலி சரியாக வேலை செய்யாமல் போகலாம்</string>
+    <string name="settings_advanced_strip_unused_libs">சாதனக் கட்டமைப்புக்கு ஏற்றவாறு மேம்படுத்து</string>
     <string name="settings_advanced_strip_unused_libs_description">பேட்ச் செய்யப்பட்ட ஆப்ஸ் மற்றும் சேமிக்கப்பட்ட அசல்களில் இருந்து பயன்படுத்தப்படாத நேட்டிவ் லைப்ரரிகள் மற்றும் APK ஸ்ப்ளிட்களை நீக்குகிறது</string>
     <!-- Settings - Advanced Tab - Access Token Settings -->
     <string name="settings_advanced_access_tokens">அணுகல் டோக்கன்கள்</string>
+    <string name="settings_advanced_github_pat_summary">புல் ரிக்வெஸ்ட் மூலங்களையும் தனிப்பட்ட களஞ்சியங்களையும் திறக்கும்</string>
+    <string name="settings_advanced_github_pat_description">புல் ரிக்வெஸ்ட் மூலங்கள், தனிப்பட்ட களஞ்சியங்கள் மற்றும் உயர் GitHub விகித வரம்பிற்கு</string>
     <string name="settings_advanced_gitlab_pat_description">தனியார் GitLab களஞ்சியங்களில் உள்ள ஆதாரங்களுக்காக</string>
+    <string name="settings_advanced_github_pat_configured">டோக்கன் அமைக்கப்பட்டுள்ளது</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_create">%s இல் ஒரு டோக்கனை உருவாக்கவும்</string>
     <!-- "%1$s" is the name of the code host, "%2$s" is its scope name, keep it as is -->
@@ -331,11 +1090,61 @@
     <string name="settings_advanced_access_token_rejected">இந்த டோக்கனை %s நிராகரித்துவிட்டது. இது காலாவதியாகியிருக்கலாம் அல்லது ரத்து செய்யப்பட்டிருக்கலாம்</string>
     <!-- "%s" is the name of the code host, GitHub or GitLab -->
     <string name="settings_advanced_access_token_unreachable">இந்த டோக்கனைச் சரிபார்க்க %s ஐத் தொடர்பு கொள்ள முடியவில்லை</string>
+    <string name="settings_advanced_github_pat_export_include_label">அமைப்புகள் ஏற்றுமதியில் சேர்</string>
     <string name="settings_advanced_access_token_export_include_supporting">ஏற்றுமதி செய்யப்பட்ட Morphe அமைப்புகளில் உங்கள் டோக்கன்களைச் சேர்க்கிறது</string>
     <string name="settings_advanced_access_token_export_warning">உங்கள் டோக்கன்களைப் பகிர வேண்டாம். அமைப்புகள் ஏற்றுமதியில் அவற்றைச் சேர்த்தால், அந்த கோப்பில் அவை உள்ளதால் அதை ரகசியமாக வைத்திருக்கவும்</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
+    <string name="settings_advanced_patch_options">பேட்ச் விருப்பங்கள்</string>
+    <string name="settings_advanced_patch_options_restart_message">பேட்ச் விருப்பங்களை மாற்றினால், மாற்றங்கள் நடைமுறைக்கு வர செயலியை மீண்டும் பேட்ச் செய்ய வேண்டும்</string>
+    <string name="settings_advanced_patch_options_expert_mode_notice">நிபுணர் பயன்முறையில் பேட்ச் விருப்பங்கள் பேட்ச் செய்யும் செயல்முறையின் போது கிடைக்கும்</string>
+    <string name="settings_advanced_patch_options_loading">பேட்ச் விருப்பங்கள் ஏற்றப்படுகின்றன…</string>
+    <string name="settings_advanced_patch_options_waiting_for_source">பேட்ச் மூலம் புதுப்பிக்கப்படும் வரை காத்திருக்கவும்</string>
+    <string name="settings_advanced_patch_options_no_available">இந்த பேட்ச்சுக்கு விருப்பங்கள் எதுவும் இல்லை</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
+    <string name="settings_advanced_patch_options_custom_branding">தனிப்பயன் பிராண்டிங்</string>
+    <string name="settings_advanced_patch_options_custom_branding_description">செயலியின் காட்சிப் பெயரை மாற்றுகிறது</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_name">செயலியின் பெயர்</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_name_hint">தனிப்பயன் பெயரை உள்ளிடவும்</string>
+    <string name="settings_advanced_patch_options_path_gone">இந்தக் கோப்புறையை இனி படிக்க முடியாது. மீண்டும் தேர்ந்தெடுக்கவும் அல்லது அழிக்கவும், இல்லையெனில் பேட்ச் செய்தல் நின்று இது பற்றி கேட்கும்</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon">செயலி ஐகான்</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_description">செயலி பேட்ச் செய்யப்படும் ஐகான். பின்னர் மாற்ற முடியாத இடங்களிலும் (எ.கா. Android Auto) இது பயன்படுத்தப்படும்</string>
+    <string name="settings_advanced_patch_options_custom_branding_app_icon_needs_folder">தனிப்பயன் செயலி ஐகானுக்கு ஐகான் படங்கள் உள்ள கோப்புறை தேவை</string>
+    <string name="settings_advanced_patch_options_custom_branding_custom_icon">தனிப்பயன் ஐகான்</string>
+    <string name="settings_advanced_patch_options_custom_branding_custom_icon_instruction">"தனிப்பயன் ஐகானாகப் பயன்படுத்த படங்களுடன் கூடிய கோப்புறை.
+
+சாதனத்தின் DPI-க்கு ஏற்ப, பின்வரும் கோப்புறைகளில் ஒன்று அல்லது அதற்கு மேற்பட்டவற்றை இந்தக் கோப்புறையில் வைத்திருக்க வேண்டும்:
+- mipmap-mdpi
+- mipmap-hdpi
+- mipmap-xhdpi
+- mipmap-xxhdpi
+- mipmap-xxxhdpi
+
+ஒவ்வொரு கோப்புறையிலும் பின்வரும் கோப்புகள் அனைத்தும் இருக்க வேண்டும்:
+morphe_adaptive_background_custom.png
+morphe_adaptive_foreground_custom.png
+
+படங்களின் அளவுகள் பின்வருமாறு இருக்க வேண்டும்:
+- mipmap-mdpi: 108x108 px
+- mipmap-hdpi: 162x162 px
+- mipmap-xhdpi: 216x216 px
+- mipmap-xxhdpi: 324x324 px
+- mipmap-xxxhdpi: 432x432 px
+
+விருப்பமாக, பாதையில் 'drawable' கோப்புறை இருக்கலாம், அதில் ஒற்றை நிற ஐகான் கோப்பு இருக்கலாம்:
+morphe_adaptive_monochrome_custom.xml
+
+விருப்பமாக, பாதையில் பின்வரும் வடிவங்களில் ஒன்றில் அறிவிப்பு ஐகான் இருக்கலாம்:
+- 'drawable' கோப்புறையில் XML வெக்டர் drawable:
+  morphe_notification_icon_custom.xml
+- 'drawable-dpi' கோப்புறைகளில் PNG படங்கள்:
+  drawable-mdpi/morphe_notification_icon_custom.png (24x24 px)
+  drawable-hdpi/morphe_notification_icon_custom.png (36x36 px)
+  drawable-xhdpi/morphe_notification_icon_custom.png (48x48 px)
+  drawable-xxhdpi/morphe_notification_icon_custom.png (72x72 px)
+  drawable-xxxhdpi/morphe_notification_icon_custom.png (96x96 px)"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
+    <string name="settings_advanced_patch_options_custom_header">தனிப்பயன் தலைப்பு லோகோ</string>
+    <string name="settings_advanced_patch_options_custom_header_description">தலைப்புப் படத்தின் லோகோவை மாற்றுகிறது</string>
     <string name="settings_advanced_patch_options_custom_header_instruction">"தனிப்பயன் ஹெடர் லோகோவாகப் பயன்படுத்த வேண்டிய படங்களைக் கொண்ட கோப்புறை.
 
 சாதனத்தின் DPI-ஐப் பொறுத்து, கோப்புறை பின்வரும் கோப்புறைகளில் ஒன்றை அல்லது அதற்கு மேற்பட்டவற்றை கொண்டிருக்க வேண்டும்:
@@ -354,22 +1163,59 @@ morphe_header_custom_dark.png
 - drawable-xxhdpi: 387x144 px
 - drawable-xxxhdpi: 516x192 px"</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
+    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut">Shorts செயலி குறுக்குவழியை மறை</string>
+    <string name="settings_advanced_patch_options_hide_shorts_app_shortcut_description">துவக்கி நீண்ட அழுத்த மெனுவில் இருந்து Shorts-ஐ நீக்குகிறது</string>
+    <string name="settings_advanced_patch_options_hide_shorts_widget">Shorts விட்ஜெட்டை மறை</string>
+    <string name="settings_advanced_patch_options_hide_shorts_widget_description">துவக்கி விட்ஜெட்டில் இருந்து Shorts பொத்தானை நீக்குகிறது</string>
     <!-- Settings - System Tab - Installer Section -->
+    <string name="installer">நிறுவி</string>
+    <string name="installer_settings_title">இயல்புநிலை நிறுவி</string>
+    <string name="settings_installation">நிறுவல்</string>
+    <string name="installer_title">நிறுவியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="installer_internal_description">Android தொகுப்பு நிறுவியைப் பயன்படுத்துகிறது</string>
     <string name="installer_play_store_description">சிஸ்டம் இன்ஸ்டாலரைப் பயன்படுத்தி, கூகுள் பிளே ஸ்டோரை இன்ஸ்டால் மூலமாக அமைக்கக் கோருகிறது</string>
     <string name="installer_root_description">ரூட் மூலம் அமைதியாக நிறுவுகிறது</string>
+    <string name="installer_root_play_store_description">ரூட் மூலம் அமைதியாக நிறுவி, Google Play Store-ஐ நிறுவல் மூலமாக அமைக்கும்</string>
+    <string name="installer_shizuku_description">Shizuku அல்லது Sui மூலம் அமைதியாக நிறுவுகிறது</string>
+    <string name="installer_shizuku_play_store_description">Shizuku அல்லது Sui மூலம் அமைதியாக நிறுவி, Google Play Store-ஐ நிறுவல் மூலமாக அமைக்கும்</string>
+    <string name="installer_option_none">மாற்று வழி இல்லை</string>
+    <string name="installer_none_description">மாற்று நிறுவி எதுவும் அமைக்கப்படவில்லை</string>
+    <string name="installer_status_requires_root">ரூட் அணுகல் தேவை</string>
+    <string name="installer_status_not_supported">இந்தச் செயலுக்கு ஆதரிக்கப்படவில்லை</string>
+    <string name="installer_status_shizuku_not_installed">இந்த விருப்பத்தைப் பயன்படுத்த Shizuku அல்லது Sui-ஐ நிறுவவும்</string>
+    <string name="installer_status_shizuku_not_running">Shizuku அல்லது Sui-ஐத் தொடங்கி மீண்டும் முயற்சிக்கவும்</string>
+    <string name="installer_status_shizuku_permission">Shizuku செயலியிலிருந்து Morphe-க்கு அனுமதி வழங்கவும்</string>
     <string name="installer_mount_warning_install">பேட்ச் பயன்முறை ரூட் மவுண்டிற்கு அமைக்கப்பட்டுள்ளது. இந்த சேமிக்கப்பட்ட ஆப் மவுண்ட் மூலம் நிறுவப்படவில்லை</string>
+    <string name="mount_version_mismatch_message">அசல் செயலிப் பதிப்பு (%2$s), பேட்ச் செய்யப்பட்ட செயலிப் பதிப்புடன் (%1$s) பொருந்தவில்லை. பொருந்தும் அசல் பதிப்பை மவுண்ட் செய்து மீண்டும் முயற்சிக்கவும்</string>
+    <string name="mount_stock_restore_failed_message">சேமிக்கப்பட்ட அசல் APK-ஐ Android ஏற்கவில்லை. பொருந்தும் ஸ்டாக் பதிப்பை நிறுவிவிட்டு மீண்டும் மவுண்ட் செய்ய முயலவும்</string>
     <string name="mount_stock_mismatch_message">நிறுவப்பட்ட ஆப் அசல் ஆப் இல்லை. அசல் APK-வை தேர்வு செய்யவும் அல்லது ஸ்டாக் பதிப்பை மீண்டும் நிறுவவும், பிறகு மீண்டும் Mount செய்ய முயற்சிக்கவும்</string>
     <string name="mount_downgrade_title">பழைய பதிப்பை நிறுவ வேண்டுமா?</string>
     <string name="mount_downgrade_message">%1$s %2$s நிறுவப்பட்டுள்ளது. இந்த பேட்ச்-ஐ மவுண்ட் செய்வது, பழைய பதிப்பான %3$s-ஐ அதன் மேல் நிறுவி, ஆப் தரவை அப்படியே வைத்திருக்கும்</string>
     <string name="mount_downgrade_notice">புதிய பதிப்பால் சேமிக்கப்பட்ட தரவு பழைய பதிப்பில் திறக்கப்படாமல் இருக்கலாம், மேலும் தரவை அழிக்கும் வரை ஆப் தொடங்கும் போது கிராஷ் ஆகலாம்</string>
+    <string name="installer_status_shizuku_unsupported">நிறுவப்பட்டுள்ள Shizuku பதிப்பு ஆதரிக்கப்படவில்லை</string>
+    <string name="installer_action_open_shizuku">Shizuku-வைத் திற</string>
+    <string name="installer_hint_generic">நிறுவல் தோல்வியடைந்தது. மீண்டும் முயற்சிக்கவும் அல்லது வேறு நிறுவிக்கு மாறவும்</string>
     <string name="installer_hint_conflict_system">இந்த தொகுப்பு பெயருடன் ஒரு கணினி செயலி நிறுவப்பட்டுள்ளது, மேலும் கணினி செயலிகளை அகற்ற முடியாது. அதன் சொந்த தொகுப்பு பெயரின் கீழ் அதை பேட்ச் செய்யவும், அல்லது ரூட் மூலம் மவுண்ட் செய்யவும்</string>
     <string name="installer_hint_conflict_elsewhere">இந்த ஆப்பின் வேறு கையொப்பம் கொண்ட நகல், இந்த சாதனத்தின் மற்றொரு பயனருக்கோ அல்லது வேலைப் சுயவிவரம் அல்லது தனிப்பட்ட இடம் போன்ற மற்றொரு சுயவிவரத்திலோ நிறுவப்பட்டுள்ளது. தரவுகள் பேணப்பட்டு நீக்கப்பட்ட ஆப்பாகவும் இது இருக்கலாம். தொடர அந்த நகலை நீக்கவும்</string>
     <string name="installer_hint_conflict_permissions">இந்த செயலிகளுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. அவற்றை அகற்றவும், அல்லது இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
     <string name="installer_hint_conflict_permissions_unremovable">இந்த செயலிகள் இந்த செயலியுடன் அனுமதிகளைப் பகிர்ந்து கொள்கின்றன மற்றும் அவை வேறுவிதமாக கையொப்பமிடப்பட்டுள்ளன: %s. சிலவற்றை இங்கிருந்து அகற்ற முடியாது, எனவே இந்த செயலியை அதன் சொந்த தொகுப்பு பெயரின் கீழ் பேட்ச் செய்யவும்</string>
+    <string name="installer_confirm_notification_title">நிறுவலை உறுதிப்படுத்தவும்</string>
+    <string name="installer_confirm_notification_text">பேட்ச் செய்யப்பட்ட செயலியின் நிறுவலை முடிக்க தட்டவும்</string>
     <string name="installer_reopen">இன்ஸ்டாலரைத் திறக்கவும்</string>
+    <string name="installer_external_launched">%s திறக்கப்படுகிறது…</string>
+    <string name="installer_external_timeout">%s நிறுவலை உறுதிப்படுத்தவில்லை. மற்ற செயலியைச் சரிபார்த்து மீண்டும் முயலவும்</string>
+    <string name="installer_external_success">%s வெற்றிகரமான நிறுவலைத் தெரிவித்தது</string>
     <string name="installer_unavailable_badge">நிறுவியாளர் கிடைக்கவில்லை</string>
+    <string name="installer_unavailable_message">உங்கள் விருப்ப நிறுவி (%s) தற்போது கிடைக்கவில்லை. சிக்கலைச் சரிசெய்து மீண்டும் முயற்சிக்கலாம் அல்லது நிலையான நிறுவியைப் பயன்படுத்தலாம்</string>
     <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <string name="installer_unavailable_ready">நீங்கள் மீண்டும் நிறுவ முயற்சிக்கலாம்</string>
+    <string name="installer_choose_another">வேறு நிறுவியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="installer_play_store_warning_title">Play Store ஆக நிறுவவா?</string>
+    <string name="installer_play_store_warning_message">பேட்ச் செய்யப்பட்ட செயலி Google Play Store-இலிருந்து நிறுவப்பட்டதாகப் பதிவு செய்யப்படும். Android Auto போன்ற சேவைகள் இதை Play Store செயலியாக அடையாளம் காண இது உதவக்கூடும், ஆனால் ஒவ்வொரு செயலிக்கும் அல்லது சாதனத்திற்கும் இது உறுதியாக இருக்காது. Android பதிப்பு, ROM, சாதன பிராண்டு மற்றும் செயலி சார்ந்த சோதனைகளைப் பொறுத்து நடத்தை மாறலாம்</string>
+    <string name="installer_play_store_warning_risk">Play Store பேட்ச் செய்யப்பட்ட செயலிக்கான புதுப்பிப்புகளை வழங்கலாம். அந்தப் புதுப்பிப்பை நிறுவினால் பேட்ச் செய்யப்பட்ட APK அசல் பதிப்பால் மாற்றப்பட்டு பேட்ச்கள் நீக்கப்படும். புதுப்பிக்கும்படி கேட்டால், செயலியின் Play Store பக்கத்தில் உள்ள மூன்று-புள்ளி மெனுவைத் தட்டி \"புதுப்பிப்புகளை முடக்கு\" என்பதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="installer_play_store_warning_continue">புரிந்தது, தொடரவும்</string>
+    <string name="installer_play_store_mode">Play Store ஆக நிறுவு</string>
+    <string name="installer_play_store_mode_description">Google Play Store-ஐ நிறுவல் மூலமாகக் குறிக்கும்</string>
     <string name="settings_section_patch_mode">பேட்ச் பயன்முறை</string>
     <string name="settings_patch_mode_ask">ஒவ்வொரு முறையும் கேட்கவும்</string>
     <string name="settings_patch_mode_ask_description">ஒவ்வொரு ஆப்பையும் பேட்ச் செய்வதற்கு முன்னால், அதை ரூட் மவுண்ட் அல்லது நிலையான நிறுவலுக்கு பேட்ச் செய்ய வேண்டுமா என்று கேட்கும்</string>
@@ -379,10 +1225,94 @@ morphe_header_custom_dark.png
     <string name="settings_after_patching_ask_description">ஒரு ஆப் நிறுவப்படும் போதெல்லாம் எந்த நிறுவியைப் பயன்படுத்த வேண்டும் என்று கேட்கும்</string>
     <string name="settings_after_patching_manual">கைமுறையாக நிறுவவும்</string>
     <string name="settings_after_patching_manual_description">நீங்கள் நிறுவி (Install) என்பதைத் தட்டியவுடன் இயல்புநிலை நிறுவியைக் கொண்டு நிறுவுகிறது</string>
+    <string name="settings_nomount_only">NoMount மட்டும்</string>
+    <string name="settings_nomount_only_description">செயலிகளை NoMount மூலம் மட்டுமே மவுண்ட் செய்யும், ஒருபோதும் bind mount-க்கு மாறாது, எனவே அது இல்லாமல் அவை மவுண்ட் செய்யப்படாமல் இருக்கும்</string>
+    <string name="settings_auto_install_with_shizuku_description">பேட்ச்சிங் முடிந்ததும் பேட்ச் செய்யப்பட்ட APK-ஐ உடனே நிறுவும் அல்லது மவுண்ட் செய்யும்</string>
+    <string name="settings_auto_uninstall_with_shizuku">மோதல் ஏற்பட்டால் தானாக நீக்கு</string>
+    <string name="settings_auto_uninstall_with_shizuku_description">கையொப்ப முரண்பாடு ஏற்பட்டால் தற்போதைய செயலியை நீக்கும். இது செயலித் தரவை நீக்கக்கூடும்</string>
+    <string name="settings_ignore_install_target_rules">நிறுவல் இலக்குத் தேவைகளைப் புறக்கணி</string>
+    <string name="settings_ignore_install_target_rules_description">நிறுவல் இலக்குக்குத் தேவைப்படும் பேட்ச்களை முடக்கவும், அது விலக்கும் பேட்ச்களை இயக்கவும் அனுமதிக்கும். பேட்ச் செய்யப்பட்ட செயலி சரியாக வேலை செய்யாமல் போகலாம்</string>
+    <string name="settings_auto_uninstall_warning_title">தானியங்கி நீக்கத்தை இயக்கவா?</string>
+    <string name="settings_auto_uninstall_warning_message">Shizuku தானியங்கி நிறுவலின் போது Android கையொப்ப மோதலைக் குறிப்பிட்டால், பேட்ச் செய்யப்பட்ட APK-ஐ நிறுவுவதற்கு முன் Morphe ஏற்கனவே உள்ள செயலியை நீக்கும்</string>
+    <string name="settings_auto_uninstall_warning_risk">இதனால் செயலித் தரவு நீக்கப்படலாம். நீக்கிய பிறகு பேட்ச் செய்யப்பட்ட APK நிறுவப்படாவிட்டால், முந்தைய செயலி ஏற்கனவே போயிருக்கலாம்</string>
     <string name="installer_shizuku_status_action">நிலை</string>
+    <string name="installer_shizuku_status_title">Shizuku நிலை</string>
+    <string name="installer_shizuku_status_ready">தயார்</string>
+    <string name="installer_shizuku_status_issue">கவனம் தேவை</string>
+    <string name="installer_shizuku_status_supported">ஆதரிக்கப்பட்டது</string>
+    <string name="installer_shizuku_status_running">இயங்குகிறது</string>
+    <string name="installer_shizuku_status_permission">அனுமதி</string>
+    <string name="installer_shizuku_status_provider">வழங்குநர்</string>
+    <string name="installer_shizuku_status_granted">வழங்கப்பட்டது</string>
+    <string name="installer_shizuku_status_missing">காணவில்லை</string>
+    <string name="installer_shizuku_request_permission">அனுமதி கோரு</string>
+    <string name="installer_shizuku_install_fail">Shizuku நிறுவல் தோல்வியுற்றது: %s</string>
+    <string name="installer_shizuku_install_fail_with_details">"Shizuku நிறுவல் தோல்வியுற்றது: %1$s
+
+விவரங்கள்: %2$s"</string>
+    <string name="installer_shizuku_error_permission">Shizuku அனுமதி இல்லை. Morphe-க்கு அனுமதி வழங்கிவிட்டு மீண்டும் முயலவும்</string>
+    <string name="installer_shizuku_error_timeout">Shizuku நிறுவல் முடிவைத் திருப்பித் தரவில்லை. அது இன்னும் இயங்குகிறதா எனச் சரிபார்த்து மீண்டும் முயலவும்</string>
+    <string name="installer_shizuku_error_downgrade">நிறுவப்பட்ட செயலியைப் பழைய பதிப்புக்கு மாற்றும் என்பதால் Android இதைத் தடுத்தது</string>
+    <string name="installer_shizuku_error_signature">நிறுவப்பட்ட செயலிக்கு வேறு கையொப்பம் இருப்பதால் Android இதைத் தடுத்தது</string>
+    <string name="installer_shizuku_error_invalid_apk">இந்த APK-ஐ Android படிக்க முடியவில்லை</string>
+    <string name="installer_shizuku_error_user_profile">இந்த நிறுவலை சிஸ்டம் தடுத்தது. Xiaomi மற்றும் அது போன்ற சாதனங்களில், டெவலப்பர் விருப்பங்களில் \"USB வழியாக நிறுவு\" விருப்பத்தை இயக்கவும். பணிச் சுயவிவரத்தில், கொள்கையின்படி நிறுவல்கள் கட்டுப்படுத்தப்பட்டிருக்கலாம்</string>
     <!-- Settings - System Tab - Performance Section -->
+    <string name="settings_system_battery_optimization">பேட்டரி மேம்படுத்தல்</string>
+    <string name="settings_system_battery_optimization_description">செயலி சிறியதாக்கப்பட்டிருக்கும்போது பேட்சரை இயங்க வைக்கிறது</string>
+    <string name="settings_system_process_runtime">பேட்சர் இயக்க நேரம்</string>
+    <string name="settings_system_jvm_runtime_enable">உட்பொதிக்கப்பட்ட VM-ஐப் பயன்படுத்து</string>
+    <string name="settings_system_jvm_runtime_description">Morphe-இன் சொந்த Java VM-இல் பேட்ச் செய்யும், இது அதிக நினைவகத்தைப் பயன்படுத்தலாம். Android-இன் இயக்க நேரத்தைப் பயன்படுத்த முடக்கவும்</string>
+    <string name="settings_system_jvm_runtime_unavailable">ARM அல்லது 64-பிட் x86 சாதனம் தேவை</string>
+    <string name="settings_system_patcher_completion_sound">முடிவு ஒலி</string>
+    <string name="settings_system_patcher_completion_sound_description">பேட்ச் செய்தல் முடிந்ததும் வெற்றி அல்லது தோல்விக்கு வெவ்வேறு ஒலியை இயக்கும்</string>
     <!-- Settings - System Tab - Notifications Section -->
+    <string name="settings_system_notifications">அறிவிப்புகள்</string>
+    <string name="settings_system_notifications_description">Morphe உங்களுக்கு எவ்வாறு தகவல் தெரிவிக்கிறது</string>
+    <string name="settings_system_notifications_success_sound">வெற்றி ஒலி</string>
+    <string name="settings_system_notifications_error_sound">தோல்வி ஒலி</string>
+    <string name="settings_system_notifications_sound_default">இயல்புநிலை</string>
+    <string name="settings_system_notifications_sound_picker_title">ஒலி மூலத்தைத் தேர்ந்தெடு</string>
+    <string name="settings_system_notifications_sound_pick_ringtone">சிஸ்டம் ஒலிகள்</string>
+    <string name="settings_system_notifications_sound_pick_file">கோப்புகளிலிருந்து தேர்ந்தெடு</string>
+    <string name="settings_system_notifications_sound_reset">இயல்புநிலைக்கு மீட்டமை</string>
+    <string name="settings_system_notifications_ringtone_picker_title">ஒரு டோனைத் தேர்ந்தெடு</string>
     <!-- Settings - System Tab - Import and Export Section -->
+    <string name="settings_system_signing_key">கையொப்ப விசை</string>
+    <string name="settings_system_signing_key_description">பேட்ச் செய்யப்பட்ட செயலிகளில் கையொப்பமிடும் திறவுகோலை காப்புப் பிரதி எடுக்கும் அல்லது மீட்டெடுக்கும்</string>
+    <string name="settings_system_signing_key_dialog_description">Morphe பேட்ச் செய்யும் ஒவ்வொரு செயலியும் இந்த விசையால் கையொப்பமிடப்படுகிறது. ஒரு நகலை வைத்திருங்கள்: அது இல்லாமல், பேட்ச் செய்யப்பட்ட செயலிகளை நீக்கிய பிறகு மட்டுமே புதுப்பிக்க முடியும்</string>
+    <string name="settings_system_signing_key_missing">உங்கள் முதல் பேட்ச் செய்யும்போது Morphe ஒன்றை உருவாக்கும்</string>
+    <string name="settings_system_signing_key_created">%s அன்று உருவாக்கப்பட்டது</string>
+    <string name="settings_system_signing_key_fingerprint">SHA-256 கைரேகை</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s அன்று பேக்அப் செய்யப்பட்டது</string>
+    <string name="settings_system_signing_key_not_copied">பதிவில் இன்னும் நகல் எதுவும் இல்லை. கீ-யை எக்ஸ்போர்ட் செய்து கோப்பை பாதுகாப்பான இடத்தில் வைத்திருங்கள்</string>
+    <string name="settings_system_signing_key_apps">இந்தத் திறவுகோலால் கையொப்பமிடப்பட்டது</string>
+    <string name="settings_system_signing_key_other_apps">மற்றொரு திறவுகோலால் கையொப்பமிடப்பட்டது</string>
+    <string name="settings_system_signing_key_other_apps_hint">இந்த செயலிகளை அவை கையொப்பமிடப்பட்ட திறவுகோலால் மட்டுமே புதுப்பிக்க முடியும். அந்தத் திறவுகோலை இறக்குமதி செய்யவும், அல்லது செயலிகளை முதலில் நிறுவல் நீக்கம் செய்யவும், அவ்வாறு செய்தால் அவற்றின் தரவுகள் அழிக்கப்படும்</string>
+    <string name="settings_system_signing_key_replace_title">கையொப்பத் திறவுகோலை மாற்ற வேண்டுமா?</string>
+    <string name="settings_system_signing_key_replace_message">தற்போதைய திறவுகோலின் நகல் பதிவுகளில் இல்லை. ஒருமுறை மாற்றப்பட்டால், அது நிரந்தரமாக நீக்கப்படும், மேலும் அதால் கையொப்பமிடப்பட்ட செயலிகளை நிறுவல் நீக்கம் செய்த பின்னரே புதுப்பிக்க முடியும். நகலை வைத்திருக்க முதலில் அதை ஏற்றுமதி செய்யவும்</string>
+    <string name="settings_system_signing_key_replace">மாற்று</string>
+    <string name="settings_system_backup_appearance_description">தீம், வண்ணங்கள் மற்றும் மொழி</string>
+    <string name="settings_system_backup_home_description">குழுக்கள், மறைந்த செயலிகள், வரிசைப்படுத்துதல் மற்றும் மாற்றுகள்</string>
+    <string name="settings_system_backup_patching">பேட்ச் செய்தல் மற்றும் நிறுவல்</string>
+    <string name="settings_system_backup_patching_description">நிறுவி, பேட்சர் மற்றும் சேமிக்கப்பட்ட APK-க்கள்</string>
+    <string name="settings_system_backup_updates_description">முன்-வெளியீடுகள் மற்றும் புதுப்பிப்புச் சோதனைகள்</string>
+    <string name="settings_system_backup_sources_description">தனிப்பயன் மூலங்கள் மற்றும் அணுகல் டோக்கன்கள்</string>
+    <string name="settings_system_backup_patch_selections_description">ஒவ்வொரு செயலிக்கும் தேர்ந்தெடுக்கப்பட்ட பேட்ச்கள்</string>
+    <string name="settings_system_backup_signing_key_note">கையொப்ப விசை தனியாக காப்புப் பிரதி எடுக்கப்படுகிறது</string>
+    <string name="settings_system_import_keystore_dialog_title">கீஸ்டோர் சான்றுகளை உள்ளிடவும்</string>
+    <string name="settings_system_import_keystore_dialog_description">இறக்குமதி செய்ய கீஸ்டோரின் சான்றுகளை நீங்கள் உள்ளிட வேண்டும்</string>
+    <string name="settings_system_import_keystore_dialog_alias_field">பயனர்பெயர் (Alias)</string>
+    <string name="settings_system_import_keystore_dialog_password_field">கடவுச்சொல்</string>
+    <string name="settings_system_import_keystore_wrong_credentials">கீஸ்டோர் சான்றுகள் தவறானவை</string>
+    <string name="settings_system_import_keystore_success">கீஸ்டோர் இறக்குமதி செய்யப்பட்டது</string>
+    <string name="settings_system_import_keystore_failed">கீஸ்டோரை இறக்குமதி செய்வதில் தோல்வி</string>
+    <string name="settings_system_export_keystore_success">கீஸ்டோர் ஏற்றுமதி செய்யப்பட்டது</string>
+    <string name="settings_system_export_keystore_failed">கீஸ்டோரை ஏற்றுமதி செய்வதில் தோல்வி</string>
+    <string name="settings_system_show_password_field">கடவுச்சொல்லைக் காட்டு</string>
+    <string name="settings_system_hide_password_field">கடவுச்சொல்லை மறை</string>
+    <string name="settings_system_morphe_settings">Morphe அமைப்புகள்</string>
+    <string name="settings_system_import_manager_settings_description">உங்கள் Morphe அமைப்புகளை காப்புப் பிரதி எடுத்து மீட்டெடுக்கிறது</string>
     <string name="settings_system_export_manager_settings_title">Morphe அமைப்புகளை ஏற்றுமதி செய்க</string>
     <string name="settings_system_export_manager_settings_description">நீங்கள் தேர்ந்தெடுக்கும் அமைப்புகளை ஒரு கோப்பில் சேமிக்கிறது</string>
     <string name="settings_system_import_manager_settings_file_description">காப்புப்பிரதி கோப்பிலிருந்து அமைப்புகளை மீட்டமைக்கிறது</string>
@@ -400,30 +1330,145 @@ morphe_header_custom_dark.png
     <string name="settings_system_auto_backup_signing_key">கையெழுத்திடும் விசையை உள்ளடக்கு</string>
     <string name="settings_system_auto_backup_signing_key_description">மாற்றப்பட்ட செயலிகளை கையெழுத்திடும் விசையை அமைப்புகளுடன் சேமிக்கிறது</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">கையெழுத்திடும் விசையை காப்புப்பிரதி எடுக்கவா?</string>
-    <string name="settings_system_auto_backup_signing_key_warning_message">இந்தக் கோப்பைப் பெறுபவர் எவரும் உங்கள் மாற்றப்பட்ட செயலிகளின் மீது நிறுவப்படும் புதுப்பிப்புகளை கையெழுத்திட முடியும். கோப்புறையை ரகசியமாக வைத்திருங்கள் மற்றும் உங்கள் சொந்த சாதனங்களுடன் மட்டுமே பகிர்ந்து கொள்ளுங்கள்</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">இந்தக் கோப்பைப் பெறுபவர் எவரும் உங்கள் மாற்றப்பட்ட செயலிகளின் மீது நிறுவப்படும் புதுப்பிப்புகளில் கையொப்பமிட முடியும். கோப்புறையை ரகசியமாக வைத்திருங்கள் மற்றும் உங்கள் சொந்த சாதனங்களுடன் மட்டுமே பகிர்ந்து கொள்ளுங்கள்</string>
     <string name="settings_system_auto_backup_footer">ஏதேனும் மாற்றங்களைச் செய்த பிறகு நீங்கள் Morphe-லிருந்து வெளியேறும்போது ஒரு நகல் சேமிக்கப்படுகிறது. சமீபத்திய %s பராமரிக்கப்படும்</string>
     <string name="settings_system_auto_backup_failed">கடைசி காப்புப்பிரதியைச் சேமிக்க முடியவில்லை. கோப்புறையை மீண்டும் தேர்வு செய்யவும்</string>
+    <string name="settings_system_import_manager_settings_fail">Morphe அமைப்புகளை இறக்குமதி செய்வதில் தோல்வி: %s</string>
+    <string name="settings_system_import_manager_settings_success">Morphe அமைப்புகள் இறக்குமதி செய்யப்பட்டன</string>
+    <string name="settings_system_import_manager_settings_mode_title">Morphe அமைப்புகளை இறக்குமதி செய்</string>
+    <string name="settings_system_import_manager_settings_mode_description">இறக்குமதி செய்யப்பட்ட அமைப்புகளையும் மூலங்களையும் எவ்வாறு பயன்படுத்துவது என்பதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="settings_system_import_selections_mode_title">பேட்ச் தேர்வுகளை இறக்குமதி செய்</string>
+    <string name="settings_system_import_selections_mode_description">இறக்குமதி செய்யப்பட்ட தேர்வுகளையும் பேட்ச் விருப்பங்களையும் எவ்வாறு பயன்படுத்துவது என்பதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="import_mode_replace_title">இருப்பதை மாற்று</string>
+    <string name="import_mode_replace_description">காப்புப்பிரதியுடன் அப்படியே பொருத்தவும். காப்புப்பிரதியில் இல்லாத உருப்படிகள் நீக்கப்படும்</string>
+    <string name="import_mode_merge_title">இருப்பதுடன் இணை</string>
+    <string name="import_mode_merge_description">காப்புப்பிரதியில் உள்ள விடுபட்ட உருப்படிகளைச் சேர்க்கவும். இருக்கும் உருப்படிகள் மாறாமல் வைக்கப்படும்</string>
+    <string name="settings_system_export_manager_settings_fail">Morphe அமைப்புகளை ஏற்றுமதி செய்வதில் தோல்வி: %s</string>
+    <string name="settings_system_export_manager_settings_success">Morphe அமைப்புகள் ஏற்றுமதி செய்யப்பட்டன</string>
+    <string name="settings_system_export_debug_logs">பிழைத்திருத்தப் பதிவுகளை ஏற்றுமதி செய்</string>
+    <string name="settings_system_export_debug_logs_description">சரிசெய்தலுக்காக கணினிப் பதிவுகளைச் சேமிக்கிறது</string>
+    <string name="settings_system_export_debug_logs_export_read_failed">பதிவுகளைப் படிப்பதில் தோல்வி (வெளியேறும் குறியீடு %s)</string>
+    <string name="settings_system_export_debug_logs_export_failed">பதிவுகளை ஏற்றுமதி செய்வதில் தோல்வி</string>
+    <string name="settings_system_export_debug_logs_export_success">பதிவுகள் ஏற்றுமதி செய்யப்பட்டன</string>
     <!-- Settings - System Tab - Files & Storage Section -->
+    <string name="settings_system_apks_size">மொத்த அளவு: %s</string>
+    <string name="settings_system_apks_delete_all_confirm">இங்கே காட்டப்படும் சேமிக்கப்பட்ட APK கோப்புகள் நிரந்தரமாக நீக்கப்படும்</string>
+    <string name="settings_system_apks_delete_selected_title">தேர்ந்தெடுக்கப்பட்ட APK-களை நீக்கவா?</string>
+    <string name="settings_system_apks_delete_selected_confirm">தேர்ந்தெடுக்கப்பட்ட APK கோப்புகள் நிரந்தரமாக நீக்கப்படும்</string>
     <string name="settings_system_apks_deleted_all">APK-க்கள் நீக்கப்பட்டன</string>
+    <string name="settings_system_apks_delete_failed">சில APK கோப்புகளை நீக்க முடியவில்லை</string>
+    <string name="settings_system_apks_export_zip_success">தேர்ந்தெடுக்கப்பட்ட APK-கள் ஏற்றுமதி செய்யப்பட்டன</string>
+    <string name="settings_system_apks_export_zip_failed">தேர்ந்தெடுக்கப்பட்ட APK-களை ஏற்றுமதி செய்ய முடியவில்லை</string>
     <!-- Settings - System Tab - Storage Management screen -->
+    <string name="settings_system_storage_management_title">சேமிப்பிட நிர்வாகம்</string>
+    <string name="settings_system_storage_management_description">வட்டு பயன்பாட்டைக் காட்டி, தற்காலிகக் கோப்புகளை அழிக்கும்</string>
     <!-- Shown under how much Morphe takes up. "%1$s" is the space still available on the device, already formatted with its unit. "Free" as in unused, not as in free of charge. -->
+    <string name="settings_system_storage_free">%1$s இலவசம்</string>
+    <string name="settings_system_storage_saved_apks">சேமிக்கப்பட்ட APK-க்கள்</string>
+    <string name="settings_system_storage_caches">தற்காலிக சேமிப்புகள்</string>
+    <string name="settings_system_storage_keystore_title">கையொப்பமிடும் கீஸ்டோர்</string>
+    <string name="settings_system_storage_app_data_title">செயலித் தரவு</string>
+    <string name="settings_system_storage_patch_bundles_title">பேட்ச் தொகுப்புகள்</string>
+    <string name="settings_system_storage_http_cache_title">நெட்வொர்க் கேஷ்</string>
+    <string name="settings_system_storage_http_cache_description">புதுப்பிப்புகளை வேகப்படுத்த HTTP பதில்கள் கேஷ் செய்யப்படுகின்றன</string>
+    <string name="settings_system_storage_installer_cache_title">வெளிப்புற நிறுவி கேஷ்</string>
+    <string name="settings_system_storage_installer_cache_description">மூன்றாம் தரப்பு நிறுவிகளுக்கு அனுப்பப்பட்ட APK நகல்கள்</string>
+    <string name="settings_system_storage_patcher_workspace_title">பேட்சர் பணியிடம்</string>
+    <string name="settings_system_storage_patcher_workspace_description">பேட்சர் இயக்க நேரக் கோப்புகள் மற்றும் பயனற்ற தற்காலிகத் தரவு</string>
+    <string name="settings_system_storage_temporary_title">தற்காலிகக் கோப்புகள்</string>
+    <string name="settings_system_storage_temporary_description">பேட்ச் செய்யும் போது உருவாக்கப்படும் பணிக் கோப்புகள்</string>
+    <string name="settings_system_storage_clear_all">அனைத்து கேஷ்களையும் அழி</string>
     <string name="settings_system_storage_clear_all_description">மேலே பட்டியலிடப்பட்டுள்ள அனைத்து கேஷ்களும்</string>
     <string name="settings_system_storage_clear_all_confirm">மேலே உள்ள அனைத்து கேஷ்களும் அழிக்கப்படும். ஒரிஜினல் மற்றும் பேட்ச் செய்யப்பட்ட APK-க்கள் அப்படியே இருக்கும்</string>
+    <string name="settings_system_storage_cleared">%s விடுவிக்கப்பட்டது</string>
+    <string name="settings_system_storage_patch_running_warning">ஒரு பேட்ச் இயங்குகிறது, இந்தக் கோப்புகளைப் பயன்படுத்துகிறது. இப்போது அழித்தால் அது தோல்வியடையும்</string>
+    <string name="settings_system_storage_clear_anyway">எப்படியும் அழி</string>
+    <string name="settings_system_storage_nothing_to_clear">அழிக்க எதுவும் இல்லை</string>
+    <string name="settings_system_storage_open_app_info_title">Android செயலி சேமிப்பகத்தைத் திற</string>
+    <string name="settings_system_storage_open_app_info_description">சிஸ்டம் அமைப்புகள் மூலம் அனைத்து Morphe தரவையும் நிர்வகிக்கவும் அல்லது அழிக்கவும்</string>
+    <string name="settings_system_save_original_apks_title">அசல் APK-களை வைத்திரு</string>
     <string name="settings_system_save_original_apks_description">மீண்டும் பேட்ச் செய்யும்போது, கோப்பை மீண்டும் தேர்ந்தெடுக்காமல் அசல் APK-வை மீண்டும் பயன்படுத்தவும்</string>
+    <string name="settings_system_save_patched_apks_title">பேட்ச் செய்யப்பட்ட APK-களை வைத்திரு</string>
     <string name="settings_system_save_patched_apks_description">பிற்காலத்தில் ஏற்றுமதி செய்ய அல்லது மீண்டும் நிறுவ ஒரு நகலை வைத்திருங்கள்</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
+    <string name="settings_system_patched_apks_title">பேட்ச் செய்யப்பட்ட APKகள்</string>
+    <string name="settings_system_patched_apks_empty">இதுவரை பேட்ச் செய்யப்பட்ட APKகள் சேமிக்கப்படவில்லை</string>
+    <string name="settings_system_patched_apks_delete_title">பேட்ச் செய்யப்பட்ட APK-ஐ நீக்கவா?</string>
     <string name="settings_system_patched_apks_deleted">பேட்ச் செய்யப்பட்ட APK நீக்கப்பட்டது</string>
+    <string name="settings_system_patched_apks_delete_all_title">பேட்ச் செய்யப்பட்ட அனைத்து APK-களையும் நீக்கவா?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
+    <string name="settings_system_original_apks_title">அசல் APKகள்</string>
+    <string name="settings_system_original_apks_empty">அசல் APKகள் சேமிக்கப்படவில்லை</string>
+    <string name="settings_system_original_apks_deleted">அசல் APK வெற்றிகரமாக நீக்கப்பட்டது</string>
+    <string name="settings_system_original_apks_delete_title">அசல் APK-ஐ நீக்கவா?</string>
+    <string name="settings_system_original_apks_delete_notice">புதிய APK வழங்காமல் மீண்டும் பேட்ச் செய்ய முடியாது</string>
+    <string name="settings_system_original_apks_delete_all_title">அனைத்து அசல் APK-களையும் நீக்கவா?</string>
     <!-- Settings - System Tab - Storage Management - Patch Selection Management -->
+    <string name="settings_system_patch_selections_title">பேட்ச் தேர்வுகள்</string>
+    <string name="settings_system_patch_selections_description">சேமித்த பேட்ச் தேர்வுகள், நிறுவல் நீக்கத்திற்குப் பிறகும் வைக்கப்படும்</string>
+    <string name="settings_system_patch_selection_reset_all_confirm_title">அனைத்துத் தேர்வுகளையும் மீட்டமைக்கவா?</string>
+    <string name="settings_system_patch_selection_reset_selected_confirm_title">தேர்ந்தெடுக்கப்பட்ட தொகுப்புகளை மீட்டமைக்கவா?</string>
+    <string name="settings_system_patch_selection_reset_source_confirm_title">மூலத் தேர்வை மீட்டமைக்கவா?</string>
+    <string name="settings_system_patch_selection_total_summary_format">%2$s முழுவதும் %1$s</string>
+    <string name="settings_system_patch_selection_source_format">மூலம் #%s</string>
+    <string name="settings_system_patch_selection_reset_all_warning">இது அனைத்துப் பேக்கேஜ்கள் மற்றும் மூலங்களுக்கும் சேமிக்கப்பட்ட அனைத்துப் பேட்ச் தேர்வுகளையும் நிரந்தரமாக நீக்கும்</string>
+    <string name="settings_system_patch_selection_reset_source_warning">இது &lt;b&gt;%2$s&lt;/b&gt;-இல் &lt;b&gt;%1$s&lt;/b&gt;-க்காகச் சேமிக்கப்பட்ட பேட்ச் தேர்வுகளை நிரந்தரமாக நீக்கும்</string>
+    <string name="settings_system_patch_selection_reset_selected_warning">தேர்ந்தெடுத்த தொகுப்புகளுக்கான சேமிக்கப்பட்ட அனைத்து பேட்ச் தேர்வுகளும் நிரந்தரமாக நீக்கப்படும்</string>
+    <string name="settings_system_export_source_data_fail">மூலத் தரவை ஏற்றுமதி செய்வதில் தோல்வி</string>
+    <string name="settings_system_export_source_data_success">மூலத் தரவு வெற்றிகரமாக ஏற்றுமதி செய்யப்பட்டது</string>
+    <string name="settings_system_import_source_data_fail">மூலத் தரவை இறக்குமதி செய்வதில் தோல்வி</string>
+    <string name="settings_system_import_source_data_success">மூலத் தரவு வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது</string>
+    <string name="settings_system_selected_patches_section">தேர்ந்தெடுத்த பேட்ச்கள்</string>
+    <string name="settings_system_no_patches_or_options">சேமிக்கப்பட்ட பேட்ச்கள் அல்லது விருப்பங்கள் இல்லை</string>
     <!-- Selection panel: saved selection, sets and copies -->
+    <string name="selection_panel_title">தேர்வுகள்</string>
+    <string name="selection_panel_copy_into">%s-க்குள் நகலெடு</string>
+    <string name="selection_sets_title">தொகுப்புகள்</string>
+    <string name="selection_set_name">தொகுப்பின் பெயர்</string>
+    <string name="selection_set_save">தொகுப்பாகச் சேமி</string>
+    <string name="selection_set_replace">தொகுப்பை மாற்று</string>
+    <string name="selection_set_saved">%s ஆகச் சேமிக்கப்பட்டது</string>
+    <string name="selection_set_applied">%s-க்கு மாறப்பட்டது</string>
+    <string name="selection_set_deleted">%s நீக்கப்பட்டது</string>
+    <string name="selection_set_renamed">%s என பெயர் மாற்றப்பட்டது</string>
+    <string name="selection_set_rename_title">தொகுப்பின் பெயரை மாற்று</string>
     <string name="selection_set_rename_description">மற்றொரு தொகுப்பின் பெயரை எடுப்பது அந்தத் தொகுப்பை மாற்றும்</string>
+    <string name="selection_set_delete_title">தொகுப்பை நீக்கவா?</string>
+    <string name="selection_set_delete_message">தொகுப்பு %s நிரந்தரமாக நீக்கப்படும்</string>
+    <string name="copy_selection_empty">நகலெடுக்க வேறு சேமிக்கப்பட்ட தேர்வுகள் இல்லை</string>
+    <string name="copy_selection_available_format">%2$s-இல் %1$s கிடைக்கிறது</string>
     <!-- Settings - System Tab - Custom file picker -->
+    <string name="settings_system_custom_file_picker">தனிப்பயன் கோப்புத் தேர்வி</string>
+    <string name="settings_system_custom_file_picker_description">கணினியின் கோப்பு தேர்வியைக் காட்டாமல், Morphe-இன் உள்ளமைக்கப்பட்ட கோப்பு தேர்வியைப் பயன்படுத்தும்</string>
     <!-- Settings - System Tab - APK download helper -->
+    <string name="settings_system_apk_download_helper">APK பதிவிறக்க உதவி</string>
+    <string name="settings_system_apk_download_helper_trusted_count">நம்பகமானவை: %2$d இல் %1$d</string>
+    <string name="settings_system_apk_download_helper_dialog_description">உதவி செயலிகள் அசல் APK-க்களை உங்களுக்காகப் பதிவிறக்கலாம். இங்கு நீங்கள் நம்பும் செயலிகள் மட்டுமே பதிவிறக்க வழிமுறைகளில் வழங்கப்படும்</string>
+    <string name="settings_system_apk_download_helper_trust_title">இந்த உதவி கருவியை நம்ப வேண்டுமா?</string>
+    <string name="settings_system_apk_download_helper_warning">APK உதவி செயலியிலிருந்து வருகிறது, எனவே நீங்கள் அறிந்த செயலிகளை மட்டுமே நம்புங்கள். பேட்ச் செய்வதற்கு முன் ஒவ்வொரு கோப்பின் தொகுப்பு, பதிப்பு மற்றும் கையொப்பத்தை Morphe இன்னும் சரிபார்க்கும்</string>
+    <string name="settings_system_apk_download_helper_installed_by">%s மூலம் நிறுவப்பட்டது</string>
+    <string name="settings_system_apk_download_helper_installed_by_unknown">நிறுவி தெரியவில்லை</string>
+    <string name="settings_system_apk_download_helper_open_directly">உடனடியாக உதவிக் கருவியைத் திற</string>
+    <string name="settings_system_apk_download_helper_open_directly_description">பதிவிறக்க வழிமுறைகளைத் தவிர்த்து, நம்பகமான உதவிக் கருவியைத் திறக்கும்</string>
     <string name="settings_system_apk_download_helper_auto_batch">APK-களை தொகுப்பாகத் தானாகவே பதிவிறக்கவும்</string>
     <string name="settings_system_apk_download_helper_auto_batch_description">வரிசையிடை உள்ள ஒவ்வொரு ஆப்-க்கும் அதன் பேட்ச்கள் ஆதரவளிக்கும் சமீபத்திய பதிப்பைச் சரிபார்த்து, அது விடுபட்டிருந்தாலோ அல்லது பழைய பதிப்பாக இருந்தாலோ முதல் நம்பகமான ஹெல்பர் மூலம் அதைப் பதிவிறக்கம் செய்கிறது</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable">சரிபார்க்கப்படாத APK-களை தானாகவே பதிவிறக்கவும்</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphe-ஆல் சரிபார்க்க முடியாத கையொப்பம் கொண்ட APK-களையும் இது பதிவிறக்கும், எனவே மாற்றியமைக்கப்பட்ட கோப்பு கண்டறியப்படாது</string>
     <!-- File Picker -->
+    <string name="file_picker_no_files">இங்கு கோப்புகள் இல்லை</string>
+    <string name="file_picker_read_error">இந்தக் கோப்புறையைப் படிக்க முடியவில்லை</string>
+    <string name="file_picker_internal_storage">உள் சேமிப்பிடம்</string>
+    <string name="file_picker_sd_card">SD கார்டு</string>
+    <string name="file_picker_root">ரூட் (/)</string>
+    <string name="file_picker_storage_access_unavailable">இந்தச் சாதனத்தில் அனைத்துக் கோப்புகளுக்கான அணுகலை அனுமதிக்கும் திரை இல்லை. ADB மூலம் அனுமதிக்கவும்: adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
+    <string name="file_picker_storages">சேமிப்பகங்கள்</string>
+    <string name="file_saver_downloads_failed">பதிவிறக்கங்களில் கோப்பை உருவாக்க முடியவில்லை</string>
+    <string name="file_saver_saving_to_downloads">இந்தச் சாதனத்தில் சேமிப்புத் திரை இல்லை, எனவே கோப்பு %1$s என்ற பெயரில் பதிவிறக்கங்களுக்குச் செல்லும்</string>
+    <string name="file_picker_sort_size_desc">அளவு (பெரியது முதலில்)</string>
+    <string name="file_picker_sort_size_asc">அளவு (சிறியது முதலில்)</string>
+    <string name="file_picker_sort_date_desc">தேதி (புதியது முதலில்)</string>
+    <string name="file_picker_sort_date_asc">தேதி (பழையது முதலில்)</string>
+    <string name="file_picker_show_hidden_files">மறைக்கப்பட்ட கோப்புகளைக் காட்டு</string>
     <string name="file_picker_new_folder">புதிய கோப்புறை</string>
     <string name="file_picker_folder_name">கோப்புறை பெயர்</string>
     <string name="file_picker_new_folder_description">%1$s-இல் உருவாக்கப்பட்டு உடனடியாகத் திறக்கப்பட்டது</string>
@@ -431,6 +1476,10 @@ morphe_header_custom_dark.png
     <string name="file_picker_folder_name_invalid">கோப்புறை பெயரில் \" * / : &lt; &gt; ? \\ | இருக்கக்கூடாது</string>
     <string name="file_picker_new_folder_failed">கோப்புறையை உருவாக்க முடியவில்லை</string>
     <!-- Settings - System Tab - About Section -->
+    <string name="settings_system_about">பற்றி</string>
+    <string name="settings_about_section_project">திட்டம்</string>
+    <string name="settings_about_section_help">உதவி</string>
+    <string name="credits_prior_development">முந்தைய மேம்பாடு</string>
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
     <string name="about_component">மேலாளர்</string>
     <string name="about_update_available">புதுப்பிப்பு கிடைக்கிறது: %s</string>
@@ -455,34 +1504,238 @@ morphe_header_custom_dark.png
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">மற்றும் மேலும் %s பேர்</string>
     <string name="people_unavailable">பட்டியலை ஏற்ற முடியவில்லை</string>
+    <string name="opensource_licenses">திறந்த மூல உரிமங்கள்</string>
+    <string name="opensource_licenses_description">Morphe உருவாக்கப்பட்டுள்ள நூலகங்கள்</string>
     <string name="opensource_licenses_search">நூலகங்கள் மற்றும் உரிமங்களைத் தேடுங்கள்</string>
     <!-- Easter egg offered after seven taps on the version in the About dialog -->
+    <string name="easter_egg_pill_title">ஒரு தேர்வு</string>
+    <string name="easter_egg_pill_message">நீல மாத்திரையை எடுத்தால் விளம்பரங்கள் அப்படியே இருக்கும். சிவப்பு மாத்திரையை எடுத்து பைட்கோட் எவ்வளவு ஆழமானது என்று பாருங்கள்</string>
+    <string name="easter_egg_pill_red">சிவப்பு மாத்திரை</string>
+    <string name="easter_egg_pill_blue">நீல மாத்திரை</string>
+    <string name="easter_egg_pill_red_toast">மேட்ரிக்ஸ் பின்னணி திறக்கப்பட்டது</string>
+    <string name="easter_egg_pill_blue_toast">விளம்பரங்கள் உங்களுக்காகக் காத்திருக்கும்</string>
+    <string name="easter_egg_pill_message_again">நீங்கள் ஏற்கனவே மேட்ரிக்ஸில் இருக்கிறீர்கள். சிவப்பு மாத்திரை உங்களை மழைக்குள் மீண்டும் தள்ளும், நீலமானது உங்களை எழுப்பும்</string>
+    <string name="easter_egg_pill_red_toast_again">மீண்டும் மழையில்</string>
+    <string name="easter_egg_pill_blue_toast_again">இணைப்பு துண்டிக்கப்பட்டது. திரும்பும் வழி எப்போதும் இருந்த இடத்திலேயே உள்ளது</string>
     <!-- Shared strings -->
+    <string name="select_file">கோப்பைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="select_files">கோப்புகளைத் தேர்ந்தெடு</string>
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="select_folder">கோப்புறையைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="patches">பேட்ச்கள்</string>
+    <string name="home">முகப்பு</string>
+    <string name="settings">அமைப்புகள்</string>
+    <string name="apps">செயலிகள்</string>
     <!-- Sections the settings page lists, each opening a page of its own. A summary names what the section holds -->
+    <string name="settings_section_patcher">பேட்சர்</string>
+    <string name="settings_section_updates">மேம்படுத்தல்கள்</string>
+    <string name="settings_section_patching">பேட்ச் செய்தல்</string>
+    <string name="settings_section_appearance_summary">Morphe எவ்வாறு தோற்றமளிக்கிறது</string>
+    <string name="settings_section_patch_options_summary">எளிய பயன்முறை செயலிகளுக்கு எதைப் பேட்ச் செய்கிறது</string>
+    <string name="settings_section_general">பொதுவானவை</string>
+    <string name="settings_section_patcher_summary">இந்தச் சாதனத்தில் செயலிகள் எவ்வாறு பேட்ச் செய்யப்படுகின்றன</string>
+    <string name="settings_section_help_info">உதவி &amp; தகவல்</string>
+    <string name="settings_section_about_summary">Morphe பற்றியும் உதவி பெறுவது பற்றியும் மேலும்</string>
+    <string name="settings_section_local_files">கோப்புகள்</string>
+    <string name="settings_section_backup">காப்புப் பிரதி</string>
     <string name="settings_section_import_export">இறக்குமதி மற்றும் ஏற்றுமதி</string>
+    <string name="settings_search">அமைப்புகளைத் தேடுங்கள்</string>
+    <string name="yes">ஆம்</string>
+    <string name="no">இல்லை</string>
+    <string name="all">அனைத்தும்</string>
+    <string name="filter">வடிகட்டி</string>
+    <string name="group">குழு</string>
+    <string name="reset">மீட்டமை</string>
     <string name="reset_all">அனைத்தையும் மீட்டமை</string>
+    <string name="apply">பயன்படுத்து</string>
+    <string name="warning">எச்சரிக்கை</string>
+    <string name="failed">தோல்வியுற்றது</string>
+    <string name="canceled">ரத்து செய்யப்பட்டது</string>
+    <string name="ready">தயார்</string>
+    <string name="retry">மீண்டும் முயற்சி</string>
+    <string name="refresh">புதுப்பிக்கவும்</string>
+    <string name="add">சேர்</string>
     <string name="create">உருவாக்கு</string>
+    <string name="close">மூடு</string>
+    <string name="back">பின் செல்</string>
+    <string name="next">அடுத்தது</string>
+    <string name="done">முடிந்தது</string>
+    <string name="skip">தவிர்</string>
+    <string name="clear">அழி</string>
+    <string name="paste">ஒட்டவும்</string>
+    <string name="delete">நீக்கு</string>
+    <string name="delete_all">அனைத்தையும் நீக்கு</string>
+    <string name="remove">அகற்று</string>
+    <string name="exclude">விலக்கு</string>
+    <string name="excluded">விலக்கப்பட்டது</string>
+    <string name="include">சேர்</string>
+    <string name="disable">முடக்கு</string>
+    <string name="enable">இயக்கு</string>
     <string name="enable_all">அனைத்தையும் இயக்கு</string>
     <string name="disable_all">அனைத்தையும் முடக்கவும்</string>
+    <string name="trust">நம்பு</string>
+    <string name="loading">ஏற்றப்படுகிறது…</string>
+    <string name="creating">உருவாக்கப்படுகிறது…</string>
+    <string name="processing_apk">APK செயலாக்கப்படுகிறது…</string>
+    <string name="exporting_apks">APK-கள் ஏற்றுமதி செய்யப்படுகின்றன…</string>
+    <string name="not_installed">நிறுவப்படவில்லை</string>
+    <string name="view">காண்</string>
+    <string name="search">தேடல்</string>
+    <string name="search_no_results">முடிவுகள் எதுவும் காணப்படவில்லை</string>
+    <string name="sort">வரிசைப்படுத்து</string>
+    <string name="any_version">ஏதேனும்</string>
+    <string name="enabled">இயக்கப்பட்டுள்ளது</string>
+    <string name="disabled">முடக்கப்பட்டது</string>
+    <string name="state_selected">தேர்ந்தெடுக்கப்பட்டது</string>
+    <string name="state_not_selected">தேர்ந்தெடுக்கப்படவில்லை</string>
+    <string name="select_all">அனைத்தையும் தேர்ந்தெடுக்கவும்</string>
+    <string name="deselect_all">அனைத்தின் தேர்வையும் நீக்கவும்</string>
+    <string name="reorder_list">பட்டியலை மறுவரிசைப்படுத்து</string>
+    <string name="reorder_list_hint">மறுவரிசைப்படுத்த இழுக்கவும்</string>
+    <string name="reorder_done">வரிசை சேமிக்கப்பட்டது</string>
+    <string name="reset_order">வரிசையை மீட்டமை</string>
+    <string name="reset_order_done">வரிசை மீட்டமைக்கப்பட்டது</string>
+    <string name="reset_order_confirm_title">வரிசையை மீட்டமைக்கவா?</string>
+    <string name="reset_order_confirm_message">பட்டியல் அதன் இயல்புநிலை வரிசைக்குத் திரும்பும், கையால் இழுத்து அமைத்த வரிசை இழக்கப்படும்</string>
+    <string name="accessibility_select_app">செயலியைத் தேர்ந்தெடு</string>
+    <string name="accessibility_select_source">மூலத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="accessibility_move_up">மேலே நகர்த்து</string>
+    <string name="accessibility_move_down">கீழே நகர்த்து</string>
+    <string name="accessibility_app_moved_announcement">%1$s, %3$s-இல் %2$s-ஆவது நிலைக்கு நகர்த்தப்பட்டது</string>
+    <string name="accessibility_scroll_to_top">பட்டியலின் மேலே உருட்டு</string>
+    <string name="rename">மறுபெயரிடு</string>
+    <string name="more_options">மேலும் விருப்பங்கள்</string>
+    <string name="import_">இறக்குமதி</string>
+    <string name="export">ஏற்றுமதி செய்</string>
+    <string name="copy">நகலெடு</string>
+    <string name="copied_to_clipboard">கிளிப்போர்டில் நகல் செய்யப்பட்டது</string>
+    <string name="download">பதிவிறக்கு</string>
+    <string name="less">குறைவாக</string>
+    <string name="expand">விரிவாக்கு</string>
+    <string name="expanded">விரிவாக்கப்பட்டது</string>
+    <string name="collapse">சுருக்கு</string>
+    <string name="collapsed">சுருக்கப்பட்டது</string>
+    <string name="continue_">தொடர்</string>
+    <string name="version">பதிப்பு</string>
     <!-- Who made a patch source, as a field label -->
+    <string name="author">ஆசிரியர்</string>
     <!-- A file a patch source is added from, as a field label -->
+    <string name="file">கோப்பு</string>
     <!-- Chip marking an install as a copy of an app kept alongside it, a noun rather than an action -->
+    <string name="clone">நகல்</string>
     <!-- Button that starts patching the selected app. A verb, as in "patch this app" -->
+    <string name="patch">பேட்ச்</string>
+    <string name="patching">பேட்ச் செய்தல்</string>
+    <string name="patched">பேட்ச் செய்யப்பட்டது</string>
+    <string name="open">திற</string>
+    <string name="mount">மவுண்ட் செய்</string>
+    <string name="mounted">மவுண்ட் செய்யப்பட்டது</string>
+    <string name="unmount">மவுண்ட் நீக்கு</string>
+    <string name="unmounted">மவுண்ட் நீக்கப்பட்டது</string>
+    <string name="remount">மீண்டும் மவுண்ட் செய்</string>
+    <string name="restore">மீட்டெடு</string>
+    <string name="share">பகிர்</string>
+    <string name="install">நிறுவு</string>
+    <string name="installed">நிறுவப்பட்டது</string>
+    <string name="reinstall">மீண்டும் நிறுவு</string>
+    <string name="uninstall">நிறுவலை நீக்கு</string>
+    <string name="uninstalled">நிறுவல் நீக்கப்பட்டது</string>
+    <string name="save">சேமி</string>
+    <string name="saved">சேமிக்கப்பட்டது</string>
+    <string name="update">புதுப்பி</string>
+    <string name="allow">அனுமதி</string>
+    <string name="hide">மறை</string>
+    <string name="hidden">மறைக்கப்பட்டது</string>
+    <string name="unhide">மறைப்பை நீக்கு</string>
+    <string name="show_all">அனைத்தையும் காட்டு</string>
+    <string name="ignore">புறக்கணி</string>
+    <string name="stop_ignoring">புறக்கணிப்பதை நிறுத்து</string>
+    <string name="stop">நிறுத்து</string>
+    <string name="logs">பதிவுகள்</string>
+    <string name="sources">மூலங்கள்</string>
+    <string name="installing_ellipsis">நிறுவப்படுகிறது…</string>
+    <string name="mounting_ellipsis">மவுண்ட் செய்யப்படுகிறது…</string>
+    <string name="mount_stage_restoring_stock">அசலை மீட்டெடுக்கிறது…</string>
+    <string name="mount_stage_copying">நகலெடுக்கிறது…</string>
+    <string name="unmounting_ellipsis">மவுண்ட் நீக்கப்படுகிறது…</string>
+    <string name="importing_ellipsis">இறக்குமதி செய்யப்படுகிறது…</string>
+    <string name="imported_successfully">வெற்றிகரமாக இறக்குமதி செய்யப்பட்டது</string>
+    <string name="changelog">மாற்றப் பதிவுகளைக் காண்</string>
+    <string name="changelog_for_app">%s-க்கான மாற்றங்கள்</string>
+    <string name="changelog_general_changes">பொதுவான மாற்றங்கள்</string>
+    <string name="whats_new">புதியவை என்ன</string>
+    <string name="changelog_description">இந்தப் பதிப்பில் புதியவை என்ன</string>
+    <string name="changelog_download_fail">மாற்றப் பதிவைப் பதிவிறக்க முடியவில்லை: %s</string>
+    <string name="changelog_empty">மாற்றப் பதிவு எதுவும் இல்லை</string>
+    <string name="changelog_earlier_releases">முந்தைய வெளியீடுகள்</string>
+    <string name="changelog_patched_with">%s-உடன் பேட்ச் செய்யப்பட்டது</string>
+    <string name="changelog_older_empty">காட்ட பழைய வெளியீடுகள் இல்லை</string>
+    <string name="changelog_older_failed">பழைய வெளியீடுகளை ஏற்ற முடியவில்லை</string>
     <!-- Label of a footer button beside "Translate". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="changelog_release_page">வெளியீட்டுப் பக்கம்</string>
+    <string name="content_translate">மொழிபெயர்</string>
     <!-- Label of a footer button beside other buttons, which reads "Translate" until pressed. Keep it as short as "Translate", a longer one moves the buttons onto two rows -->
+    <string name="content_show_original">அசல்</string>
+    <string name="content_translation_failed">மொழிபெயர்க்க முடியவில்லை: %s</string>
+    <string name="changelog_section_new">புதியது</string>
+    <string name="changelog_section_fixes">திருத்தங்கள்</string>
+    <string name="changelog_section_performance">செயல்திறன்</string>
+    <string name="changelog_section_improvements">மேம்பாடுகள்</string>
+    <string name="changelog_section_app_support">செயலி ஆதரவு</string>
+    <string name="changelog_section_other">மாற்றங்கள்</string>
+    <string name="changelog_badge_latest">சமீபத்தியது</string>
     <!-- Marks the version of a patch source downloaded to the manager, which patches with it rather than the one an installed app was patched with -->
+    <string name="changelog_badge_downloaded">பதிவிறக்கப்பட்டது</string>
+    <string name="changelog_badge_prerelease">முன்வெளியீடு</string>
     <!-- "%s" is the number of changes in the section -->
+    <string name="changelog_show_all">அனைத்தையும் காட்டு (%s)</string>
+    <string name="changelog_show_less">குறைவாகக் காட்டு</string>
+    <string name="no_network_toast">இணைய இணைப்பு இல்லை</string>
     <string name="download_waiting_for_network">பிணையத்திற்காக காத்திருக்கிறது</string>
+    <string name="update_available">புதுப்பிப்பு கிடைக்கிறது</string>
+    <string name="ready_to_install_update">புதுப்பிப்பை நிறுவத் தயார்</string>
+    <string name="update_completed">புதுப்பிப்பு நிறுவப்பட்டது</string>
+    <string name="install_update_manager_failed">புதுப்பிப்பை நிறுவ முடியவில்லை</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <string name="manager_update_key_conflict">நிறுவப்பட்டுள்ள Morphe வேறு விசையினால் கையொப்பமிடப்பட்டுள்ளது, எனவே ஆண்ட்ராய்டால் அதை மேம்படுத்த முடியாது. அதை %1$s-இல் பேக்கப் எடுத்து, நிறுவி நீக்கிவிட்டு, பின்னர் %2$s-லிருந்து புதிய பதிப்பை நிறுவவும்</string>
+    <string name="installing_manager_update">புதுப்பிப்பு நிறுவப்படுகிறது…</string>
+    <string name="installing_manager_update_hint">புதுப்பிக்க Morphe மூடப்படும்</string>
+    <string name="downloading_manager_update">புதுப்பிப்பு பதிவிறக்கப்படுகிறது…</string>
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
+    <string name="manager_update_progress_downloaded">%1$s MB பதிவிறக்கப்பட்டது</string>
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
+    <string name="manager_update_progress_size">%1$s / %2$s MB</string>
+    <string name="manager_update_not_ready">இந்த வெளியீடு இன்னும் வெளியிடப்பட்டுக் கொண்டிருக்கிறது. சில நிமிடங்களில் மீண்டும் முயலவும்</string>
+    <string name="update_download_missing">பதிவிறக்கிய புதுப்பிப்பு இனி கிடைக்கவில்லை. மீண்டும் பதிவிறக்கவும்</string>
+    <string name="failed_to_check_updates">புதுப்பிப்புகளைச் சரிபார்க்க முடியவில்லை: %s</string>
+    <string name="failed_to_download_update">புதுப்பிப்பைப் பதிவிறக்க முடியவில்லை: %s</string>
     <string name="download_confirmation_metered">நீங்கள் தற்போது அளவிடப்பட்ட இணைப்பில் இருக்கிறீர்கள், உங்கள் சேவை வழங்குநரிடமிருந்து தரவு கட்டணங்கள் வசூலிக்கப்படலாம்</string>
+    <string name="download_update_confirmation">புதுப்பிப்பைப் பதிவிறக்கவா?</string>
     <!-- Onboarding coach marks -->
     <!-- %1$s = current step number, %2$s = total number of steps (e.g. "3 of 13") -->
+    <string name="onboarding_step_of">%2$s இல் %1$s</string>
+    <string name="onboarding_sources_desc">உங்கள் பேட்ச் மூலங்களை நிர்வகிக்கவும். ஒவ்வொரு மூலமும் உங்கள் செயலிகளுக்குப் பயன்படுத்தக்கூடிய பேட்ச்களை வழங்குகிறது</string>
+    <string name="onboarding_other_apps_desc">பட்டியலில் இல்லாத செயலியை APK கோப்பிலிருந்து அல்லது உங்கள் சாதனத்தில் நிறுவப்பட்ட செயலியிலிருந்து பேட்ச் செய்யவும்</string>
+    <string name="onboarding_add_source_desc">இணைப்பிலிருந்து அல்லது பேட்ச் தொகுப்புக் கோப்பிலிருந்து பேட்ச் மூலத்தைச் சேர்க்கவும்</string>
+    <string name="onboarding_signing_key_desc">பேட்ச் செய்யப்பட்ட செயலிகளில் கையொப்பமிடும் திறவுகோலைக் காப்புப் பிரதி எடுக்கவும். அது இல்லாமல், அவற்றை நிறுவல் நீக்கிய பின்னரே புதுப்பிக்க முடியும்</string>
+    <string name="onboarding_swipe_title">ஸ்வைப் சைகைகள்</string>
+    <string name="onboarding_swipe_desc">கிடைக்கும் பேட்ச்களைப் பார்க்க செயலி கார்டில் வலதுபுறம் ஸ்வைப் செய்யவும். முகப்புத் திரையிலிருந்து கார்டை மறைக்க இடதுபுறம் ஸ்வைப் செய்யவும்</string>
     <string name="onboarding_swipe_custom_desc">விரைவான செயல்பாடுகளுக்கு செயலி அட்டையை ஸ்வைப் செய்யவும். ஒவ்வொரு திசையும் என்ன செய்ய வேண்டும் என்பதை Settings-ல் Appearance என்பதன் கீழ் தேர்வு செய்யவும்</string>
+    <string name="onboarding_settings_desc">Morphe-ஐத் தனிப்பயனாக்குங்கள்: தோற்றம், மேம்பட்ட விருப்பங்கள் மற்றும் சிஸ்டம் கருவிகள்</string>
+    <string name="onboarding_sources_patches_desc">இந்த மூலத்தில் கிடைக்கும் அனைத்து பேட்ச்களையும் பார்க்க தட்டவும்</string>
+    <string name="onboarding_sources_version_desc">இந்த மூலத்தின் முழு மாற்றப் பதிவைப் பார்க்க பதிப்பைத் தட்டவும்</string>
+    <string name="onboarding_sources_apps_desc">இந்த மூலம் பேட்ச் செய்யும் செயலிகளைக் காண தட்டவும், அவற்றில் எவற்றுக்குப் பேட்ச்களை வழங்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="onboarding_sources_prerelease_desc">இந்த மூலத்திலிருந்து வெளியீட்டுக்கு முந்தைய பேட்ச் பதிப்புகளைப் பெற இதை இயக்கவும்</string>
+    <string name="onboarding_appearance_tab_desc">செயலியின் தோற்றத்தைத் தனிப்பயனாக்குங்கள்: தீம், முக்கிய நிறம் மற்றும் பின்னணி</string>
+    <string name="onboarding_expert_mode_desc">பேட்ச் தேர்வு, தனிப்பயன் விருப்பங்கள் மற்றும் பிற மேம்பட்ட அம்சங்களைத் திறக்க நிபுணர் பயன்முறையை இயக்கவும்</string>
     <!-- Translate "System" the same way as the System settings tab -->
+    <string name="onboarding_system_installer_desc">பேட்ச் செய்யப்பட்ட செயலிகள் எவ்வாறு நிறுவப்படும் என்பதைத் தேர்ந்தெடுக்கவும்: நிலையான முறை, ரூட் மவுண்ட் அல்லது Shizuku</string>
+    <string name="onboarding_system_file_picker_desc">APK அல்லது கீஸ்டோர்களைத் தேர்ந்தெடுக்கும்போது சிஸ்டம் தேர்விக்குப் பதிலாக உள்ளமைந்த கோப்பு உலாவியைப் பயன்படுத்த இதை இயக்கவும்</string>
     <!-- Tour prompt dialog shown after first successful patch install -->
+    <string name="tour_prompt_title">விரைவு அம்சச் சுற்றுப்பயணம்</string>
+    <string name="tour_prompt_desc">Morphe-இன் முக்கிய அம்சங்களின் விரைவுச் சுற்றுப்பயணம் வேண்டுமா?</string>
     <!-- Label of a footer button beside "Skip". Keep it short, a longer one moves the buttons onto two rows -->
+    <string name="tour_prompt_confirm">சுற்றிக் காட்டு</string>
+    <string name="onboarding_restart_title">அம்சச் சுற்றுப்பயணம்</string>
+    <string name="onboarding_restart_desc">முக்கிய அம்சங்களின் வழிகாட்டுதல் சுற்றுலா</string>
 </resources>

@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Link kopieren</string>
     <string name="home_download_instructions_link_copied">Link kopiert</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Wähle die %s APK aus</string>
     <string name="home_file_picker_prompt_where">Browser speichern diese normalerweise im Download-Ordner</string>
     <string name="home_file_picker_prompt_open_apk">APK-Datei öffnen</string>
     <string name="home_recommended_version">Empfohlene Version</string>
@@ -525,6 +523,7 @@ Die gepatchte App wird hier nicht installiert. Wählen Sie stattdessen eine für
     <string name="batch_patch_planning">Warteschlange wird vorbereitet…</string>
     <string name="batch_patch_preparing_next">Nächste App wird vorbereitet…</string>
     <string name="batch_patch_progress_counter">Patche %1$s von %2$s</string>
+    <string name="batch_patch_stopped_title">Patch-Vorgang gestoppt</string>
     <string name="batch_patch_summary">%1$s gepatcht, %2$s fehlgeschlagen, %3$s übersprungen</string>
     <string name="batch_patch_saved_hint">Gepatchte APKs sind gespeichert. Installiere sie jetzt oder später über den Startbildschirm</string>
     <string name="batch_patch_not_kept_hint">Gepatchte APKs werden nicht behalten. Installiere oder exportiere sie, bevor du diesen Bildschirm schließt</string>
@@ -656,6 +655,7 @@ Die gepatchte App wird hier nicht installiert. Wählen Sie stattdessen eine für
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Gefragt, während %1$s auf %2$s eingestellt ist. Der Patch-Modus kann nach dem Patchen nicht mehr geändert werden</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Eine App wird bereits gepatcht</string>
     <string name="patcher_error_copied">Fehler in Zwischenablage kopiert</string>
     <string name="patcher_error_log">Fehlerprotokoll</string>
     <string name="patcher_error_technical">Technische Details</string>
@@ -918,6 +918,8 @@ Durch die Deinstallation werden alle App-Daten dauerhaft gelöscht"</string>
     <string name="settings_appearance_color_accents_description">Verwendet die Farbe jeder App und der Quelle anstelle des Akzents</string>
     <string name="settings_appearance_outlines">Umrandungen</string>
     <string name="settings_appearance_outlines_description">Zeichnet eine dünne Umrandung um Karten, Panels und Schaltflächen</string>
+    <string name="settings_appearance_hide_buttons">Schaltflächen beim Scrollen ausblenden</string>
+    <string name="settings_appearance_hide_buttons_description">Verschiebt Tabs und sekundäre Schaltflächen beim Herunterscrollen aus dem Weg</string>
     <string name="settings_appearance_glass">Glas-Stil</string>
     <string name="settings_appearance_blur">Unschärfe</string>
     <string name="settings_appearance_glass_solid">Einfarbig</string>
@@ -1097,7 +1099,6 @@ Patches sind nicht betroffen: Aktiviere Vorab-Patches für jede Quelle in der Li
     <string name="settings_advanced_patch_options_expert_mode_notice">Im Experten-Modus sind Patch-Optionen während des Patchvorgangs verfügbar.</string>
     <string name="settings_advanced_patch_options_loading">Lade Patch-Optionen…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Warte, bis die Patch-Quelle aktualisiert wird</string>
-    <string name="settings_advanced_patch_options_load_error">Laden der Patch-Optionen fehlgeschlagen</string>
     <string name="settings_advanced_patch_options_no_available">Keine Optionen für diesen Patch verfügbar</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Benutzerdefiniertes Branding</string>
@@ -1241,7 +1242,6 @@ Die Bildabmessungen müssen wie folgt sein:
     <string name="installer_shizuku_status_supported">Unterstützt</string>
     <string name="installer_shizuku_status_running">Ausgeführt</string>
     <string name="installer_shizuku_status_permission">Berechtigung</string>
-    <string name="installer_shizuku_status_mode">Modus</string>
     <string name="installer_shizuku_status_provider">Provider</string>
     <string name="installer_shizuku_status_granted">Erteilt</string>
     <string name="installer_shizuku_status_missing">Fehlt</string>
@@ -1283,12 +1283,21 @@ Details: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe erstellt einen bei deinem ersten Patch.</string>
     <string name="settings_system_signing_key_created">Erstellt %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256-Fingerabdruck</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Gesichert am %s</string>
+    <string name="settings_system_signing_key_not_copied">Noch keine Kopie vorhanden. Exportieren Sie den Schlüssel und bewahren Sie die Datei an einem sicheren Ort auf</string>
+    <string name="settings_system_signing_key_apps">Mit diesem Schlüssel signiert</string>
+    <string name="settings_system_signing_key_other_apps">Mit einem anderen Schlüssel signiert</string>
+    <string name="settings_system_signing_key_other_apps_hint">Diese Apps können nur mit dem Schlüssel aktualisiert werden, mit dem sie signiert wurden. Importieren Sie diesen Schlüssel oder deinstallieren Sie zuerst die Apps, wodurch deren Daten gelöscht werden</string>
+    <string name="settings_system_signing_key_replace_title">Signaturschlüssel ersetzen?</string>
+    <string name="settings_system_signing_key_replace_message">Vom aktuellen Schlüssel liegt keine Kopie vor. Sobald er ersetzt wurde, ist er dauerhaft verloren, und die mit ihm signierten Apps können nur nach einer Deinstallation aktualisiert werden. Exportieren Sie ihn zuerst, um eine Kopie zu behalten</string>
+    <string name="settings_system_signing_key_replace">Ersetzen</string>
     <string name="settings_system_backup_appearance_description">Design, Farben und Sprache</string>
     <string name="settings_system_backup_home_description">Gruppen, ausgeblendete Apps, Sortierung und Umschalter</string>
     <string name="settings_system_backup_patching">Patchen und Installieren</string>
     <string name="settings_system_backup_patching_description">Installer, Patcher und gespeicherte APKs</string>
     <string name="settings_system_backup_updates_description">Vorabversionen und Update-Checks</string>
-    <string name="settings_system_backup_sources_description">Benutzerdefinierte Quellen und GitHub-Token</string>
+    <string name="settings_system_backup_sources_description">Benutzerdefinierte Quellen und Zugriffstoken</string>
     <string name="settings_system_backup_patch_selections_description">Ausgewählte Patches für jede App</string>
     <string name="settings_system_backup_signing_key_note">Der Signaturschlüssel wird separat gesichert.</string>
     <string name="settings_system_import_keystore_dialog_title">Gib die Keystore-Anmeldedaten ein</string>
@@ -1539,7 +1548,6 @@ Details: %2$s"</string>
     <string name="reset">Zurücksetzen</string>
     <string name="reset_all">Alles zurücksetzen</string>
     <string name="apply">Übernehmen</string>
-    <string name="confirm">Bestätigen</string>
     <string name="warning">Warnung</string>
     <string name="failed">Fehlgeschlagen</string>
     <string name="canceled">Abgebrochen</string>

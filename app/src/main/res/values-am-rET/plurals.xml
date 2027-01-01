@@ -47,10 +47,6 @@
         <item quantity="one">የ%s ምንጭ ሊዘመን አልቻለም</item>
         <item quantity="other">የ%s ምንጮች ሊዘመኑ አልቻሉም</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">ለ%s መተግበሪያ የፓች ምንጮች</item>
-        <item quantity="other">ለ%s መተግበሪያዎች የፓች ምንጮች</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">ለዚህ መተግበሪያ %s ምንጭ ተደብቋል። ለመመለስ በመተግበሪያዎች ታብ ላይ መተግበሪያውን ይምረጡ እና የፓች ምንጮችን ይክፈቱ</item>
         <item quantity="other">ለዚህ መተግበሪያ %s ምንጮች ተደብቀዋል። ለመመለስ በመተግበሪያዎች ታብ ላይ መተግበሪያውን ይምረጡ እና የፓች ምንጮችን ይክፈቱ</item>

@@ -37,9 +37,6 @@
     <plurals name="home_update_failed_sources">
         <item quantity="other">%s 個來源無法更新</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">%s 個應用程式的修補來源</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">此應用程式已隱藏 %s 個來源。若要重新顯示，請在「應用程式」索引標籤中選取此應用程式，然後開啟「修補來源」</item>
     </plurals>

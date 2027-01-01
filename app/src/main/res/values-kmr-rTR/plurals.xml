@@ -47,10 +47,6 @@
         <item quantity="one">Çavkaniya %s nehat nûkirin</item>
         <item quantity="other">Çavkaniyên %s nehatin nûkirin</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Çavkaniyên Pêçanê ji bo %s sepanê</item>
-        <item quantity="other">Çavkaniyên Pêçanê ji bo %s sepanan</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s çavkanî ji bo vê sepanê veşartî ye. Di taba Sepan de sepanê hilbijêre û Çavkaniyên Pêçanê veke da ku ew vegere.</item>
         <item quantity="other">%s çavkanî ji bo vê sepanê veşartî ne. Di taba Sepan de sepanê hilbijêre û Çavkaniyên Pêçanê veke da ku ew dîsa werin.</item>
@@ -127,7 +123,7 @@
     </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s app dê hate paşguh kirin heta ku APKyek hebe ku ew bi wê bê patchkirin</item>
-        <item quantity="other">%s app dê hatin paşguh kirin heta ku APKyek hebin ku ew bi wan bê patchkirin</item>
+        <item quantity="other">%s app dê hatin paşguh kirin heta ku her yek ji wan APKyek hebe ku bi wê bê patchkirin</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s app di rêzê de ye</item>
@@ -143,7 +139,7 @@
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
-        <item quantity="one">%s appên din dikare were nûkirin</item>
+        <item quantity="one">%s app din dikare were nûkirin</item>
         <item quantity="other">%s appên din dikarin werin nûkirin</item>
     </plurals>
     <plurals name="batch_skipped_summary">

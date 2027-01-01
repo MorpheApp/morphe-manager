@@ -67,12 +67,6 @@
         <item quantity="few">%s virov ni bilo mogoče posodobiti</item>
         <item quantity="other">%s virov ni bilo mogoče posodobiti</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Viri popravkov za %s aplikacijo</item>
-        <item quantity="two">Viri popravkov za %s aplikaciji</item>
-        <item quantity="few">Viri popravkov za %s aplikacije</item>
-        <item quantity="other">Viri popravkov za %s aplikacij</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s vir je skrit za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da ga ponovno prikažete</item>
         <item quantity="two">%s vira sta skrita za to aplikacijo. Izberite aplikacijo na zavihku Aplikacije in odprite Viri popravkov, da ju ponovno prikažete</item>

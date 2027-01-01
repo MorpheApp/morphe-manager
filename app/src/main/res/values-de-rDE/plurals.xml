@@ -47,10 +47,6 @@
         <item quantity="one">%s Quelle konnte nicht aktualisiert werden</item>
         <item quantity="other">%s Quellen konnten nicht aktualisiert werden</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Patch-Quellen für %s App</item>
-        <item quantity="other">Patch-Quellen für %s Apps</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s Quelle ist für diese App versteckt. Wählen Sie die App auf der Registerkarte Apps und öffnen Sie Patch-Quellen, um sie wiederherzustellen</item>
         <item quantity="other">%s Quellen sind für diese App versteckt. Wählen Sie die App auf der Registerkarte Apps und öffnen Sie Patch-Quellen, um sie wiederherzustellen</item>

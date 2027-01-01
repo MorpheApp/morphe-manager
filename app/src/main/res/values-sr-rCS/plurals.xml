@@ -57,11 +57,6 @@
         <item quantity="few">%s izvora nije moglo biti ažurirano</item>
         <item quantity="other">%s izvora nije moglo biti ažurirano</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Izvori zakrpa za %s aplikaciju</item>
-        <item quantity="few">Izvori zakrpa za %s aplikacije</item>
-        <item quantity="other">Izvori zakrpa za %s aplikacija</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Izvor %s je sakriven za ovu aplikaciju. Izaberite aplikaciju na kartici Aplikacije i otvorite Izvori zakrpa da bi se ponovo prikazao</item>
         <item quantity="few">Izvori %s su sakriveni za ovu aplikaciju. Izaberite aplikaciju na kartici Aplikacije i otvorite Izvori zakrpa da bi se ponovo prikazali</item>

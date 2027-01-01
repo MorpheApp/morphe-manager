@@ -67,14 +67,8 @@
         <item quantity="many">%s zdrojů nešlo aktualizovat</item>
         <item quantity="other">%s zdrojů nešlo aktualizovat</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Zdroje záplat pro %s aplikaci</item>
-        <item quantity="few">Zdroje záplat pro %s aplikace</item>
-        <item quantity="many">Zdroje záplat pro %s aplikací</item>
-        <item quantity="other">Zdroje záplat pro %s aplikací</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">Zdroj %s je pro tuto aplikaci skrytý. Vyberte aplikaci na kartě Aplikace a otevřete Zdroje záplat, abyste ho znovu viděli</item>
+        <item quantity="one">%s zdroj je pro tuto aplikaci skrytý. Vyberte aplikaci na kartě Aplikace a otevřete Zdroje záplat, abyste ho znovu zobrazili</item>
         <item quantity="few">Zdroje %s jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Zdroje záplat, abyste je znovu viděli</item>
         <item quantity="many">%s zdrojů jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Zdroje záplat, abyste je znovu viděli</item>
         <item quantity="other">%s zdrojů jsou pro tuto aplikaci skryté. Vyberte aplikaci na kartě Aplikace a otevřete Zdroje záplat, abyste je znovu viděli</item>
@@ -164,10 +158,10 @@
         <item quantity="other">Smazat %s aplikací?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="one">%s aplikace připravena k patchování</item>
-        <item quantity="few">%s aplikace připraveny k patchování</item>
-        <item quantity="many">%s aplikací připraveno k patchování</item>
-        <item quantity="other">%s aplikací připraveno k patchování</item>
+        <item quantity="one">%s aplikace připravena k záplatování</item>
+        <item quantity="few">%s aplikace připraveny k záplatování</item>
+        <item quantity="many">%s aplikací připraveno k záplatování</item>
+        <item quantity="other">%s aplikací připraveno k záplatování</item>
     </plurals>
     <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
@@ -185,7 +179,7 @@
     </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s aplikace bude vynechána, dokud nebude mít APK, ze kterého lze provést patchování</item>
-        <item quantity="few">%s aplikace budou vynechány, dokud nebudou mít APK, ze kterého lze provést patchování</item>
+        <item quantity="few">%s aplikace budou vynechány, dokud nebudou mít APK, ze kterého lze provést záplatování</item>
         <item quantity="many">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
         <item quantity="other">%s aplikací bude vynecháno, dokud nebudou mít APK, ze kterého lze provést patchování</item>
     </plurals>
@@ -233,7 +227,7 @@
         <item quantity="other">%s zdrojů nainstalováno</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
-        <item quantity="one">Aplikace %s skrytá</item>
+        <item quantity="one">%s skrytá aplikace</item>
         <item quantity="few">%s aplikace skryté</item>
         <item quantity="many">%s aplikací skryto</item>
         <item quantity="other">%s aplikací skryto</item>

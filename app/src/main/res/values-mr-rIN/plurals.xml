@@ -47,10 +47,6 @@
         <item quantity="one">%s स्रोत अपडेट करता आला नाही</item>
         <item quantity="other">%s स्रोत अपडेट करता आले नाहीत</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s ॲपसाठी पॅच स्त्रोत</item>
-        <item quantity="other">%s ॲप्ससाठी पॅच स्त्रोत</item>
-    </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">या ॲपसाठी %s स्रोत लपवलेला आहे. तो पुन्हा मिळवण्यासाठी Apps टॅबवर ॲप निवडा आणि Patch sources उघडा</item>
         <item quantity="other">या ॲपसाठी %s स्रोत लपवलेले आहेत. ते पुन्हा मिळवण्यासाठी Apps टॅबवर ॲप निवडा आणि Patch sources उघडा</item>

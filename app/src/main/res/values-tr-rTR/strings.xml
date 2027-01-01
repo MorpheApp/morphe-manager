@@ -351,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Bağlantıyı kopyala</string>
     <string name="home_download_instructions_link_copied">Bağlantı kopyalandı</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APK\'sini seçin</string>
     <string name="home_file_picker_prompt_where">Tarayıcılar bunu genellikle İndirilenler klasörüne kaydeder</string>
     <string name="home_file_picker_prompt_open_apk">APK dosyasını aç</string>
     <string name="home_recommended_version">Önerilen sürüm</string>
@@ -525,6 +523,7 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="batch_patch_planning">Sıra hazırlanıyor…</string>
     <string name="batch_patch_preparing_next">Bir sonraki uygulama hazırlanıyor…</string>
     <string name="batch_patch_progress_counter">%1$s/%2$s yamalanıyor</string>
+    <string name="batch_patch_stopped_title">Yamalama durduruldu</string>
     <string name="batch_patch_summary">%1$s yamalandı, %2$s başarısız oldu, %3$s atlandı</string>
     <string name="batch_patch_saved_hint">Yamalanmış APK\'ler kaydedildi. Şimdi veya daha sonra ana ekrandan yükleyin</string>
     <string name="batch_patch_not_kept_hint">Yamalanmış APK\'ler saklanmaz. Bu ekranı kapatmadan önce yükleyin veya dışa aktarın</string>
@@ -656,6 +655,7 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s, %2$s olarak ayarlanmışken soruldu. Yama modu yamalamadan sonra değiştirilemez</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Bir uygulama halihazırda yamalanıyor</string>
     <string name="patcher_error_copied">Hata panoya kopyalandı</string>
     <string name="patcher_error_log">Hata günlüğü</string>
     <string name="patcher_error_technical">Teknik ayrıntılar</string>
@@ -918,6 +918,8 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <string name="settings_appearance_color_accents_description">Vurgu rengi yerine her bir uygulamanın ve kaynağın kendi rengini kullanır</string>
     <string name="settings_appearance_outlines">Anahatlar</string>
     <string name="settings_appearance_outlines_description">Kartlar, paneller ve düğmelerin çevresine ince bir kenar çizer</string>
+    <string name="settings_appearance_hide_buttons">Kaydırırken düğmeleri gizle</string>
+    <string name="settings_appearance_hide_buttons_description">Aşağı kaydırdıkça sekmeleri ve ikincil düğmeleri yolun dışına taşır</string>
     <string name="settings_appearance_glass">Cam stili</string>
     <string name="settings_appearance_blur">Bulanıklık</string>
     <string name="settings_appearance_glass_solid">Düz</string>
@@ -1097,7 +1099,6 @@ Yamalar etkilenmez: yamalama kaynakları listesindeki her kaynak için ön sür�
     <string name="settings_advanced_patch_options_expert_mode_notice">Uzman modunda yama seçenekleri yama işlemi sırasında kullanılabilir olacaktır</string>
     <string name="settings_advanced_patch_options_loading">Yama seçenekleri yükleniyor…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Yama kaynağı güncellenene kadar bekleyin</string>
-    <string name="settings_advanced_patch_options_load_error">Yama seçenekleri yüklenemedi</string>
     <string name="settings_advanced_patch_options_no_available">Bu yamaya ait hiçbir seçenek yok</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Özel marka</string>
@@ -1241,7 +1242,6 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="installer_shizuku_status_supported">Destekleniyor</string>
     <string name="installer_shizuku_status_running">Çalışıyor</string>
     <string name="installer_shizuku_status_permission">İzin</string>
-    <string name="installer_shizuku_status_mode">Mod</string>
     <string name="installer_shizuku_status_provider">Sağlayıcı</string>
     <string name="installer_shizuku_status_granted">Verildi</string>
     <string name="installer_shizuku_status_missing">Eksik</string>
@@ -1283,12 +1283,21 @@ Ayrıntılar: %2$s"</string>
     <string name="settings_system_signing_key_missing">Morphe ilk yamanızda bir tane oluşturur</string>
     <string name="settings_system_signing_key_created">%s tarihinde oluşturuldu</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 parmak izi</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s tarihinde yedeklendi</string>
+    <string name="settings_system_signing_key_not_copied">Henüz kayıtlı bir kopya yok. Anahtarı dışa aktarın ve dosyayı güvenli bir yerde saklayın</string>
+    <string name="settings_system_signing_key_apps">Bu anahtarla imzalandı</string>
+    <string name="settings_system_signing_key_other_apps">Başka bir anahtarla imzalandı</string>
+    <string name="settings_system_signing_key_other_apps_hint">Bu uygulamalar yalnızca imzalandıkları anahtarla güncellenebilir. Söz konusu anahtarı içe aktarın veya verilerini silecek olan uygulamaları önce kaldırın</string>
+    <string name="settings_system_signing_key_replace_title">İmzalama anahtarı değiştirilsin mi?</string>
+    <string name="settings_system_signing_key_replace_message">Mevcut anahtarın kayıtlı bir kopyası yok. Değiştirildiğinde tamamen silinir ve onunla imzalanan uygulamalar yalnızca kaldırıldıktan sonra güncellenebilir. Bir kopya tutmak için önce dışa aktarın</string>
+    <string name="settings_system_signing_key_replace">Değiştir</string>
     <string name="settings_system_backup_appearance_description">Tema, renkler ve dil</string>
     <string name="settings_system_backup_home_description">Gruplar, gizli uygulamalar, sıralama ve anahtarlar</string>
     <string name="settings_system_backup_patching">Yamalama ve yükleme</string>
     <string name="settings_system_backup_patching_description">Yükleyici, patcher ve kaydedilen APK\'ler</string>
     <string name="settings_system_backup_updates_description">Ön sürümler ve güncelleme kontrolleri</string>
-    <string name="settings_system_backup_sources_description">Özel kaynaklar ve GitHub token\'ı</string>
+    <string name="settings_system_backup_sources_description">Özel kaynaklar ve erişim belirteçleri</string>
     <string name="settings_system_backup_patch_selections_description">Her uygulama için seçilen yamalar</string>
     <string name="settings_system_backup_signing_key_note">İmzalama anahtarı ayrı olarak yedeklenir</string>
     <string name="settings_system_import_keystore_dialog_title">Anahtar deposu kimlik bilgilerini girin</string>
@@ -1539,7 +1548,6 @@ Ayrıntılar: %2$s"</string>
     <string name="reset">Sıfırla</string>
     <string name="reset_all">Tümünü sıfırla</string>
     <string name="apply">Uygula</string>
-    <string name="confirm">Onayla</string>
     <string name="warning">Uyarı</string>
     <string name="failed">Başarısız</string>
     <string name="canceled">İptal edildi</string>

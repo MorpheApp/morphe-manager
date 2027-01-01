@@ -13,7 +13,7 @@
         <item quantity="other">+%s commiti</item>
     </plurals>
     <plurals name="patch_count">
-        <item quantity="zero">%s labojumu</item>
+        <item quantity="zero">%s patchu</item>
         <item quantity="one">%s labojums</item>
         <item quantity="other">%s labojumi</item>
     </plurals>
@@ -29,7 +29,7 @@
         <item quantity="other">%s bibliotēkas</item>
     </plurals>
     <plurals name="option_count">
-        <item quantity="zero">%s labojumu iespēju</item>
+        <item quantity="zero">%s patchu iespēju</item>
         <item quantity="one">%s labojuma iespēja</item>
         <item quantity="other">%s labojuma iespējas</item>
     </plurals>
@@ -56,11 +56,6 @@
         <item quantity="zero">%s avotu neizdevās atjaunināt</item>
         <item quantity="one">%s avots neizdevās atjaunināt</item>
         <item quantity="other">%s avotu neizdevās atjaunināt</item>
-    </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="zero">Lāpīšanas avoti %s lietotnēm</item>
-        <item quantity="one">Lāpīšanas avoti %s lietotnei</item>
-        <item quantity="other">Lāpīšanas avoti %s lietotnēm</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="zero">Šai lietotnei ir slēpti %s avoti. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai tos atgūtu</item>
@@ -151,13 +146,13 @@
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">
         <item quantity="zero">%s lietotnes tika pielāgotas ar brīdinājumiem</item>
-        <item quantity="one">%s lietotne tika pielāgota ar brīdinājumiem</item>
-        <item quantity="other">%s lietotnes tika pielāgotas ar brīdinājumiem</item>
+        <item quantity="one">%s lietotne tika patchēta ar brīdinājumiem</item>
+        <item quantity="other">%s lietotnes tika patchētas ar brīdinājumiem</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="zero">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs pielāgot</item>
-        <item quantity="one">%s lietotne tiks izlaista, līdz tai būs APK, no kuras tā varēs pielāgot</item>
-        <item quantity="other">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs pielāgot</item>
+        <item quantity="zero">%s lietotnes tiks izlaistas, līdz tām būs APK, no kura tās varēs patchēt</item>
+        <item quantity="one">%s lietotne tiks izlaista, līdz tai būs APK, no kura tā varēs patchēt</item>
+        <item quantity="other">%s lietotnes tiks izlaistas, līdz tām būs APK, no kura tās varēs patchēt</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="zero">%s lietotnes rindā</item>
