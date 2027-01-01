@@ -13,6 +13,7 @@ import android.util.Log
 import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.patcher.split.SplitApkInspector
+import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.util.PLAY_STORE_INSTALLER_PACKAGE
 import app.morphe.patcher.apk.SplitArchive
 import com.topjohnwu.superuser.Shell
@@ -194,6 +195,7 @@ class RootInstaller(
             val patchedAPK = resolvePatchedApkPath(packageName)
             val stockPath = stockAPK.shellQuote()
             val patchedPath = patchedAPK.shellQuote()
+            val splitPaths = patchedSplitPaths(packageName).map { it.shellQuote() }
             val forceStop = "am force-stop ${packageName.shellQuote()}"
 
             // The redirect leaves system_server on the stock APK, so a framework restart scans that
@@ -216,9 +218,18 @@ class RootInstaller(
                 }.isSuccess
             } == true
 
+            val redirectSplits = nm?.let {
+                splitPaths.joinToString("") { splitPath ->
+                    unmountBindCommands(splitPath) + "; " +
+                            noMountRemoveCommand(nm, splitPath) + "; " +
+                            "$nm rule add $NO_MOUNT_SCOPE $splitPath $patchedPath; "
+                }
+            }.orEmpty()
+
             if (redirected) {
                 execute(
-                    moduleStatusCommand(packageName, "Redirected the patched APK in Morphe with NoMount") + "; " +
+                    redirectSplits +
+                            moduleStatusCommand(packageName, "Redirected the patched APK in Morphe with NoMount") + "; " +
                             forceStop + "; " +
                             detachCommand(packageName) + "; " +
                             recompileCommand(packageName)
@@ -248,8 +259,15 @@ class RootInstaller(
                 }
                 // Replace any other APK running processes still hold, and restart the app so its
                 // next process inherits the patched APK view
+                val mountSplits = splitPaths.joinToString("") { splitPath ->
+                    unmountBindCommands(splitPath) + "; " +
+                            "mount -o bind $patchedPath $splitPath; " +
+                            mountInZygoteNamespacesCommand(patchedAPK, splitPath) + "; " +
+                            replaceOtherMountsCommand(patchedAPK, splitPath) + "; "
+                }
                 execute(
                     replaceOtherMountsCommand(patchedAPK, stockPath) + "; " +
+                            mountSplits +
                             frameworkWatcherCommand(packageName, "watch") + "; " +
                             moduleStatusCommand(packageName, "Mounted the patched APK in Morphe") + "; " +
                             forceStop + "; " +
@@ -272,13 +290,15 @@ class RootInstaller(
         withContext(Dispatchers.IO) {
             val stockAPK = pm.getPackageInfo(packageName)?.applicationInfo?.sourceDir
                 ?: return@withContext
-            val stockPath = stockAPK.shellQuote()
-            val removeRedirect = noMountBin()?.let { nm -> noMountRemoveCommand(nm.shellQuote(), stockPath) + "; " }.orEmpty()
+            val stockPaths = (listOf(stockAPK) + patchedSplitPaths(packageName)).map { it.shellQuote() }
+            val removeRedirect = noMountBin()?.shellQuote()?.let { nm ->
+                stockPaths.joinToString("") { noMountRemoveCommand(nm, it) + "; " }
+            }.orEmpty()
 
             // Force-stop the app so it restarts clean without the unmounted patched APK.
             execute(
                 removeRedirect +
-                        unmountBindCommands(stockPath) + "; " +
+                        stockPaths.joinToString("") { unmountBindCommands(it) + "; " } +
                         frameworkWatcherCommand(packageName, "stop") + "; " +
                         moduleStatusCommand(packageName, "Unmounted in Morphe until the next boot") + "; " +
                         "am force-stop ${packageName.shellQuote()}"
@@ -467,7 +487,12 @@ class RootInstaller(
             emptyMap()
         }
         val noMountFile = NO_MOUNT_MARKER to noMountMarker(prefs.noMountOnly.get())
-        val textFiles = (moduleFiles + stockPathsFile + noMountFile).mapKeys { [name, _] -> "$modulePath/$name" }
+        val patchedSplitsFile = PATCHED_SPLITS_FILE to
+                installedStockInfo?.applicationInfo?.splitSourceDirs.orEmpty().map(::File)
+                    .filter { NativeLibs.hasLibrariesChangedIn(it, patchedAPK) }
+                    .joinToString("") { "${it.name}\n" }
+        val textFiles = (moduleFiles + stockPathsFile + noMountFile + patchedSplitsFile)
+            .mapKeys { [name, _] -> "$modulePath/$name" }
         // Without it the scripts leave NoMount alone on Magisk too, as Morphe itself does
         val noMountCli = bundledNoMountCli.takeUnless { isMagisk() }
         val moduleNoMountCli = "$modulePath/$NO_MOUNT_MODULE_CLI"
@@ -506,6 +531,14 @@ class RootInstaller(
         val prefix = "$MODULES_PATH/${moduleId(packageName)}/$packageName$STOCK_SPLIT_INFIX"
         return execute($$"""for f in $${prefix.shellQuote()}*.apk; do [ -f "$f" ] && echo "$f"; done""")
             .out.filter { it.isNotBlank() }
+    }
+
+    /** The installed splits of [packageName] its module mounts the patched APK over, see [PATCHED_SPLITS_FILE]. */
+    private suspend fun patchedSplitPaths(packageName: String): List<String> {
+        val list = "$MODULES_PATH/${moduleId(packageName)}/$PATCHED_SPLITS_FILE"
+        val names = execute("cat ${list.shellQuote()} 2>/dev/null").out.toSet()
+        return pm.getPackageInfo(packageName)?.applicationInfo?.splitSourceDirs.orEmpty()
+            .filter { File(it).name in names }
     }
 
     /** The package info of a stock APK, or of the base module of a split archive. */
@@ -996,6 +1029,9 @@ class RootInstaller(
 
         private val MODULE_FILES = MODULE_SCRIPTS + listOf("module.prop", TREAT_WHEEL_CONFIG)
         private const val STOCK_PATHS_FILE = "stock-paths.txt"
+
+        /** Lists the installed splits the patched APK is mounted over too, see [NativeLibs.hasLibrariesChangedIn]. */
+        private const val PATCHED_SPLITS_FILE = "patched-splits.txt"
 
         // Between the package name and the split's own file name, so no split reads as the stock APK
         private const val STOCK_SPLIT_INFIX = "-stock-"

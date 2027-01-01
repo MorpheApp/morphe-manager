@@ -214,6 +214,16 @@ nomount_only() {
   [ "$(cat "$module_dir/nomount-only" 2>/dev/null)" = 1 ]
 }
 
+# The installed splits that ship a native library the patch changed, which Morphe lists by file
+# name. An app loads its libraries from them, so the patched APK, which holds the libraries of every
+# split, goes over each of them too. They are installed beside the base APK.
+patched_split_paths() {
+  [ -f "$module_dir/patched-splits.txt" ] || return 0
+  while IFS= read -r split; do
+    [ -f "${stock_path%/*}/$split" ] && echo "${stock_path%/*}/$split"
+  done < "$module_dir/patched-splits.txt"
+}
+
 # Redirects the stock path to the patched APK in the kernel, which no mount table shows and no
 # root manager unmounts from an app. The stock APK post-fs-data may have mounted is lifted first.
 redirect_patched() {
@@ -232,6 +242,11 @@ redirect_patched() {
     log_msg "NoMount redirect failed, bind mounting instead"
     return 1
   fi
+  for split_path in $(patched_split_paths); do
+    "$nm_bin" rule del $nomount_scope "$split_path" 2>/dev/null
+    "$nm_bin" rule add $nomount_scope "$split_path" "$base_path" 2>> "$log" ||
+      log_msg "Failed to redirect $split_path"
+  done
   log_msg "Redirected with NoMount"
 }
 
@@ -295,6 +310,20 @@ mount_patched() {
   fi
   mount_in_zygote_namespaces
   replace_other_mounts
+  # The helpers act on stock_path, which is the base APK again afterwards
+  base_stock_path="$stock_path"
+  for stock_path in $(patched_split_paths); do
+    unmount_from_zygote_namespaces
+    lift_layers /proc/self/mountinfo umount -l "$stock_path"
+    if mount -o bind "$base_path" "$stock_path" 2>> "$log"; then
+      mount_in_zygote_namespaces
+      replace_other_mounts
+      log_msg "Mounted over $stock_path"
+    else
+      log_msg "Failed to mount over $stock_path"
+    fi
+  done
+  stock_path="$base_stock_path"
   detach_from_play_store
   set_status "Mounted the patched v$version at boot"
 }
@@ -344,7 +373,9 @@ watch_framework_restarts() {
         *n*) ;;
         *) continue ;;
       esac
-      lift_layers /proc/self/mountinfo umount -l "$stock_path"
+      for stock_path in "$stock_path" $(patched_split_paths); do
+        lift_layers /proc/self/mountinfo umount -l "$stock_path"
+      done
       log_msg "Framework restarted, lifted the patched APK before the package scan"
       # A module disabled or removed in the root manager only goes at the next boot, and the app
       # stays on the stock APK until then

@@ -116,7 +116,8 @@ framework. Without one, the install is rejected and the conflict page comes back
 
 Root mount does not install the patched app at all. The unpatched app stays installed, and
 Morphe bind-mounts the patched APK over it. Android keeps seeing the stock app: same package,
-same signature, same data directory.
+same signature, same data directory. Where the stock app is installed as split APKs and a patch
+changes a native library, the patched APK is also mounted over the split that ships that library.
 
 That buys you two things ordinary installs cannot offer:
 
