@@ -21,6 +21,7 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.viewmodel.DhizukuViewModel
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import app.morphe.manager.ui.viewmodel.ShizukuViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -106,7 +107,8 @@ internal fun InstallerChoice(
     selected: InstallerManager.Token,
     onSelect: (InstallerManager.Token) -> Unit,
     onOpenShizukuStatus: () -> Unit,
-    shizuku: ShizukuViewModel = koinViewModel()
+    shizuku: ShizukuViewModel = koinViewModel(),
+    dhizuku: DhizukuViewModel = koinViewModel()
 ) {
     // One block per app, as a single app can offer several activities to install with
     val optionsByApp = remember(options) {
@@ -124,6 +126,7 @@ internal fun InstallerChoice(
         }
     }
     val shizukuStatus = shizuku.statusFor(selectedToken)
+    val dhizukuStatus = dhizuku.statusFor(selectedToken)
 
     SettingsGroup {
         optionsByApp.forEach { [app, appOptions] ->
@@ -143,6 +146,14 @@ internal fun InstallerChoice(
             }
             // Its app starts the server and grants access, but can't replace a version too old
             val showShizukuAction = shizukuIssue?.supported == true
+            // The same goes for Dhizuku, which is activated in its app and can also be set there to
+            // turn down requests for access without showing them
+            val dhizukuIssue = dhizukuStatus?.takeIf {
+                isSelected && option.token == InstallerManager.Token.Dhizuku && !it.availability.available
+            }
+            val dhizukuFooterText = dhizukuIssue?.availability?.reason?.let { stringResource(it) }
+            val grantLabel = stringResource(R.string.installer_shizuku_request_permission)
+            val openDhizukuLabel = stringResource(R.string.installer_action_open_dhizuku)
             val openLabel = stringResource(R.string.installer_action_open_shizuku)
             val statusLabel = stringResource(R.string.installer_shizuku_status_action)
 
@@ -152,8 +163,8 @@ internal fun InstallerChoice(
                     selected = isSelected,
                     // Play Store mode carries over to another installer that offers it
                     onSelect = { select(option.token.withPlayStoreMode(installAsPlayStore)) },
-                    footerText = shizukuFooterText,
-                    // Shizuku's fixes sit in its own card, under what is wrong with it
+                    footerText = shizukuFooterText ?: dhizukuFooterText,
+                    // The fixes sit in the installer's own card, under what is wrong with it
                     footerActions = listOfNotNull(
                         CardAction(
                             icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
@@ -165,7 +176,19 @@ internal fun InstallerChoice(
                             icon = MaterialSymbols.Rounded.Info,
                             label = statusLabel,
                             onClick = onOpenShizukuStatus
-                        ).takeIf { isSelectedShizuku }
+                        ).takeIf { isSelectedShizuku },
+                        CardAction(
+                            icon = MaterialSymbols.Rounded.Key,
+                            label = grantLabel,
+                            onClick = dhizuku::requestPermission,
+                            primary = true
+                        ).takeIf { dhizukuIssue?.active == true },
+                        CardAction(
+                            icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
+                            label = openDhizukuLabel,
+                            onClick = dhizuku::openApp,
+                            primary = dhizukuIssue?.active != true
+                        ).takeIf { dhizukuIssue?.installed == true }
                     )
                 )
             }

@@ -10,6 +10,7 @@ compose-bom = "2026.12.00"
 composables-icons = "2.2.1"
 core = "1.20.0"
 dev-tools-gradle-plugin = "2.3.16"
+dhizuku = "2.9.0"
 documentfile = "1.1.0"
 firebase-bom = "35.3.0"
 google-services = "4.6.0"
@@ -90,6 +91,7 @@ ktor-serialization = { group = "io.ktor", name = "ktor-serialization-kotlinx-jso
 hidden-api-stub = { group = "dev.rikka.hidden", name = "stub", version.ref = "hidden-api-stub" }
 shizuku-api = { group = "dev.rikka.shizuku", name = "api", version.ref = "shizuku" }
 shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref = "shizuku" }
+dhizuku-api = { group = "io.github.iamr0s", name = "Dhizuku-API", version.ref = "dhizuku" }
 hidden-api-bypass = { group = "org.lsposed.hiddenapibypass", name = "hiddenapibypass", version.ref = "hiddenapibypass" }
 
 # LibSU

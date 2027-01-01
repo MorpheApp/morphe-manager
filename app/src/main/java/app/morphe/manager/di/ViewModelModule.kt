@@ -58,6 +58,7 @@ val viewModelModule = module {
     viewModelOf(::InstallViewModel)
     viewModelOf(::InstallerChoiceViewModel)
     viewModelOf(::ShizukuViewModel)
+    viewModelOf(::DhizukuViewModel)
     viewModelOf(::UpdateViewModel)
     viewModelOf(::ImportExportViewModel)
     viewModelOf(::AppSigningKeyViewModel)

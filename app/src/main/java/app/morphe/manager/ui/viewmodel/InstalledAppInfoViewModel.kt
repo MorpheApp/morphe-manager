@@ -316,6 +316,7 @@ class InstalledAppInfoViewModel(
             InstallType.CUSTOM,
             InstallType.SHIZUKU,
             InstallType.SHIZUKU_PLAY_STORE,
+            InstallType.DHIZUKU,
             InstallType.SAVED -> {
                 viewModelScope.launch {
                     try {

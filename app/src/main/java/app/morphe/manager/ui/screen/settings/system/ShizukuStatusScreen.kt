@@ -10,12 +10,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
+import app.morphe.manager.domain.installer.DhizukuStatus
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.SessionInstaller
 import app.morphe.manager.domain.installer.ShizukuEnvironment
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.viewmodel.DhizukuViewModel
 import app.morphe.manager.ui.viewmodel.ShizukuViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -59,6 +62,20 @@ fun ShizukuStatusScreen(onBack: () -> Unit, viewModel: ShizukuViewModel = koinVi
 @Composable
 internal fun ShizukuViewModel.statusFor(installer: InstallerManager.Token): SessionInstaller.ShizukuStatus? =
     if (installer.usesShizuku) status.collectAsStateWithLifecycle().value else null
+
+/**
+ * What stands between Dhizuku and an install, as [ShizukuViewModel.statusFor]. Read again on every
+ * return to Morphe, since Dhizuku is activated and grants access on screens of its own.
+ */
+@Composable
+internal fun DhizukuViewModel.statusFor(installer: InstallerManager.Token): DhizukuStatus? {
+    if (installer != InstallerManager.Token.Dhizuku) return null
+    LifecycleResumeEffect(this) {
+        recheck()
+        onPauseOrDispose { }
+    }
+    return status.collectAsStateWithLifecycle().value
+}
 
 /**
  * How an installer is doing, under the icon of [iconPackageName], the app it goes through, or a

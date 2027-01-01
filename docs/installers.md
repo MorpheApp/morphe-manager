@@ -5,7 +5,7 @@ the installer, and which one you pick decides whether installing takes a confirm
 or happens silently, whether the original app survives, and what happens when a new version
 of the app comes out.
 
-The default works everywhere and needs no setup. Read on if you have root or Shizuku, or if
+The default works everywhere and needs no setup. Read on if you have root, Shizuku or Dhizuku, or if
 Google Play keeps trying to overwrite your patched build.
 
 ## Where the setting lives
@@ -54,6 +54,17 @@ While Shizuku is the default installer, **Status** on it opens the **Shizuku sta
 whether it is supported and running, whether permission is granted, and the app that provides
 it, with buttons to request permission or open that app.
 
+### Dhizuku
+
+Installs silently through [Dhizuku](https://github.com/iamr0s/Dhizuku), with no confirmation
+dialog. Dhizuku shares the rights of the device owner, so it has to be installed, activated as the
+device owner, and have granted Morphe permission. It stays active after a reboot and does not need
+USB debugging to stay on. Morphe tells you what is missing and offers the button to fix it.
+
+Android only lets a device owner install under its own name, so Dhizuku shows up as the install
+source and **Install as Play Store** is not available. Android also shows a notification that the
+app was installed by your admin, and Morphe does not reopen by itself after updating itself this way.
+
 ### Third-party installers
 
 Any installer app detected on your system also shows up in the list. Morphe hands the APK
@@ -84,7 +95,7 @@ Morphe shows this warning and asks you to confirm before enabling the option.
 ### After patching
 
 - **Install automatically** - the patched APK is installed, or mounted, the moment patching
-  finishes, without you returning to the app. Root install and Shizuku do this for any install.
+  finishes, without you returning to the app. Root install, Shizuku and Dhizuku do this for any install.
   The system installer manages it only where Android lets Morphe update an app it installed
   itself, which means replacing a build Morphe put there, with the same signature. Anything
   else waits for you to tap **Install**.
@@ -95,7 +106,7 @@ Morphe shows this warning and asks you to confirm before enabling the option.
 
 ### Auto-uninstall on conflict
 
-Shizuku with **Install automatically** only, and off by default. When a silent install fails
+Shizuku and Dhizuku with **Install automatically** only, and off by default. When a silent install fails
 because the installed app has a different signature, Morphe uninstalls the existing app first
 and then installs the patched one.
 

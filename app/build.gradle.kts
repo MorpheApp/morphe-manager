@@ -66,6 +66,7 @@ dependencies {
     // Shizuku / Sui
     implementation(libs.shizuku.api)
     implementation(libs.shizuku.provider)
+    implementation(libs.dhizuku.api)
 
     // LibSU
     implementation(libs.libsu.core)
@@ -448,6 +449,7 @@ val licensesByUrl = mapOf(
     "https://developer.android.com/studio/terms.html" to "ASDKL",
     "https://www.bouncycastle.org/licence.html" to "Bouncy-Castle",
     "https://github.com/composablehorizons/composeicons/blob/main/LICENSE" to "MIT",
+    "https://github.com/iamr0s/Dhizuku-API/blob/main/LICENSE" to "MIT",
     "https://github.com/RikkaApps/Shizuku-API/blob/master/LICENSE" to "MIT",
     "https://opensource.org/license/mit" to "MIT",
     "https://tukaani.org/xz/xz-java-0bsd.txt" to "0BSD",
