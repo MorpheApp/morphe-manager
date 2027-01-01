@@ -75,7 +75,13 @@ data class HomeAppState(
     val sourceGroups: List<HomeAppSourceGroup>
 ) {
     /** The card of that [id], a hidden one as well. */
-    fun card(id: String): HomeAppItem? = visible.find { it.id == id } ?: hidden.find { it.id == id }
+    fun card(id: String): HomeAppItem? = find { it.id == id }
+
+    /** The card of the app patched here as [packageName], which is not its id where patching renamed it. */
+    fun installedCard(packageName: String): HomeAppItem? =
+        find { it.installedApp?.currentPackageName == packageName }
+
+    private fun find(matches: (HomeAppItem) -> Boolean) = visible.find(matches) ?: hidden.find(matches)
 }
 
 /**

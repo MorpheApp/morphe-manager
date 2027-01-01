@@ -63,11 +63,13 @@ import java.io.File
 /**
  * What is known of the app patched here that is installed as [packageName], and what can be done with it.
  *
+ * @param homeApps Holds the app's home card, which answers for it until its state is read.
  * @param installer Installs and mounts the app. Shared by the pages of every app, so an install goes
  * on once the page is left, and its last result may be that of another app.
  */
 class InstalledAppInfoViewModel(
     packageName: String,
+    homeApps: HomeApps,
     private val installer: InstallViewModel,
     private val context: Application,
     private val messages: UserMessages,
@@ -83,17 +85,20 @@ class InstalledAppInfoViewModel(
     private val prefs: PreferencesManager,
     versionCatalog: AppVersionCatalog
 ) : ViewModel() {
-    var installedApp: InstalledApp? by mutableStateOf(null)
+    // Null where the page is opened ahead of the home screen, as by a notification
+    private val homeCard = homeApps.homeAppState.value?.installedCard(packageName)
+
+    var installedApp: InstalledApp? by mutableStateOf(homeCard?.installedApp)
         private set
-    var appInfo: PackageInfo? by mutableStateOf(null)
+    var appInfo: PackageInfo? by mutableStateOf(homeCard?.packageInfo)
         private set
 
     // The label of [appInfo], which loads the app's resources and so is read off the main thread
-    private var deviceLabel: String? by mutableStateOf(null)
+    private var deviceLabel: String? by mutableStateOf(homeCard?.displayName)
 
     /**
      * The app's name, resolved in the order its home card resolves it, so a record reads the same
-     * in both places. Blank until the record is read.
+     * in both places. Blank until the record is read, where there is no card to take it from.
      */
     val appLabel: StateFlow<String> = combine(
         snapshotFlow { installedApp?.let { it to deviceLabel } }.filterNotNull(),
@@ -103,7 +108,7 @@ class InstalledAppInfoViewModel(
             ?: label
             ?: sourceNames[app.originalPackageName]
             ?: KnownApps.getAppName(app.originalPackageName)
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, "")
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, homeCard?.displayName.orEmpty())
 
     /** Size in bytes of the APK installed under the app's package, null while none is. */
     var installedApkSize: Long? by mutableStateOf(null)
@@ -117,7 +122,7 @@ class InstalledAppInfoViewModel(
 
     /** Build of the install where its sources declare more than one, see [ApkFormFactorResolver.installedBuild]. */
     val installedFormFactor: StateFlow<FormFactor?>
-        field = MutableStateFlow<FormFactor?>(null)
+        field = MutableStateFlow(homeCard?.installedFormFactor)
 
     private var installedFormFactorJob: Job? = null
 

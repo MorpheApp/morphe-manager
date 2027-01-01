@@ -79,7 +79,9 @@ fun InstalledAppInfoScreen(
     onOpen: (Screen) -> Unit,
     onBack: () -> Unit,
     installViewModel: InstallViewModel = sharedViewModel(),
-    viewModel: InstalledAppInfoViewModel = koinViewModel { parametersOf(packageName, installViewModel) }
+    viewModel: InstalledAppInfoViewModel = koinViewModel {
+        parametersOf(packageName, homeViewModel.apps, installViewModel)
+    }
 ) {
     val context = LocalContext.current
     val appInfo = viewModel.appInfo
@@ -377,11 +379,11 @@ fun InstalledAppInfoScreen(
             PageHeader(
                 title = appLabel,
                 icon = { modifier -> InstalledAppIcon(modifier) },
-                subtitle = loadedApp?.let { (appInfo?.versionName ?: it.version).withVersionPrefix() },
-                subtitleLoading = loadedApp == null,
+                subtitle = installedApp?.let { (appInfo?.versionName ?: it.version).withVersionPrefix() },
+                subtitleLoading = installedApp == null,
                 onBack = onBack
             )
-            HeaderBadges(loadedApp?.let { app -> { InstalledAppBadges(app, installedFormFactor) } })
+            HeaderBadges(installedApp?.let { app -> { InstalledAppBadges(app, installedFormFactor) } })
         },
         accentColor = infoAccentColor,
         alwaysShowBand = true,

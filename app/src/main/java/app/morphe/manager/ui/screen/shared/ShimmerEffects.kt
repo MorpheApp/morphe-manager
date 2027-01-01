@@ -13,6 +13,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -22,10 +24,34 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
+
+/** How long what marks a load holds back, longer than a load read from disk. */
+private val LOADING_MARK_DELAY = 300.milliseconds
+
+/** Whether a load has gone on long enough to be marked, so one that finishes at once flashes nothing. */
+@Composable
+fun rememberLoadLasts(): Boolean = produceState(initialValue = false) {
+    delay(LOADING_MARK_DELAY)
+    value = true
+}.value
+
+/** Shows a placeholder only once its load lasts, see [rememberLoadLasts], keeping its room until then. */
+@Composable
+fun Modifier.shownOnceLoadLasts(): Modifier {
+    val alpha by animateFloatAsState(
+        targetValue = if (rememberLoadLasts()) 1f else 0f,
+        animationSpec = Animations.defaultTween(),
+        label = "placeholder_alpha"
+    )
+    return graphicsLayer { this.alpha = alpha }
+}
 
 // progress in [0, 1]: 0 = band fully off top-left, 1 = band fully off bottom-right
 internal fun DrawScope.drawDiagonalShimmer(progress: Float, color: Color) {
@@ -118,7 +144,7 @@ fun ShimmerText(
  */
 @Composable
 fun ShimmerApkItem() {
-    SectionCard {
+    SectionCard(modifier = Modifier.shownOnceLoadLasts()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -192,7 +218,7 @@ fun ShimmerBundleRow() {
 /** Placeholder of a [CompactListCard] while its list is read, with as many [descriptionLines] as its rows. */
 @Composable
 fun ShimmerCompactListCard(descriptionLines: Int = 1) {
-    CompactListCard(onClick = null) {
+    CompactListCard(onClick = null, modifier = Modifier.shownOnceLoadLasts()) {
         ShimmerBox(
             modifier = Modifier.size(CompactCardIconSize),
             shape = RoundedCornerShape(Defaults.CornerMedium)

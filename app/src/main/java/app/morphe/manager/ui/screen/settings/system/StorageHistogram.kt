@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.ShimmerText
+import app.morphe.manager.ui.screen.shared.shownOnceLoadLasts
 import app.morphe.manager.util.formatBytes
 
 /** A single stacked-bar segment. Order in the caller-provided list determines stacking order. */
@@ -234,6 +235,7 @@ private fun LegendItem(segment: StorageSegment, loading: Boolean) {
             if (loading) {
                 // A line's height, so the row keeps the size the reading lands in
                 ShimmerText(
+                    modifier = Modifier.shownOnceLoadLasts(),
                     widthFraction = 0.35f,
                     height = with(LocalDensity.current) { sizeStyle.lineHeight.toDp() }
                 )

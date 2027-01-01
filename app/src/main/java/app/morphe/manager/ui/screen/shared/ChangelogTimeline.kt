@@ -121,7 +121,7 @@ fun ChangelogListLoading(
     modifier: Modifier = Modifier,
     withSummary: Boolean = false
 ) {
-    Column(modifier = modifier.fillMaxWidth()) {
+    Column(modifier = modifier.fillMaxWidth().shownOnceLoadLasts()) {
         if (withSummary) {
             UpdateSummaryPlaceholder()
             Spacer(modifier = Modifier.height(Defaults.SpaceExtraLarge))

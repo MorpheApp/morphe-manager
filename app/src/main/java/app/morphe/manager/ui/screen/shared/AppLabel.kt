@@ -163,7 +163,7 @@ private fun ResolvedAppLabel(
     if (isLoading) {
         // Show shimmer while loading
         ShimmerText(
-            modifier = modifier,
+            modifier = modifier.shownOnceLoadLasts(),
             widthFraction = 0.6f,
             height = with(LocalDensity.current) { style.lineHeight.toDp() }
         )

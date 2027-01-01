@@ -37,7 +37,7 @@ import com.composables.icons.materialsymbols.rounded.Arrow_back
  *   picture among more controls would take the room of the title.
  * @param subtitle A fact in a few words. What takes a sentence goes ahead of the content, see
  *   [PageDescription].
- * @param subtitleLoading Shows a shimmer in place of the [subtitle] while what it sums up loads.
+ * @param subtitleLoading Shows a shimmer in place of the [subtitle] once what it sums up is slow to load.
  * @param searchLabel What the field searches, as its label and the toggle's description.
  * @param searchEnabled Whether there is anything to search yet. The toggle stays in place while
  *   there is not, so the title does not reflow when a loading list fills in.
@@ -111,7 +111,7 @@ private fun LoadedSubtitle(text: String?) {
         if (shown == null) {
             // A line's height, the size of the subtitle it stands in for
             val lineHeight = with(LocalDensity.current) { MaterialTheme.typography.bodyMedium.lineHeight.toDp() }
-            ShimmerText(widthFraction = 0.5f, height = lineHeight)
+            ShimmerText(modifier = Modifier.shownOnceLoadLasts(), widthFraction = 0.5f, height = lineHeight)
         } else {
             PageSubtitle(shown)
         }
