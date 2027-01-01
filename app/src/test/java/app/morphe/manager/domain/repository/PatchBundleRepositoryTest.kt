@@ -23,6 +23,7 @@ import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.bundles.RemoteSourceRejection
 import app.morphe.manager.domain.bundles.RemoteUrlCheck
+import app.morphe.manager.domain.bundles.makeBundlesDeletable
 import app.morphe.manager.domain.bundles.makeReplaceable
 import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.domain.manager.PreferencesManager
@@ -182,6 +183,7 @@ class PatchBundleRepositoryTest {
         downloads.countDown()
         manifests.countDown()
         koin.close()
+        app.dataDir.makeBundlesDeletable()
     }
 
     @Test
@@ -246,7 +248,9 @@ class PatchBundleRepositoryTest {
     @Test
     fun `the same link given twice adds one source`() = test {
         val link = publish("one")
-        assertEquals(1, repository.createRemotes(listOf(link, link)).size)
+        val uid = repository.createRemotes(listOf(link, link)).single()
+        // A download still running would write its bundle after the clean up
+        awaitInstalled(uid, "1.0.0")
     }
 
     @Test
