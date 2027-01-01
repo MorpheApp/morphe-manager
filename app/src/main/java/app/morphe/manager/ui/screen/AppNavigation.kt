@@ -6,7 +6,6 @@
 package app.morphe.manager.ui.screen
 
 import androidx.compose.animation.EnterExitState
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -20,14 +19,11 @@ import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
-import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
-import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
-import androidx.navigation3.ui.NavDisplay
 import app.morphe.manager.R
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.model.navigation.SettingsSubpage
@@ -56,7 +52,6 @@ import app.morphe.manager.ui.screen.settings.system.SavedPatchesScreen
 import app.morphe.manager.ui.screen.settings.system.SettingsExportScreen
 import app.morphe.manager.ui.screen.settings.system.SettingsImportScreen
 import app.morphe.manager.ui.screen.settings.system.ShizukuStatusScreen
-import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.screen.shared.CreatorGuideScreen
 import app.morphe.manager.ui.screen.shared.FilePickerScreen
 import app.morphe.manager.ui.screen.shared.HeaderCreatorScreen
@@ -68,8 +63,6 @@ import app.morphe.manager.ui.screen.shared.MoveToCategoryScreen
 import app.morphe.manager.ui.screen.shared.getAsState
 import app.morphe.manager.ui.screen.shared.keepsFocus
 import app.morphe.manager.ui.screen.shared.rememberLatest
-import app.morphe.manager.ui.screen.shared.sharedAxisZEnter
-import app.morphe.manager.ui.screen.shared.sharedAxisZExit
 import app.morphe.manager.ui.screen.shared.sharedViewModel
 import app.morphe.manager.ui.screen.sources.ChangelogScreen
 import app.morphe.manager.ui.screen.sources.LinkedSourceScreen
@@ -105,26 +98,6 @@ internal val PageSettledDecorator = NavEntryDecorator<Screen> { entry ->
 internal val PageFocusDecorator = NavEntryDecorator<Screen> { entry ->
     val focus = Modifier.keepsFocus(shown = LocalPageSettled.current, beside = LocalWindowPane.current?.openedBeside)
     Box(modifier = Modifier.fillMaxSize().then(focus)) { entry.Content() }
-}
-
-/** Shows the last of [entries], or as many of them as one of the [strategies] sets on screen together. */
-@Composable
-internal fun ScreenDisplay(
-    entries: List<NavEntry<Screen>>,
-    onBack: () -> Unit,
-    strategies: List<SceneStrategy<Screen>> = emptyList()
-) {
-    NavDisplay(
-        entries = entries,
-        sceneStrategies = strategies,
-        // Every screen opens deeper than the main one along Material's shared Z axis, rather than
-        // sideways, which the main screen's own pages already move. Back runs it in reverse, and
-        // under the predictive gesture the screen leaving shrinks away instead
-        transitionSpec = { sharedAxisZEnter(forward = true) togetherWith sharedAxisZExit(forward = true) },
-        popTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith sharedAxisZExit(forward = false) },
-        predictivePopTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith Animations.predictiveBackExit },
-        onBack = onBack
-    )
 }
 
 /**
@@ -212,6 +185,7 @@ fun AppNavigation(
                         startHelper = { pickers.startHelper(batchViewModel, it) },
                         onOpen = navigator::open,
                         onBack = { navigator.close(screen) },
+                        onLeave = navigator::backHome,
                         onStartTour = mainViewModel::startTour,
                         onDeclineTour = mainViewModel::declineTour,
                         onOpenGames = openGames(),

@@ -8,6 +8,7 @@ package app.morphe.manager.ui.screen.shared
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.background
@@ -41,6 +42,9 @@ import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
+/** How far a back gesture draws a docked panel down before it lets go. */
+private val PanelBackSlide = 96.dp
+
 /**
  * Slide-up surface docked over the bottom of a list: a selection panel, a reorder bar, the options
  * the list is arranged by, or a form such as the one sources are added from. It sits on the bottom
@@ -72,7 +76,12 @@ fun DockedPanel(
             dragOffset.floatValue = 0f
         }
     }
-    PredictiveBackSlideHandler(backProgress, enabled = visible, onBack = onBack)
+    BackGestureHandler(
+        enabled = visible,
+        onDrag = { backProgress.snapTo(it) },
+        onCancel = { backProgress.animateTo(0f) },
+        onBack = onBack
+    )
 
     AnimatedVisibility(
         visible = visible,
@@ -85,8 +94,10 @@ fun DockedPanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .belowStatusBar()
-                .predictiveBackSlide(backProgress)
-                .graphicsLayer { translationY = dragOffset.floatValue }
+                .graphicsLayer {
+                    val drawnBack = FastOutSlowInEasing.transform(backProgress.value) * PanelBackSlide.toPx()
+                    translationY = drawnBack + dragOffset.floatValue
+                }
                 // A surface of its own with an edge of its own, blurring what scrolls under it
                 .glassFill(surface, SheetShape, density = GlassDensity.PANEL, docked = ScreenEdge.BOTTOM)
                 .sheetBorder(glassBorder(CardBorder.neutral), SheetShape),

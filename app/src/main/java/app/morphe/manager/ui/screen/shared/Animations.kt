@@ -28,8 +28,8 @@ private class LatestValue<T : Any> {
 
 /**
  * Placement and fade animation for a lazy list row, so a list that filters, folds or reorders
- * settles instead of jumping. Kept next to the transitions below so list and page motion stay in
- * step.
+ * settles instead of jumping. Kept next to the transitions below so a list stays in step with what
+ * comes and goes around it.
  */
 @Composable
 fun Modifier.animatedListItem(itemScope: LazyItemScope): Modifier = with(itemScope) {
@@ -90,32 +90,6 @@ fun ListRowFold(
         content = content
     )
 }
-
-private const val SHARED_AXIS_DURATION = 300
-// The outgoing page fades within the first part, the incoming one over the rest
-private const val SHARED_AXIS_FADE_OUT = 90
-private const val SHARED_AXIS_FADE_IN = SHARED_AXIS_DURATION - SHARED_AXIS_FADE_OUT
-// Shared Z axis: the screen coming in grows from a step below its size when entered and shrinks
-// from a step above it when returned to, while the one leaving goes the other way
-private const val SHARED_AXIS_Z_BELOW = 0.8f
-private const val SHARED_AXIS_Z_ABOVE = 1.1f
-private val SharedAxisScale = tween<Float>(SHARED_AXIS_DURATION, easing = FastOutSlowInEasing)
-
-private val SharedAxisFadeIn =
-    fadeIn(tween(SHARED_AXIS_FADE_IN, delayMillis = SHARED_AXIS_FADE_OUT, easing = LinearOutSlowInEasing))
-private val SharedAxisFadeOut = fadeOut(tween(SHARED_AXIS_FADE_OUT, easing = FastOutLinearInEasing))
-
-/**
- * Material's shared Z axis, for a screen opened deeper than the one it came from: it grows into
- * place as the one it covers swells and fades away, and back runs it in reverse. [forward] is the
- * way into the deeper screen.
- */
-fun sharedAxisZEnter(forward: Boolean): EnterTransition =
-    scaleIn(SharedAxisScale, initialScale = if (forward) SHARED_AXIS_Z_BELOW else SHARED_AXIS_Z_ABOVE) + SharedAxisFadeIn
-
-/** The screen making way in a [sharedAxisZEnter]. */
-fun sharedAxisZExit(forward: Boolean): ExitTransition =
-    scaleOut(SharedAxisScale, targetScale = if (forward) SHARED_AXIS_Z_ABOVE else SHARED_AXIS_Z_BELOW) + SharedAxisFadeOut
 
 /**
  * The [EnterTransition]s and [ExitTransition]s of whatever comes and goes within a page, kept in
@@ -179,13 +153,6 @@ object Animations {
         return fadeIn(tween(Defaults.ANIMATION_DURATION, delay, LinearOutSlowInEasing)) +
             scaleIn(tween(Defaults.ANIMATION_DURATION, delay, LinearOutSlowInEasing), initialScale = 0.8f)
     }
-
-    /**
-     * A page drawn back by the predictive back gesture: it shrinks away under the finger, as
-     * Material has a screen do, revealing the one it returns to.
-     */
-    val predictiveBackExit = scaleOut(tween(SHARED_AXIS_DURATION, easing = FastOutSlowInEasing), targetScale = 0.9f) +
-            fadeOut(tween(SHARED_AXIS_DURATION, easing = FastOutLinearInEasing))
 
     // Spring & custom transitions
     val springSlideUpEnter = slideInVertically(

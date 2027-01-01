@@ -46,8 +46,11 @@ private val PaneMinWidth = 400.dp
 /** Lowest window to have two panes, which a phone on its side stays under. */
 private val PanesMinHeight = 600.dp
 
-/** What the first page beside the main screen opens over, and the last one closes to. */
-private val NoPage = NavEntry<Screen>(key = Screen.Home, contentKey = "no_page") {}
+/**
+ * What the first page beside the main screen opens over, and the last one closes to. As large as a page,
+ * as that is how far a page moves.
+ */
+private val NoPage = NavEntry<Screen>(key = Screen.Home, contentKey = "no_page") { Box(Modifier.fillMaxSize()) }
 
 /**
  * Whether the main screen stays beside a page opened from it, as on a tablet. A TV shows one of them

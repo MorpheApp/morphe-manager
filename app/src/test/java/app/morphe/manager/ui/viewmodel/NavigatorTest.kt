@@ -157,6 +157,42 @@ class NavigatorTest {
     }
 
     @Test
+    fun `going back from a screen brings along what it asked for`() {
+        listOf<() -> Unit>({ navigator.back() }, { navigator.close(about) }).forEach { goBack ->
+            var timesBack = 0
+            navigator.open(about)
+            navigator.onBackFrom(about) { timesBack++ }
+
+            navigator.open(Screen.Licenses)
+            navigator.back()
+            assertEquals(0, timesBack)
+
+            goBack()
+            goBack()
+            assertEquals(1, timesBack)
+        }
+    }
+
+    @Test
+    fun `a screen closed for another reason is not gone back from`() {
+        listOf<() -> Unit>(
+            { navigator.backHome() },
+            { navigator.openFromHome(Screen.Licenses) },
+            { navigator.replace(Screen.Licenses) { it == about } }
+        ).forEach { close ->
+            var timesBack = 0
+            navigator.open(about)
+            navigator.onBackFrom(about) { timesBack++ }
+            close()
+
+            // What it asked for is gone with it, and not there for the next one like it
+            navigator.open(about)
+            navigator.back()
+            assertEquals(0, timesBack)
+        }
+    }
+
+    @Test
     fun `what follows a screen closing runs once, whatever closes it`() {
         listOf<(Screen) -> Unit>(
             { navigator.back() },

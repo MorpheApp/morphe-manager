@@ -156,15 +156,15 @@ fun Modifier.glassFill(
     val radius = with(LocalDensity.current) { GlassBlurRadius.toPx() } * GlassBlurScale
     val blur = rememberGraphicsLayer()
     val effect = remember(radius) { BlurEffect(radius, radius) }
-    var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy()) }
+    val place = remember(backdrop) { GlassPlace(backdrop) }
 
-    return onGloballyPositioned { coordinates = it }
+    return onGloballyPositioned { place.coordinates = it }
         .clip(shape)
         .drawBehind {
             blur.renderEffect = effect
             blur.record(size = IntSize(ceil(size.width * GlassBlurScale).toInt(), ceil(size.height * GlassBlurScale).toInt())) {
                 drawRect(page)
-                scale(GlassBlurScale, pivot = Offset.Zero) { drawBackdrop(backdrop, coordinates) }
+                scale(GlassBlurScale, pivot = Offset.Zero) { drawBackdrop(place) }
             }
             scale(1 / GlassBlurScale, pivot = Offset.Zero) { drawLayer(blur) }
             drawRect(tint, alpha = density.frostedTint)
@@ -178,12 +178,28 @@ internal fun KeepRecorded(backdrop: GlassBackdrop) = DisposableEffect(backdrop) 
     onDispose { backdrop.glassCount-- }
 }
 
-/** Draws what [backdrop] holds where the glass at [glass] covers it. */
-internal fun DrawScope.drawBackdrop(backdrop: GlassBackdrop, glass: LayoutCoordinates?) {
-    backdrop.behind?.let { drawBackdrop(it, glass) }
-    val content = backdrop.layer ?: return
-    val origin = glass?.originOf(backdrop.coordinates) ?: return
-    if (backdrop.isRecorded) translate(origin.x, origin.y) { drawLayer(content) }
+/**
+ * Where a piece of glass lies over [backdrop] and what is behind it. That stays the same while they all
+ * move together, as with a page sliding in, which then does not have the glass blurred anew every frame.
+ */
+@Stable
+internal class GlassPlace(backdrop: GlassBackdrop) {
+    // The same object after every move, so each one set has to count as a change
+    var coordinates by mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy())
+
+    // The farthest behind first, as they are drawn
+    private val backdrops = generateSequence(backdrop) { it.behind }.toList().asReversed()
+
+    /** What the glass covers and where each of it starts, seen from the glass. */
+    val covered by derivedStateOf { backdrops.map { it to coordinates?.originOf(it.coordinates) } }
+}
+
+/** Draws what the glass at [place] covers. */
+internal fun DrawScope.drawBackdrop(place: GlassPlace) = place.covered.forEach { [backdrop, origin] ->
+    val content = backdrop.layer
+    if (origin != null && content != null && backdrop.isRecorded) {
+        translate(origin.x, origin.y) { drawLayer(content) }
+    }
 }
 
 /** Where [other] starts in these coordinates, across windows too, or null while either is gone. */

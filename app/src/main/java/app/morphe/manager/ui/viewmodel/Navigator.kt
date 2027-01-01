@@ -27,6 +27,9 @@ class Navigator(savedState: SavedStateHandle) {
     // What follows an unsaved screen being closed, gone with the app just as that screen is
     private val whenClosed = mutableMapOf<Screen.Unsaved, () -> Unit>()
 
+    // What back from a screen does besides closing it, for as long as that screen is open
+    private val backActions = mutableMapOf<Screen, () -> Unit>()
+
     // What screens were closed with, by request, until it is taken
     private val results = mutableMapOf<String, Any>()
 
@@ -85,11 +88,20 @@ class Navigator(savedState: SavedStateHandle) {
         val left = screens.drop(1).filter { it != screen && replaced(it) }
         val under = left.firstOrNull()?.let { screens[screens.indexOf(it) - 1] } ?: over
         left.forEach(whenClosed::remove)
+        backActions -= left
         if (onClosed != null && screen is Screen.Unsaved) whenClosed[screen] = onClosed
 
         // Added before the others leave, as the display is never to find the stack without either
         openOver(under, screen)
         screens.removeAll(left)
+    }
+
+    /**
+     * Has [action] follow the user going back from [screen], be it by a gesture or a button. Closed for
+     * another reason, as when a notification leads elsewhere, the screen goes without it.
+     */
+    fun onBackFrom(screen: Screen, action: () -> Unit) {
+        backActions[screen] = action
     }
 
     /** Closes [screen] while it is the one shown, so a second tap on it as it leaves closes no other. */
@@ -113,14 +125,20 @@ class Navigator(savedState: SavedStateHandle) {
     /** Closes every screen [predicate] picks, wherever it stands over the main one. */
     fun closeAll(predicate: (Screen) -> Boolean) = leave(screens.drop(1).filter(predicate))
 
-    /** Closes the screen shown, down to the main one. */
-    fun back() = leave(screens.drop(1).takeLast(1))
+    /** Goes back from the screen shown, down to the main one. */
+    fun back() {
+        val shown = screens.drop(1).lastOrNull() ?: return
+        val action = backActions[shown]
+        leave(listOf(shown))
+        action?.invoke()
+    }
 
     /** Closes every screen over the main one. */
     fun backHome() = leave(screens.drop(1))
 
     private fun leave(left: List<Screen>) {
         screens.removeAll(left)
+        backActions -= left
         // The topmost first, as the user would have closed them
         left.asReversed().forEach { whenClosed.remove(it)?.invoke() }
     }

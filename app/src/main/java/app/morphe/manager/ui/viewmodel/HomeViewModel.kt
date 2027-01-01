@@ -245,6 +245,9 @@ class HomeViewModel(
      */
     val batchRun: StateFlow<BatchRunState?> = batchPatchCoordinator.state
 
+    /** Whether the queue is open on its own screen, and the home screen has no need to lead to it. */
+    val isBatchQueueOpen by derivedStateOf { navigator.screens.any { it is Screen.BatchPatcher } }
+
     /** The queue waiting to be started, which apps are added to from here. */
     val savedBatchQueue: StateFlow<SavedBatchQueue?> = batchPatchCoordinator.savedQueue
 

@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.layer.CompositingStrategy
 import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
@@ -223,9 +222,9 @@ internal fun Modifier.liquidGlassFill(
     KeepRecorded(backdrop)
     val bent = rememberGraphicsLayer()
     val drawn = rememberGraphicsLayer()
-    var coordinates by remember { mutableStateOf<LayoutCoordinates?>(null, neverEqualPolicy()) }
+    val place = remember(backdrop) { GlassPlace(backdrop) }
 
-    return onGloballyPositioned { coordinates = it }
+    return onGloballyPositioned { place.coordinates = it }
         .drawWithCache {
             val margin = ceil(EdgeMargin.toPx())
             val room = IntSize(ceil(size.width + margin * 2).toInt(), ceil(size.height + margin * 2).toInt())
@@ -234,7 +233,7 @@ internal fun Modifier.liquidGlassFill(
                 bent.renderEffect = effect
                 bent.record(size = room) {
                     drawRect(page)
-                    translate(margin, margin) { drawBackdrop(backdrop, coordinates) }
+                    translate(margin, margin) { drawBackdrop(place) }
                 }
                 // Where only a part of the window is redrawn, an effect gets no more than what is behind that part.
                 // This layer keeps the glass whole, so its edge has something to bend in from outside of it

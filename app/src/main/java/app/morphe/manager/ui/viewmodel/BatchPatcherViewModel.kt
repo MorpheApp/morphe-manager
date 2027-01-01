@@ -10,6 +10,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -95,6 +96,9 @@ class BatchPatcherViewModel(
     private val selectionPanel: SelectionPanelController
 ) : ViewModel(), RunSetup {
     val state = coordinator.state
+
+    /** Whether the screen of the queue is still open, rather than on its way out. */
+    val isOpen by derivedStateOf { queue in navigator.screens }
 
     private val steps = RunSteps(navigator, queue, onLeft = ::endSetup)
 
@@ -708,6 +712,12 @@ class BatchPatcherViewModel(
         coordinator.clear()
     }
 
+    /** Ends the automatic pass with the screen it goes on for, and a run whose results the user is done with. */
+    private fun onBack() {
+        stopAutoDownload()
+        if (state.value?.phase == BatchPhase.FINISHED) clear()
+    }
+
     fun retryUnfinished() = coordinator.retryUnfinished()
 
     /**
@@ -766,6 +776,7 @@ class BatchPatcherViewModel(
 
     // Last in the class, as the pass reads state declared all over it
     init {
+        navigator.onBackFrom(queue, ::onBack)
         viewModelScope.launch { plan() }
         viewModelScope.launch {
             prefs.autoDownloadApkHelpersInBatch.flow.collect { autoDownloadEnabled = it }

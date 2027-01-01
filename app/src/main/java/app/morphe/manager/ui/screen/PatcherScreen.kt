@@ -152,12 +152,13 @@ private fun PatcherScreenContent(
     // the way back from the error, a rotation or a font change leaves it closed
     EventEffect(flow = patcherViewModel.patchingFailedEvent) { showFailure(PatcherFailure.PATCHING) }
 
-    BackHandler {
+    // Taken over only while patching, as back left to the navigation shows under the gesture where it leads
+    BackHandler(enabled = patcherViewModel.isPatching) {
         if (patcherViewModel.isPatching) {
             // Show cancel dialog if patching is in progress
             showCancelDialog = true
         } else {
-            // Allow normal back navigation if patching is complete or failed
+            // Allow normal back navigation if patching is complete or failed by the end of the gesture
             onBack()
         }
     }

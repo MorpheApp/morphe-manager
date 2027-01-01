@@ -74,6 +74,7 @@ import kotlin.time.Duration.Companion.milliseconds
  * @param startHelper Has a download helper fetch an APK the queue asks for on its own, see
  *   [ApkPickers.startHelper].
  * @param background The background of the app, which moves along with the run on screen.
+ * @param onLeave Goes to the home screen, where an alert still leads back to the results.
  * @param onOpenGames Opens the mini-games, null where they are turned off.
  */
 @Composable
@@ -83,6 +84,7 @@ fun BatchPatcherScreen(
     startHelper: (ApkDownloadHelperContract.Helper) -> Boolean,
     onOpen: (Screen) -> Unit,
     onBack: () -> Unit,
+    onLeave: () -> Unit,
     onStartTour: () -> Unit,
     onDeclineTour: () -> Unit,
     onOpenGames: (() -> Unit)?,
@@ -104,12 +106,11 @@ fun BatchPatcherScreen(
         prompts = viewModel.postPatchPrompts,
         onStartTour = onStartTour,
         onDeclineTour = onDeclineTour,
-        onLeave = onBack
+        onLeave = onLeave
     )
 
     // Clearing the queue empties the state, while the page leaves as it stood
-    var closing by remember { mutableStateOf(false) }
-    val current = rememberWhileVisible(visible = !closing, value = state)
+    val current = rememberWhileVisible(visible = viewModel.isOpen, value = state)
     // One list drives both "Install all" and the button of each card
     val installRequestsByItem = remember(current?.items) { viewModel.installRequests(current) }
     val installRequests: List<InstallQueueRequest> = installRequestsByItem.values.toList()
@@ -150,21 +151,20 @@ fun BatchPatcherScreen(
     var showClearDialog by remember { mutableStateOf(false) }
     var showKeepDialog by remember { mutableStateOf(false) }
 
-    val leave: (clear: Boolean) -> Unit = { clear ->
-        closing = true
-        if (clear) viewModel.clear()
-        onBack()
+    val ask: (() -> Unit)? = when {
+        current?.isActive == true -> { { showCancelDialog = true } }
+        // A queue nobody chose to keep would stay behind unnoticed, so leaving it asks what to do
+        current?.asksBeforeLeaving == true -> {
+            {
+                viewModel.stopAutoDownload()
+                showKeepDialog = true
+            }
+        }
+        else -> null
     }
-    // A queue nobody chose to keep would stay behind unnoticed, so leaving it asks what to do
-    val close: () -> Unit = {
-        viewModel.stopAutoDownload()
-        if (current?.asksBeforeLeaving == true) showKeepDialog = true
-        else leave(current?.phase == BatchPhase.FINISHED)
-    }
-
-    BackHandler {
-        if (current?.isActive == true) showCancelDialog = true else close()
-    }
+    val close = ask ?: onBack
+    // Taken over only to ask, as back left to the navigation shows under the gesture where it leads
+    BackHandler(enabled = ask != null, onBack = close)
 
     if (showCancelDialog) {
         ConfirmDialog(
@@ -188,7 +188,8 @@ fun BatchPatcherScreen(
             primaryText = stringResource(R.string.clear),
             onConfirm = {
                 showClearDialog = false
-                leave(true)
+                viewModel.clear()
+                onBack()
             },
             onDismiss = { showClearDialog = false }
         )
@@ -206,12 +207,13 @@ fun BatchPatcherScreen(
                     onPrimaryClick = {
                         showKeepDialog = false
                         viewModel.keep()
-                        leave(false)
+                        onBack()
                     },
                     secondaryText = stringResource(R.string.clear),
                     onSecondaryClick = {
                         showKeepDialog = false
-                        leave(true)
+                        viewModel.clear()
+                        onBack()
                     }
                 )
             }

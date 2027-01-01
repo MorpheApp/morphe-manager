@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertLeftPositionInRootIsEqualTo
 import androidx.compose.ui.test.assertWidthIsEqualTo
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -60,6 +61,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /** The main screen beside what is opened from it, and the remote going between them. */
 @RunWith(RobolectricTestRunner::class)
@@ -228,6 +230,7 @@ class HomePanesTest {
         dragBack()
         assertShown("Home", "About")
         rule.onNodeWithTag("Home").assertWidthIsEqualTo(750.dp)
+        assertTrue(rule.onNodeWithTag("About").getUnclippedBoundsInRoot().left > 1000.dp)
         rule.runOnUiThread { gesture.backCompleted() }
         rule.mainClock.autoAdvance = true
         rule.waitForIdle()

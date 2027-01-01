@@ -5,9 +5,9 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
@@ -33,6 +33,9 @@ import kotlin.math.sign
 
 /** Width of the navigation down the side of a landscape screen. */
 val NavigationSidebarWidth = 220.dp
+
+/** How much of the apps a back gesture on a side page draws into sight, as part of a page. */
+private const val APPS_PEEK = 0.35f
 
 /** The places the main screen pages between, in the order its pager lays them out. */
 enum class MainPage(@param:StringRes val titleRes: Int, val icon: ImageVector) {
@@ -91,7 +94,7 @@ fun MainPagerScaffold(
     val select: (MainPage) -> Unit = { target ->
         scope.launch { pagerState.turnTo(target) }
     }
-    ReturnToAppsOnBack(current = current, onReturn = { select(MainPage.APPS) })
+    ReturnToAppsOnBack(pagerState, onReturn = { select(MainPage.APPS) })
 
     val items = MainPage.entries.map { target ->
         MainNavItem(
@@ -193,10 +196,23 @@ private fun rememberNavigationCollapse(
     return collapse
 }
 
-/** Back on a side page returns to the apps. A scope of its own, so a page change recomposes only this. */
+/**
+ * Back on a side page returns to the apps, which the gesture draws into sight from the side they are
+ * on. A scope of its own, so a page change recomposes only this.
+ */
 @Composable
-private fun ReturnToAppsOnBack(current: () -> MainPage, onReturn: () -> Unit) {
-    BackHandler(enabled = current() != MainPage.APPS, onBack = onReturn)
+private fun ReturnToAppsOnBack(pagerState: PagerState, onReturn: () -> Unit) {
+    BackGestureHandler(
+        enabled = pagerState.currentPage != MainPage.APPS.ordinal,
+        // Short of half a page, which would turn to the apps before the gesture is let go
+        onDrag = { progress ->
+            val page = pagerState.currentPage
+            val side = (MainPage.APPS.ordinal - page).sign
+            pagerState.scrollToPage(page, side * APPS_PEEK * LinearOutSlowInEasing.transform(progress))
+        },
+        onCancel = { pagerState.animateScrollToPage(pagerState.currentPage) },
+        onBack = onReturn
+    )
 }
 
 /** Sets what stands side by side apart, such as the navigation and the pages it turns. */

@@ -249,7 +249,12 @@ fun HomeScreen(
             ) { startBatchPatch(repatchableApps) },
             patchesOnly = repatchableApps.all { it.status.rebuild == HomeAppStatus.NewerPatches }
         ),
-        batchQueue = BatchQueueAlertState(batchRun, savedBatchQueue, homeViewModel::resumeBatchQueue),
+        batchQueue = BatchQueueAlertState(
+            // A back gesture on the queue shows this screen as the user is to find it
+            run = batchRun.takeUnless { homeViewModel.isBatchQueueOpen },
+            saved = savedBatchQueue,
+            onShow = homeViewModel::resumeBatchQueue
+        ),
         bundleUpdate = BundleUpdateState(
             visible = homeViewModel.showBundleUpdateSnackbar,
             status = homeViewModel.snackbarStatus,
