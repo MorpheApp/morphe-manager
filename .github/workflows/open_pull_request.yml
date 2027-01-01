@@ -12,19 +12,39 @@ env:
 jobs:
   pull-request:
     name: Open pull request
+    permissions:
+      contents: read
+      pull-requests: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Open pull request
-        uses: repo-sync/pull-request@v2
-        with:
-          destination_branch: main
-          pr_title: 'chore: ${{ env.MESSAGE }}'
-          pr_body: |
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TITLE: 'chore: ${{ env.MESSAGE }}'
+          PR_BODY: |
             This pull request will ${{ env.MESSAGE }}.
 
             ## Before merging this PR
             - [ ] Pull & merge translations from Crowdin
-          pr_draft: true
+        run: |
+          # Nothing to open when both branches hold the same files.
+          main_tree="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .commit.tree.sha)"
+          if [ "$main_tree" = "$(git rev-parse 'HEAD^{tree}')" ]; then
+            echo "No file changes between $GITHUB_REF_NAME and main."
+            exit 0
+          fi
+
+          # Only one pull request can be open per branch.
+          existing="$(gh pr list --base main --head "$GITHUB_REF_NAME" --state open \
+            --json url,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .url')"
+          if [ -n "$existing" ]; then
+            echo "Pull request already exists: $existing"
+            exit 0
+          fi
+
+          gh pr create --draft --base main --head "$GITHUB_REF_NAME" --title "$PR_TITLE" --body "$PR_BODY"
