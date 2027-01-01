@@ -6,6 +6,7 @@
 package app.morphe.manager.ui.screen
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -15,6 +16,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -102,22 +105,24 @@ private fun HomePanes(home: NavEntry<Screen>, pages: List<NavEntry<Screen>>, onB
     val hasPage = pages.isNotEmpty()
     // Back goes through the pages first, as it does where they cover the main screen
     val homeBack = rememberNavigationEventDispatcherOwner(enabled = !hasPage)
+    val homeFocus = remember { FocusRequester() }
+    val pageFocus = remember { FocusRequester() }
 
     CompositionLocalProvider(LocalPageSettled provides isPageSettled()) {
         Row(modifier = Modifier.fillMaxSize()) {
             val homePane = WindowPane(
                 width = if (split && hasPage) windowWidth - pageWidth else windowWidth,
-                openedBeside = pages.lastOrNull()?.contentKey
+                openedBeside = pages.lastOrNull()?.contentKey,
+                endFocus = pageFocus.takeIf { split && hasPage }
             )
-            CompositionLocalProvider(
-                LocalWindowPane provides homePane,
-                LocalNavigationEventDispatcherOwner provides homeBack
-            ) {
-                Box(modifier = Modifier.weight(1f).fillMaxHeight()) { home.Content() }
+            CompositionLocalProvider(LocalNavigationEventDispatcherOwner provides homeBack) {
+                Pane(homePane, focus = homeFocus, modifier = Modifier.weight(1f)) { home.Content() }
             }
             if (split) {
                 PagesPane(width = pageWidth, isOpen = hasPage) {
-                    ScreenDisplay(entries = listOf(NoPage) + pages, onBack = onBack)
+                    Pane(WindowPane(pageWidth, startFocus = homeFocus), focus = pageFocus) {
+                        ScreenDisplay(entries = listOf(NoPage) + pages, onBack = onBack)
+                    }
                 }
             }
         }
@@ -140,8 +145,17 @@ private fun PagesPane(width: Dp, isOpen: Boolean, content: @Composable () -> Uni
             }
     ) {
         PaneDivider()
-        CompositionLocalProvider(LocalWindowPane provides WindowPane(width)) {
-            Box(modifier = Modifier.weight(1f).fillMaxHeight()) { content() }
-        }
+        content()
     }
+}
+
+/** The [content] of one [pane] of the two, which [focus] takes a remote into. */
+@Composable
+private fun Pane(
+    pane: WindowPane,
+    focus: FocusRequester,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit
+) = CompositionLocalProvider(LocalWindowPane provides pane) {
+    Box(modifier = modifier.fillMaxSize().focusRequester(focus).focusGroup()) { content() }
 }

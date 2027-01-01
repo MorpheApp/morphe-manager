@@ -112,7 +112,7 @@ fun HiddenAppsScreen(
                         onToggleSelection = { selection.pick(item.id) },
                         onUnhide = unhideReporting(item, homeApps::unhideApp),
                         onOpenPatches = { onOpenPatches(item) },
-                        modifier = Modifier.animatedListItem(this)
+                        modifier = Modifier.animatedListItem(this).risesOverPanel(selection.latest == item.id)
                     )
                 }
             }

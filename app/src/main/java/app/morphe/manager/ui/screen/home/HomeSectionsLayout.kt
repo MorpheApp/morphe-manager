@@ -7,8 +7,6 @@ package app.morphe.manager.ui.screen.home
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
@@ -715,31 +713,13 @@ internal fun MainAppsSection(
                     // Vertical fade overlay drawn on top of LazyColumn.
                     // The overlay is pointer-transparent so swipe gestures pass through
                     Box(modifier = Modifier.fillMaxSize()) {
-                        // Clears the action bar, plus itemSpacing for a consistent card gap
-                        val footerRoom = insets.bottom + itemSpacing
-                        // Eased rather than switched, so the last cards settle with the bar
-                        // rather than jumping
-                        val footerClearance by animateDpAsState(
-                            targetValue = footerRoom,
-                            animationSpec = tween(Defaults.ANIMATION_DURATION, easing = FastOutSlowInEasing),
-                            label = "footerClearance"
-                        )
-                        // Follows the clearance as it eases in, so the card rises with the panel
-                        // rather than settling only once the panel is fully up
-                        LaunchedEffect(state.isMultiSelectMode, state.selectedAppRequester, footerClearance) {
-                            if (state.isMultiSelectMode) state.selectedAppRequester?.bringIntoView()
-                        }
-                        // Cached so the LazyColumn doesn't allocate a new PaddingValues on
-                        // every recomposition (which can be per-frame under scroll)
-                        val listContentPadding = remember(insets, alertsHeight, footerRoom, footerClearance) {
-                            // Given in full at once, as a list resting at its end is pushed off it
-                            // while there is less, such as with the keyboard going down
-                            val bottom = maxOf(footerRoom, footerClearance)
-                            ListContentPadding(insets, bottom = bottom, extraTop = alertsHeight)
-                        }
                         val listBackdrop = rememberGlassBackdrop()
-                        // A focused row comes out from under the header, the alerts and the footer bar
-                        ProvideBringIntoViewInsets(top = topPadding, bottom = footerClearance, extraTop = alertsHeight) {
+                        // A focused or picked row comes out from under the header, the alerts and the footer bar
+                        ProvideBringIntoViewInsets(
+                            top = topPadding,
+                            bottom = insets.bottom + itemSpacing,
+                            extraTop = alertsHeight
+                        ) {
                             LazyColumn(
                                 state = listState,
                                 modifier = Modifier
@@ -748,7 +728,7 @@ internal fun MainAppsSection(
                                     .nestedScroll(pullToRefreshGuard),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(itemSpacing),
-                                contentPadding = listContentPadding
+                                contentPadding = rememberListPadding(gap = itemSpacing, extraTop = alertsHeight)
                             ) {
                                 if (header != null) item(key = "header") { header() }
 

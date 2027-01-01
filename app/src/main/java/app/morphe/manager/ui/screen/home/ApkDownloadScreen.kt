@@ -231,11 +231,11 @@ fun ApkDownloadScreen(
         }
     }
 
-    RunStepScaffold(
+    HeroScaffold(
         title = stringResource(R.string.home_download_instructions_title),
-        packageName = request.packageName,
-        appName = request.appName,
+        subject = request.appName,
         onBack = onBack,
+        accentColor = rememberAppColor(request.packageName),
         footer = {
             AppButtons(
                 actions = listOfNotNull(

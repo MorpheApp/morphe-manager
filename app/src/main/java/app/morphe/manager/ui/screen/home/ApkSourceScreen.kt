@@ -94,10 +94,9 @@ fun ApkSourceScreen(
     // A lone version leaves nothing to pick, so it is asked for in the singular and only read
     val picksVersion = isExpertMode && offeredVersions.size > 1
 
-    RunStepScaffold(
+    HeroScaffold(
         title = stringResource(R.string.home_apk_availability_title),
-        packageName = request.packageName,
-        appName = appName,
+        subject = appName,
         onBack = onBack,
         message = htmlStringResource(
             if (picksVersion) {
@@ -107,6 +106,7 @@ fun ApkSourceScreen(
             },
             appName
         ),
+        accentColor = rememberAppColor(request.packageName),
         footer = {
             val savedAction = savedApk?.let {
                 ButtonAction(

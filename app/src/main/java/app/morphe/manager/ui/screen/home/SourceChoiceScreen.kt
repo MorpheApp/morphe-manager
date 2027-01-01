@@ -44,11 +44,11 @@ fun SourceChoiceScreen(setup: RunSetup, onBack: () -> Unit) {
     val sourcesByUid = rememberSourcesByUid()
     val versionsBySource = remember(question) { question.versions.groupBy { it.bundleUid } }
 
-    RunStepScaffold(
+    HeroScaffold(
         title = stringResource(R.string.home_simple_bundle_select_title),
-        packageName = question.packageName,
-        appName = question.appName,
+        subject = question.appName,
         onBack = onBack,
+        accentColor = rememberAppColor(question.packageName),
         footer = {
             AppButtons(
                 listOf(

@@ -6,7 +6,6 @@
 package app.morphe.manager.ui.screen.settings
 
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.ui.model.navigation.Screen
@@ -41,8 +40,7 @@ fun SettingsSubpageScreen(
 ) {
     SubpageScaffold(
         title = stringResource(subpage.titleRes),
-        onBack = onBack,
-        contentAlignment = Alignment.Top
+        onBack = onBack
     ) {
         SettingsSubpageContent(subpage, homeViewModel, onOpen, onStartTour)
     }

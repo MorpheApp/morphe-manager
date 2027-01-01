@@ -31,10 +31,10 @@ import com.composables.icons.materialsymbols.rounded.Arrow_back
 /**
  * Title a page opens on, over a [subtitle] summing the page up, after a way back where the page was
  * opened from another and before its own [actions] and the toggle of its [search], see [HeaderBar].
- * It tells in words alone where the user is, as a picture among the controls would take the room of
- * the title.
  *
  * @param title Null while it heads the content instead, see [HeroScaffold].
+ * @param icon What the page is about, such as an app. Only for a header with the way back alone, as a
+ *   picture among more controls would take the room of the title.
  * @param subtitle A fact in a few words. What takes a sentence goes ahead of the content, see
  *   [PageDescription].
  * @param subtitleLoading Shows a shimmer in place of the [subtitle] while what it sums up loads.
@@ -46,6 +46,7 @@ import com.composables.icons.materialsymbols.rounded.Arrow_back
 fun PageHeader(
     title: String?,
     modifier: Modifier = Modifier,
+    icon: (@Composable (Modifier) -> Unit)? = null,
     subtitle: String? = null,
     subtitleLoading: Boolean = false,
     onBack: (() -> Unit)? = null,
@@ -56,24 +57,27 @@ fun PageHeader(
 ) {
     HeaderBar(
         title = {
-            Column {
-                // One line, so every page's header stands as tall beside its controls. A title
-                // too long for it scrolls through and settles at its start
-                CrossfadeText(
-                    text = title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    // Faded alone, as easing the size too would unfold a title out of its corner where
-                    // there was none
-                    transitionSpec = { Animations.fadeCrossfade()(this) using null },
-                    modifier = Modifier
-                        .semantics { if (title != null) heading() }
-                        .marquee()
-                )
-                if (subtitle != null || subtitleLoading) {
-                    LoadedSubtitle(subtitle.takeUnless { subtitleLoading })
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                icon?.invoke(Modifier.padding(end = Defaults.SpaceMedium).size(HeaderControlDefaults.Size))
+                Column {
+                    // One line, so every page's header stands as tall beside its controls. A title
+                    // too long for it scrolls through and settles at its start
+                    CrossfadeText(
+                        text = title,
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        maxLines = 1,
+                        // Faded alone, as easing the size too would unfold a title out of its corner where
+                        // there was none
+                        transitionSpec = { Animations.fadeCrossfade()(this) using null },
+                        modifier = Modifier
+                            .semantics { if (title != null) heading() }
+                            .marquee()
+                    )
+                    if (subtitle != null || subtitleLoading) {
+                        LoadedSubtitle(subtitle.takeUnless { subtitleLoading })
+                    }
                 }
             }
         },

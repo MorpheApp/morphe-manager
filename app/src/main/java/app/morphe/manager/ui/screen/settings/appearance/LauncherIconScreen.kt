@@ -103,6 +103,7 @@ fun LauncherIconScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = k
     SubpageScaffold(
         title = stringResource(R.string.settings_appearance_app_icon_selector_title),
         onBack = onBack,
+        contentAlignment = Alignment.CenterVertically,
         footer = {
             AppButton(
                 text = stringResource(R.string.apply),

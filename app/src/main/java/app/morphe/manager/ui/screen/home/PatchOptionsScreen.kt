@@ -263,15 +263,13 @@ fun PatchOptionsScreen(
     ) {
         SearchFieldBackHandler(search)
 
-        // What a search finds is read from the top, while the few options most patches have, or a
-        // search that finds none, stand in the middle
-        val isResultList = search.isFiltering && shownOptions.isNotEmpty()
         PageScrollColumn(
             query = search.query,
             // Spaced as the patch list the page opens from
             verticalArrangement = Arrangement.spacedBy(
                 space = Defaults.SpaceSmall,
-                alignment = if (isResultList) Alignment.Top else Alignment.CenterVertically
+                // Only the message of a search that finds none stands in the middle
+                alignment = if (shownOptions.isEmpty()) Alignment.CenterVertically else Alignment.Top
             )
         ) {
             // What the patch does leads into its options, and a search looks for an option instead

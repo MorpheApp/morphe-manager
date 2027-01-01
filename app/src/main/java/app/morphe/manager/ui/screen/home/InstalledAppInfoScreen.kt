@@ -178,22 +178,25 @@ fun InstalledAppInfoScreen(
 
     val exporter = rememberApkExporter()
 
+    @Composable
+    fun InstalledAppIcon(modifier: Modifier) {
+        // Resolved by name when the record has no metadata to show. A record whose artifacts are
+        // gone carries no icon either, and the glass placeholder tinted to the app's accent is what
+        // the home card shows for it
+        AppIcon(
+            packageInfo = viewModel.appInfo,
+            packageName = packageName,
+            storePackageName = catalogPackageName,
+            contentDescription = null,
+            placeholderGradientColors = listOf(infoAccentColor),
+            modifier = modifier
+        )
+    }
+
     // Head of the delete and uninstall confirmations
     @Composable
     fun AppConfirmSubject() {
-        ConfirmSubject(name = appLabel) { modifier ->
-            // Resolved by name when the record has no metadata to show. A record whose artifacts are
-            // gone carries no icon either, and the glass placeholder tinted to the app's accent is what
-            // the home card shows for it
-            AppIcon(
-                packageInfo = viewModel.appInfo,
-                packageName = packageName,
-                storePackageName = catalogPackageName,
-                contentDescription = null,
-                placeholderGradientColors = listOf(infoAccentColor),
-                modifier = modifier
-            )
-        }
+        ConfirmSubject(name = appLabel) { modifier -> InstalledAppIcon(modifier) }
     }
 
     AskOnScreen(
@@ -373,6 +376,7 @@ fun InstalledAppInfoScreen(
         header = {
             PageHeader(
                 title = appLabel,
+                icon = { modifier -> InstalledAppIcon(modifier) },
                 subtitle = loadedApp?.let { (appInfo?.versionName ?: it.version).withVersionPrefix() },
                 subtitleLoading = loadedApp == null,
                 onBack = onBack

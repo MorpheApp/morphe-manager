@@ -7,6 +7,8 @@ package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
@@ -60,19 +62,37 @@ data class PageInsets(
 val LocalPageInsets = compositionLocalOf { PageInsets() }
 
 /**
- * [PageInsets.contentPadding] of a list that starts lower by [extraTop]. That is read where the list
- * is measured, so what eases in under the header, such as the alerts, only lays the list out again.
+ * [PageInsets.contentPadding] of a list, whose last row stands [gap] clear of the bar under it. The
+ * room for a bar is given at once, as a list resting at its end would be pushed off it by less, and
+ * is eased back once the bar is gone, so the last rows settle rather than jump.
+ *
+ * @param extraTop Starts the list lower, by what eases in under the header, such as the alerts.
  */
+@Composable
+fun rememberListPadding(gap: Dp = Defaults.SpaceLarge, extraTop: () -> Dp = { 0.dp }): PaddingValues {
+    val insets = LocalPageInsets.current
+    val room = insets.bottom + gap
+    val easedRoom = animateDpAsState(
+        targetValue = room,
+        animationSpec = tween(Defaults.ANIMATION_DURATION, easing = FastOutSlowInEasing),
+        label = "list_room"
+    )
+    return remember(insets, room, easedRoom, extraTop) {
+        ListPadding(insets, bottom = { maxOf(room, easedRoom.value) }, extraTop = extraTop)
+    }
+}
+
+/** What eases is read where the list is measured, so it only lays the list out again. */
 @Stable
-class ListContentPadding(
+private class ListPadding(
     private val insets: PageInsets,
-    private val bottom: Dp = insets.bottom + Defaults.SpaceLarge,
-    private val extraTop: () -> Dp = { 0.dp }
+    private val bottom: () -> Dp,
+    private val extraTop: () -> Dp
 ) : PaddingValues {
     override fun calculateLeftPadding(layoutDirection: LayoutDirection) = insets.horizontal
     override fun calculateTopPadding() = insets.top + Defaults.SpaceMedium + extraTop()
     override fun calculateRightPadding(layoutDirection: LayoutDirection) = insets.horizontal
-    override fun calculateBottomPadding() = bottom
+    override fun calculateBottomPadding() = bottom()
 }
 
 /**
@@ -237,8 +257,9 @@ fun PageScaffold(
  *
  * @param accentColor Color of the app or source the page is about, see [PageScaffold].
  * @param alwaysShowBand Keeps the header's band down at rest too, see [PageScaffold].
- * @param contentAlignment Where [content] shorter than the page stands. Rows to look through and
- *   text to read start from the top.
+ * @param contentAlignment Where [content] shorter than the page stands. Fields, rows and text start
+ *   from the top, where they stay put as one of them grows. A single thing to look at or to pick
+ *   stands in the middle.
  * @param loading Holds the [content] back until what it shows is read, see [PageBody].
  * @param footer The page's actions, see [PageScaffold].
  * @param hideFooterWhileTyping Folds the [footer] away while the keyboard is up, see [PageScaffold].
@@ -254,7 +275,7 @@ fun SubpageScaffold(
     actions: (@Composable RowScope.() -> Unit)? = null,
     accentColor: Color? = null,
     alwaysShowBand: Boolean = false,
-    contentAlignment: Alignment.Vertical = Alignment.CenterVertically,
+    contentAlignment: Alignment.Vertical = Alignment.Top,
     loading: Boolean = false,
     footer: (@Composable () -> Unit)? = null,
     hideFooterWhileTyping: Boolean = false,

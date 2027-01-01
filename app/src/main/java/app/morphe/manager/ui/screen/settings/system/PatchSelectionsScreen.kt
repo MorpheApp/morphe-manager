@@ -397,7 +397,9 @@ private fun SelectionList(
                     expanded = expanded,
                     onToggleExpanded = { toggleExpanded(packageName) },
                     segment = ListSegment.of(0, rows),
-                    modifier = Modifier.animatedListItem(this)
+                    modifier = Modifier
+                        .animatedListItem(this)
+                        .risesOverPanel(selectedPackages.latest == packageName)
                 )
             }
 

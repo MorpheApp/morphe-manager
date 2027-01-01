@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -180,7 +179,6 @@ fun LicenseScreen(library: String, onBack: () -> Unit) {
         onBack = onBack,
         subtitle = terms?.licenses,
         subtitleLoading = terms == null,
-        contentAlignment = Alignment.Top,
         loading = terms == null
     ) {
         terms?.let { AutoLinkText(it.text) }

@@ -17,6 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /** What is picked in a list while another screen covers it, which only what is saved outlives. */
@@ -66,5 +67,25 @@ class SelectionStateTest {
         assertTrue(selection.isActive)
         selection.retain { false }
         assertFalse(selection.isActive)
+    }
+
+    @Test
+    fun `the key picked last is the latest until it is let go`() = rule.runOnIdle {
+        selection.pick("first")
+        selection.pick("second")
+        selection.pick("first")
+        assertEquals("second", selection.latest)
+        selection.pick("second")
+        assertNull(selection.latest)
+    }
+
+    @Test
+    fun `no key is the latest once picking has ended`() = rule.runOnIdle {
+        selection.pick("first")
+        selection.isActive = false
+        assertNull(selection.latest)
+        selection.end()
+        selection.isActive = true
+        assertNull(selection.latest)
     }
 }

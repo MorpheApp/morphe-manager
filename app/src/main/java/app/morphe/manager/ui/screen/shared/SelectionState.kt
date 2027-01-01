@@ -5,14 +5,19 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 
 /**
  * The keys of what is picked in a list, and whether the list is being picked from at all, which it
@@ -25,6 +30,11 @@ class SelectionState<K : Any> internal constructor() {
     /** Whether the list is being picked from, so that a tap picks a row rather than opens it. */
     var isActive by mutableStateOf(false)
 
+    private var lastPicked by mutableStateOf<K?>(null)
+
+    /** The key picked last, while it still is, whose row the list keeps in sight, see [risesOverPanel]. */
+    val latest: K? get() = lastPicked?.takeIf { isActive && contains(it) }
+
     val keys: List<K> get() = backing
     val size: Int get() = backing.size
     val isEmpty: Boolean get() = backing.isEmpty()
@@ -33,7 +43,9 @@ class SelectionState<K : Any> internal constructor() {
     fun contains(key: K): Boolean = key in backing
 
     fun toggle(key: K) {
-        if (!backing.remove(key)) backing.add(key)
+        if (backing.remove(key)) return
+        backing.add(key)
+        lastPicked = key
     }
 
     /** Toggles [key], which starts a selection where there is none. */
@@ -79,3 +91,20 @@ private fun <K : Any> selectionSaver() = listSaver<SelectionState<K>, K>(
         }
     }
 )
+
+/**
+ * Scrolls the row out from under the panel its selection docks over the list once it is the one
+ * [picked] last, see [SelectionState.latest], and again should the panel grow.
+ */
+@Composable
+fun Modifier.risesOverPanel(picked: Boolean): Modifier {
+    val requester = remember { BringIntoViewRequester() }
+    val room = if (picked) LocalPageInsets.current.bottom else null
+    // A row scrolled back into the list may come in as the one picked, and stays where it is then
+    var clearedFor by remember { mutableStateOf(room) }
+    LaunchedEffect(room) {
+        if (room != null && room != clearedFor) requester.bringIntoView()
+        clearedFor = room
+    }
+    return bringIntoViewRequester(requester)
+}

@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -43,6 +44,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 private const val TITLE = "Need help finding the APK?"
+private const val SUBJECT = "YouTube"
 private const val CONTENT = "content"
 
 /** Where the title of a page that asks one thing stands. */
@@ -62,9 +64,9 @@ class PageHeroTest {
     @After
     fun tearDown() = stopKoin()
 
-    private fun showQuestion(contentHeight: Dp) = rule.setContent {
+    private fun showQuestion(contentHeight: Dp, subject: String? = null) = rule.setContent {
         MaterialTheme {
-            HeroScaffold(title = TITLE, onBack = {}) {
+            HeroScaffold(title = TITLE, onBack = {}, subject = subject) {
                 Spacer(modifier = Modifier.testTag(CONTENT).fillMaxWidth().height(contentHeight))
             }
         }
@@ -97,18 +99,29 @@ class PageHeroTest {
     }
 
     @Test
-    fun `a header is as tall without a subtitle or a title, so its controls stay where they were`() {
+    fun `a header that names what the question is about keeps to it`() {
+        showQuestion(contentHeight = 4000.dp, subject = SUBJECT)
+        rule.onNodeWithText(SUBJECT).assertIsDisplayed()
+
+        rule.onRoot().performTouchInput { swipeUp() }
+        rule.onNodeWithText(SUBJECT).assertIsDisplayed()
+        rule.onAllNodesWithText(TITLE).assertCountEquals(1)
+    }
+
+    @Test
+    fun `a header is as tall with an icon or without a title, so its controls stay where they were`() {
         rule.setContent {
             MaterialTheme {
                 Column {
-                    PageHeader(title = TITLE, subtitle = "Morphe", modifier = Modifier.testTag("full"), onBack = {})
+                    PageHeader(title = TITLE, subtitle = SUBJECT, modifier = Modifier.testTag("full"), onBack = {})
+                    PageHeader(title = TITLE, icon = { Spacer(it) }, modifier = Modifier.testTag("icon"), onBack = {})
                     PageHeader(title = TITLE, modifier = Modifier.testTag("title"), onBack = {})
                     PageHeader(title = null, modifier = Modifier.testTag("bare"), onBack = {})
                 }
             }
         }
 
-        val heights = listOf("full", "title", "bare").map { rule.onNodeWithTag(it).getUnclippedBoundsInRoot().height }
+        val heights = listOf("full", "icon", "title", "bare").map { rule.onNodeWithTag(it).getUnclippedBoundsInRoot().height }
         assertEquals(1, heights.distinct().size, "$heights")
     }
 }

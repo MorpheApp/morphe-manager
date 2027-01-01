@@ -12,7 +12,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -23,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.hasPrereleaseChannel
@@ -470,8 +470,13 @@ private fun SourcesPageContent(
         // Bundle cards, running on under the header and the navigation floating over the page
         val listRowResizing = remember { ListRowResizing() }
         CompositionLocalProvider(LocalListRowResizing provides listRowResizing) {
-            // A row the tour turns to comes out from under the header, the alerts and the navigation
-            ProvideBringIntoViewInsets(top = insets.top, bottom = insets.bottom, extraTop = alertsHeight) {
+            // A row the tour turns to or a card picked comes out from under the header, the alerts and
+            // whatever covers the lower edge
+            ProvideBringIntoViewInsets(
+                top = insets.top + Defaults.SpaceMedium,
+                bottom = insets.bottom + Defaults.SpaceMedium,
+                extraTop = alertsHeight
+            ) {
                 AppPullToRefreshBox(
                     // The cards show which sources are being updated, and the update says how it went
                     isRefreshing = false,
@@ -488,9 +493,7 @@ private fun SourcesPageContent(
                             .backdropSource(listBackdrop)
                             .verticalScrollFade(listState),
                         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium),
-                        contentPadding = remember(insets, alertsHeight) {
-                            ListContentPadding(insets, extraTop = alertsHeight)
-                        }
+                        contentPadding = rememberListPadding(extraTop = alertsHeight)
                     ) {
                         if (isLoadingSources) {
                             items(SourceShimmerRows, key = { index -> "shimmer_$index" }) {
@@ -643,7 +646,9 @@ private fun SourcesPageContent(
                                         { by -> rows.indexOf(row).let { moveRow(it, it + by) } }
                                     } else null,
                                     tour = onboardingState?.takeIf { isFirstCard },
-                                    modifier = Modifier.zIndex(if (itemIsDragging) 1f else 0f)
+                                    modifier = Modifier
+                                        .zIndex(if (itemIsDragging) 1f else 0f)
+                                        .risesOverPanel(state.selection.latest == bundle.uid)
                                 )
                             }
                         }

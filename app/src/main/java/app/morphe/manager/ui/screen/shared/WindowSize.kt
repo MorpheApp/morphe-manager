@@ -15,6 +15,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
@@ -67,8 +68,15 @@ data class WindowSize(
  * The part of the window a screen is drawn in while it shares it with another.
  *
  * @param openedBeside Key of the screen opened from this one into the pane beside it, if any.
+ * @param startFocus Takes a remote to the screen in the pane before this one, if any.
+ * @param endFocus Takes a remote to the screen in the pane after this one, if any.
  */
-data class WindowPane(val width: Dp, val openedBeside: Any? = null)
+data class WindowPane(
+    val width: Dp,
+    val openedBeside: Any? = null,
+    val startFocus: FocusRequester? = null,
+    val endFocus: FocusRequester? = null
+)
 
 /** The [WindowPane] this is drawn in, null on a screen that has the window to itself. */
 val LocalWindowPane = compositionLocalOf<WindowPane?> { null }

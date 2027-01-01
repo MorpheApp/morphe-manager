@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -67,6 +68,7 @@ fun CardSwipesScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = koi
     SubpageScaffold(
         title = stringResource(R.string.settings_appearance_swipes),
         onBack = onBack,
+        contentAlignment = Alignment.CenterVertically,
         spacing = Defaults.SpaceMedium
     ) {
         PageDescription(text = stringResource(R.string.settings_appearance_swipes_description))

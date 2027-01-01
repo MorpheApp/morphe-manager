@@ -10,6 +10,7 @@ import android.content.res.Configuration
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,9 +25,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsFocused
@@ -46,6 +50,7 @@ import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.NavigationEvent
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.shared.LocalPageSettled
+import app.morphe.manager.ui.screen.shared.rememberPagerPageFocus
 import app.morphe.manager.ui.screen.shared.windowSizeDp
 import app.morphe.manager.ui.viewmodel.Navigator
 import org.junit.Before
@@ -67,6 +72,7 @@ class HomePanesTest {
     private val gesture = DirectNavigationEventInput()
     private var windowWidth by mutableIntStateOf(1280)
     private lateinit var inputModes: InputModeManager
+    private lateinit var focusManager: FocusManager
 
     private var homeOnSidePage by mutableStateOf(false)
     private var homeTimesComposed = 0
@@ -76,6 +82,7 @@ class HomePanesTest {
     fun setUp() {
         rule.setContent {
             inputModes = LocalInputModeManager.current
+            focusManager = LocalFocusManager.current
             val window = Configuration(LocalConfiguration.current).apply { screenWidthDp = windowWidth }
             CompositionLocalProvider(LocalConfiguration provides window) {
                 ScreenDisplay(
@@ -94,11 +101,13 @@ class HomePanesTest {
                                     homeTimesComposed++
                                     onDispose { }
                                 }
-                                Page("Home")
+                                Box(modifier = rememberPagerPageFocus()) { Page("Home") }
                                 // Composed while it is measured, as the pages of the main pager are
                                 BoxWithConstraints { BackHandler(homeOnSidePage) { homeOnSidePage = false } }
                             }
-                            entry<Screen.About> { Page("About") }
+                            entry<Screen.About> {
+                                Box(modifier = rememberPagerPageFocus()) { Page("About") }
+                            }
                             entry<Screen.Licenses> { Page("Licenses") }
                             entry<Screen.MiniGames> { Page("Games") }
                         }
@@ -132,6 +141,8 @@ class HomePanesTest {
     }
 
     private fun useRemote() = rule.runOnIdle { inputModes.requestInputMode(InputMode.Keyboard) }
+
+    private fun step(direction: FocusDirection) = rule.runOnIdle { focusManager.moveFocus(direction) }
 
     /** Steps through the frames of a back gesture without finishing its animations. */
     private fun dragBack() {
@@ -279,5 +290,20 @@ class HomePanesTest {
         rule.onNodeWithText("Licenses row 0").assertIsFocused()
         go { back() }
         rule.onNodeWithText("Home row 2").assertIsFocused()
+    }
+
+    @Test
+    fun `a remote steps from the main screen onto the page beside it and back`() {
+        useRemote()
+        rule.onNodeWithText("Home row 1").requestFocus()
+        step(FocusDirection.Right)
+        rule.onNodeWithText("Home row 1").assertIsFocused()
+
+        go { openFromHome(Screen.About) }
+        rule.onNodeWithText("About row 2").requestFocus()
+        step(FocusDirection.Left)
+        rule.onNodeWithText("Home row 2").assertIsFocused()
+        step(FocusDirection.Right)
+        rule.onNodeWithText("About row 0").assertIsFocused()
     }
 }

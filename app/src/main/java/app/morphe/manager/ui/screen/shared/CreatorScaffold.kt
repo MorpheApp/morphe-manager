@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
@@ -83,7 +82,6 @@ fun CreatorGuideScreen(@StringRes titleRes: Int, sections: List<Pair<Int, Int>>,
     SubpageScaffold(
         title = stringResource(titleRes),
         onBack = onBack,
-        contentAlignment = Alignment.Top,
         spacing = Defaults.SpaceSmall
     ) {
         sections.forEach { [title, body] ->

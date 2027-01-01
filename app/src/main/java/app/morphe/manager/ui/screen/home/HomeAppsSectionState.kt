@@ -7,7 +7,6 @@ package app.morphe.manager.ui.screen.home
 
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import app.morphe.manager.ui.model.HomeAppItem
@@ -38,8 +37,6 @@ internal class HomeAppsSectionState(
 ) {
     // Selection. It is ended by a reorder, which holds on to what was picked
     var isMultiSelectMode by selectedPackages::isActive
-    /** The card the latest pick selected, which the list keeps clear of the selection panel. */
-    var selectedAppRequester by mutableStateOf<BringIntoViewRequester?>(null)
     /** Group the latest card was picked in, which decides the selection's group when an app sits in several. */
     var pickedGroupKey by pickedGroup
 
@@ -118,7 +115,6 @@ internal class HomeAppsSectionState(
 
     fun exitMultiSelect() {
         selectedPackages.end()
-        selectedAppRequester = null
         pickedGroupKey = null
     }
 
@@ -140,16 +136,10 @@ internal class HomeAppsSectionState(
         isCategoryReorderMode = false
     }
 
-    /** Toggles a card, which [requester] brings out from under the selection panel once selected. */
-    fun toggleSelection(packageName: String, requester: BringIntoViewRequester) {
-        selectedAppRequester = requester.takeUnless { selectedPackages.contains(packageName) }
-        selectedPackages.toggle(packageName)
-    }
-
     /** Toggles a card in a grouped view, remembering the group it was picked in. */
-    fun toggleInGroup(packageName: String, groupKey: String, requester: BringIntoViewRequester) {
+    fun toggleInGroup(packageName: String, groupKey: String) {
         pickedGroupKey = groupKey
-        toggleSelection(packageName, requester)
+        selectedPackages.toggle(packageName)
     }
 }
 

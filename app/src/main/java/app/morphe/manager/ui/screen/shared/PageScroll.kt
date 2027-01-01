@@ -108,7 +108,7 @@ fun PageLazyList(
                     .fillMaxSize()
                     .backdropSource(backdrop)
                     .verticalScrollFade(state),
-                contentPadding = LocalPageInsets.current.contentPadding,
+                contentPadding = rememberListPadding(),
                 verticalArrangement = if (empty == null) verticalArrangement else LastInMiddle(verticalArrangement),
                 userScrollEnabled = userScrollEnabled
             ) {

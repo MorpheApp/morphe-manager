@@ -65,6 +65,7 @@ fun AppSigningKeyScreen(onBack: () -> Unit, viewModel: AppSigningKeyViewModel = 
     SubpageScaffold(
         title = stringResource(R.string.settings_system_signing_key),
         onBack = onBack,
+        contentAlignment = Alignment.CenterVertically,
         loading = viewModel.isLoading,
         footer = {
             ImportExportFooter(

@@ -22,7 +22,9 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.unit.Velocity
 import app.morphe.manager.domain.manager.PreferencesManager
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.filterNot
+import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import kotlin.math.roundToInt
 
@@ -34,10 +36,11 @@ import kotlin.math.roundToInt
  * The bars keep the room they take unfolded, so the list's insets hold still while the part folds
  * and the list's first and last rows always come out from under the whole of them.
  *
+ * @param scope Runs the easing of a part left partly folded.
  * @param canFold Whether scrolling on folds the part right now. One already folded only unfolds.
  */
 @Stable
-class ScrollCollapse(private val canFold: () -> Boolean) {
+class ScrollCollapse internal constructor(private val scope: CoroutineScope, private val canFold: () -> Boolean) {
     /** Pixels folded away, from none up to the part's height. */
     var folded by mutableFloatStateOf(0f)
         private set
@@ -68,13 +71,18 @@ class ScrollCollapse(private val canFold: () -> Boolean) {
             return Offset.Zero
         }
 
-        // Once the list comes to rest, a partly folded part eases to the nearer end
+        // Left to ease on its own, as the list stretches its edge only once this returns
         override suspend fun onPostFling(consumed: Velocity, available: Velocity): Velocity {
-            if (unfolding) return Velocity.Zero
-            if (!canFold()) unfold() else if (folded > 0f && folded < range) {
-                easeTo(if (folded < range / 2f) 0f else range.toFloat())
-            }
+            scope.launch { settle() }
             return Velocity.Zero
+        }
+    }
+
+    // Once the list comes to rest, a partly folded part eases to the nearer end
+    private suspend fun settle() {
+        if (unfolding) return
+        if (!canFold()) unfold() else if (folded > 0f && folded < range) {
+            easeTo(if (folded < range / 2f) 0f else range.toFloat())
         }
     }
 
@@ -109,7 +117,8 @@ class ScrollCollapse(private val canFold: () -> Boolean) {
 @Composable
 internal fun rememberScrollCollapse(canFold: () -> Boolean): ScrollCollapse {
     val currentCanFold by rememberUpdatedState(canFold)
-    val collapse = remember { ScrollCollapse { currentCanFold() } }
+    val scope = rememberCoroutineScope()
+    val collapse = remember { ScrollCollapse(scope) { currentCanFold() } }
     LaunchedEffect(collapse) {
         snapshotFlow { currentCanFold() }.filterNot { it }.collect { collapse.unfold() }
     }

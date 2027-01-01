@@ -41,15 +41,15 @@ fun ApkFileScreen(
     val request = rememberLatest(setup.apkRequest) ?: return
     val takesAnyApp = request.packageName == null
 
-    RunStepScaffold(
+    HeroScaffold(
         title = stringResource(R.string.home_select_apk_title),
-        packageName = request.packageName,
-        appName = request.appName,
+        subject = request.appName.takeUnless { takesAnyApp },
         onBack = onBack,
         // The title already says what to pick, so this says where it is or is likely to be
         message = stringResource(
             if (takesAnyApp) R.string.home_select_apk_description else R.string.home_file_picker_prompt_where
         ),
+        accentColor = rememberAppColor(request.packageName),
         // The cards are the choice where there are any
         footer = if (takesAnyApp) null else {
             {

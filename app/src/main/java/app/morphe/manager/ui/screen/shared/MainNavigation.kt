@@ -137,7 +137,8 @@ fun MainPagerScaffold(
                 pager(Modifier.weight(1f).fillMaxHeight(), sidebarFocus, 0.dp)
             }
         } else {
-            val collapse = rememberNavigationCollapse(pagerState, pageScroll, enabled = swipeEnabled)
+            // Back in full once uncovered, as a page also scrolls on by itself to clear what covers it
+            val collapse = rememberNavigationCollapse(pagerState, pageScroll) { swipeEnabled && !navigationCovered() }
             FloatingBarsLayout(
                 modifier = Modifier.fillMaxSize(),
                 bottomBar = {
@@ -172,16 +173,19 @@ fun MainPagerScaffold(
     }
 }
 
-/** Folds the navigation with the scroll of the page [pagerState] has on screen, and back on a turn to another. */
+/**
+ * Folds the navigation with the scroll of the page [pagerState] has on screen while it [canFold], and
+ * back on a turn to another.
+ */
 @Composable
 private fun rememberNavigationCollapse(
     pagerState: PagerState,
     pageScroll: (MainPage) -> ScrollableState,
-    enabled: Boolean
+    canFold: () -> Boolean
 ): ScrollCollapse {
-    val folds = buttonsFoldOnScroll() && enabled
+    val folds = buttonsFoldOnScroll()
     val collapse = rememberScrollCollapse {
-        folds && pageScroll(MainPage.entries[pagerState.currentPage]).isMidway
+        folds && canFold() && pageScroll(MainPage.entries[pagerState.currentPage]).isMidway
     }
     LaunchedEffect(pagerState, collapse) {
         snapshotFlow { pagerState.currentPage }.collect { collapse.unfold() }

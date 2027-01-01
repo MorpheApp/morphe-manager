@@ -17,21 +17,25 @@ import androidx.compose.ui.unit.LayoutDirection
 
 /**
  * Keeps a remote's focus on the page of a pager this is applied to. A step off it sideways would land
- * on the page beside, which the pager would then turn to, so it goes nowhere, or toward the start
- * onto [start], such as the current page's item on a navigation beside the pager. Turning to the
- * other pages is left to the pager's own tabs or navigation.
+ * on the page beside, which the pager would then turn to, so it goes nowhere, or onto what stands
+ * beside the pager: toward the start [start], such as the current page's item on a navigation, and
+ * otherwise the screen in the next pane, see [WindowPane]. Turning to the other pages is left to the
+ * pager's own tabs or navigation.
  */
 @Composable
 fun rememberPagerPageFocus(start: FocusRequester? = null): Modifier {
-    val towardStart = if (LocalLayoutDirection.current == LayoutDirection.Ltr) FocusDirection.Left else FocusDirection.Right
-    return remember(start, towardStart) {
+    val isLtr = LocalLayoutDirection.current == LayoutDirection.Ltr
+    val pane = LocalWindowPane.current
+    return remember(start, pane, isLtr) {
         Modifier
             .focusProperties {
                 onExit = {
                     val direction = requestedFocusDirection
-                    val sideways = direction == FocusDirection.Left || direction == FocusDirection.Right
-                    val redirected = direction == towardStart && start?.requestFocus() == true
-                    if (sideways && !redirected) cancelFocusChange()
+                    if (direction == FocusDirection.Left || direction == FocusDirection.Right) {
+                        val towardStart = (direction == FocusDirection.Left) == isLtr
+                        val beside = if (towardStart) start ?: pane?.startFocus else pane?.endFocus
+                        if (beside?.requestFocus(direction) != true) cancelFocusChange()
+                    }
                 }
             }
             .focusGroup()
