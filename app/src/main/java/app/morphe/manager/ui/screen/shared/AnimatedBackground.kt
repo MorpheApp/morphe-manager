@@ -56,6 +56,7 @@ fun AnimatedBackground(
             BackgroundType.CIRCLES -> CirclesBackground(enableParallax = parallax, speedMultiplier = speed, patchingCompleted = completed)
             BackgroundType.RINGS -> RingsBackground(enableParallax = parallax, speedMultiplier = speed, patchingCompleted = completed)
             BackgroundType.MESH -> MeshBackground(enableParallax = parallax, speedMultiplier = speed, patchingCompleted = completed)
+            BackgroundType.SPIDER_WEB -> SpiderWebBackground(enableParallax = parallax, speedMultiplier = speed)
             BackgroundType.SPACE -> SpaceBackground(enableParallax = parallax, speedMultiplier = speed, patchingCompleted = completed)
             BackgroundType.SHAPES -> ShapesBackground(enableParallax = parallax, speedMultiplier = speed, patchingCompleted = completed)
             BackgroundType.SNOW -> SnowBackground(enableParallax = parallax, speedMultiplier = speed, patchingCompleted = completed)
