@@ -411,7 +411,7 @@ fun FilePickerScreen(
         footer = when {
             allowFolderSelection -> {
                 {
-                    AppDialogButton(
+                    AppButton(
                         text = stringResource(R.string.select_folder),
                         onClick = { currentDir?.let { onPicked(listOf(it)) } },
                         enabled = currentDir != null,
@@ -422,7 +422,7 @@ fun FilePickerScreen(
 
             checkedCount > 0 -> {
                 {
-                    AppDialogButton(
+                    AppButton(
                         text = pluralStringResource(
                             R.plurals.file_picker_select_count, checkedCount, checkedCount.toString()
                         ),

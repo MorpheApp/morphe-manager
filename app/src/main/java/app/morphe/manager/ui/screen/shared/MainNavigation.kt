@@ -31,6 +31,9 @@ import kotlinx.coroutines.launch
 import kotlin.math.abs
 import kotlin.math.sign
 
+/** Width of the navigation down the side of a landscape screen. */
+val NavigationSidebarWidth = 220.dp
+
 /** The places the main screen pages between, in the order its pager lays them out. */
 enum class MainPage(@param:StringRes val titleRes: Int, val icon: ImageVector) {
     SOURCES(R.string.sources, MaterialSymbols.Rounded.Folder_code),
@@ -130,7 +133,7 @@ fun MainPagerScaffold(
                     currentFocus = sidebarFocus,
                     modifier = Modifier.statusBarsPadding()
                 )
-                VerticalDivider(modifier = Modifier.statusBarsPadding().padding(vertical = 20.dp))
+                PaneDivider()
                 pager(Modifier.weight(1f).fillMaxHeight(), sidebarFocus, 0.dp)
             }
         } else {
@@ -192,6 +195,10 @@ private fun ReturnToAppsOnBack(current: () -> MainPage, onReturn: () -> Unit) {
     BackHandler(enabled = current() != MainPage.APPS, onBack = onReturn)
 }
 
+/** Sets what stands side by side apart, such as the navigation and the pages it turns. */
+@Composable
+fun PaneDivider() = VerticalDivider(modifier = Modifier.systemBarsPadding().padding(vertical = 20.dp))
+
 /** One page's entry on the navigation, as the pill and the sidebar both draw it. */
 private class MainNavItem(
     val page: MainPage,
@@ -216,7 +223,7 @@ private fun MainNavigationSidebar(
 ) {
     Column(
         modifier = modifier
-            .width(220.dp)
+            .width(NavigationSidebarWidth)
             .fillMaxHeight()
             .padding(horizontal = Defaults.SpaceMedium, vertical = Defaults.SpaceExtraLarge),
         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium, Alignment.CenterVertically)

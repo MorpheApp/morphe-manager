@@ -20,13 +20,10 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PageSize
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.shape.CornerBasedShape
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -50,8 +47,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -109,7 +104,7 @@ fun LauncherIconScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = k
         title = stringResource(R.string.settings_appearance_app_icon_selector_title),
         onBack = onBack,
         footer = {
-            AppDialogButton(
+            AppButton(
                 text = stringResource(R.string.apply),
                 onClick = { confirming = true },
                 enabled = pending != currentIcon,
@@ -253,22 +248,34 @@ private fun IconBuilder(
             }
         }
 
+        val markSize = when (rememberWindowSize().widthSizeClass) {
+            WindowWidthSizeClass.Compact -> 48.dp
+            WindowWidthSizeClass.Medium -> 52.dp
+            WindowWidthSizeClass.Expanded -> 56.dp
+        }
         PickerLabel(stringResource(R.string.settings_appearance_app_icon_mark))
         OptionGroup(items = IconMark.entries) { mark, shape, interactionSource, itemModifier ->
             // A logo that does not read on the background has no icon, and stays off, still showing
             // what it would look like there
             val icon = AppIcon.of(pending.background, mark)
-            AppIconCard(
-                background = pending.background,
-                mark = mark,
-                label = stringResource(mark.displayNameResId),
-                isSelected = pending.mark == mark,
-                enabled = icon != null,
+            SelectionTile(
+                selected = pending.mark == mark,
                 onClick = { icon?.let(onPick) },
+                label = stringResource(mark.displayNameResId),
+                // Increase height in landscape for better text display
+                minHeight = if (isLandscape()) 108.dp else 96.dp,
                 modifier = itemModifier,
+                enabled = icon != null,
                 shape = shape,
                 interactionSource = interactionSource
-            )
+            ) {
+                LayeredIconPreview(
+                    background = pending.background,
+                    mark = mark,
+                    size = markSize,
+                    modifier = Modifier.alpha(if (icon != null) 1f else 0.35f)
+                )
+            }
         }
     }
 }
@@ -338,72 +345,4 @@ private fun appIconName(icon: AppIcon): String {
         background,
         stringResource(icon.mark.displayNameResId)
     )
-}
-
-/**
- * Single app icon card.
- */
-@Composable
-private fun AppIconCard(
-    background: IconBackground,
-    mark: IconMark,
-    label: String,
-    isSelected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    shape: CornerBasedShape = SelectionTileShape,
-    interactionSource: MutableInteractionSource? = null
-) {
-    val windowSize = rememberWindowSize()
-    val iconSize = when (windowSize.widthSizeClass) {
-        WindowWidthSizeClass.Compact -> 48.dp
-        WindowWidthSizeClass.Medium -> 52.dp
-        WindowWidthSizeClass.Expanded -> 56.dp
-    }
-
-    // Increase height in landscape for better text display
-    val cardHeight = if (isLandscape()) 108.dp else 96.dp
-
-    SelectionTile(
-        selected = isSelected,
-        onClick = onClick,
-        enabled = enabled,
-        stateDescription = stringResource(
-            if (isSelected) R.string.state_selected else R.string.state_not_selected
-        ),
-        modifier = modifier.heightIn(min = cardHeight),
-        shape = shape,
-        interactionSource = interactionSource
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(Defaults.SpaceMedium),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Box(modifier = Modifier.alpha(if (enabled) 1f else 0.35f)) {
-                LayeredIconPreview(background = background, mark = mark, size = iconSize)
-            }
-
-            Spacer(modifier = Modifier.height(Defaults.SpaceExtraSmall))
-
-            // Icon name
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodySmall,
-                fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (isSelected) {
-                    LocalContentColor.current
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                },
-                textAlign = TextAlign.Center,
-                maxLines = 2, // Allow 2 lines for longer names
-                overflow = TextOverflow.Ellipsis,
-                lineHeight = MaterialTheme.typography.bodySmall.fontSize * 1.2
-            )
-        }
-    }
 }

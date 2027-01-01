@@ -318,7 +318,7 @@ class BatchPatchCoordinator(
     }
 
     /**
-     * Accepts an unsupported version for one item, mirroring the single-app warning dialog.
+     * Accepts an unsupported version for one item, mirroring the single-app warning.
      *
      * The item is resolved again rather than just flipped to runnable, because accepting the
      * version is what brings in the patches that declare a different one. Without that the
@@ -328,7 +328,7 @@ class BatchPatchCoordinator(
         reresolveItem(itemId, BatchItemState.VERSION_MISMATCH, resolver::forceVersion)
 
     /**
-     * Accepts an APK the bundles do not vouch for, mirroring the single-app warning dialog.
+     * Accepts an APK the bundles do not vouch for, mirroring the single-app warning.
      *
      * The item is resolved again rather than just flipped to runnable, because everything the
      * run needs was left unresolved while the file was in question.

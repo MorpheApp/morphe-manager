@@ -70,7 +70,7 @@ fun PatchListScaffold(
         alwaysShowBand = true,
         footer = if (shown.isNotEmpty()) {
             {
-                AppDialogButton(
+                AppButton(
                     text = stringResource(R.string.copy),
                     icon = MaterialSymbols.Rounded.Content_copy,
                     onClick = { copyToClipboard(patchListText(title = appName, sources = shown)) },
@@ -197,38 +197,23 @@ private fun patchListText(title: String, sources: List<SourcePatchEntries>): Str
         ).joinToString("\n")
     }).joinToString("\n\n")
 
-/** A [SectionCard] headed by a [CardHeader], with [version] and [count] as badges. */
+/** A [SectionCard] headed by a [CardHeader] where it has a [title]. */
 @Composable
 fun LabeledSection(
     modifier: Modifier = Modifier,
     title: String? = null,
-    version: String? = null,
-    count: Int? = null,
     icon: ImageVector? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val effectiveVersion = version?.takeIf { it.isNotBlank() }
     // Edged in the color of the page it sits on, as the app's other cards are
     SectionCard(modifier = modifier.fillMaxWidth(), accentColor = LocalAccent.current) {
         Column {
-            if (title != null || effectiveVersion != null || count != null) {
-                CardHeader(
-                    title = title,
-                    icon = icon,
-                    trailing = {
-                        effectiveVersion?.let { StatusBadge(text = it) }
-                        if (count != null) {
-                            StatusBadge(text = count.toString(), tone = SemanticTone.Primary)
-                        }
-                    }
-                )
-            }
+            if (title != null) CardHeader(title = title, icon = icon)
             Column(
                 modifier = Modifier.padding(vertical = Defaults.SpaceMedium),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-            ) {
-                content()
-            }
+                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
+                content = content
+            )
         }
     }
 }

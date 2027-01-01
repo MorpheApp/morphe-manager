@@ -36,7 +36,7 @@ fun KeystoreCredentialsDialog(
         description = stringResource(R.string.settings_system_import_keystore_dialog_description),
         dismissOnTapBeside = false,
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.import_),
                 onPrimaryClick = { onSubmit(alias.text.toString(), pass.text.toString()) },
                 secondaryText = stringResource(android.R.string.cancel),
@@ -45,7 +45,7 @@ fun KeystoreCredentialsDialog(
         }
     ) {
         FoldingColumn(spacing = Defaults.SpaceMedium) {
-            AppDialogTextField(
+            AppTextField(
                 state = alias,
                 label = {
                     Text(stringResource(R.string.settings_system_import_keystore_dialog_alias_field))
@@ -60,7 +60,7 @@ fun KeystoreCredentialsDialog(
                 showClearButton = true
             )
 
-            AppDialogPasswordField(
+            AppPasswordField(
                 state = pass,
                 label = {
                     Text(stringResource(R.string.settings_system_import_keystore_dialog_password_field))

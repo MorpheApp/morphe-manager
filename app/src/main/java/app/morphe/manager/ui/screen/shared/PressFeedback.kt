@@ -32,28 +32,6 @@ const val PressedScale = 0.97f
 private const val PressedCornerScale = 0.5f
 
 /**
- * Shared spring-based press-scale factor.
- */
-@Composable
-fun rememberPressScale(
-    interactionSource: InteractionSource,
-    enabled: Boolean = true,
-    pressedScale: Float = PressedScale,
-    label: String = "press_scale"
-): State<Float> {
-    val isPressed by interactionSource.collectIsPressedAsState()
-
-    return animateFloatAsState(
-        targetValue = if (enabled && isPressed) pressedScale else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        ),
-        label = label
-    )
-}
-
-/**
  * Sinks the node while [interactionSource] reports a press. The animated value is read inside
  * the layer, so holding a button repaints it instead of recomposing it on every frame.
  */
@@ -61,10 +39,17 @@ fun rememberPressScale(
 fun Modifier.pressScale(
     interactionSource: InteractionSource,
     enabled: Boolean = true,
-    pressedScale: Float = PressedScale,
     label: String = "press_scale"
 ): Modifier {
-    val scale = rememberPressScale(interactionSource, enabled, pressedScale, label)
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale = animateFloatAsState(
+        targetValue = if (enabled && isPressed) PressedScale else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = label
+    )
 
     return graphicsLayer {
         scaleX = scale.value

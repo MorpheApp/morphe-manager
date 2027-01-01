@@ -73,7 +73,7 @@ fun UiScaleSetting(
                             )
                             // Reset sits here rather than beside the slider, where showing up would narrow
                             // the track
-                            AppDialogButtonRow(
+                            AppButtonRow(
                                 primaryText = stringResource(R.string.apply),
                                 onPrimaryClick = { onApply(selectedScale) },
                                 secondaryText = stringResource(R.string.reset),

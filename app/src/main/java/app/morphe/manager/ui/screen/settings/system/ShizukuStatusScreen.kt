@@ -29,20 +29,20 @@ fun ShizukuStatusScreen(onBack: () -> Unit, viewModel: ShizukuViewModel = koinVi
     PageScaffold(
         header = { PageHeader(title = stringResource(R.string.installer_shizuku_status_title), onBack = onBack) },
         footer = {
-            AppDialogActions(
+            AppButtons(
                 actions = listOfNotNull(
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.installer_shizuku_request_permission),
                         onClick = viewModel::requestPermission,
                         icon = MaterialSymbols.Rounded.Key
                     ).takeIf { status?.let { it.running && !it.permissionGranted } == true },
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.installer_action_open_shizuku),
                         onClick = viewModel::openApp,
                         icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored
                     )
                 ),
-                layout = DialogButtonLayout.Vertical
+                layout = ButtonLayout.Vertical
             )
         }
     ) {

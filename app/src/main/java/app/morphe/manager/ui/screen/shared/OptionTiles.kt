@@ -11,19 +11,12 @@ import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import app.morphe.manager.R
 
 /**
  * Lays [items] out [columns] to a row, padding a short last row so every tile keeps one width.
@@ -91,7 +84,6 @@ fun ModernIconOptionCard(
     icon: ImageVector,
     label: String,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true,
     compact: Boolean = false,
     shape: CornerBasedShape = SelectionTileShape,
     interactionSource: MutableInteractionSource? = null
@@ -104,57 +96,25 @@ fun ModernIconOptionCard(
         else -> 40.dp
     }
 
-    // A floor rather than a fixed height, so a label under a large font scale grows the tile
-    val cardHeight = when {
-        compact -> if (isLandscape()) 72.dp else 64.dp
-        else -> if (isLandscape()) 92.dp else 80.dp
-    }
-
     SelectionTile(
         selected = selected,
         onClick = onClick,
-        enabled = enabled,
-        stateDescription = stringResource(
-            if (selected) R.string.state_selected else R.string.state_not_selected
-        ),
-        modifier = modifier.heightIn(min = cardHeight),
+        label = label,
+        minHeight = when {
+            compact -> if (isLandscape()) 72.dp else 64.dp
+            else -> if (isLandscape()) 92.dp else 80.dp
+        },
+        modifier = modifier,
         shape = shape,
         interactionSource = interactionSource
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(Defaults.SpaceMedium),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                // Selected tiles carry what the tile resolved against its own fill, the rest keep
-                // the accent they are drawn in
-                tint = if (selected) {
-                    LocalContentColor.current
-                } else {
-                    MaterialTheme.colorScheme.primary
-                }.copy(alpha = if (enabled) 1f else 0.5f),
-                modifier = Modifier.size(iconSize)
-            )
-            Spacer(modifier = Modifier.height(Defaults.SpaceExtraSmall))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodySmall,
-                color = if (selected) {
-                    LocalContentColor.current
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                }.copy(alpha = if (enabled) 1f else 0.5f),
-                maxLines = 2, // Allow 2 lines for text wrapping
-                overflow = TextOverflow.Ellipsis,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                textAlign = TextAlign.Center,
-                lineHeight = MaterialTheme.typography.bodySmall.fontSize * 1.2
-            )
-        }
+        Icon(
+            imageVector = icon,
+            contentDescription = null,
+            // Selected tiles carry what the tile resolved against its own fill, the rest keep
+            // the accent they are drawn in
+            tint = if (selected) LocalContentColor.current else MaterialTheme.colorScheme.primary,
+            modifier = Modifier.size(iconSize)
+        )
     }
 }

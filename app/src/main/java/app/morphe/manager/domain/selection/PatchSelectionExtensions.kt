@@ -36,11 +36,11 @@ val InstalledApp.bundleVersions: Map<Int, String?>
 object PatchSelectionUtils {
 
     /**
-     * Every patch of these bundles with whether [selection] holds it, as the expert dialog lists
+     * Every patch of these bundles with whether [selection] holds it, as the expert screen lists
      * them: each bundle's patches by name, and the bundles that name the APK's version themselves
      * first, as the version was found through one of them, then those with the most patches for it.
      * The [leadingBundleUid] the user chose goes ahead of all of them, then the bundles the app is
-     * patched from, read off the selection as the dialog [openedWith] so no tab moves while patches
+     * patched from, read off the selection as the screen [openedWith] so no tab moves while patches
      * are ticked. A bundle without a patch for the app is left out.
      */
     fun List<PatchBundleInfo.Scoped>.listedWith(
@@ -215,7 +215,7 @@ object PatchSelectionUtils {
      * Strips UI-only empty strings from options before they are handed to the patcher engine.
      *
      * When the user clears a text field via the ✕ button, we store "" in [Options] so the
-     * repository does not re-inject the bundled default on the next dialog open.
+     * repository does not re-inject the bundled default the next time the options open.
      * However, the patcher itself should receive null / no key for such fields
      * so it falls back to its own default instead of receiving a literal empty string.
      */

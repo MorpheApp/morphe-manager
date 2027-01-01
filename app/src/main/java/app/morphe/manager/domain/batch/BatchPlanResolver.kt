@@ -85,7 +85,7 @@ internal suspend fun BatchApkSource.formFactor() = when (this) {
 /**
  * Turns a list of package names into a runnable batch plan.
  *
- * Every decision the interactive flow would raise a dialog for is resolved here into an item
+ * Every decision the interactive flow would ask the user about is resolved here into an item
  * state instead: a missing APK becomes [BatchItemState.NEEDS_APK], an unsupported version
  * becomes [BatchItemState.VERSION_MISMATCH], and an APK signed by someone the bundles do not
  * vouch for becomes [BatchItemState.UNVERIFIED_SIGNATURE]. The queue itself then runs without
@@ -263,7 +263,7 @@ class BatchPlanResolver(
         reresolve(item, attachedFile = file, acceptSignature = false)
 
     /**
-     * Re-resolves an app against the APK the user picked in the availability dialog. Only the
+     * Re-resolves an app against the APK the user picked among those on the device. Only the
      * order of preference changes: the file itself is still discovered the usual way.
      */
     suspend fun useSource(item: BatchPatchItem, preferInstalled: Boolean): BatchPatchItem =
@@ -486,7 +486,7 @@ class BatchPlanResolver(
         if (!prefs.useExpertMode.get()) return ResolvedSelection(defaults, selectedByHand = false)
 
         // Patches added to a bundle since the last run follow their own default, the same rule
-        // the expert dialog applies when it merges new patches in
+        // the expert screen applies when it merges new patches in
         val saved = savedConfiguration.selection(
             configurationKey, bundles, installerType, apkArchitecture, allowIncompatible
         )

@@ -43,31 +43,31 @@ fun InstallerUnavailableScreen(
     PageScaffold(
         header = null,
         footer = {
-            AppDialogActions(
+            AppButtons(
                 actions = listOfNotNull(
                     // Leads where it can be opened, since retrying helps only once it is running
                     if (opensApp) {
-                        DialogAction(
+                        ButtonAction(
                             text = stringResource(R.string.installer_action_open_shizuku),
                             onClick = shizuku::openApp,
                             icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored
                         )
                     } else null,
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.retry),
                         onClick = { onAnswer(UnavailableInstallerAnswer.RETRY) },
                         icon = MaterialSymbols.Rounded.Refresh
                     ),
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.installer_choose_another),
                         onClick = { onAnswer(UnavailableInstallerAnswer.CHOOSE_ANOTHER) }
                     ),
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(android.R.string.cancel),
                         onClick = onBack
                     )
                 ),
-                layout = DialogButtonLayout.Vertical
+                layout = ButtonLayout.Vertical
             )
         }
     ) {

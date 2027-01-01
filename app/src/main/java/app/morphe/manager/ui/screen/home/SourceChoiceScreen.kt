@@ -50,9 +50,9 @@ fun SourceChoiceScreen(setup: RunSetup, onBack: () -> Unit) {
         appName = question.appName,
         onBack = onBack,
         footer = {
-            AppDialogActions(
+            AppButtons(
                 listOf(
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.continue_),
                         onClick = { selected?.let { setup.chooseSource(it, rememberChoice) } },
                         enabled = selected != null

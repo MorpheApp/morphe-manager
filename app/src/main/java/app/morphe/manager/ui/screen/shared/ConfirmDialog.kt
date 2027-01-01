@@ -66,7 +66,7 @@ fun ConfirmDialog(
         dismissOnTapBeside = dismissOnTapBeside,
         accentColor = accentColor,
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = primaryText,
                 onPrimaryClick = onConfirm,
                 isPrimaryDestructive = isPrimaryDestructive,

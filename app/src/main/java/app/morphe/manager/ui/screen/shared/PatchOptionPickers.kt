@@ -38,7 +38,7 @@ fun PickerButtonRow(
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppDialogOutlinedButton(
+        AppOutlinedButton(
             text = label,
             textSuffix = selectedPath.takeIf { it.isNotBlank() },
             icon = icon,
@@ -77,7 +77,7 @@ fun DropdownOptionField(
     // Convert presets to String map for dropdown: display name -> value as string
     val dropdownItems = presets.mapValues { it.value?.toString().orEmpty() }
 
-    AppDialogDropdownTextField(
+    AppDropdownTextField(
         value = value,
         onValueChange = { newValue ->
             // The dropdown hands back what is rendered, so the declared value is matched

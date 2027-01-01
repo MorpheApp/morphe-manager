@@ -43,7 +43,7 @@ fun RenameWarningDialog(
         title = stringResource(R.string.patcher_rename_title),
         description = htmlStringResource(R.string.patcher_rename_description, warning.targetPackageName),
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.continue_),
                 onPrimaryClick = onContinue,
                 secondaryText = stringResource(android.R.string.cancel),
@@ -87,7 +87,7 @@ fun MissingPatchesDialog(
         description = stringResource(R.string.patcher_missing_patches_description),
         dismissOnTapBeside = false,
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.continue_),
                 onPrimaryClick = onContinue,
                 secondaryText = stringResource(android.R.string.cancel),
@@ -174,7 +174,7 @@ fun UnusableOptionPathsDialog(
         ),
         dismissOnTapBeside = false,
         footer = {
-            val clearPaths = DialogAction(
+            val clearPaths = ButtonAction(
                 text = stringResource(R.string.patcher_option_paths_clear),
                 onClick = onClearPaths,
                 icon = MaterialSymbols.Rounded.Folder_off
@@ -184,7 +184,7 @@ fun UnusableOptionPathsDialog(
                 !storageAccessCanHelp -> clearPaths
 
                 // Android 11+ open the dedicated all-files-access settings screen
-                isApi30Plus -> DialogAction(
+                isApi30Plus -> ButtonAction(
                     text = stringResource(R.string.patcher_storage_permission_open_settings),
                     onClick = {
                         // When the user comes back, onRetryAfterPermission re-runs preflight
@@ -197,7 +197,7 @@ fun UnusableOptionPathsDialog(
                 )
 
                 // Android 10 and below request WRITE_EXTERNAL_STORAGE inline
-                else -> DialogAction(
+                else -> ButtonAction(
                     text = stringResource(R.string.patcher_storage_permission_grant),
                     onClick = {
                         permissionDenied.value = false
@@ -212,16 +212,16 @@ fun UnusableOptionPathsDialog(
                 // A path can be gone while storage access is missing as well, so the way out
                 // is offered next to the permission button rather than instead of it
                 clearPaths.takeIf { storageAccessCanHelp },
-                DialogAction(
+                ButtonAction(
                     text = stringResource(android.R.string.cancel),
                     onClick = onDismiss,
-                    emphasis = DialogActionEmphasis.Outlined
+                    emphasis = ButtonEmphasis.Outlined
                 )
             )
-            AppDialogActions(
+            AppButtons(
                 actions = actions,
                 // Three choices stack, as in the other dialogs that offer as many
-                layout = if (actions.size > 2) DialogButtonLayout.Vertical else DialogButtonLayout.Auto
+                layout = if (actions.size > 2) ButtonLayout.Vertical else ButtonLayout.Auto
             )
         }
     ) {
@@ -291,7 +291,7 @@ fun BatteryOptimizationDialog(
         description = stringResource(R.string.battery_optimization_dialog_description),
         dismissOnTapBeside = false,
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.allow),
                 onPrimaryClick = {
                     context.requestIgnoreBatteryOptimizations()

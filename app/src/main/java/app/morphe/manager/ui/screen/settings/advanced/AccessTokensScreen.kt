@@ -91,15 +91,15 @@ fun AccessTokensScreen(onBack: () -> Unit, viewModel: AccessTokensViewModel = ko
         title = stringResource(R.string.settings_advanced_access_tokens),
         onBack = onBack,
         footer = {
-            AppDialogActions(
+            AppButtons(
                 listOfNotNull(
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.save),
                         icon = MaterialSymbols.Rounded.Save,
                         enabled = form != null && !viewModel.checking,
                         onClick = { viewModel.save(onSaved = onBack) }
                     ),
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.remove),
                         icon = MaterialSymbols.Rounded.Delete,
                         onClick = { viewModel.removeShown(onRemoved = onBack) }
@@ -168,7 +168,7 @@ fun AccessTokensScreen(onBack: () -> Unit, viewModel: AccessTokensViewModel = ko
 
 @Composable
 private fun TokenField(host: TokenHost, form: TokenForm) {
-    AppDialogPasswordField(
+    AppPasswordField(
         state = form.input,
         label = { Text(host.shortTokenName) },
         placeholder = { Text("${host.tokenPrefix}xxxxxxxxxxxxxxx") },

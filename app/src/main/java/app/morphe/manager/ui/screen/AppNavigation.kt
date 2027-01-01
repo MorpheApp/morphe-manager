@@ -7,19 +7,25 @@ package app.morphe.manager.ui.screen
 
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.ViewModelStoreProvider
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.rememberViewModelStoreProvider
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
 import androidx.navigation3.runtime.EntryProviderScope
+import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavEntryDecorator
 import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
+import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.navigation3.ui.NavDisplay
 import app.morphe.manager.R
@@ -40,6 +46,7 @@ import app.morphe.manager.ui.screen.settings.appearance.TranslationLanguageScree
 import app.morphe.manager.ui.screen.settings.system.AboutScreen
 import app.morphe.manager.ui.screen.settings.system.AppSigningKeyScreen
 import app.morphe.manager.ui.screen.settings.system.InstallerChoiceScreen
+import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.settings.system.LicenseScreen
 import app.morphe.manager.ui.screen.settings.system.LicensesScreen
 import app.morphe.manager.ui.screen.settings.system.PatchSelectionsScreen
@@ -56,11 +63,14 @@ import app.morphe.manager.ui.screen.shared.HeaderCreatorScreen
 import app.morphe.manager.ui.screen.shared.IconCreatorScreen
 import app.morphe.manager.ui.screen.shared.LocalNavigator
 import app.morphe.manager.ui.screen.shared.LocalPageSettled
+import app.morphe.manager.ui.screen.shared.LocalWindowPane
 import app.morphe.manager.ui.screen.shared.MoveToCategoryScreen
 import app.morphe.manager.ui.screen.shared.getAsState
+import app.morphe.manager.ui.screen.shared.keepsFocus
 import app.morphe.manager.ui.screen.shared.rememberLatest
 import app.morphe.manager.ui.screen.shared.sharedAxisZEnter
 import app.morphe.manager.ui.screen.shared.sharedAxisZExit
+import app.morphe.manager.ui.screen.shared.sharedViewModel
 import app.morphe.manager.ui.screen.sources.ChangelogScreen
 import app.morphe.manager.ui.screen.sources.LinkedSourceScreen
 import app.morphe.manager.ui.screen.sources.SigningKeyScreen
@@ -78,11 +88,43 @@ import app.morphe.manager.ui.viewmodel.RunSetup
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
+/** Whether what is drawn here stands still, along with what that is a part of, see [LocalPageSettled]. */
+@Composable
+internal fun isPageSettled(): Boolean {
+    val transition = LocalNavAnimatedContentScope.current.transition
+    return LocalPageSettled.current &&
+            transition.currentState == EnterExitState.Visible && transition.targetState == EnterExitState.Visible
+}
+
 /** Tells what a screen raises over itself whether that screen stands still, see [LocalPageSettled]. */
 internal val PageSettledDecorator = NavEntryDecorator<Screen> { entry ->
-    val transition = LocalNavAnimatedContentScope.current.transition
-    val settled = transition.currentState == EnterExitState.Visible && transition.targetState == EnterExitState.Visible
-    CompositionLocalProvider(LocalPageSettled provides settled) { entry.Content() }
+    CompositionLocalProvider(LocalPageSettled provides isPageSettled()) { entry.Content() }
+}
+
+/** Has a remote find every screen as it left it, see [keepsFocus]. */
+internal val PageFocusDecorator = NavEntryDecorator<Screen> { entry ->
+    val focus = Modifier.keepsFocus(shown = LocalPageSettled.current, beside = LocalWindowPane.current?.openedBeside)
+    Box(modifier = Modifier.fillMaxSize().then(focus)) { entry.Content() }
+}
+
+/** Shows the last of [entries], or as many of them as one of the [strategies] sets on screen together. */
+@Composable
+internal fun ScreenDisplay(
+    entries: List<NavEntry<Screen>>,
+    onBack: () -> Unit,
+    strategies: List<SceneStrategy<Screen>> = emptyList()
+) {
+    NavDisplay(
+        entries = entries,
+        sceneStrategies = strategies,
+        // Every screen opens deeper than the main one along Material's shared Z axis, rather than
+        // sideways, which the main screen's own pages already move. Back runs it in reverse, and
+        // under the predictive gesture the screen leaving shrinks away instead
+        transitionSpec = { sharedAxisZEnter(forward = true) togetherWith sharedAxisZExit(forward = true) },
+        popTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith sharedAxisZExit(forward = false) },
+        predictivePopTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith Animations.predictiveBackExit },
+        onBack = onBack
+    )
 }
 
 /**
@@ -115,27 +157,21 @@ fun AppNavigation(
     CompositionLocalProvider(LocalNavigator provides navigator) {
         val pickers = rememberApkPickers(homeViewModel.patchFlow)
 
-        NavDisplay(
+        val entries = rememberDecoratedNavEntries(
             backStack = navigator.screens,
-            onBack = navigator::back,
             entryDecorators = listOf(
                 rememberSaveableStateHolderNavEntryDecorator(),
                 rememberViewModelStoreNavEntryDecorator(stores),
-                PageSettledDecorator
+                PageSettledDecorator,
+                PageFocusDecorator
             ),
-            // Every screen opens deeper than the main one along Material's shared Z axis, rather than
-            // sideways, which the main screen's own pages already move. Back runs it in reverse, and
-            // under the predictive gesture the screen leaving shrinks away instead
-            transitionSpec = { sharedAxisZEnter(forward = true) togetherWith sharedAxisZExit(forward = true) },
-            popTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith sharedAxisZExit(forward = false) },
-            predictivePopTransitionSpec = { sharedAxisZEnter(forward = false) togetherWith Animations.predictiveBackExit },
             // Asked for its screens only as they open and close, so what changes while one is open has
             // to be read inside it. A value captured from out here would stay as it was
             entryProvider = entryProvider {
                 entry<Screen.Home> {
                     HomeScreen(
                         homeViewModel = homeViewModel,
-                        onOpen = navigator::open,
+                        onOpen = navigator::openFromHome,
                         onStartTour = mainViewModel::startTour,
                         onboardingState = tour.takeIf { mainViewModel.tourRunning }
                     )
@@ -205,8 +241,15 @@ fun AppNavigation(
                 }
             }
         )
+        ScreenDisplay(
+            entries = entries,
+            onBack = navigator::back,
+            strategies = listOf(rememberHomePanesStrategy(navigator))
+        )
 
         RunQuestions(homeViewModel)
+        // An install from the page of an app goes on once that is left, and so does what it asks
+        InstallerFlowDialogs(sharedViewModel())
     }
 }
 

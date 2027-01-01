@@ -84,7 +84,7 @@ fun CustomBrandingScreen(
                     missing = appNameOption.required && appName.isBlank()
                 )
             ) {
-                AppDialogTextField(
+                AppTextField(
                     state = rememberSyncedTextFieldState(appName) { appName = it },
                     placeholder = { Text(stringResource(R.string.settings_advanced_patch_options_custom_branding_app_name_hint)) },
                     showClearButton = true
@@ -234,7 +234,7 @@ private fun AppOptionsScaffold(
         onBack = onBack,
         loading = loading,
         footer = {
-            AppDialogButton(
+            AppButton(
                 text = stringResource(R.string.save),
                 icon = MaterialSymbols.Rounded.Save,
                 onClick = onSave,

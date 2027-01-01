@@ -36,7 +36,7 @@ object Defaults {
 
     // Button metrics, kept together so the families stay comparable at a glance.
     // Heights climb with how much the button is meant to carry: a pill sits in a card row,
-    // a glass button is a tab, a dialog button is the action the whole dialog exists for.
+    // a glass button is a tab, a full button is the action the whole page or question exists for.
 
     /** Compact pill holding an icon alone. */
     val PillHeight = 36.dp
@@ -50,8 +50,8 @@ object Defaults {
     /** Height of a glass tab or toggle. Matches [MinTouchTarget]. */
     val GlassButtonHeight = MinTouchTarget
 
-    /** Height of a dialog action button. Matches [TallTouchTarget]. */
-    val DialogButtonHeight = TallTouchTarget
+    /** Height of a full button. Matches [TallTouchTarget]. */
+    val ButtonHeight = TallTouchTarget
 
     /** Width a centered content column stops at, so a bar under one lines up with its cards. */
     val ContentMaxWidth: Dp

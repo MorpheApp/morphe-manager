@@ -29,8 +29,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -48,12 +46,12 @@ import kotlin.math.roundToInt
  */
 
 /**
- * Slider colors in [accentColor], as a switch that is on takes it, so the theme's blue does not sit
+ * Slider colors in [LocalAccent], as a switch that is on takes it, so the theme's blue does not sit
  * on a page of another hue. The theme's own where there is none.
  */
 @Composable
-fun accentSliderColors(accentColor: Color? = LocalAccent.current): SliderColors {
-    val accent = usableAppAccent(accentColor) ?: return SliderDefaults.colors()
+fun accentSliderColors(): SliderColors {
+    val accent = usableAppAccent(LocalAccent.current) ?: return SliderDefaults.colors()
     return SliderDefaults.colors(
         thumbColor = accent,
         activeTrackColor = accent,
@@ -200,8 +198,8 @@ fun SliderPairConnector() {
 
 /**
  * A scale slider flanked by the same icon twice, small on the left and large on the right,
- * which is how every "resize this image" control in the dialogs reads its range. The value is
- * clamped into [valueRange] before it is reported.
+ * which is how every "resize this image" control reads its range. The value is clamped into
+ * [valueRange] before it is reported.
  *
  * @param trailing Extra actions after the track, typically a [SliderResetAction].
  */
@@ -211,7 +209,6 @@ fun ScaleSliderRow(
     onValueChange: (Float) -> Unit,
     valueRange: ClosedFloatingPointRange<Float>,
     modifier: Modifier = Modifier,
-    icon: ImageVector = MaterialSymbols.Rounded.Image,
     trailing: @Composable RowScope.() -> Unit = {}
 ) {
     Row(
@@ -221,7 +218,7 @@ fun ScaleSliderRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
-            imageVector = icon,
+            imageVector = MaterialSymbols.Rounded.Image,
             contentDescription = null,
             modifier = Modifier.size(16.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -237,7 +234,7 @@ fun ScaleSliderRow(
         )
         Spacer(Modifier.width(Defaults.SpaceSmall))
         Icon(
-            imageVector = icon,
+            imageVector = MaterialSymbols.Rounded.Image,
             contentDescription = null,
             modifier = Modifier.size(22.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant

@@ -76,8 +76,6 @@ fun ListRowResizes(resizing: Boolean) {
 fun ListRowFold(
     visible: Boolean,
     modifier: Modifier = Modifier,
-    enter: EnterTransition = Animations.expandTopFadeIn,
-    exit: ExitTransition = Animations.shrinkTopFadeOut,
     content: @Composable AnimatedVisibilityScope.() -> Unit
 ) {
     val state = remember { MutableTransitionState(visible) }
@@ -87,8 +85,8 @@ fun ListRowFold(
     AnimatedVisibility(
         visibleState = state,
         modifier = modifier,
-        enter = enter,
-        exit = exit,
+        enter = Animations.expandTopFadeIn,
+        exit = Animations.shrinkTopFadeOut,
         content = content
     )
 }

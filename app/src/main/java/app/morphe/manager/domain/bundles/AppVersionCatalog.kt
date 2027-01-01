@@ -30,7 +30,7 @@ import kotlinx.coroutines.flow.stateIn
 
 /**
  * An [AppTarget] annotated with the bundle it originates from.
- * Used to group versions by bundle in the APK availability dialog.
+ * Used to group versions by bundle where the one to patch is picked.
  */
 data class BundledAppTarget(
     val target: AppTarget,

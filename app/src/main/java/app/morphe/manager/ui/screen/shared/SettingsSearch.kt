@@ -70,8 +70,8 @@ internal class SearchMatches(private val parent: SearchMatches?, val heading: Se
 internal class SectionHeading(val title: String, val onClick: (() -> Unit)?)
 
 /**
- * The search the settings under it are narrowed by, null where nothing is searched. A dialog or sheet
- * resets it, so what it holds is never searched along with the page it was opened from.
+ * The search the settings under it are narrowed by, null where nothing is searched. A dialog resets
+ * it, so what it holds is never searched along with the page it was opened from.
  */
 val LocalSettingsSearch = staticCompositionLocalOf<SettingsSearch?> { null }
 

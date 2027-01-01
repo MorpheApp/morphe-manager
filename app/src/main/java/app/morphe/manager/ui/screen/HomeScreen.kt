@@ -51,6 +51,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -70,7 +71,7 @@ fun HomeScreen(
     onboardingState: OnboardingState?,
     prefs: PreferencesManager = koinInject(),
     homeAppButtonPrefs: HomeAppButtonPreferences = koinInject(),
-    installViewModel: InstallViewModel = sharedViewModel()
+    installViewModel: InstallViewModel = koinViewModel()
 ) {
     val context = LocalContext.current
     val messages = koinInject<UserMessages>()

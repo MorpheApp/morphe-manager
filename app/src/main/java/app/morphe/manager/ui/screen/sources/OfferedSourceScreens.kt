@@ -267,17 +267,17 @@ private fun OfferedSourcePage(
     PageScaffold(
         header = null,
         footer = {
-            AppDialogActions(
+            AppButtons(
                 actions = listOfNotNull(
                     onConfirm?.let {
-                        DialogAction(text = confirmText, onClick = { it(options) }, icon = confirmIcon)
+                        ButtonAction(text = confirmText, onClick = { it(options) }, icon = confirmIcon)
                     },
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(if (onConfirm == null) R.string.close else android.R.string.cancel),
                         onClick = onBack
                     )
                 ),
-                layout = DialogButtonLayout.Vertical
+                layout = ButtonLayout.Vertical
             )
         }
     ) {

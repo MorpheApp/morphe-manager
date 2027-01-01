@@ -43,7 +43,6 @@ import app.morphe.manager.patcher.progress.PatchProgressSource
 import app.morphe.manager.patcher.progress.PatchRunLog.RUNTIME_ART
 import app.morphe.manager.patcher.progress.PatchRunLog.RUNTIME_JVM
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.theme.MorpheBrandTeal
 import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import app.morphe.manager.util.formatCount
@@ -752,8 +751,7 @@ private fun BannerFieldCell(
     modifier: Modifier = Modifier,
     label: String,
     value: String,
-    valueColor: Color? = null,
-    maxLines: Int = 1
+    valueColor: Color? = null
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(1.dp)) {
         Text(
@@ -770,7 +768,7 @@ private fun BannerFieldCell(
             fontWeight = FontWeight.Medium,
             color = valueColor ?: MaterialTheme.colorScheme.onSurface,
             fontSize = 11.sp,
-            maxLines = maxLines,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
     }

@@ -58,10 +58,10 @@ internal class RemoteImageStore<T : Any>(
     private val onLoaded: (key: String, picture: T?) -> Unit = { _, _ -> },
     clock: () -> Long = SystemClock::elapsedRealtime
 ) {
-    // Outlives whoever asked, so a load a closed dialog started is still kept
+    // Outlives whoever asked, so a load a closed page started is still kept
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    // One load per key at a time, so a card and a dialog over it share one request
+    // One load per key at a time, so a card and the page it opens share one request
     private val loads = ConcurrentHashMap<String, Deferred<T?>>()
 
     /** Keys the network has been asked about in this run. */

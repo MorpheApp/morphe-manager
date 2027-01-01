@@ -40,14 +40,13 @@ val ResultIconSize = 112.dp
 private val IconMarkGap = 3.dp
 
 /**
- * [content] in a square of [iconSize] with [mark] cut into its bottom end corner and [startMark]
- * into its bottom start one, each on a disc of [markColor] and left out while null. A mark grows
- * in and out as it comes and goes.
+ * [content] in a square of [iconSize] with [mark] cut into its bottom end corner, on a disc of
+ * [markColor] and left out while null. The mark grows in and out as it comes and goes.
  *
- * @param markSize Diameter of a mark's disc, the gap around it aside.
- * @param markContentColor Color of a mark's own icon on its disc.
+ * @param markSize Diameter of the mark's disc, the gap around it aside.
+ * @param markContentColor Color of the mark's own icon on its disc.
  * @param contentFraction Share of the square the icon covers, as [AppIconContentFraction] for an
- *   app's icon, so a mark hangs off the icon's own edge rather than the square's empty corner.
+ *   app's icon, so the mark hangs off the icon's own edge rather than the square's empty corner.
  */
 @Composable
 fun MarkedIcon(
@@ -55,7 +54,6 @@ fun MarkedIcon(
     markColor: Color,
     iconSize: Dp,
     modifier: Modifier = Modifier,
-    startMark: ImageVector? = null,
     markSize: Dp = iconSize * 0.4f - IconMarkGap * 2,
     markContentColor: Color = markColor.contrastingContent(),
     contentFraction: Float = 1f,
@@ -63,36 +61,36 @@ fun MarkedIcon(
 ) {
     val cutSize = markSize + IconMarkGap * 2
     val overhang = IconMarkOverhang - iconSize * (1f - contentFraction) / 2f
-    val endCorner = cornerMark(mark, label = "icon_end_mark")
-    val startCorner = cornerMark(startMark, label = "icon_start_mark")
+    val transition = updateTransition(mark, label = "icon_mark")
+    // Read while drawing, so the mark grows without recomposing the icon under it
+    val presence = transition.animateFloat(label = "icon_mark_presence") {
+        if (it != null) 1f else 0f
+    }
+    // The mark on its way out is the one it was until then
+    val shown = transition.targetState ?: transition.currentState
 
     Box(modifier = modifier.size(iconSize)) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                // The gaps are cleared from the icon rather than painted over it, so they show
+                // The gap is cleared from the icon rather than painted over it, so it shows
                 // whatever lies behind. Composited apart only while there is a gap to clear
                 .graphicsLayer {
-                    val hasGap = endCorner.presence.value > 0f || startCorner.presence.value > 0f
                     compositingStrategy =
-                        if (hasGap) CompositingStrategy.Offscreen else CompositingStrategy.Auto
+                        if (presence.value > 0f) CompositingStrategy.Offscreen else CompositingStrategy.Auto
                 }
                 .drawWithContent {
                     drawContent()
                     val cutRadius = cutSize.toPx() / 2f
                     val inset = cutRadius - overhang.toPx()
-                    // The end corner is the left one in RTL, and the start corner the right one
-                    val rtl = layoutDirection.isRtl
-                    val endX = endEdgeX(size.width, rtl, inset)
-                    val startX = startEdgeX(size.width, rtl, inset)
-                    val y = size.height - inset
-                    clearMarkGap(endCorner.presence.value, cutRadius, Offset(endX, y))
-                    clearMarkGap(startCorner.presence.value, cutRadius, Offset(startX, y))
+                    // The end corner is the left one in RTL
+                    val endX = endEdgeX(size.width, layoutDirection.isRtl, inset)
+                    clearMarkGap(presence.value, cutRadius, Offset(endX, size.height - inset))
                 }
         ) {
             content()
         }
-        endCorner.shown?.let {
+        shown?.let {
             IconMark(
                 icon = it,
                 color = markColor,
@@ -101,47 +99,20 @@ fun MarkedIcon(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .offset(x = overhang, y = overhang)
-                    .markPresence(endCorner.presence)
-                    .padding(IconMarkGap)
-            )
-        }
-        startCorner.shown?.let {
-            IconMark(
-                icon = it,
-                color = markColor,
-                contentColor = markContentColor,
-                size = markSize,
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .offset(x = -overhang, y = overhang)
-                    .markPresence(startCorner.presence)
+                    .markPresence(presence)
                     .padding(IconMarkGap)
             )
         }
     }
 }
 
-/** The mark a corner shows, the one on its way out included, and how far it has grown in. */
-private class CornerMark(val shown: ImageVector?, val presence: State<Float>)
-
-@Composable
-private fun cornerMark(mark: ImageVector?, label: String): CornerMark {
-    val transition = updateTransition(mark, label = label)
-    // Read while drawing, so the mark grows without recomposing the icon under it
-    val presence = transition.animateFloat(label = "${label}_presence") {
-        if (it != null) 1f else 0f
-    }
-    // The mark on its way out is the one it was until then
-    return CornerMark(transition.targetState ?: transition.currentState, presence)
-}
-
-/** Scales a mark to how far it has grown in, around its own center where its gap is cut. */
+/** Scales the mark to how far it has grown in, around its own center where its gap is cut. */
 private fun Modifier.markPresence(presence: State<Float>): Modifier = graphicsLayer {
     scaleX = presence.value
     scaleY = presence.value
 }
 
-/** Clears the gap around a mark centered at [center], grown in as far as [scale]. */
+/** Clears the gap around the mark centered at [center], grown in as far as [scale]. */
 private fun DrawScope.clearMarkGap(scale: Float, radius: Float, center: Offset) {
     if (scale <= 0f) return
     drawCircle(

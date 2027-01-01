@@ -227,21 +227,21 @@ private fun UpdateFooter(
 
     // Different keys fail every retry, so only a new install gets past them
     val afterFailure = listOfNotNull(
-        DialogAction(
+        ButtonAction(
             text = stringResource(R.string.retry),
             onClick = { updateViewModel.retryUpdate() },
             icon = MaterialSymbols.Rounded.Refresh
         ).takeIf { updateViewModel.failure?.keys == null }
     )
 
-    val actions: List<DialogAction> = when (updateViewModel.state) {
+    val actions: List<ButtonAction> = when (updateViewModel.state) {
         UpdateViewModel.State.CAN_DOWNLOAD -> if (updateViewModel.failure != null) {
             afterFailure
         } else if (releaseInfo == null && !expectsUpdate) {
             // Opened for the changelog alone, the screen offers the download only once an update turns up
             emptyList()
         } else {
-            val download = DialogAction(
+            val download = ButtonAction(
                 text = stringResource(R.string.download),
                 onClick = { updateViewModel.downloadUpdate() },
                 icon = MaterialSymbols.Rounded.Download,
@@ -250,7 +250,7 @@ private fun UpdateFooter(
             )
             // Offered once the check has settled on nothing, which is recoverable
             // on its own a moment later
-            val checkAgain = DialogAction(
+            val checkAgain = ButtonAction(
                 text = stringResource(R.string.retry),
                 onClick = { updateViewModel.retryUpdateCheck() },
                 icon = MaterialSymbols.Rounded.Refresh
@@ -267,7 +267,7 @@ private fun UpdateFooter(
         }
 
         UpdateViewModel.State.CAN_INSTALL -> listOf(
-            DialogAction(
+            ButtonAction(
                 text = stringResource(R.string.install),
                 onClick = { updateViewModel.installUpdate() },
                 icon = MaterialSymbols.Rounded.Install_mobile
@@ -276,7 +276,7 @@ private fun UpdateFooter(
 
         // The install itself runs in Android's hands, so there is only its progress to show
         UpdateViewModel.State.INSTALLING -> listOf(
-            DialogAction(
+            ButtonAction(
                 text = stringResource(R.string.installing_ellipsis),
                 onClick = {},
                 icon = MaterialSymbols.Rounded.Install_mobile,
@@ -287,7 +287,7 @@ private fun UpdateFooter(
         UpdateViewModel.State.FAILED -> afterFailure
 
         UpdateViewModel.State.SUCCESS -> listOf(
-            DialogAction(
+            ButtonAction(
                 text = stringResource(R.string.update_completed),
                 onClick = {},
                 icon = MaterialSymbols.Rounded.Check,
@@ -305,7 +305,7 @@ private fun UpdateFooter(
 
 /** The download button while it fills up, labeled with how much has arrived. */
 @Composable
-private fun downloadingAction(download: UpdateDownload, waitingForNetwork: Boolean): DialogAction {
+private fun downloadingAction(download: UpdateDownload, waitingForNetwork: Boolean): ButtonAction {
     val locale = LocalConfiguration.current.locales[0]
     val percentFormat = remember(locale) { NumberFormat.getPercentInstance(locale) }
     val percent = download.fraction
@@ -313,7 +313,7 @@ private fun downloadingAction(download: UpdateDownload, waitingForNetwork: Boole
         ?.let(percentFormat::format)
     val arrived = updateDownloadText(download, waitingForNetwork)
 
-    return DialogAction(
+    return ButtonAction(
         text = listOfNotNull(percent, arrived ?: stringResource(R.string.downloading_manager_update))
             .joinToString(" · "),
         onClick = {},

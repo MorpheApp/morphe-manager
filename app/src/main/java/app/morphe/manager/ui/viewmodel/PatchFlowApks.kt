@@ -64,7 +64,7 @@ sealed interface ApkLoadResult {
 
 /**
  * Gets the APK of a single-app run ready from wherever it comes: a picked file, the saved
- * original, or an app installed on the device. Only reads and copies files, so which dialog
+ * original, or an app installed on the device. Only reads and copies files, so what
  * follows is left to [PatchFlow].
  *
  * Files of the run go to [Filesystem.uiTempDir] rather than the cache directory, which Android

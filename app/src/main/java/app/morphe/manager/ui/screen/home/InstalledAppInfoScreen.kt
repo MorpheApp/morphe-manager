@@ -51,7 +51,6 @@ import app.morphe.manager.ui.model.InstallState
 import app.morphe.manager.ui.model.PatchedApp
 import app.morphe.manager.ui.model.installOffers
 import app.morphe.manager.ui.model.navigation.Screen
-import app.morphe.manager.ui.screen.settings.system.InstallerFlowDialogs
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.viewmodel.HomeViewModel
@@ -207,8 +206,6 @@ fun InstalledAppInfoScreen(
 
     // Every question raised over the page wears the app's color, as the page itself does
     ProvideAccent(infoAccentColor) {
-        InstallerFlowDialogs(installViewModel)
-
         if (showMountWarning) {
             ConfirmDialog(
                 title = stringResource(R.string.warning),

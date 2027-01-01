@@ -200,17 +200,21 @@ fun <T> rememberWhileVisible(visible: Boolean, value: T): T {
 }
 
 /**
- * Top line of a panel in a [DockedPanel]: what it is about at the start, and its controls, if any,
- * at the end, which are [TitleAction]s so they read like the ones in a page's header.
+ * Top line of a panel in a [DockedPanel]: what it is about at the start, and its controls at the end,
+ * which are [TitleAction]s so they read like the ones in a page's header.
+ *
+ * @param onClose Closes the panel from the last of its controls, named by [closeLabel]. Null where
+ *   the panel stays for as long as its page does.
  */
 @Composable
 fun PanelHeader(
     title: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
+    onClose: (() -> Unit)?,
+    closeLabel: String = stringResource(R.string.close),
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceMedium),
         verticalAlignment = Alignment.CenterVertically
@@ -218,9 +222,18 @@ fun PanelHeader(
         Box(modifier = Modifier.weight(1f)) { title() }
         Row(
             horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-            verticalAlignment = Alignment.CenterVertically,
-            content = actions
-        )
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            actions()
+            if (onClose != null) {
+                TitleAction(
+                    icon = MaterialSymbols.Rounded.Close,
+                    contentDescription = closeLabel,
+                    onClick = onClose,
+                    style = TitleActionStyle.Neutral
+                )
+            }
+        }
     }
 }
 
@@ -294,7 +307,6 @@ fun SelectionActionBar(
     val selectAllLabel = stringResource(R.string.select_all)
     val deselectAllLabel = stringResource(R.string.deselect_all)
     val reorderListLabel = stringResource(R.string.reorder_list)
-    val cancelLabel = stringResource(android.R.string.cancel)
     val selectedLabel = stringResource(R.string.state_selected).lowercase()
     val allSelected = totalCount in 1..selectedCount
     val canToggleToDeselect = allSelected && onDeselectAll != null
@@ -324,7 +336,9 @@ fun SelectionActionBar(
                         }
                     }
                 }
-            }
+            },
+            onClose = onCancel,
+            closeLabel = stringResource(android.R.string.cancel)
         ) {
             if (onReorder != null) {
                 TitleAction(
@@ -343,14 +357,6 @@ fun SelectionActionBar(
                 active = canToggleToDeselect,
                 enabled = canToggleToDeselect || selectedCount < totalCount
             )
-            if (onCancel != null) {
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = cancelLabel,
-                    onClick = onCancel,
-                    style = TitleActionStyle.Neutral
-                )
-            }
         }
 
         // The header stays put while rows the panel has no room for scroll under it, as they do

@@ -55,7 +55,7 @@ fun CreatorScaffold(
         accentColor = rememberAppColor(packageName),
         alwaysShowBand = true,
         footer = {
-            AppDialogButton(
+            AppButton(
                 text = title,
                 onClick = onCreate,
                 enabled = createEnabled && !isCreating,

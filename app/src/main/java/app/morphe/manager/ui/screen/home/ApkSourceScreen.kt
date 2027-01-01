@@ -109,7 +109,7 @@ fun ApkSourceScreen(
         ),
         footer = {
             val savedAction = savedApk?.let {
-                DialogAction(
+                ButtonAction(
                     text = stringResource(R.string.home_apk_use_saved_copy),
                     textSuffix = buildVersionSuffix(
                         it.version,
@@ -117,25 +117,25 @@ fun ApkSourceScreen(
                     ),
                     onClick = setup::useSavedApk,
                     icon = MaterialSymbols.Rounded.History,
-                    emphasis = if (savedIsPicked) DialogActionEmphasis.Filled
-                    else DialogActionEmphasis.Outlined
+                    emphasis = if (savedIsPicked) ButtonEmphasis.Filled
+                    else ButtonEmphasis.Outlined
                 )
             }
-            val findAction = DialogAction(
+            val findAction = ButtonAction(
                 text = stringResource(R.string.home_apk_availability_find),
                 onClick = setup::openDownload,
                 icon = MaterialSymbols.Rounded.Download,
-                emphasis = if (savedIsPicked) DialogActionEmphasis.Outlined
-                else DialogActionEmphasis.Filled
+                emphasis = if (savedIsPicked) ButtonEmphasis.Outlined
+                else ButtonEmphasis.Filled
             )
-            val haveAction = DialogAction(
+            val haveAction = ButtonAction(
                 text = stringResource(R.string.home_apk_availability_have),
                 onClick = onPickFile,
                 icon = MaterialSymbols.Rounded.Check
             )
             // Installed APK button - hidden when saved mono-APK covers the same split version
             val installedAction = installedApk?.takeUnless { preferSavedOverInstalled }?.let {
-                DialogAction(
+                ButtonAction(
                     text = stringResource(R.string.home_apk_use_installed_app),
                     // Never the wrong build: an installed APK the patches do not target is
                     // dropped before it reaches this page
@@ -144,13 +144,13 @@ fun ApkSourceScreen(
                     icon = MaterialSymbols.Rounded.Phone_android
                 )
             }
-            AppDialogActions(
+            AppButtons(
                 actions = if (savedLeads) {
                     listOfNotNull(savedAction, findAction, haveAction, installedAction)
                 } else {
                     listOfNotNull(findAction, haveAction, savedAction, installedAction)
                 },
-                layout = DialogButtonLayout.Vertical
+                layout = ButtonLayout.Vertical
             )
         }
     ) {

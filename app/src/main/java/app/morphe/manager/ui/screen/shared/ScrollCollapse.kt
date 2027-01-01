@@ -179,14 +179,11 @@ internal fun Modifier.slidesAwayWith(collapse: ScrollCollapse): Modifier = layou
 /**
  * The part of a footer that folds away as the list scrolls on: what the page can do without for a
  * while. What the page was opened for stays out of it. One within another moves as part of it.
- *
- * @param enabled False keeps the [content] in place, for a footer whose buttons change.
  */
 @Composable
-fun FoldsOnScroll(enabled: Boolean = true, content: @Composable () -> Unit) {
-    val outer = LocalFooterCollapse.current
-    val collapse = outer.takeIf { enabled }
+fun FoldsOnScroll(content: @Composable () -> Unit) {
+    val collapse = LocalFooterCollapse.current
     Box(modifier = Modifier.fillMaxWidth().then(if (collapse != null) Modifier.slidesAwayWith(collapse) else Modifier)) {
-        CompositionLocalProvider(LocalFooterCollapse provides outer.takeIf { !enabled }, content = content)
+        CompositionLocalProvider(LocalFooterCollapse provides null, content = content)
     }
 }

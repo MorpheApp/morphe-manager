@@ -146,7 +146,7 @@ fun ChangelogList(
  */
 @Composable
 fun ChangelogFooter(
-    actions: List<DialogAction> = emptyList(),
+    actions: List<ButtonAction> = emptyList(),
     hasChangelog: Boolean = false,
     pageUrl: String? = null
 ) {
@@ -162,33 +162,33 @@ fun ChangelogFooter(
                 targetState = changelogActions,
                 transitionSpec = Animations.fadeCrossfade(),
                 // Labels follow the translation toggle, while the icons tell which actions are shown
-                contentKey = { shown -> shown.map(DialogAction::icon) },
+                contentKey = { shown -> shown.map(ButtonAction::icon) },
                 modifier = Modifier.fillMaxWidth(),
                 label = "changelogActions"
             ) { shown ->
-                AppDialogActions(
+                AppButtons(
                     actions = shown,
                     modifier = if (actions.isEmpty()) Modifier else Modifier.padding(bottom = Defaults.SpaceLarge / 2)
                 )
             }
         }
 
-        AppDialogActions(actions = actions, layout = DialogButtonLayout.Vertical)
+        AppButtons(actions = actions, layout = ButtonLayout.Vertical)
     }
 }
 
 /** Opens [pageUrl], named after the forge that hosts it, or null when there is no page. */
 @Composable
-private fun releasePageAction(pageUrl: String?): DialogAction? {
+private fun releasePageAction(pageUrl: String?): ButtonAction? {
     val openUrl = rememberOpenUrl()
     if (pageUrl == null) return null
     val host = SourceUrl.parse(pageUrl)?.codeHost
 
-    return DialogAction(
+    return ButtonAction(
         text = host?.label ?: stringResource(R.string.changelog_release_page),
         onClick = { openUrl(pageUrl) },
         icon = host?.icon ?: MaterialSymbols.Rounded.Open_in_new.autoMirrored,
-        emphasis = DialogActionEmphasis.Outlined
+        emphasis = ButtonEmphasis.Outlined
     )
 }
 

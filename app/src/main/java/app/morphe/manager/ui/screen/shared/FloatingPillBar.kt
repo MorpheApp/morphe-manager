@@ -194,8 +194,6 @@ fun AnimatedRowPill(visible: Boolean, gap: Dp = Defaults.SpaceSmall, content: @C
  * over the bottom. Their heights reach the content in the same pass, so it ends clear of them from
  * the first frame.
  *
- * @param wrapContentHeight Takes the height of the content rather than all there is, for a block
- *   centered with what stands around it until it runs out of room and scrolls.
  * @param underTopBar What floats under the [topBar] from outside the layout, such as the alerts under
  *   a page's header, which a remote passes through on its way between the bar and the content.
  */
@@ -204,16 +202,13 @@ fun FloatingBarsLayout(
     modifier: Modifier = Modifier,
     topBar: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
-    wrapContentHeight: Boolean = false,
     underTopBar: FloatingBarsRegion? = null,
     content: @Composable BoxScope.(topHeight: Dp, bottomHeight: Dp) -> Unit
 ) {
     val currentContent = rememberUpdatedState(content)
     val focusManager = LocalFocusManager.current
     val focus = remember(focusManager, underTopBar) { FloatingBarsFocus(focusManager, underTopBar) }
-    val contentSlot = remember(wrapContentHeight, focus) {
-        HeightKeyedContent(currentContent, wrapContentHeight, focus.content.modifier)
-    }
+    val contentSlot = remember(focus) { HeightKeyedContent(currentContent, focus.content.modifier) }
     val topSlot: @Composable () -> Unit = {
         Box(modifier = focus.top.modifier, contentAlignment = Alignment.TopCenter) { topBar() }
     }
@@ -228,18 +223,13 @@ fun FloatingBarsLayout(
         val topHeight = topPlaceables.maxOfOrNull { it.height } ?: 0
         val bottomHeight = bottomPlaceables.maxOfOrNull { it.height } ?: 0
         val contentPlaceables = subcompose(FloatingBarsSlot.Content, contentSlot.at(topHeight.toDp(), bottomHeight.toDp()))
-            .map { it.measure(if (wrapContentHeight) constraints.copy(minHeight = 0) else constraints) }
-        val height = if (wrapContentHeight) {
-            (contentPlaceables.maxOfOrNull { it.height } ?: 0).coerceAtLeast(topHeight + bottomHeight)
-        } else {
-            constraints.maxHeight
-        }
+            .map { it.measure(constraints) }
 
-        layout(constraints.maxWidth, height) {
+        layout(constraints.maxWidth, constraints.maxHeight) {
             contentPlaceables.forEach { it.place(0, 0) }
             topPlaceables.forEach { it.place((constraints.maxWidth - it.width) / 2, 0) }
             bottomPlaceables.forEach {
-                it.place((constraints.maxWidth - it.width) / 2, height - it.height)
+                it.place((constraints.maxWidth - it.width) / 2, constraints.maxHeight - it.height)
             }
         }
     }
@@ -314,7 +304,6 @@ private class FloatingBarsFocus(focusManager: FocusManager, under: FloatingBarsR
  */
 private class HeightKeyedContent(
     private val content: State<@Composable BoxScope.(Dp, Dp) -> Unit>,
-    private val wrapHeight: Boolean,
     private val focusModifier: Modifier
 ) {
     private var heights: Pair<Dp, Dp>? = null
@@ -323,8 +312,7 @@ private class HeightKeyedContent(
     fun at(top: Dp, bottom: Dp): @Composable () -> Unit {
         if (heights != top to bottom) {
             heights = top to bottom
-            val fill = if (wrapHeight) Modifier.fillMaxWidth() else Modifier.fillMaxSize()
-            slot = { Box(fill.then(focusModifier)) { content.value(this, top, bottom) } }
+            slot = { Box(Modifier.fillMaxSize().then(focusModifier)) { content.value(this, top, bottom) } }
         }
         return slot
     }

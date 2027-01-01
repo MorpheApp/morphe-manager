@@ -442,7 +442,7 @@ class HomeViewModel(
     fun handleAppClick(item: HomeAppItem) {
         val installedApp = item.installedApp
         when {
-            installedApp != null -> navigator.open(Screen.InstalledAppInfo(installedApp.currentPackageName))
+            installedApp != null -> navigator.openFromHome(Screen.InstalledAppInfo(installedApp.currentPackageName))
             else -> patchApp(item)
         }
     }

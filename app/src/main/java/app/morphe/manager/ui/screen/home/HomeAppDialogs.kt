@@ -35,7 +35,7 @@ internal fun HideAppDialog(
         title = stringResource(R.string.home_app_hide_title),
         description = stringResource(R.string.home_app_hide_message),
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.hide),
                 primaryIcon = MaterialSymbols.Rounded.Visibility_off,
                 onPrimaryClick = onHide,

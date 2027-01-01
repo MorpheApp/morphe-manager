@@ -48,9 +48,9 @@ fun SigningKeyScreen(
         header = null,
         accentColor = rememberSourceHeaderColor(source),
         footer = {
-            AppDialogActions(
+            AppButtons(
                 actions = listOf(
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.trust),
                         onClick = {
                             onTrust(source)
@@ -58,12 +58,12 @@ fun SigningKeyScreen(
                         },
                         isDestructive = true
                     ),
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(android.R.string.cancel),
                         onClick = onBack
                     )
                 ),
-                layout = DialogButtonLayout.Vertical
+                layout = ButtonLayout.Vertical
             )
         }
     ) {

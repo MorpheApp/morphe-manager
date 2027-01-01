@@ -30,6 +30,6 @@ private const val DESTRUCTIVE_EDGE_ALPHA = 0.35f
 @Composable
 fun destructiveColor(): Color = if (isDarkTheme()) DestructiveColorDark else DestructiveColorLight
 
-/** Edge of a destructive action drawn in [red]. */
+/** Edge of a destructive action. */
 @Composable
-fun destructiveEdgeColor(red: Color = destructiveColor()): Color = red.copy(alpha = DESTRUCTIVE_EDGE_ALPHA)
+fun destructiveEdgeColor(): Color = destructiveColor().copy(alpha = DESTRUCTIVE_EDGE_ALPHA)

@@ -37,7 +37,6 @@ internal fun CategoryActionBar(
     modifier: Modifier = Modifier,
     showEditActions: Boolean = true
 ) {
-    val cancelLabel = stringResource(android.R.string.cancel)
     val renameLabel = stringResource(R.string.rename)
     val reorderListLabel = stringResource(R.string.reorder_list)
     val deleteLabel = stringResource(R.string.delete)
@@ -51,17 +50,15 @@ internal fun CategoryActionBar(
         Column {
             // Reordering acts on every header rather than on the one pressed, so it sits with the
             // panel's own controls, as in a selection panel
-            PanelHeader(title = { category.title?.let { PanelTitle(text = it) } }) {
+            PanelHeader(
+                title = { category.title?.let { PanelTitle(text = it) } },
+                onClose = onClose,
+                closeLabel = stringResource(android.R.string.cancel)
+            ) {
                 TitleAction(
                     icon = MaterialSymbols.Rounded.Reorder,
                     contentDescription = reorderListLabel,
                     onClick = onEnterReorder,
-                    style = TitleActionStyle.Neutral
-                )
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = cancelLabel,
-                    onClick = onClose,
                     style = TitleActionStyle.Neutral
                 )
             }

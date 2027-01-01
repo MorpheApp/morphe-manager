@@ -54,15 +54,15 @@ fun InstallConflictScreen(
                     verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
                 ) {
                     onUninstall?.let {
-                        AppDialogActions(
+                        AppButtons(
                             actions = listOf(
-                                DialogAction(
+                                ButtonAction(
                                     text = stringResource(R.string.uninstall),
                                     onClick = it,
                                     isDestructive = true
                                 )
                             ),
-                            layout = DialogButtonLayout.Vertical
+                            layout = ButtonLayout.Vertical
                         )
                     }
                     Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
@@ -73,44 +73,44 @@ fun InstallConflictScreen(
                             textAlign = TextAlign.Center,
                             modifier = Modifier.fillMaxWidth()
                         )
-                        AppDialogActions(
+                        AppButtons(
                             actions = listOf(
-                                DialogAction(
+                                ButtonAction(
                                     text = stringResource(R.string.install_ignore_signature),
                                     onClick = onIgnore,
                                     // Leads the page only where there is nothing to uninstall
                                     emphasis = if (onUninstall == null) {
-                                        DialogActionEmphasis.Filled
+                                        ButtonEmphasis.Filled
                                     } else {
-                                        DialogActionEmphasis.Outlined
+                                        ButtonEmphasis.Outlined
                                     }
                                 ),
-                                DialogAction(
+                                ButtonAction(
                                     text = stringResource(android.R.string.cancel),
                                     onClick = onBack
                                 )
                             ),
-                            layout = DialogButtonLayout.Vertical
+                            layout = ButtonLayout.Vertical
                         )
                     }
                 }
 
-                onUninstall != null -> AppDialogActions(
+                onUninstall != null -> AppButtons(
                     actions = listOf(
-                        DialogAction(
+                        ButtonAction(
                             text = stringResource(R.string.uninstall),
                             onClick = onUninstall,
                             isDestructive = true
                         ),
-                        DialogAction(
+                        ButtonAction(
                             text = stringResource(android.R.string.cancel),
                             onClick = onBack
                         )
                     ),
-                    layout = DialogButtonLayout.Vertical
+                    layout = ButtonLayout.Vertical
                 )
 
-                else -> AppDialogButtonRow(
+                else -> AppButtonRow(
                     primaryText = stringResource(android.R.string.ok),
                     onPrimaryClick = onBack
                 )

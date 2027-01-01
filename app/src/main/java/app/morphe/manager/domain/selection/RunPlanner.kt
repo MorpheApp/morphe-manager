@@ -29,11 +29,11 @@ import kotlinx.coroutines.withContext
  * A single-app run to plan, see [RunPlanner].
  *
  * @param bundleUid The source chosen for the APK. The run patches from it alone when it was picked
- *   by hand, unless the others are shown again in the expert dialog.
+ *   by hand, unless the others are shown again on the expert screen.
  * @param versionPicked Whether the user picked the version, which is a pick of its source too.
  * @param repatchPackageName The install a rebuild is for, whose saved patches it starts from.
  * @param picked What an earlier run of the same APK was picked with by hand, which the expert
- *   dialog reopens on in place of anything saved.
+ *   screen reopens on in place of anything saved.
  */
 data class RunRequest(
     val app: SelectedApp,
@@ -54,11 +54,11 @@ sealed interface RunPlan {
     data object NoPatches : RunPlan
 
     /**
-     * The patches are picked by hand in the expert dialog.
+     * The patches are picked by hand on the expert screen.
      *
      * @param allBundles Every source the app has patches in, those in [mutedSources] included,
-     *   which the dialog can offer back.
-     * @param leadingBundleUid The source the dialog opens on.
+     *   which the screen can offer back.
+     * @param leadingBundleUid The source the screen opens on.
      * @param changes What the sources changed since the selection was saved, see [PatchChanges].
      */
     class Expert(
@@ -140,7 +140,7 @@ internal fun simpleModeChoice(
 
 /**
  * Decides how a single-app run goes on once it has its APK: which sources it takes, and whether
- * its patches are settled by simple mode or picked by hand in the expert dialog.
+ * its patches are settled by simple mode or picked by hand on the expert screen.
  */
 class RunPlanner(
     private val patchBundleRepository: PatchBundleRepository,
@@ -157,7 +157,7 @@ class RunPlanner(
         val expertMode = prefs.useExpertMode.get()
 
         // Read before the first selection is resolved, so every rule below and every later edit
-        // in the expert dialog is answered for the APK this run actually starts from. The rules
+        // on the expert screen is answered for the APK this run actually starts from. The rules
         // are only ignored where the patches are shown, so nothing they would have kept out is
         // built in unseen
         val target = PatchTarget(
@@ -167,13 +167,13 @@ class RunPlanner(
         )
 
         // Everything this app has patches in, the sources it is kept from included: the expert
-        // dialog offers those back, so it has to be told what it is hiding
+        // screen offers those back, so it has to be told what it is hiding
         val availableBundles = patchBundleRepository
             .scopedBundleInfo(app.packageName, app.version, app.versionCode) { ApkFormFactorResolver.resolve(app, pm) }
         if (availableBundles.isEmpty()) return RunPlan.NoPatches
 
         // A source picked by hand answers for the run alone, so the others are held back the way
-        // the sources the app is kept from are, for this run only. The expert dialog offers them
+        // the sources the app is kept from are, for this run only. The expert screen offers them
         // back, which is how a run mixes sources. The preselected version is no such pick: it
         // leaves every source in, as a user who mixes sources expects
         val bundleUid = request.bundleUid
@@ -207,7 +207,7 @@ class RunPlanner(
         ) = RunPlan.Expert(
             allBundles = availableBundles,
             mutedSources = heldBackSources,
-            // The dialog opens on the source answering for the APK, or on the first one
+            // The screen opens on the source answering for the APK, or on the first one
             // contributing when the others were left out
             leadingBundleUid = bundleUid ?: contributingBundles
                 .takeIf { it.size < allBundles.size }

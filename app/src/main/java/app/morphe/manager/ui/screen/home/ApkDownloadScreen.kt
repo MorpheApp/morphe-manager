@@ -237,9 +237,9 @@ fun ApkDownloadScreen(
         appName = request.appName,
         onBack = onBack,
         footer = {
-            AppDialogActions(
+            AppButtons(
                 actions = listOfNotNull(
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(
                             R.string.home_download_instructions_continue_to,
                             source.destinationLabel()
@@ -249,13 +249,13 @@ fun ApkDownloadScreen(
                         enabled = !resolving
                     ),
                     helpers.open?.let {
-                        DialogAction(
+                        ButtonAction(
                             text = stringResource(R.string.home_apk_helper_download),
                             onClick = it,
                             icon = MaterialSymbols.Rounded.Download
                         )
                     },
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.home_download_instructions_copy_link),
                         onClick = copyLink,
                         icon = MaterialSymbols.Rounded.Content_copy,

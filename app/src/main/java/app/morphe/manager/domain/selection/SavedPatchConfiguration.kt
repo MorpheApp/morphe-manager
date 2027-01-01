@@ -31,7 +31,7 @@ import kotlinx.coroutines.withContext
  * [known] is the seen-patch snapshot that configuration recorded for the source. Null means there
  * is none, which is a different thing entirely from a source whose patches are all new: a source
  * added after the app was configured contributes nothing until the user picks from it, the same way
- * the expert dialog leaves it alone. A selection with no snapshot behind it, such as one restored
+ * the expert screen leaves it alone. A selection with no snapshot behind it, such as one restored
  * from a backup, stands as saved too, or a patch the user turned off would read as new.
  */
 internal fun newlyAddedDefaults(

@@ -105,6 +105,22 @@ class NavigatorTest {
     }
 
     @Test
+    fun `a screen opened from the main one takes the place of those opened before`() {
+        navigator.openFromHome(appInfo)
+        navigator.open(Screen.Licenses)
+        navigator.openFromHome(about)
+        assertOpen(Screen.Home, about)
+    }
+
+    @Test
+    fun `a screen the main one has open already is left as it is, without what it opened`() {
+        navigator.openFromHome(about)
+        navigator.open(Screen.Licenses)
+        navigator.openFromHome(about)
+        assertOpen(Screen.Home, about)
+    }
+
+    @Test
     fun `a screen opened over the main one waits under those open`() {
         navigator.open(about)
         navigator.openOver(Screen.Home, Screen.SourceApps(1))

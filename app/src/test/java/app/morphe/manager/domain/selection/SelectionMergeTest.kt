@@ -15,7 +15,7 @@ import kotlin.test.assertEquals
 
 /**
  * The rule the queue merges a saved selection with by, which decides what a plan patches with
- * without ever asking. It has to answer exactly as the expert dialog does, or the same app comes
+ * without ever asking. It has to answer exactly as the expert screen does, or the same app comes
  * out of the queue patched differently than it would have been from the home screen.
  */
 class SelectionMergeTest {
@@ -67,7 +67,7 @@ class SelectionMergeTest {
 }
 
 /**
- * Bringing a saved selection up to date with the patches added since. The expert dialog and the
+ * Bringing a saved selection up to date with the patches added since. The expert screen and the
  * queue both resolve a selection through this, so a source that contributes nothing to a run has
  * to come out of it the same way in either.
  */
@@ -172,7 +172,7 @@ class MergeNewlyAddedTest {
 
     @Test
     fun `a source the run leaves out keeps the selection made from it`() {
-        // What the expert dialog relies on to offer a hidden source back with its patches intact
+        // What the expert screen relies on to offer a hidden source back with its patches intact
         assertEquals(
             mapOf(2 to setOf("Kept")),
             merge(bundles = emptyList(), validated = mapOf(2 to setOf("Kept")))
@@ -306,7 +306,7 @@ class PatchesSeenTest {
 }
 
 /**
- * What the expert dialog marks as new and lists as no longer offered. Both lean on the seen-patch
+ * What the expert screen marks as new and lists as no longer offered. Both lean on the seen-patch
  * snapshot, so a patch the user turned off is not new and one long gone is not dropped twice.
  */
 class PatchChangesTest {

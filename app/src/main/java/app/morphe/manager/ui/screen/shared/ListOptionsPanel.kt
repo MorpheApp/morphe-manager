@@ -99,19 +99,13 @@ fun ListOptionsPanel(
 
     DockedPanel(visible = visible, onBack = onClose, modifier = modifier) {
         Column(modifier = Modifier.padding(bottom = Defaults.SpaceSmall)) {
-            PanelHeader(title = { PanelTitle(text = stringResource(R.string.list_options_title)) }) {
+            PanelHeader(title = { PanelTitle(text = stringResource(R.string.list_options_title)) }, onClose = onClose) {
                 TitleAction(
                     icon = MaterialSymbols.Rounded.History,
                     contentDescription = stringResource(R.string.reset),
                     onClick = { sections.forEach { it.reset() } },
                     style = TitleActionStyle.Accent,
                     enabled = sections.any { it.isChanged }
-                )
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = stringResource(R.string.close),
-                    onClick = onClose,
-                    style = TitleActionStyle.Neutral
                 )
             }
             sections.forEachIndexed { index, section ->

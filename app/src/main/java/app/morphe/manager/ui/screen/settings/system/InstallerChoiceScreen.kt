@@ -13,7 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.installer.InstallerManager
-import app.morphe.manager.ui.screen.shared.AppDialogButton
+import app.morphe.manager.ui.screen.shared.AppButton
 import app.morphe.manager.ui.screen.shared.HeroScaffold
 import app.morphe.manager.ui.screen.shared.SettingsColumn
 import app.morphe.manager.ui.viewmodel.InstallerChoiceViewModel
@@ -41,7 +41,7 @@ fun InstallerChoiceScreen(
         onBack = onBack,
         loading = state == null,
         footer = {
-            AppDialogButton(
+            AppButton(
                 text = stringResource(R.string.install),
                 onClick = { state?.let { onInstall(it.picked) } },
                 enabled = state?.isUsable == true,

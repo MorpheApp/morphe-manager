@@ -31,7 +31,7 @@ fun InstallState.awaitsHiddenConfirmation(): Boolean {
 /** What a screen offers in place of its footer while [awaitsHiddenConfirmation] holds. */
 @Composable
 fun InstallConfirmationActions(onReopen: () -> Unit, onCancel: () -> Unit) {
-    AppDialogButtonRow(
+    AppButtonRow(
         primaryText = stringResource(R.string.installer_reopen),
         onPrimaryClick = onReopen,
         secondaryText = stringResource(android.R.string.cancel),

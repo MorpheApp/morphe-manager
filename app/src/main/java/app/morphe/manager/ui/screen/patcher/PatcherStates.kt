@@ -877,7 +877,7 @@ private fun InstallActions(
         }
 
         FoldingVisibility(visible = (installState as? InstallState.Conflict)?.canIgnoreSignatureMismatch == true) {
-            AppDialogOutlinedButton(
+            AppOutlinedButton(
                 text = stringResource(R.string.install_ignore_signature),
                 onClick = actions.onIgnoreSignatureMismatch,
                 modifier = Modifier.fillMaxWidth()

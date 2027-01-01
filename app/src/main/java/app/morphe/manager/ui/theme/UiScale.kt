@@ -25,7 +25,7 @@ fun Dp.unshrunkAt(scale: Float): Dp = this / minOf(scale, UI_SCALE_DEFAULT)
 
 /**
  * Scales [baseDensityDpi] into these context overrides the way the system screen zoom does, so
- * every window the activity opens later - dialogs, menus, sheets - resolves dp and sp against the
+ * every window the activity opens later - dialogs and menus - resolves dp and sp against the
  * same density.
  *
  * Only the density is overridden. A full configuration would pin orientation and screen size to

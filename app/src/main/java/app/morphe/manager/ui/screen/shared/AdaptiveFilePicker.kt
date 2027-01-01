@@ -99,11 +99,10 @@ fun rememberAdaptiveFilePicker(
 @Composable
 fun rememberAdaptiveMultiFilePicker(
     mimeTypes: Array<String>,
-    customPickerMimeTypes: Array<String> = mimeTypes,
     onResult: (List<Uri>) -> Unit
 ): () -> Unit = rememberAdaptivePicker(
     mimeTypes = mimeTypes,
-    customPickerMimeTypes = customPickerMimeTypes,
+    customPickerMimeTypes = mimeTypes,
     multiple = true,
     onResult = onResult
 )

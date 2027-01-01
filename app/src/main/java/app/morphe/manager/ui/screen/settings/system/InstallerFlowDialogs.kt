@@ -11,13 +11,15 @@ import app.morphe.manager.R
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.shared.AskOnScreen
 import app.morphe.manager.ui.screen.shared.ConfirmDialog
+import app.morphe.manager.ui.screen.shared.rememberAppColor
 import app.morphe.manager.ui.viewmodel.InstallViewModel
 
 /**
  * What an install through [installViewModel] asks the user of its installer: the one to use, how to
- * go on where it is unavailable, and whether a mount may downgrade the app. Called from any screen
- * that triggers an install ([app.morphe.manager.ui.screen.HomeScreen],
- * [app.morphe.manager.ui.screen.PatcherScreen], [SavedApksScreen], etc.).
+ * go on where it is unavailable, and whether a mount may downgrade the app. Called once for each
+ * installer: on the screen that has it to itself ([app.morphe.manager.ui.screen.HomeScreen],
+ * [app.morphe.manager.ui.screen.PatcherScreen], [SavedApksScreen], etc.), or over all of them for the
+ * one the pages of the apps share.
  */
 @Composable
 fun InstallerFlowDialogs(
@@ -49,6 +51,7 @@ fun InstallerFlowDialogs(
             primaryText = stringResource(R.string.continue_),
             onConfirm = { installViewModel.answerMountDowngrade(proceed = true) },
             onDismiss = { installViewModel.answerMountDowngrade(proceed = false) },
+            accentColor = rememberAppColor(dialogState.packageName),
             notice = stringResource(R.string.mount_downgrade_notice)
         )
     }

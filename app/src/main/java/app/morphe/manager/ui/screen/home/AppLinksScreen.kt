@@ -62,7 +62,7 @@ fun AppLinksScreen(
         alwaysShowBand = true,
         loading = status == null,
         footer = status?.let { links ->
-            { AppDialogActions(actions = appLinksActions(app.packageName, links, access, viewModel)) }
+            { AppButtons(actions = appLinksActions(app.packageName, links, access, viewModel)) }
         },
         spacing = Defaults.SpaceMedium
     ) {
@@ -87,11 +87,11 @@ private fun appLinksActions(
     status: AppLinksStatus,
     access: LinkSelectionAccess,
     viewModel: AppLinksViewModel
-): List<DialogAction> {
+): List<ButtonAction> {
     val context = LocalContext.current
     val pendingDomains = viewModel.pendingDomains
     // The first one stands out only while no link reaches the app, as a few left out can be on purpose
-    val emphasis = if (status.opensInBrowser) DialogActionEmphasis.Auto else DialogActionEmphasis.Outlined
+    val emphasis = if (status.opensInBrowser) ButtonEmphasis.Auto else ButtonEmphasis.Outlined
 
     return buildList {
         if (access.canChange) {
@@ -101,7 +101,7 @@ private fun appLinksActions(
                 if (domains.isEmpty()) return@forEach
                 val inProgress = pendingDomains.containsAll(domains)
                 add(
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(if (inProgress) bulk.progressLabel else bulk.label),
                         icon = bulk.icon,
                         onClick = {
@@ -120,7 +120,7 @@ private fun appLinksActions(
         }
         when (access) {
             LinkSelectionAccess.SHIZUKU_PERMISSION_MISSING -> add(
-                DialogAction(
+                ButtonAction(
                     text = stringResource(R.string.app_links_allow_shizuku),
                     icon = MaterialSymbols.Rounded.Key,
                     onClick = viewModel::requestShizukuPermission,
@@ -128,7 +128,7 @@ private fun appLinksActions(
                 )
             )
             LinkSelectionAccess.SHIZUKU_NOT_RUNNING -> add(
-                DialogAction(
+                ButtonAction(
                     text = stringResource(R.string.installer_action_open_shizuku),
                     icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
                     onClick = viewModel::openShizuku,
@@ -138,7 +138,7 @@ private fun appLinksActions(
             else -> Unit
         }
         add(
-            DialogAction(
+            ButtonAction(
                 text = stringResource(R.string.app_links_open_settings),
                 icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored,
                 onClick = { context.openAppOpenByDefaultSettings(packageName) },

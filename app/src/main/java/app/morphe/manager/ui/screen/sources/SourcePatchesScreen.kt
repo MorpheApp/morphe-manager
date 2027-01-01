@@ -283,14 +283,7 @@ private fun SectionFilterPanel(
 ) {
     DockedPanel(visible = true, onBack = onClose) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            PanelHeader(title = { PanelTitle(text = stringResource(R.string.filter)) }) {
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = stringResource(R.string.close),
-                    onClick = onClose,
-                    style = TitleActionStyle.Neutral
-                )
-            }
+            PanelHeader(title = { PanelTitle(text = stringResource(R.string.filter)) }, onClose = onClose)
             val scrollState = rememberScrollState()
             // Held short of the list it filters, which stays in view above it
             Box(Modifier.fillMaxWidth().heightIn(max = SectionFilterMaxHeight)) {

@@ -262,7 +262,7 @@ class InstallerManager(
         val isSpecialInstaller = preferredToken.usesShizuku || preferredToken.usesRoot
 
         if (isSpecialInstaller) {
-            // Return info about unavailability so UI can show appropriate dialog
+            // Return info about unavailability so the UI can tell what to do about it
             return ResolvedPlan(
                 plan = InstallPlan.Internal, // Fallback
                 preferredUnavailable = true,

@@ -37,7 +37,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * How much room a notice takes. [Comfortable] is the standalone warning a dialog is built
+ * How much room a notice takes. [Comfortable] is the standalone warning a question is built
  * around, [Compact] the aside that sits between other content.
  */
 enum class NoticeDensity {
@@ -133,7 +133,7 @@ class NoticeAction(
 )
 
 /**
- * Full-width tinted block carrying what stands on its own: a dialog's warning, the state of what it
+ * Full-width tinted block carrying what stands on its own: a question's warning, the state of what it
  * is about, a banner heading a list or a message with an action. A remark following what it is
  * about is a [Footnote] instead.
  *

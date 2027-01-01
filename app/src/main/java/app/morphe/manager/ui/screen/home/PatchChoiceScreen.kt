@@ -310,10 +310,10 @@ fun PatchChoiceScreen(
         },
         accentColor = appColor,
         footer = {
-            AppDialogActions(
+            AppButtons(
                 // A row lays its actions out from the right, so patching ends up there
                 actions = listOfNotNull(
-                    DialogAction(
+                    ButtonAction(
                         text = proceedText,
                         onClick = {
                             // Check if multiple bundles are selected

@@ -32,7 +32,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 @Composable
-private fun dialogTextFieldColors(): TextFieldColors {
+private fun appTextFieldColors(): TextFieldColors {
     val textColor = MaterialTheme.colorScheme.onSurface
     return OutlinedTextFieldDefaults.colors(
         focusedTextColor = textColor,
@@ -54,7 +54,7 @@ private fun dialogTextFieldColors(): TextFieldColors {
     )
 }
 
-/** The buttons at the end of a dialog field, kept clear of its border. */
+/** The buttons at the end of a field, kept clear of its border. */
 @Composable
 private fun FieldActions(content: @Composable RowScope.() -> Unit) {
     Row(
@@ -123,7 +123,7 @@ fun rememberSyncedTextFieldState(value: String, onValueChange: (String) -> Unit)
  * @param onDone What the keyboard's own button does, for a field whose [keyboardOptions] name one.
  */
 @Composable
-fun AppDialogTextField(
+fun AppTextField(
     state: TextFieldState,
     modifier: Modifier = Modifier,
     label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
@@ -185,24 +185,22 @@ fun AppDialogTextField(
             lineLimits = TextFieldLineLimits.SingleLine,
             modifier = modifier.fillMaxWidth(),
             shape = RoundedCornerShape(Defaults.CornerMedium),
-            colors = dialogTextFieldColors()
+            colors = appTextFieldColors()
         )
     }
 }
 
 /**
- * Styled [OutlinedSecureTextField] for dialogs, keeping what is typed hidden until its toggle
- * shows it.
+ * Styled [OutlinedSecureTextField], keeping what is typed hidden until its toggle shows it.
  */
 @Composable
-fun AppDialogPasswordField(
+fun AppPasswordField(
     state: TextFieldState,
     modifier: Modifier = Modifier,
     label: @Composable (TextFieldLabelScope.() -> Unit)? = null,
     placeholder: @Composable (() -> Unit)? = null,
     leadingIcon: @Composable (() -> Unit)? = null,
     isError: Boolean = false,
-    enabled: Boolean = true,
     showClearButton: Boolean = false
 ) {
     var passwordVisible by rememberSaveable { mutableStateOf(false) }
@@ -241,11 +239,10 @@ fun AppDialogPasswordField(
                 }
             },
             isError = isError,
-            enabled = enabled,
             textObfuscationMode = if (passwordVisible) TextObfuscationMode.Visible else TextObfuscationMode.Hidden,
             modifier = modifier.fillMaxWidth(),
             shape = RoundedCornerShape(Defaults.CornerMedium),
-            colors = dialogTextFieldColors()
+            colors = appTextFieldColors()
         )
     }
 }
@@ -265,7 +262,7 @@ fun AppDialogPasswordField(
  * @param allowCustomValue Whether a value besides [dropdownItems] can be typed in.
  */
 @Composable
-fun AppDialogDropdownTextField(
+fun AppDropdownTextField(
     value: String,
     onValueChange: (String) -> Unit,
     dropdownItems: Map<String, String>,
@@ -360,7 +357,7 @@ fun AppDialogDropdownTextField(
                         }
                     ),
                 shape = RoundedCornerShape(Defaults.CornerMedium),
-                colors = dialogTextFieldColors()
+                colors = appTextFieldColors()
             )
         }
 

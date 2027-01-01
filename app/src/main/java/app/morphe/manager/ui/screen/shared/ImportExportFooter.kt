@@ -28,7 +28,7 @@ fun ImportExportFooter(
     enabled: Boolean = true
 ) {
     val import = onImport?.let {
-        DialogAction(
+        ButtonAction(
             text = stringResource(R.string.import_),
             onClick = it,
             icon = MaterialSymbols.Rounded.Download,
@@ -36,7 +36,7 @@ fun ImportExportFooter(
         )
     }
     val export = onExport?.let {
-        DialogAction(
+        ButtonAction(
             text = stringResource(R.string.export),
             onClick = it,
             icon = MaterialSymbols.Rounded.Upload,
@@ -45,8 +45,8 @@ fun ImportExportFooter(
     }
 
     val transfers = if (exportLeads) listOfNotNull(export, import) else listOfNotNull(import, export)
-    AppDialogActions(
+    AppButtons(
         actions = transfers,
-        layout = if (transfers.size > 1) DialogButtonLayout.Horizontal else DialogButtonLayout.Vertical
+        layout = if (transfers.size > 1) ButtonLayout.Horizontal else ButtonLayout.Vertical
     )
 }

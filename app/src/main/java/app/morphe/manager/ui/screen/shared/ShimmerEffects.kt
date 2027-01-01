@@ -152,7 +152,7 @@ fun ShimmerApkItem() {
 }
 
 /**
- * Placeholder for one collapsed source card, for the moment between the sheet opening and the
+ * Placeholder for one collapsed source card, for the moment between the page opening and the
  * bundle store having read the database.
  */
 @Composable

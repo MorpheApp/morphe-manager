@@ -276,7 +276,7 @@ fun PeopleScreen(
         },
         footer = if (list == PeopleList.SUPPORTERS) {
             {
-                AppDialogButton(
+                AppButton(
                     text = stringResource(R.string.supporters_become),
                     icon = MaterialSymbols.Rounded.Favorite,
                     onClick = { openUrl(AboutViewModel.donateLink.url) },

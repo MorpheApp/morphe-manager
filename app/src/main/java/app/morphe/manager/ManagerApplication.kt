@@ -366,7 +366,7 @@ class ManagerApplication : Application() {
             patchBundleRepository.updateCheck()
         }
 
-        // Preload bundle avatar images while the user hasn't opened the sheet yet.
+        // Preload bundle avatar images while the user hasn't opened the sources yet.
         // Suspends until sources are ready, then loads them all in parallel, a fallback only for
         // a source whose own picture does not load
         scope.launch(Dispatchers.IO) {

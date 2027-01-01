@@ -41,24 +41,15 @@ private const val BUNDLE_GLYPH_FRACTION = 0.55f
 /** How far a switched off source's icon fades back. */
 internal const val DISABLED_SOURCE_ALPHA = 0.7f
 
-/**
- * Badge naming where a source comes from: bundled with the manager, a link, or a file.
- *
- * @param accentColor Color of the card the badge sits on, the surrounding one by default, see
- *   [LocalAccent]. Null for the neutral badge.
- */
+/** Badge naming where a source comes from: bundled with the manager, a link, or a file. */
 @Composable
-fun BundleTypeBadge(
-    type: BundleSourceType,
-    modifier: Modifier = Modifier,
-    accentColor: Color? = LocalAccent.current
-) {
+fun BundleTypeBadge(type: BundleSourceType, modifier: Modifier = Modifier) {
     val text = when (type) {
         BundleSourceType.PreInstalled -> stringResource(R.string.sources_dialog_preinstalled)
         BundleSourceType.Remote -> stringResource(R.string.sources_dialog_remote)
         BundleSourceType.Local -> stringResource(R.string.sources_dialog_local)
     }
-    AppAccentBadge(text = text, modifier = modifier, accentColor = accentColor)
+    AppAccentBadge(text = text, modifier = modifier)
 }
 
 /** Icon a source's origin goes by, shared by the panel adding a source and the card listing it. */

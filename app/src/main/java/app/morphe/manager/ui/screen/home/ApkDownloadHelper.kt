@@ -199,7 +199,7 @@ private fun ApkDownloadHelperDialog(
         title = stringResource(R.string.home_apk_helper_title),
         description = stringResource(R.string.home_apk_helper_description),
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.home_apk_helper_continue),
                 onPrimaryClick = { selected?.let(onConfirm) },
                 primaryIcon = MaterialSymbols.Rounded.Download,

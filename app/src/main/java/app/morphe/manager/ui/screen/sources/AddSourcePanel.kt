@@ -90,18 +90,15 @@ fun AddSourcePanel(
         val readyCount = remote.readyLinks.size + files.count { it.adds }
 
         Column(modifier = Modifier.padding(bottom = Defaults.SpaceSmall)) {
-            PanelHeader(title = { PanelTitle(text = stringResource(R.string.sources_dialog_add_source)) }) {
+            PanelHeader(
+                title = { PanelTitle(text = stringResource(R.string.sources_dialog_add_source)) },
+                onClose = onClose
+            ) {
                 // Where sources are found rather than a way of adding one, so it stays out of the actions
                 TitleAction(
                     icon = MaterialSymbols.Rounded.Groups,
                     contentDescription = stringResource(R.string.sources_dialog_community),
                     onClick = openCommunityPatches,
-                    style = TitleActionStyle.Neutral
-                )
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = stringResource(R.string.close),
-                    onClick = onClose,
                     style = TitleActionStyle.Neutral
                 )
             }
@@ -122,7 +119,7 @@ fun AddSourcePanel(
                 Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
                     LinkField(state = remote, showHint = remote.entries.isEmpty() && files.isEmpty())
                     // Files join the same list as links, picked from storage rather than typed
-                    AppDialogOutlinedButton(
+                    AppOutlinedButton(
                         text = stringResource(R.string.sources_dialog_local_files),
                         onClick = onPickFiles,
                         icon = MaterialSymbols.Rounded.Upload_file,
@@ -137,7 +134,7 @@ fun AddSourcePanel(
                 )
             }
             Box(modifier = Modifier.padding(horizontal = Defaults.SpaceLarge)) {
-                AppDialogButtonRow(
+                AppButtonRow(
                     primaryText = if (readyCount > 1) {
                         pluralStringResource(R.plurals.sources_dialog_add_count, readyCount, readyCount.toString())
                     } else {
@@ -340,7 +337,7 @@ private fun LinkField(state: RemoteLinksState, showHint: Boolean) {
     }
 
     FoldingColumn(spacing = Defaults.SpaceSmall, modifier = Modifier.bringIntoViewRequester(inView)) {
-        AppDialogTextField(
+        AppTextField(
             state = state.input,
             label = { Text(stringResource(R.string.sources_dialog_remote_url)) },
             placeholder = { Text(REMOTE_URL_PLACEHOLDER) },

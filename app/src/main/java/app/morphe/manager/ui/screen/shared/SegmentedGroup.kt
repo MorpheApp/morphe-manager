@@ -77,7 +77,7 @@ fun SettingsGroup(
 
 /**
  * The group a [SurfaceCard] stands in as a row, null outside one, inside another card and in a
- * dialog or sheet opened from one of its rows.
+ * dialog opened from one of its rows.
  */
 internal val LocalSegmentRegistry = staticCompositionLocalOf<SegmentRegistry?> { null }
 

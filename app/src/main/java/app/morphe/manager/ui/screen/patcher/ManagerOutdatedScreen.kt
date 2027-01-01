@@ -33,19 +33,19 @@ fun ManagerOutdatedScreen(
         header = null,
         accentColor = source?.let { rememberBundleAccent(it) },
         footer = {
-            AppDialogActions(
+            AppButtons(
                 actions = listOf(
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.sources_management_outdated_manager_badge),
                         onClick = onUpdate,
                         icon = MaterialSymbols.Rounded.System_update
                     ),
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.close),
                         onClick = onBack
                     )
                 ),
-                layout = DialogButtonLayout.Vertical
+                layout = ButtonLayout.Vertical
             )
         }
     ) {

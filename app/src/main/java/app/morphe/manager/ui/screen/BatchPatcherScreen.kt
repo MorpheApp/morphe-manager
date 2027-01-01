@@ -201,7 +201,7 @@ fun BatchPatcherScreen(
             title = stringResource(R.string.batch_queue_keep_title),
             description = stringResource(R.string.batch_queue_keep_description),
             footer = {
-                AppDialogButtonRow(
+                AppButtonRow(
                     primaryText = stringResource(R.string.batch_queue_keep),
                     onPrimaryClick = {
                         showKeepDialog = false
@@ -350,7 +350,7 @@ fun BatchPatcherScreen(
                 // Start turns into a way out while it waits on the automatic downloads
                 isPreflight && viewModel.autoStartPending -> {
                     {
-                        AppDialogButton(
+                        AppButton(
                             text = stringResource(R.string.batch_patch_auto_download_stop),
                             onClick = viewModel::stopAutoDownload,
                             icon = MaterialSymbols.Rounded.Stop,
@@ -361,7 +361,7 @@ fun BatchPatcherScreen(
 
                 isPreflight -> {
                     {
-                        AppDialogButton(
+                        AppButton(
                             text = stringResource(R.string.batch_patch_start),
                             onClick = viewModel::start,
                             enabled = viewModel.canStart(queue),
@@ -373,7 +373,7 @@ fun BatchPatcherScreen(
 
                 isFinished && installRequests.isNotEmpty() -> {
                     {
-                        AppDialogButton(
+                        AppButton(
                             text = stringResource(R.string.batch_patch_install_all),
                             onClick = { startInstallQueue(installRequests) },
                             icon = MaterialSymbols.Rounded.Install_mobile,
@@ -1169,4 +1169,3 @@ private fun BatchStateBadge(state: BatchItemState) {
     }
     StatusBadge(text = stringResource(labelRes), tone = tone)
 }
-

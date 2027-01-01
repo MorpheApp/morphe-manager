@@ -53,9 +53,9 @@ fun ApkFileScreen(
         // The cards are the choice where there are any
         footer = if (takesAnyApp) null else {
             {
-                AppDialogActions(
+                AppButtons(
                     listOf(
-                        DialogAction(
+                        ButtonAction(
                             text = stringResource(R.string.home_file_picker_prompt_open_apk),
                             onClick = onPickFile,
                             icon = MaterialSymbols.Rounded.Folder_open

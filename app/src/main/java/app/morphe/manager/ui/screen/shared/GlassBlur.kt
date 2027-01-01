@@ -101,8 +101,8 @@ fun rememberGlassBackdrop(behind: GlassBackdrop? = null): GlassBackdrop {
  * content they float over. Null where nothing is, which leaves them solid.
  *
  * Provided only to what floats over the content marked as its source, never inside that content,
- * where a surface would blur the layer it is drawn into. A dialog or sheet resets it to null, as
- * it stands over the content it was opened from rather than in it.
+ * where a surface would blur the layer it is drawn into. A dialog resets it to null, as it
+ * stands over the content it was opened from rather than in it.
  */
 val LocalGlassBackdrop = staticCompositionLocalOf<GlassBackdrop?> { null }
 

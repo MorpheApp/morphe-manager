@@ -308,7 +308,7 @@ private fun SliderTextInput(
         onCommit(snapped)
     }
 
-    AppDialogTextField(
+    AppTextField(
         modifier = modifier.onFocusChanged { state ->
             val wasFocused = focused
             focused = state.isFocused

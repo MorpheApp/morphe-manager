@@ -46,7 +46,7 @@ fun TextInputDialog(
         description = description,
         dismissOnTapBeside = false,
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = confirmText,
                 onPrimaryClick = onConfirm,
                 primaryEnabled = confirmEnabled,
@@ -56,7 +56,7 @@ fun TextInputDialog(
         }
     ) {
         FoldingColumn(spacing = Defaults.SpaceMedium) {
-            AppDialogTextField(
+            AppTextField(
                 state = text,
                 label = label?.let { { Text(it) } },
                 placeholder = placeholder?.let { { Text(it, maxLines = 1, overflow = TextOverflow.Ellipsis) } },

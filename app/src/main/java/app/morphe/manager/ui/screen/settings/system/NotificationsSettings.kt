@@ -326,7 +326,7 @@ fun NotificationPermissionDialog(
         title = title,
         description = stringResource(R.string.notification_permission_dialog_description),
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.allow),
                 onPrimaryClick = {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

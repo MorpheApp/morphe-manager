@@ -650,7 +650,7 @@ private fun FilePathInputOption(
     )
 
     OptionCard(heading) {
-        AppDialogTextField(
+        AppTextField(
             state = rememberSyncedTextFieldState(value, onValueChange),
             placeholder = { Text("/storage/emulated/0/file", maxLines = 1, overflow = TextOverflow.Ellipsis) },
             isError = heading.missing,
@@ -680,7 +680,7 @@ private fun PathWithPresetsOption(
 
     OptionCard(heading, showDescription = false) {
         // Dropdown TextField with folder picker and clear button
-        AppDialogDropdownTextField(
+        AppDropdownTextField(
             value = value,
             onValueChange = onValueChange,
             // Convert presets to Map<String, String> for dropdown
@@ -720,7 +720,7 @@ private fun TextInputOption(
     onValueChange: (String) -> Unit
 ) {
     OptionCard(heading) {
-        AppDialogTextField(
+        AppTextField(
             state = rememberSyncedTextFieldState(value, onValueChange),
             placeholder = {
                 Text(
@@ -804,7 +804,7 @@ private fun ListStringInputOption(
             horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AppDialogTextField(
+            AppTextField(
                 state = input,
                 placeholder = { Text(stringResource(R.string.patch_option_enter_value)) },
                 isError = error != null,

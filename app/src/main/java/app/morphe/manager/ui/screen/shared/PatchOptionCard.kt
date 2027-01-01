@@ -154,12 +154,9 @@ private fun RowScope.OptionStatus(heading: OptionHeading) {
 @Composable
 fun OptionInstructions(description: String) {
     if (description.isBlank()) return
-    ExpandableSurface(
-        title = stringResource(R.string.patch_option_instructions),
-        content = {
-            ScrollableInstruction(description = description, maxHeight = 280.dp)
-        }
-    )
+    ExpandableSurface(title = stringResource(R.string.patch_option_instructions)) {
+        ScrollableInstruction(description = description, maxHeight = 280.dp)
+    }
 }
 
 /** What the creator of an option that asks for a picture of the app makes. */
@@ -177,7 +174,7 @@ fun AssetCreatorAction(
 ) {
     val creator = rememberScreenForResult<String> { folder -> folder?.let(onCreated) }
 
-    AppDialogOutlinedButton(
+    AppOutlinedButton(
         text = stringResource(
             when (asset) {
                 OptionAsset.Icon -> R.string.adaptive_icon_create
@@ -236,7 +233,7 @@ fun FolderOptionCard(
                     onClear = { onValueChange("") }
                 )
             } else {
-                AppDialogTextField(
+                AppTextField(
                     state = rememberSyncedTextFieldState(value, onValueChange),
                     placeholder = { Text(placeholder, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     isError = heading.missing || isGone,

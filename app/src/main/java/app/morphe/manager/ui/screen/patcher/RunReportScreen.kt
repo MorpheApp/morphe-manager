@@ -55,7 +55,7 @@ internal fun RunPageScaffold(
         accentColor = rememberAppColor(packageName),
         alwaysShowBand = true,
         footer = {
-            AppDialogButton(
+            AppButton(
                 text = stringResource(android.R.string.copy),
                 onClick = onCopy,
                 icon = MaterialSymbols.RoundedFilled.Content_copy,

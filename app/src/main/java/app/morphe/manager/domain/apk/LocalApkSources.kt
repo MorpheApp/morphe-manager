@@ -42,7 +42,7 @@ data class SavedApkInfo(
     val versionCode: Long? = null
 )
 
-/** Installed APK information for display in APK selection dialog. */
+/** Installed APK information for display where the APK of a run is picked. */
 data class InstalledApkInfo(
     val version: String,
     val versionCode: Long? = null,

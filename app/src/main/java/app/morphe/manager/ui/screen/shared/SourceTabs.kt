@@ -66,12 +66,11 @@ fun SourceTabRow(
 /**
  * One source's tab: the icon the source wears everywhere else, beside its name over [detail], what
  * the screen tells its sources apart by. Stacked rather than in a line, so the row fits more
- * sources before it scrolls. Each sits on a pill, the open one filled with the accent.
+ * sources before it scrolls. Each sits on a pill, the open one filled with [LocalAccent] as the
+ * header's actions are.
  *
  * @param universalOnly Whether the source has nothing for the app beyond its universal patches,
  *   marked next to the detail so such tabs need not be opened to tell.
- * @param accentColor Color of the app the screen is about, which the open tab fills with as the
- *   header's actions do. The screen's own by default, or null for the theme's palette.
  */
 @Composable
 fun SourceTab(
@@ -80,10 +79,9 @@ fun SourceTab(
     detail: String,
     selected: Boolean,
     onClick: () -> Unit,
-    universalOnly: Boolean = false,
-    accentColor: Color? = LocalAccent.current
+    universalOnly: Boolean = false
 ) {
-    val accent = usableAppAccent(accentColor)
+    val accent = usableAppAccent(LocalAccent.current)
     val selectedFill = accent?.copy(alpha = AccentAlpha.LEAD) ?: MaterialTheme.colorScheme.primaryContainer
     val fill by animateColorAsState(
         // A faint pill of its own while closed, so every tab reads as the button it is

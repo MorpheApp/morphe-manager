@@ -110,7 +110,7 @@ fun ColorPickerDialog(
         title = title,
         dismissOnTapBeside = false,
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.save),
                 onPrimaryClick = { onColorSelected(activeToggle?.token ?: hexInput) },
                 secondaryText = stringResource(android.R.string.cancel),
@@ -153,7 +153,7 @@ fun ColorPickerDialog(
         }
 
         val hexField: @Composable () -> Unit = {
-            AppDialogTextField(
+            AppTextField(
                 state = rememberSyncedTextFieldState(hexInput) { input ->
                     hexInput = input
                     val parsed = input.toColorOrNull()

@@ -24,9 +24,9 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * Filter chip for the sheets that narrow a list down.
+ * Filter chip for the panels that narrow a list down.
  *
- * Carries a fill of its own rather than the transparent one the platform defaults to: these sheets
+ * Carries a fill of its own rather than the transparent one the platform defaults to: these panels
  * sit on a raised surface, and a chip with no fill of its own shows exactly that surface back,
  * leaving nothing but a hairline to say a button is there at all.
  *

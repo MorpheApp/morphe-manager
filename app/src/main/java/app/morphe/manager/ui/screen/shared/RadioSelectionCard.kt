@@ -28,7 +28,7 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * Selectable card used in radio-button style dialogs. Shares the outer card look
+ * Selectable card for a radio-button style choice. Shares the outer card look
  * ([SettingsItemCard] with border and elevation), the standard radio indicator, and
  * the accessibility semantics used across the app.
  *
@@ -227,7 +227,7 @@ fun SelectionCheckIndicator(
 }
 
 /**
- * Standalone checkbox row for a secondary choice under a dialog's main content. Draws the same
+ * Standalone checkbox row for a secondary choice under the main content. Draws the same
  * [SelectionCheckIndicator] the cards carry, so every checkbox in the app looks alike.
  */
 @Composable
@@ -235,8 +235,7 @@ fun SelectionCheckRow(
     text: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    modifier: Modifier = Modifier
 ) {
     Row(
         modifier = modifier
@@ -247,7 +246,6 @@ fun SelectionCheckRow(
             .shapedToggleable(
                 shape = RoundedCornerShape(Defaults.CornerMedium),
                 value = checked,
-                enabled = enabled,
                 role = Role.Checkbox,
                 onValueChange = onCheckedChange
             )
@@ -255,10 +253,7 @@ fun SelectionCheckRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium, Alignment.CenterHorizontally)
     ) {
-        SelectionCheckIndicator(
-            state = ToggleableState(checked),
-            enabled = enabled
-        )
+        SelectionCheckIndicator(state = ToggleableState(checked))
         Text(
             text = text,
             style = MaterialTheme.typography.bodyMedium,

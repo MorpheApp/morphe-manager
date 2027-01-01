@@ -122,7 +122,7 @@ private fun HeaderVariantCard(layout: HeaderLayout, variant: HeaderVariant) {
                 )
             }
 
-            AppDialogOutlinedButton(
+            AppOutlinedButton(
                 text = stringResource(R.string.adaptive_icon_change_image),
                 onClick = openPicker,
                 icon = MaterialSymbols.Rounded.Image,

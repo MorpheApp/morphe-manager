@@ -50,39 +50,39 @@ fun RunProblemScreen(
         accentColor = rememberAppColor(problem.packageName),
         footer = {
             Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                AppDialogActions(
+                AppButtons(
                     actions = listOfNotNull(
                         if (takesAnother) {
-                            DialogAction(
+                            ButtonAction(
                                 text = stringResource(R.string.home_split_apk_warning_pick_another),
                                 onClick = onPickAnother,
                                 icon = MaterialSymbols.Rounded.Folder_open
                             )
                         } else null,
                         downloadAnother?.let {
-                            DialogAction(
+                            ButtonAction(
                                 text = stringResource(R.string.home_apk_download_another),
                                 onClick = it,
                                 icon = MaterialSymbols.Rounded.Download,
-                                emphasis = DialogActionEmphasis.Outlined
+                                emphasis = ButtonEmphasis.Outlined
                             )
                         }
                     ),
-                    layout = DialogButtonLayout.Vertical
+                    layout = ButtonLayout.Vertical
                 )
-                AppDialogActions(
+                AppButtons(
                     actions = listOfNotNull(
                         if (canProceed) {
-                            DialogAction(
+                            ButtonAction(
                                 text = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
                                 onClick = onProceed,
-                                emphasis = DialogActionEmphasis.Outlined
+                                emphasis = ButtonEmphasis.Outlined
                             )
                         } else null,
-                        DialogAction(
+                        ButtonAction(
                             text = stringResource(if (takesAnother) android.R.string.cancel else R.string.close),
                             onClick = onBack,
-                            emphasis = DialogActionEmphasis.Outlined
+                            emphasis = ButtonEmphasis.Outlined
                         )
                     )
                 )

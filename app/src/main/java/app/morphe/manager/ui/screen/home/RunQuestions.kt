@@ -140,24 +140,24 @@ fun OutdatedPatchesDialog(
         title = stringResource(R.string.home_outdated_patches_dialog_title),
         description = stringResource(R.string.home_outdated_patches_dialog_message),
         footer = {
-            AppDialogActions(
+            AppButtons(
                 actions = listOf(
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.home_outdated_patches_dialog_update_and_patch),
                         onClick = onRefreshAndPatch,
                         icon = MaterialSymbols.Rounded.Download
                     ),
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(R.string.home_dialog_unsupported_version_dialog_proceed),
                         onClick = onPatchAnyway,
                         isDestructive = true
                     ),
-                    DialogAction(
+                    ButtonAction(
                         text = stringResource(android.R.string.cancel),
                         onClick = onDismiss
                     )
                 ),
-                layout = DialogButtonLayout.Vertical
+                layout = ButtonLayout.Vertical
             )
         }
     ) {

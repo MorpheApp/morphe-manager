@@ -154,10 +154,11 @@ internal fun AppWindow(
         AppWindowLook(fades)
         CompositionLocalProvider(
             // Over the page rather than part of it, so it neither blurs what the page does nor
-            // joins the page's search and groups
+            // joins the page's search and groups, and has the whole window for its room
             LocalGlassBackdrop provides null,
             LocalSettingsSearch provides null,
-            LocalSegmentRegistry provides null
+            LocalSegmentRegistry provides null,
+            LocalWindowPane provides null
         ) {
             WithoutBringIntoViewInsets(content)
         }

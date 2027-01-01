@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.shared.AppDialogButtonRow
+import app.morphe.manager.ui.screen.shared.AppButtonRow
 import app.morphe.manager.ui.screen.shared.AppWindow
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.MainPage
@@ -41,8 +41,6 @@ import app.morphe.manager.ui.screen.shared.PanelHeader
 import app.morphe.manager.ui.screen.shared.PanelSubtitle
 import app.morphe.manager.ui.screen.shared.PanelTitle
 import app.morphe.manager.ui.screen.shared.ProvideBringIntoViewInsets
-import app.morphe.manager.ui.screen.shared.TitleAction
-import app.morphe.manager.ui.screen.shared.TitleActionStyle
 import app.morphe.manager.ui.screen.shared.autoMirrored
 import app.morphe.manager.ui.screen.shared.boundsOnScreen
 import app.morphe.manager.ui.screen.shared.windowGlass
@@ -104,19 +102,18 @@ fun Modifier.tourTarget(target: TourTarget, tour: OnboardingState?): Modifier {
 
 /**
  * Generic full-screen coach-marks overlay.
- * Accepts any list of [StepDef] so it can be reused across different screens and sheets.
+ * Accepts any list of [StepDef] so it can be reused across different screens.
  */
 @Composable
 fun OnboardingShowcase(
     steps: List<StepDef>,
-    onComplete: () -> Unit,
-    onSkip: () -> Unit = onComplete
+    onComplete: () -> Unit
 ) {
     if (steps.isEmpty()) return
     var step by rememberSaveable { mutableIntStateOf(0) }
 
     AppWindow(
-        onDismissRequest = { if (step > 0) step -= 1 else onSkip() },
+        onDismissRequest = { if (step > 0) step -= 1 else onComplete() },
         // Dims the app itself, around what the step points at
         scrimAlpha = 0f,
         fades = true
@@ -221,7 +218,7 @@ fun OnboardingShowcase(
                 totalSteps = steps.size,
                 onNext = { if (step < steps.size - 1) step++ else onComplete() },
                 onPrevious = if (step > 0) { { step -= 1 } } else null,
-                onSkip = onSkip,
+                onSkip = onComplete,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .offset { IntOffset(cardOffsetX, cardOffsetY) }
@@ -261,15 +258,10 @@ private fun OnboardingCard(
                         PanelTitle(text = title)
                         PanelSubtitle(text = stringResource(R.string.onboarding_step_of, step, totalSteps))
                     }
-                }
-            ) {
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = stringResource(R.string.skip),
-                    onClick = onSkip,
-                    style = TitleActionStyle.Neutral
-                )
-            }
+                },
+                onClose = onSkip,
+                closeLabel = stringResource(R.string.skip)
+            )
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,
@@ -279,7 +271,7 @@ private fun OnboardingCard(
             Spacer(Modifier.height(Defaults.SpaceLarge))
             // Footed as the dialogs are, so the card reads as one of them
             val isLast = step == totalSteps
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(if (isLast) R.string.done else R.string.next),
                 onPrimaryClick = onNext,
                 primaryIcon = if (isLast) MaterialSymbols.Rounded.Check else MaterialSymbols.Rounded.Arrow_forward.autoMirrored,

@@ -185,13 +185,19 @@ sealed interface Screen : NavKey {
     @Serializable
     data class License(val library: String) : Screen
 
+    /**
+     * A screen that takes the whole window however wide it is, as does what opens over it. Any other
+     * stands beside the [Home] where there is the room for both.
+     */
+    sealed interface WholeWindow : Screen
+
     /** The mini-games, opened from the settings or while a run goes on. */
     @Serializable
-    data object MiniGames : Screen
+    data object MiniGames : WholeWindow
 
     /** The queue patching [targets] one after another. */
     @Serializable
-    data class BatchPatcher(val targets: List<BatchTarget>) : Screen
+    data class BatchPatcher(val targets: List<BatchTarget>) : WholeWindow
 
     /**
      * One run of the patcher.
@@ -202,7 +208,7 @@ sealed interface Screen : NavKey {
     data class Patcher(
         @Serializable(with = PatcherInputSerializer::class) val input: PatcherInput,
         val id: String = UUID.randomUUID().toString()
-    ) : Screen
+    ) : WholeWindow
 
     /**
      * A screen of what only the running app holds. It is left out of what is saved, so the one under it
@@ -217,7 +223,7 @@ sealed interface Screen : NavKey {
      * A step of setting a run up, which shows what the run knows by then, see
      * [app.morphe.manager.ui.viewmodel.RunSetup]. It closes along with the run.
      */
-    sealed interface RunStep : Unsaved {
+    sealed interface RunStep : Unsaved, WholeWindow {
         /** The queue the app is in, null for a run of one app. */
         val queue: BatchPatcher?
     }
@@ -261,7 +267,7 @@ sealed interface Screen : NavKey {
     data class RunFailure(val failure: PatcherFailure, val info: PatcherErrorInfo, val message: String) : Unsaved
 
     /** A screen opened for what it is closed with, which goes to whoever made the [request]. */
-    sealed interface ForResult<out T : Any> : Unsaved {
+    sealed interface ForResult<out T : Any> : Unsaved, WholeWindow {
         val request: String
     }
 

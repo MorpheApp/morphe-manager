@@ -31,7 +31,7 @@ import kotlin.test.assertEquals
 /** The fields of a dialog and the value they are for, which is kept elsewhere and set from there too. */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class)
-class AppDialogTextFieldTest {
+class AppTextFieldTest {
     @get:Rule
     val rule = createAndroidComposeRule<ComponentActivity>()
 
@@ -47,12 +47,12 @@ class AppDialogTextFieldTest {
     }
 
     private fun showField(onValueChange: (String) -> Unit = ::onTyped) = rule.setContent {
-        AppDialogTextField(state = rememberSyncedTextFieldState(value, onValueChange))
+        AppTextField(state = rememberSyncedTextFieldState(value, onValueChange))
     }
 
     private fun showPresets(onValueChange: (String) -> Unit = ::onTyped) = rule.setContent {
         focus = LocalFocusManager.current
-        AppDialogDropdownTextField(
+        AppDropdownTextField(
             value = value,
             onValueChange = onValueChange,
             dropdownItems = mapOf("Default" to "/default", "Dark" to "/dark")

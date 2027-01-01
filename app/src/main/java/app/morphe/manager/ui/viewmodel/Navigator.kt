@@ -54,6 +54,15 @@ class Navigator(savedState: SavedStateHandle) {
     }
 
     /**
+     * Opens [screen] from the main one, in place of what that has open already. A window with the room
+     * keeps the main screen beside a page opened from it, where the next one can be picked.
+     */
+    fun openFromHome(screen: Screen) {
+        closeAll { it != screen }
+        open(screen)
+    }
+
+    /**
      * Opens [screen] right over [under], below any opened over that since, or over the main one where
      * [under] is gone. It comes up once the user is back there, as what loads in the background is not
      * to break into what they are doing.

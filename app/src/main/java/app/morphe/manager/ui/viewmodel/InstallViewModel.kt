@@ -23,10 +23,10 @@ import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.PackageOwner
 import app.morphe.manager.domain.installer.*
-import app.morphe.manager.domain.repository.InstalledAppRepository
-import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.manager.AfterPatching
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.repository.InstalledAppRepository
+import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.notification.OngoingContent
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.service.ForegroundWork
@@ -82,6 +82,7 @@ class InstallViewModel(
      * may no longer open. [proceed] starts the same install again with the downgrade allowed.
      */
     data class MountDowngradeState(
+        val packageName: String,
         val label: String,
         val installedVersion: String,
         val stockVersion: String,
@@ -555,6 +556,7 @@ class InstallViewModel(
         if (installed == null || stock == null || pm.getVersionCode(stock) >= pm.getVersionCode(installed)) return false
         Log.i(TAG, "Mount restores an older stock version of ${installed.packageName} - asking first")
         mountDowngradeDialog = MountDowngradeState(
+            packageName = installed.packageName,
             label = label,
             installedVersion = installed.versionName ?: "unknown",
             stockVersion = stock.versionName ?: "unknown",

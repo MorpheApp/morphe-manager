@@ -84,16 +84,10 @@ fun SelectionPanel(
                         PanelTitle(text = title)
                         if (subtitle != null) PanelSubtitle(text = subtitle)
                     }
-                }
-            ) {
-                headerActions()
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = stringResource(R.string.close),
-                    onClick = onClose,
-                    style = TitleActionStyle.Neutral
-                )
-            }
+                },
+                onClose = onClose,
+                actions = headerActions
+            )
             // Held short of the list it acts on, which stays in view above it, and scrolled once the
             // keyboard leaves less room than that
             val scrollState = rememberScrollState()
@@ -280,7 +274,7 @@ private fun SaveSetField(sets: List<SelectionSetSummary>, onSave: (String) -> Un
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        AppDialogTextField(
+        AppTextField(
             state = name,
             label = { Text(stringResource(R.string.selection_set_name)) },
             keyboardOptions = KeyboardOptions(

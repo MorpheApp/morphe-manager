@@ -174,7 +174,7 @@ fun IconCreatorScreen(
                 }
 
                 FoldingColumn(spacing = Defaults.SpaceMedium) {
-                    AppDialogOutlinedButton(
+                    AppOutlinedButton(
                         text = stringResource(R.string.adaptive_icon_change_image),
                         onClick = openForegroundPicker,
                         icon = MaterialSymbols.Rounded.Image,

@@ -14,8 +14,8 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import app.morphe.manager.R
+import app.morphe.manager.ui.screen.shared.AppButtonRow
 import app.morphe.manager.ui.screen.shared.AppDialog
-import app.morphe.manager.ui.screen.shared.AppDialogButtonRow
 import app.morphe.manager.ui.screen.shared.SelectionCheckRow
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -42,7 +42,7 @@ fun ExternalBatchPatchDialog(
         title = stringResource(R.string.external_batch_patch_title),
         description = stringResource(R.string.external_batch_patch_description, caller),
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.continue_),
                 primaryIcon = MaterialSymbols.Rounded.Check,
                 onPrimaryClick = { onConfirm(trustCaller && callerPackage != null) },

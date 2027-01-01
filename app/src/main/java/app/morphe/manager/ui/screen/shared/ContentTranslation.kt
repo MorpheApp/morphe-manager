@@ -194,17 +194,17 @@ fun <T> rememberTranslatedMatcher(
 
 /** Footer action switching translation on and off, or null where there is nothing to translate into. */
 @Composable
-fun translateAction(): DialogAction? {
+fun translateAction(): ButtonAction? {
     val translation: ContentTranslation = koinInject()
     if (!translation.isAvailable) return null
 
-    return DialogAction(
+    return ButtonAction(
         text = stringResource(
             if (translation.isEnabled) R.string.content_show_original else R.string.content_translate
         ),
         onClick = translation::toggle,
         icon = MaterialSymbols.Rounded.Translate,
-        emphasis = DialogActionEmphasis.Outlined
+        emphasis = ButtonEmphasis.Outlined
     )
 }
 
@@ -215,5 +215,5 @@ fun translateAction(): DialogAction? {
 @Composable
 fun translateFooter(): (@Composable () -> Unit)? {
     val action = translateAction() ?: return null
-    return { FoldsOnScroll { AppDialogActions(actions = listOf(action)) } }
+    return { FoldsOnScroll { AppButtons(actions = listOf(action)) } }
 }

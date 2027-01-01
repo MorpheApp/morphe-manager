@@ -63,8 +63,8 @@ import java.io.File
 /**
  * What is known of the app patched here that is installed as [packageName], and what can be done with it.
  *
- * @param installer Installs and mounts the app. Shared with the home screen, so an install goes on
- * once the page is left, and its last result may be that of another app.
+ * @param installer Installs and mounts the app. Shared by the pages of every app, so an install goes
+ * on once the page is left, and its last result may be that of another app.
  */
 class InstalledAppInfoViewModel(
     packageName: String,

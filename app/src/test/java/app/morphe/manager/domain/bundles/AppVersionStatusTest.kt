@@ -10,7 +10,7 @@ import app.morphe.patcher.patch.FormFactor
 import kotlin.test.*
 
 /**
- * The home card and the app dialog both describe an install by where it stands against the newest
+ * The home card and the app page both describe an install by where it stands against the newest
  * version the sources cover, so the two ends and the silent middle have to be told apart here.
  */
 class AppVersionStatusTest {
