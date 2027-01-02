@@ -26,7 +26,8 @@ enum class InstallType(val stringResource: Int) {
     MOUNT(R.string.mount),
     SAVED(R.string.saved),
     SHIZUKU(R.string.home_app_info_install_type_shizuku),
-    SHIZUKU_PLAY_STORE(R.string.home_app_info_install_type_shizuku_play_store)
+    SHIZUKU_PLAY_STORE(R.string.home_app_info_install_type_shizuku_play_store),
+    DHIZUKU(R.string.home_app_info_install_type_dhizuku)
 }
 
 /**

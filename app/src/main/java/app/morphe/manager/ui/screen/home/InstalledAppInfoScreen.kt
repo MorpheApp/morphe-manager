@@ -776,6 +776,7 @@ private val InstallType.badge: Pair<ImageVector, Int>
         InstallType.MOUNT   -> MaterialSymbols.Rounded.Link to R.string.mount
         InstallType.SHIZUKU -> MaterialSymbols.Rounded.Terminal to R.string.home_app_info_install_type_shizuku
         InstallType.SHIZUKU_PLAY_STORE -> MaterialSymbols.Rounded.Terminal to R.string.home_app_info_install_type_shizuku_play_store
+        InstallType.DHIZUKU -> MaterialSymbols.Rounded.Terminal to R.string.home_app_info_install_type_dhizuku
         InstallType.PLAY_STORE -> MaterialSymbols.Rounded.Shop to R.string.home_app_info_install_type_play_store
         InstallType.ROOT -> MaterialSymbols.Rounded.Security to R.string.home_app_info_install_type_root
         InstallType.ROOT_PLAY_STORE -> MaterialSymbols.Rounded.Security to R.string.home_app_info_install_type_root_play_store

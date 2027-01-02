@@ -63,12 +63,14 @@ private val SESSION_GONE_GRACE = 5.seconds
  * On some devices a system component may kill the session before the user confirms,
  * in which case [SessionDeadException] is thrown so the caller can fall back to [installWithIntent].
  *
- * Shizuku silent installation is handled via [ShizukuInstaller].
+ * Silent installation is handled via [ShizukuInstaller] and [DhizukuInstaller].
  */
 class SessionInstaller(private val app: Application) {
 
     private val shizuku = ShizukuEnvironment(app)
     private val shizukuInstaller = ShizukuInstaller(app)
+    private val dhizuku = DhizukuEnvironment(app)
+    private val dhizukuInstaller = DhizukuInstaller(app)
     // Tells apart concurrent uninstalls and install screens, each by its own action or map
     private val requestIds = AtomicInteger()
     private val installScreens = ConcurrentHashMap<Int, CancellableContinuation<InstallScreenAnswer>>()
@@ -416,7 +418,7 @@ class SessionInstaller(private val app: Application) {
     suspend fun installShizuku(apkFile: File, expectedPackage: String): InstallResult {
         requireApkPresent(apkFile)
         Log.d(TAG, "installShizuku: ${apkFile.name} (${apkFile.length()} bytes)")
-        return installShizukuWithInstallerPackage(apkFile, expectedPackage, null)
+        return installSilently(shizukuInstaller, "Shizuku", apkFile, expectedPackage)
     }
 
     /** Runs [command] in a privileged shell of Shizuku, see [ShizukuInstaller.runShell]. */
@@ -425,29 +427,43 @@ class SessionInstaller(private val app: Application) {
     suspend fun installShizukuAsPlayStore(apkFile: File, expectedPackage: String): InstallResult {
         requireApkPresent(apkFile)
         Log.d(TAG, "installShizukuAsPlayStore: ${apkFile.name} (${apkFile.length()} bytes)")
-        return installShizukuWithInstallerPackage(apkFile, expectedPackage, PLAY_STORE_INSTALLER_PACKAGE)
+        return installSilently(shizukuInstaller, "Shizuku", apkFile, expectedPackage, PLAY_STORE_INSTALLER_PACKAGE)
     }
 
-    private suspend fun installShizukuWithInstallerPackage(
+    /**
+     * Silent install via Dhizuku. Suspends until the install completes.
+     *
+     * @throws InstallCancelledException if the installation was aborted or the coroutine was canceled.
+     */
+    suspend fun installDhizuku(apkFile: File, expectedPackage: String): InstallResult {
+        requireApkPresent(apkFile)
+        Log.d(TAG, "installDhizuku: ${apkFile.name} (${apkFile.length()} bytes)")
+        return installSilently(dhizukuInstaller, "Dhizuku", apkFile, expectedPackage)
+    }
+
+    /** Installs through [installer], whose [service] is named where it gave no answer. */
+    private suspend fun installSilently(
+        installer: PrivilegedPackageInstaller,
+        service: String,
         apkFile: File,
         expectedPackage: String,
-        installerPackageName: String?
+        installerPackageName: String? = null
     ): InstallResult {
         return try {
-            val result = shizukuInstaller.install(apkFile, expectedPackage, installerPackageName)
+            val result = installer.install(apkFile, expectedPackage, installerPackageName)
             if (result.status == PackageInstaller.STATUS_SUCCESS) {
                 InstallResult.Success
             } else {
                 InstallResult.Failure(result.message)
             }
-        } catch (e: ShizukuInstaller.InstallerOperationException) {
+        } catch (e: PrivilegedPackageInstaller.InstallerOperationException) {
             when (e.status) {
                 PackageInstaller.STATUS_FAILURE_CONFLICT -> InstallResult.Conflict(e.message)
                 PackageInstaller.STATUS_FAILURE_ABORTED -> throw InstallCancelledException()
                 else -> InstallResult.Failure(e.message)
             }
         } catch (_: TimeoutCancellationException) {
-            InstallResult.Failure("Timed out waiting for Shizuku install result")
+            InstallResult.Failure("Timed out waiting for $service install result")
         }
     }
 
@@ -458,20 +474,39 @@ class SessionInstaller(private val app: Application) {
      */
     suspend fun uninstallShizuku(packageName: String): UninstallResult {
         Log.d(TAG, "uninstallShizuku: $packageName")
+        return uninstallSilently(shizukuInstaller, "Shizuku", packageName)
+    }
+
+    /**
+     * Silent uninstall via Dhizuku. Suspends until uninstall completes.
+     *
+     * @throws UninstallCancelledException if uninstall was aborted or the coroutine was canceled.
+     */
+    suspend fun uninstallDhizuku(packageName: String): UninstallResult {
+        Log.d(TAG, "uninstallDhizuku: $packageName")
+        return uninstallSilently(dhizukuInstaller, "Dhizuku", packageName)
+    }
+
+    /** Uninstalls through [installer], whose [service] is named where it gave no answer. */
+    private suspend fun uninstallSilently(
+        installer: PrivilegedPackageInstaller,
+        service: String,
+        packageName: String
+    ): UninstallResult {
         return try {
-            val result = shizukuInstaller.uninstall(packageName)
+            val result = installer.uninstall(packageName)
             if (result.status == PackageInstaller.STATUS_SUCCESS) {
                 UninstallResult.Success
             } else {
                 UninstallResult.Failure(result.message)
             }
-        } catch (e: ShizukuInstaller.InstallerOperationException) {
+        } catch (e: PrivilegedPackageInstaller.InstallerOperationException) {
             when (e.status) {
                 PackageInstaller.STATUS_FAILURE_ABORTED -> throw UninstallCancelledException()
                 else -> UninstallResult.Failure(e.message)
             }
         } catch (_: TimeoutCancellationException) {
-            UninstallResult.Failure("Timed out waiting for Shizuku uninstall result")
+            UninstallResult.Failure("Timed out waiting for $service uninstall result")
         }
     }
 
@@ -612,6 +647,21 @@ class SessionInstaller(private val app: Application) {
 
     /** Launches the Shizuku app. Returns false if it is not installed. */
     fun launchShizukuApp(): Boolean = shizuku.launchManager()
+
+    /** The app serving Dhizuku, or null if there is none, see [DhizukuEnvironment.packageName]. */
+    fun dhizukuPackageName(): String? = dhizuku.packageName()
+
+    fun dhizukuStatus(): DhizukuStatus = dhizuku.status()
+
+    /** Emits when [dhizukuStatus] may have changed, see [DhizukuEnvironment.changes]. */
+    val dhizukuChanges: Flow<Unit> get() = dhizuku.changes
+
+    fun recheckDhizuku() = dhizuku.recheck()
+
+    fun requestDhizukuPermission(): Boolean = dhizuku.requestPermission()
+
+    /** Launches the app serving Dhizuku. Returns false if there is none. */
+    fun launchDhizukuApp(): Boolean = dhizuku.launchManager()
 
     /**
      * Rejects an APK that is gone by the time the install starts. Downloads staged in a

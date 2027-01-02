@@ -725,5 +725,6 @@ object InstallerPreferenceTokens {
     const val ROOT_PLAY_STORE = ":root_play_store:"
     const val SHIZUKU = ":shizuku:"
     const val SHIZUKU_PLAY_STORE = ":shizuku_play_store:"
+    const val DHIZUKU = ":dhizuku:"
     const val NONE = ":none:"
 }

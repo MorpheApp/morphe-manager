@@ -53,7 +53,7 @@ val MountStage.labelRes: Int
 
 /**
  * Centralized view model for all installation operations, mounting/unmounting and exporting.
- * Handles installation with support for multiple installers (Standard, Shizuku, Root, External).
+ * Handles installation with support for multiple installers (Standard, Shizuku, Dhizuku, Root, External).
  */
 class InstallViewModel(
     private val app: Application,
@@ -278,6 +278,7 @@ class InstallViewModel(
                     when (actualToken) {
                         InstallerManager.Token.Shizuku,
                         InstallerManager.Token.ShizukuPlayStore,
+                        InstallerManager.Token.Dhizuku,
                         InstallerManager.Token.Root,
                         InstallerManager.Token.RootPlayStore -> {
                             val installer = installerManager.describeEntry(actualToken)
@@ -349,7 +350,7 @@ class InstallViewModel(
             is InstallResult.Conflict -> handleConflict(targetPackageName, result.message)
             is InstallResult.Failure -> when {
                 result.message.isSignatureRejection() -> handleConflict(targetPackageName, result.message)
-                plan.token.usesShizuku -> handleInstallError(formatShizukuInstallError(result.message))
+                plan.token.usesPrivilegedService -> handleInstallError(formatSilentInstallError(plan.token, result.message))
                 else -> handleInstallError(
                     app.getString(R.string.install_app_fail, result.message ?: app.getString(R.string.patcher_unknown_error))
                 )
@@ -772,7 +773,7 @@ class InstallViewModel(
         return true
     }
 
-    /** @param earlierState What the install goes back to once Shizuku has failed, which leaves it to the system. */
+    /** @param earlierState What the install goes back to once a silent uninstall has failed, which leaves it to the system. */
     private suspend fun uninstallForPendingInstall(
         packageName: String,
         installAfterUninstall: Boolean,
@@ -780,21 +781,22 @@ class InstallViewModel(
     ) {
         // Removed outside the manager since the conflict came up, the retry rebuilds what is left of it
         if (installAfterUninstall && withContext(Dispatchers.IO) { pm.packageOwner(packageName) } != PackageOwner.USER) return
-        if (installAfterUninstall && shouldUseShizukuUninstallForPendingInstall()) {
+        val silentUninstall = if (installAfterUninstall) silentUninstallForPendingInstall() else null
+        if (silentUninstall != null) {
             installState = InstallState.Installing()
-            when (val result = sessionInstaller.uninstallShizuku(packageName)) {
+            when (val result = silentUninstall(packageName)) {
                 UninstallResult.Success -> {
                     if (waitUntilPackageRemoved(packageName)) {
                         return
                     }
-                    Log.w(TAG, "Shizuku uninstall reported success but $packageName is still installed")
+                    Log.w(TAG, "Silent uninstall reported success but $packageName is still installed")
                     installState = earlierState
                 }
                 is UninstallResult.Failure -> {
                     if (withContext(Dispatchers.IO) { pm.getPackageInfo(packageName) == null }) {
                         return
                     }
-                    Log.w(TAG, "Shizuku uninstall failed for $packageName: ${result.message}")
+                    Log.w(TAG, "Silent uninstall failed for $packageName: ${result.message}")
                     installState = earlierState
                 }
             }
@@ -806,21 +808,21 @@ class InstallViewModel(
     private suspend fun tryAutoUninstallSignatureConflict(packageName: String): Boolean {
         if (!pendingAutoUninstallOnConflict) return false
         if (!prefs.autoUninstallWithShizuku.get()) return false
-        if (!shouldUseShizukuUninstallForPendingInstall()) return false
+        val silentUninstall = silentUninstallForPendingInstall() ?: return false
         // Only a package held by this user is removed by an uninstall here
         if (withContext(Dispatchers.IO) { pm.packageOwner(packageName) } != PackageOwner.USER) return false
 
-        Log.i(TAG, "Auto-uninstalling $packageName before Shizuku auto-install")
-        return when (val result = sessionInstaller.uninstallShizuku(packageName)) {
+        Log.i(TAG, "Auto-uninstalling $packageName before auto-install")
+        return when (val result = silentUninstall(packageName)) {
             UninstallResult.Success -> {
                 val removed = waitUntilPackageRemoved(packageName)
                 if (!removed) {
-                    Log.w(TAG, "Shizuku auto-uninstall reported success but $packageName is still installed")
+                    Log.w(TAG, "Auto-uninstall reported success but $packageName is still installed")
                 }
                 removed
             }
             is UninstallResult.Failure -> {
-                Log.w(TAG, "Shizuku auto-uninstall failed for $packageName: ${result.message}")
+                Log.w(TAG, "Auto-uninstall failed for $packageName: ${result.message}")
                 false
             }
         }
@@ -837,15 +839,14 @@ class InstallViewModel(
         return withContext(Dispatchers.IO) { pm.getPackageInfo(packageName) == null }
     }
 
-    private suspend fun shouldUseShizukuUninstallForPendingInstall(): Boolean {
+    /** Uninstalls without asking through the installer of the pending install, null where that one can't. */
+    private suspend fun silentUninstallForPendingInstall(): (suspend (String) -> UninstallResult)? {
         val token = pendingInstallToken
             ?: oneTimeInstallerToken
             ?: selectedInstallerToken
             ?: installerManager.getPreferredToken()
 
-        return token.usesShizuku && withContext(Dispatchers.IO) {
-            sessionInstaller.shizukuAvailability().available
-        }
+        return installerManager.silentUninstallThrough(token)
     }
 
     /**
@@ -903,14 +904,22 @@ class InstallViewModel(
         installState = InstallState.Error(message)
     }
 
-    private fun formatShizukuInstallError(message: String?): String {
+    /** Says why an install through Shizuku or Dhizuku, whichever [token] is, failed with [message]. */
+    private fun formatSilentInstallError(token: InstallerManager.Token, message: String?): String {
+        val isDhizuku = token == InstallerManager.Token.Dhizuku
         val raw = message?.takeIf { it.isNotBlank() }
         val lower = raw.orEmpty().lowercase()
         val summary = when {
             "permission" in lower || "denied" in lower ->
-                app.getString(R.string.installer_shizuku_error_permission)
+                app.getString(
+                    if (isDhizuku) R.string.installer_dhizuku_error_permission
+                    else R.string.installer_shizuku_error_permission
+                )
             "timed out" in lower || "timeout" in lower ->
-                app.getString(R.string.installer_shizuku_error_timeout)
+                app.getString(
+                    if (isDhizuku) R.string.installer_dhizuku_error_timeout
+                    else R.string.installer_shizuku_error_timeout
+                )
             "downgrade" in lower ->
                 app.getString(R.string.installer_shizuku_error_downgrade)
             "update_incompatible" in lower ||
@@ -921,17 +930,26 @@ class InstallViewModel(
                     "parse_error" in lower ||
                     "failed to parse" in lower ->
                 app.getString(R.string.installer_shizuku_error_invalid_apk)
-            "user_restricted" in lower ||
+            // Advises on the limits put on installs over ADB, which Dhizuku is not
+            !isDhizuku && ("user_restricted" in lower ||
                     "failed_user" in lower ||
-                    "profile" in lower ->
+                    "profile" in lower) ->
                 app.getString(R.string.installer_shizuku_error_user_profile)
             else -> raw ?: app.getString(R.string.patcher_unknown_error)
         }
 
         return if (raw != null && raw != summary) {
-            app.getString(R.string.installer_shizuku_install_fail_with_details, summary, raw)
+            app.getString(
+                if (isDhizuku) R.string.installer_dhizuku_install_fail_with_details
+                else R.string.installer_shizuku_install_fail_with_details,
+                summary, raw
+            )
         } else {
-            app.getString(R.string.installer_shizuku_install_fail, summary)
+            app.getString(
+                if (isDhizuku) R.string.installer_dhizuku_install_fail
+                else R.string.installer_shizuku_install_fail,
+                summary
+            )
         }
     }
 

@@ -616,6 +616,7 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="home_app_info_install_type_root_play_store">Root Play Store install</string>
     <string name="home_app_info_install_type_shizuku" translatable="false">Shizuku</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store install</string>
+    <string name="home_app_info_install_type_dhizuku" translatable="false">Dhizuku</string>
     <string name="home_app_info_patch_update_available">Patch update available</string>
     <string name="home_app_info_patch_update_available_description">Newer patches are out for this version. Patch it again to get the latest fixes</string>
     <string name="home_app_info_app_update_available">App update available</string>
@@ -1237,6 +1238,7 @@ The image dimensions must be as follows:
     <string name="installer_root_description">Installs silently with root</string>
     <string name="installer_root_play_store_description">Installs silently with root and sets Google Play Store as the install source</string>
     <string name="installer_shizuku_description">Installs silently using Shizuku or Sui</string>
+    <string name="installer_dhizuku_description">Installs silently using Dhizuku</string>
     <string name="installer_shizuku_play_store_description">Installs silently through Shizuku or Sui and sets Google Play Store as the install source</string>
     <string name="installer_option_none">No fallback</string>
     <string name="installer_none_description">No fallback installer is configured</string>
@@ -1245,6 +1247,9 @@ The image dimensions must be as follows:
     <string name="installer_status_shizuku_not_installed">Install Shizuku or Sui to use this option</string>
     <string name="installer_status_shizuku_not_running">Start Shizuku or Sui and try again</string>
     <string name="installer_status_shizuku_permission">Grant permission to Morphe from the Shizuku app</string>
+    <string name="installer_status_dhizuku_not_installed">Install Dhizuku to use this option</string>
+    <string name="installer_status_dhizuku_not_active">Activate Dhizuku as the device owner and try again</string>
+    <string name="installer_status_dhizuku_permission">Allow Morphe to use Dhizuku</string>
     <string name="installer_mount_warning_install">Patch mode is set to root mount. This saved app was not installed using mount</string>
     <string name="mount_version_mismatch_message">Stock app version (%2$s) does not match patched app version (%1$s). Mount the matching stock version, then try again</string>
     <string name="mount_stock_restore_failed_message">Android rejected the saved original APK. Install the matching stock version, then try Mount again</string>
@@ -1254,6 +1259,7 @@ The image dimensions must be as follows:
     <string name="mount_downgrade_notice">Data saved by the newer version may not open in the older one, and the app can then crash on start until its data is cleared</string>
     <string name="installer_status_shizuku_unsupported">The installed Shizuku version is not supported</string>
     <string name="installer_action_open_shizuku">Open Shizuku</string>
+    <string name="installer_action_open_dhizuku">Open Dhizuku</string>
     <string name="installer_hint_generic">The installation failed. Try again or switch to a different installer</string>
     <string name="installer_hint_conflict_system">A system app with this package name is installed, and system apps can\'t be uninstalled. Patch it under a package name of its own, or mount it with root</string>
     <string name="installer_hint_conflict_elsewhere">A differently signed copy of this app is installed for another user of this device or in another profile, such as a work profile or private space. It can also be one uninstalled with its data kept. Remove that copy to continue</string>
@@ -1293,7 +1299,7 @@ The image dimensions must be as follows:
     <string name="settings_ignore_install_target_rules">Ignore install target requirements</string>
     <string name="settings_ignore_install_target_rules_description">Allows turning off patches the install target requires and turning on those it rules out. The patched app may not work</string>
     <string name="settings_auto_uninstall_warning_title">Enable auto-uninstall?</string>
-    <string name="settings_auto_uninstall_warning_message">If Android reports a signature conflict during Shizuku auto-install, Morphe will uninstall the existing app before installing the patched APK</string>
+    <string name="settings_auto_uninstall_warning_message">If Android reports a signature conflict during auto-install, Morphe will uninstall the existing app before installing the patched APK</string>
     <string name="settings_auto_uninstall_warning_risk">This can remove app data. If the patched APK fails to install after uninstalling, the previous app may already be gone</string>
     <string name="installer_shizuku_status_action">Status</string>
     <string name="installer_shizuku_status_title">Shizuku status</string>
@@ -1307,11 +1313,17 @@ The image dimensions must be as follows:
     <string name="installer_shizuku_status_missing">Missing</string>
     <string name="installer_shizuku_request_permission">Request permission</string>
     <string name="installer_shizuku_install_fail">Shizuku install failed: %s</string>
+    <string name="installer_dhizuku_install_fail">Dhizuku install failed: %s</string>
     <string name="installer_shizuku_install_fail_with_details">"Shizuku install failed: %1$s
+
+Details: %2$s"</string>
+    <string name="installer_dhizuku_install_fail_with_details">"Dhizuku install failed: %1$s
 
 Details: %2$s"</string>
     <string name="installer_shizuku_error_permission">Shizuku permission is missing. Grant permission to Morphe and try again</string>
     <string name="installer_shizuku_error_timeout">Shizuku did not return an install result. Make sure it is still running and try again</string>
+    <string name="installer_dhizuku_error_permission">Dhizuku did not allow this. Check that it is active and that Morphe may use it, then try again</string>
+    <string name="installer_dhizuku_error_timeout">Dhizuku did not return an install result. Make sure it is still active and try again</string>
     <string name="installer_shizuku_error_downgrade">Android blocked this because it would downgrade the installed app</string>
     <string name="installer_shizuku_error_signature">Android blocked this because the installed app has a different signature</string>
     <string name="installer_shizuku_error_invalid_apk">Android could not read this APK</string>

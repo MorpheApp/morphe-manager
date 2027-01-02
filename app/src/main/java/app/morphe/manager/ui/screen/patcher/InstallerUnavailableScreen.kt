@@ -14,14 +14,15 @@ import app.morphe.manager.ui.model.UnavailableInstallerAnswer
 import app.morphe.manager.ui.screen.settings.system.InstallerDetails
 import app.morphe.manager.ui.screen.settings.system.statusFor
 import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.viewmodel.DhizukuViewModel
 import app.morphe.manager.ui.viewmodel.ShizukuViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import org.koin.androidx.compose.koinViewModel
 
 /**
- * Page shown when user's preferred installer (Shizuku/Root) is unavailable. It follows Shizuku
- * while it is on screen, so starting it leaves only the install to retry.
+ * Page shown when user's preferred installer (Shizuku/Dhizuku/Root) is unavailable. It follows
+ * Shizuku and Dhizuku while it is on screen, so starting one leaves only the install to retry.
  *
  * @param reason Why it could not be used when the install asked for it, null where that is not known.
  * @param onAnswer Told how the user picks to go on.
@@ -32,10 +33,13 @@ fun InstallerUnavailableScreen(
     @StringRes reason: Int?,
     onAnswer: (UnavailableInstallerAnswer) -> Unit,
     onBack: () -> Unit,
-    shizuku: ShizukuViewModel = koinViewModel()
+    shizuku: ShizukuViewModel = koinViewModel(),
+    dhizuku: DhizukuViewModel = koinViewModel()
 ) {
     val status = shizuku.statusFor(installer.token)
-    val isReady = status?.availability?.available == true
+    val dhizukuStatus = dhizuku.statusFor(installer.token)
+    val availability = status?.availability ?: dhizukuStatus?.availability
+    val isReady = availability?.available == true
     // Its app starts the server and grants access, but can't replace a version too old
     val opensApp = installer.token.usesShizuku && installer.iconPackageName != null &&
             !isReady && status?.supported != false
@@ -50,6 +54,21 @@ fun InstallerUnavailableScreen(
                         ButtonAction(
                             text = stringResource(R.string.installer_action_open_shizuku),
                             onClick = shizuku::openApp,
+                            icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored
+                        )
+                    } else null,
+                    if (dhizukuStatus?.active == true && !isReady) {
+                        ButtonAction(
+                            text = stringResource(R.string.installer_shizuku_request_permission),
+                            onClick = dhizuku::requestPermission,
+                            icon = MaterialSymbols.Rounded.Key
+                        )
+                    } else null,
+                    // Offered next to the request too, which Dhizuku can be set to turn down without showing it
+                    if (dhizukuStatus?.installed == true && !isReady) {
+                        ButtonAction(
+                            text = stringResource(R.string.installer_action_open_dhizuku),
+                            onClick = dhizuku::openApp,
                             icon = MaterialSymbols.Rounded.Open_in_new.autoMirrored
                         )
                     } else null,
@@ -79,7 +98,7 @@ fun InstallerUnavailableScreen(
             message = if (isReady) {
                 stringResource(R.string.installer_unavailable_ready)
             } else {
-                (status?.availability?.reason ?: reason)?.let { stringResource(it) }
+                (availability?.reason ?: reason)?.let { stringResource(it) }
                     ?: stringResource(R.string.installer_unavailable_message, installer.label)
             },
             tone = if (isReady) SemanticTone.Success else SemanticTone.Error,

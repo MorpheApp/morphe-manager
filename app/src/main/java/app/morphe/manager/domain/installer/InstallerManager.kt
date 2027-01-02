@@ -82,7 +82,8 @@ class InstallerManager(
             Token.Root,
             Token.RootPlayStore,
             Token.Shizuku,
-            Token.ShizukuPlayStore
+            Token.ShizukuPlayStore,
+            Token.Dhizuku
         ).mapTo(mutableListOf()) { entryFor(it) }
 
         entries += queryInstallerActivities()
@@ -120,6 +121,7 @@ class InstallerManager(
             InstallerPreferenceTokens.NONE -> Token.None
             InstallerPreferenceTokens.SHIZUKU -> Token.Shizuku
             InstallerPreferenceTokens.SHIZUKU_PLAY_STORE -> Token.ShizukuPlayStore
+            InstallerPreferenceTokens.DHIZUKU -> Token.Dhizuku
             InstallerPreferenceTokens.INTERNAL, null, "" -> Token.Internal
             else -> ComponentName.unflattenFromString(value)?.let { component ->
                 if (isDefaultComponent(component)) Token.Internal else Token.Component(component)
@@ -137,6 +139,7 @@ class InstallerManager(
         Token.None -> InstallerPreferenceTokens.NONE
         Token.Shizuku -> InstallerPreferenceTokens.SHIZUKU
         Token.ShizukuPlayStore -> InstallerPreferenceTokens.SHIZUKU_PLAY_STORE
+        Token.Dhizuku -> InstallerPreferenceTokens.DHIZUKU
         is Token.Component -> token.componentName.flattenToString()
     }
 
@@ -163,13 +166,16 @@ class InstallerManager(
     /** [shizukuStatus], kept current as [current] does. */
     val shizukuStatusUpdates: Flow<SessionInstaller.ShizukuStatus> = current(::shizukuStatus)
 
+    /** [dhizukuStatus], kept current as [current] does. */
+    val dhizukuStatusUpdates: Flow<DhizukuStatus> = current(::dhizukuStatus)
+
     /**
-     * What [read] returns, read again while collected whenever an app or Shizuku changes, so an
+     * What [read] returns, read again while collected whenever an app, Shizuku or Dhizuku changes, so an
      * installer that came, went or changed its availability shows up on its own. Each read asks
-     * PackageManager or Shizuku, so it stays off the main thread, and a burst of changes is read once.
+     * PackageManager or one of the two, so it stays off the main thread, and a burst of changes is read once.
      */
     private fun <T> current(read: () -> T): Flow<T> =
-        merge(pm.packageChanges.map { }, sessionInstaller.shizukuChanges)
+        merge(pm.packageChanges.map { }, sessionInstaller.shizukuChanges, sessionInstaller.dhizukuChanges)
             .onStart { emit(Unit) }
             .conflate()
             .map { read() }
@@ -213,30 +219,34 @@ class InstallerManager(
             return
         }
 
-        when (val preferredToken = getPreferredToken()) {
-            Token.Shizuku,
-            Token.ShizukuPlayStore -> {
-                if (availabilityFor(preferredToken, checkRoot = true).available) {
-                    when (val result = sessionInstaller.uninstallShizuku(packageName)) {
-                        UninstallResult.Success -> return
-                        is UninstallResult.Failure -> throw Exception(
-                            result.message ?: app.getString(R.string.installer_hint_generic)
-                        )
-                    }
+        val preferredToken = getPreferredToken()
+        val silentUninstall = silentUninstallThrough(preferredToken)
+        when {
+            silentUninstall != null -> {
+                val result = silentUninstall(packageName)
+                if (result is UninstallResult.Failure) {
+                    throw Exception(result.message ?: app.getString(R.string.installer_hint_generic))
                 }
-                sessionInstaller.uninstall(packageName)
             }
 
-            Token.Root,
-            Token.RootPlayStore -> {
-                if (availabilityFor(preferredToken, checkRoot = true).available) {
-                    rootInstaller.uninstallPackage(packageName)
-                } else {
-                    sessionInstaller.uninstall(packageName)
-                }
-            }
+            preferredToken.usesRoot && availabilityFor(preferredToken, checkRoot = true).available ->
+                rootInstaller.uninstallPackage(packageName)
 
             else -> sessionInstaller.uninstall(packageName)
+        }
+    }
+
+    /**
+     * Uninstalls without asking through the privileged service [token] stands for, null where it
+     * stands for none or that one can't be used right now.
+     */
+    suspend fun silentUninstallThrough(token: Token): (suspend (String) -> UninstallResult)? {
+        if (!token.usesPrivilegedService) return null
+        val available = withContext(Dispatchers.IO) { availabilityFor(token, checkRoot = true).available }
+        return when {
+            !available -> null
+            token.usesShizuku -> sessionInstaller::uninstallShizuku
+            else -> sessionInstaller::uninstallDhizuku
         }
     }
 
@@ -266,8 +276,8 @@ class InstallerManager(
             }
         }
 
-        // The preferred installer is unavailable - check if it's Shizuku or root (special cases)
-        val isSpecialInstaller = preferredToken.usesShizuku || preferredToken.usesRoot
+        // The preferred installer is unavailable - check if it's Shizuku, Dhizuku or root (special cases)
+        val isSpecialInstaller = preferredToken.usesPrivilegedService || preferredToken.usesRoot
 
         if (isSpecialInstaller) {
             // Return info about unavailability so the UI can tell what to do about it
@@ -343,6 +353,7 @@ class InstallerManager(
             Token.None -> null
             Token.Shizuku -> InstallPlan.Shizuku
             Token.ShizukuPlayStore -> InstallPlan.ShizukuPlayStore
+            Token.Dhizuku -> InstallPlan.Dhizuku
             is Token.Component -> {
                 val uri = InstallerFileProvider.getUriForFile(app, sourceFile)
                 val intent = Intent(Intent.ACTION_VIEW).apply {
@@ -404,6 +415,7 @@ class InstallerManager(
             Token.Shizuku -> R.string.home_app_info_install_type_shizuku to R.string.installer_shizuku_description
             Token.ShizukuPlayStore ->
                 R.string.home_app_info_install_type_shizuku_play_store to R.string.installer_shizuku_play_store_description
+            Token.Dhizuku -> R.string.home_app_info_install_type_dhizuku to R.string.installer_dhizuku_description
             is Token.Component -> {
                 val [appLabel, activityLabel] = resolveLabels(token.componentName)
                 return Entry(
@@ -424,6 +436,7 @@ class InstallerManager(
             iconPackageName = when (token) {
                 Token.PlayStore, Token.RootPlayStore -> PLAY_STORE_INSTALLER_PACKAGE
                 Token.Shizuku, Token.ShizukuPlayStore -> sessionInstaller.shizukuPackageName()
+                Token.Dhizuku -> sessionInstaller.dhizukuPackageName()
                 else -> null
             }
         )
@@ -478,6 +491,15 @@ class InstallerManager(
                 // Just verify Shizuku is installed (for UI display)
                 Availability(true)
             }
+        }
+
+        Token.Dhizuku -> if (checkRoot) {
+            sessionInstaller.dhizukuStatus().availability
+        } else if (sessionInstaller.dhizukuPackageName() == null) {
+            Availability(false, R.string.installer_status_dhizuku_not_installed)
+        } else {
+            // Just verify Dhizuku is installed, as asking it for more would start it
+            Availability(true)
         }
 
         is Token.Component -> {
@@ -580,7 +602,7 @@ class InstallerManager(
          */
         val supportsAutoInstall: Boolean
             get() = when (this) {
-                Shizuku, ShizukuPlayStore, Root, RootPlayStore -> true
+                Shizuku, ShizukuPlayStore, Dhizuku, Root, RootPlayStore -> true
                 Internal -> Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
                 else -> false
             }
@@ -614,6 +636,10 @@ class InstallerManager(
         val usesShizuku: Boolean
             get() = withoutPlayStore == Shizuku
 
+        /** Whether it installs through an app lending its rights, which installs and uninstalls without asking. */
+        val usesPrivilegedService: Boolean
+            get() = usesShizuku || this == Dhizuku
+
         object Internal : Token()
         object PlayStore : Token()
 
@@ -621,6 +647,7 @@ class InstallerManager(
         object RootPlayStore : Token()
         object Shizuku : Token()
         object ShizukuPlayStore : Token()
+        object Dhizuku : Token()
         object None : Token()
         data class Component(val componentName: ComponentName) : Token()
     }
@@ -638,6 +665,7 @@ class InstallerManager(
                 RootPlayStore -> InstallType.ROOT_PLAY_STORE
                 Shizuku -> InstallType.SHIZUKU
                 ShizukuPlayStore -> InstallType.SHIZUKU_PLAY_STORE
+                Dhizuku -> InstallType.DHIZUKU
                 is External -> InstallType.CUSTOM
             }
 
@@ -659,6 +687,9 @@ class InstallerManager(
         data object ShizukuPlayStore : InstallPlan() {
             override val token get() = Token.ShizukuPlayStore
         }
+        data object Dhizuku : InstallPlan() {
+            override val token get() = Token.Dhizuku
+        }
         data class External(
             val intent: Intent,
             val uri: Uri,
@@ -673,6 +704,14 @@ class InstallerManager(
     fun shizukuStatus(): SessionInstaller.ShizukuStatus = sessionInstaller.shizukuStatus()
 
     fun requestShizukuPermission(): Boolean = sessionInstaller.requestShizukuPermission()
+
+    fun openDhizukuApp(): Boolean = sessionInstaller.launchDhizukuApp()
+
+    fun dhizukuStatus(): DhizukuStatus = sessionInstaller.dhizukuStatus()
+
+    fun recheckDhizuku() = sessionInstaller.recheckDhizuku()
+
+    fun requestDhizukuPermission(): Boolean = sessionInstaller.requestDhizukuPermission()
 }
 
 private fun InstallerManager.Token.describe(): String = when (this) {
@@ -682,6 +721,7 @@ private fun InstallerManager.Token.describe(): String = when (this) {
     InstallerManager.Token.RootPlayStore -> "RootPlayStore"
     InstallerManager.Token.Shizuku -> "Shizuku"
     InstallerManager.Token.ShizukuPlayStore -> "ShizukuPlayStore"
+    InstallerManager.Token.Dhizuku -> "Dhizuku"
     InstallerManager.Token.None -> "None"
     is InstallerManager.Token.Component -> "Component(${componentName.flattenToString()})"
 }

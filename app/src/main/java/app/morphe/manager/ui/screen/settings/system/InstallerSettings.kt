@@ -81,7 +81,7 @@ fun InstallerSettings(onOpen: (Screen) -> Unit, settingsViewModel: SettingsViewM
                 titleRes = AfterPatching::titleRes,
                 descriptionRes = AfterPatching::descriptionRes
             )
-            FoldingVisibility(visible = afterPatching == AfterPatching.INSTALL && preferredToken.usesShizuku) {
+            FoldingVisibility(visible = afterPatching == AfterPatching.INSTALL && preferredToken.usesPrivilegedService) {
                 SettingsGroup {
                     SettingsSwitchItem(
                         checked = autoUninstallEnabled,

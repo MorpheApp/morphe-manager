@@ -519,7 +519,7 @@ class BatchPatchCoordinator(
     }
 
     /**
-     * Installs [items] through Shizuku, the only installer that never asks, and records what
+     * Installs [items] through Shizuku or Dhizuku, the installers that never ask, and records what
      * happened on the run. Whatever does not go in stays on the summary, where the user
      * installs it through the interactive installer.
      */
@@ -527,6 +527,7 @@ class BatchPatchCoordinator(
         val plan = when (installerManager.getPreferredToken()) {
             InstallerManager.Token.Shizuku -> InstallerManager.InstallPlan.Shizuku
             InstallerManager.Token.ShizukuPlayStore -> InstallerManager.InstallPlan.ShizukuPlayStore
+            InstallerManager.Token.Dhizuku -> InstallerManager.InstallPlan.Dhizuku
             else -> {
                 Log.d(TAG, "Preferred installer cannot install unattended")
                 return

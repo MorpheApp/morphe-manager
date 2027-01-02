@@ -32,6 +32,10 @@
          See https://github.com/MorpheApp/morphe-manager/issues/1338 -->
     <uses-permission android:name="com.hamondev.shevery.permission.PRIVILEGED_API" />
 
+    <!-- Brought in by the Dhizuku API for features Morphe has no use for -->
+    <uses-permission android:name="com.rosan.dhizuku.permission.BUGREPORT" tools:node="remove" />
+    <uses-permission android:name="com.rosan.dhizuku.permission.SECURITY_LOG" tools:node="remove" />
+
     <!-- Foreground Services -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />

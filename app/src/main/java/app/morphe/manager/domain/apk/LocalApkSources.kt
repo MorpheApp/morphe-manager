@@ -532,8 +532,9 @@ class LocalApkSources(
             InstallType.PLAY_STORE -> installer == PLAY_STORE_INSTALLER_PACKAGE ||
                     installerMatchesRecord(InstallType.DEFAULT, installer)
 
-            // A mounted stock app and a user-picked installer can carry any attribution
-            InstallType.MOUNT, InstallType.CUSTOM -> true
+            // A mounted stock app and a user-picked installer can carry any attribution, and Dhizuku
+            // leaves that of the device owner, which may be another app by now
+            InstallType.MOUNT, InstallType.CUSTOM, InstallType.DHIZUKU -> true
 
             // Handing the APK to the system installer can leave either Morphe or the installer
             // itself as the attribution, and the Morphe case was already accepted as proof above

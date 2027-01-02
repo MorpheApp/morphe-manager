@@ -65,6 +65,9 @@ class ApkInstaller(
                     }
                 }
 
+                // Dhizuku has no shell that outlives Morphe, so an update of itself leaves it closed
+                InstallPlan.Dhizuku -> sessionInstaller.installDhizuku(apk, packageName)
+
                 is InstallPlan.External -> installerManager.installExternal(plan)
             }
         } catch (e: InstallCancelledException) {
