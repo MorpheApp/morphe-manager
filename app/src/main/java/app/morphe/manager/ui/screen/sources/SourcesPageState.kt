@@ -76,7 +76,7 @@ class SourcesPageState internal constructor(
 
     /** Opens the panel sources are added from, which the options and a selection give way to. */
     fun openAddSource() {
-        exitSelection()
+        selection.end()
         closeCategory()
         isListOptionsOpen = false
         isAddingSource = true
@@ -89,7 +89,7 @@ class SourcesPageState internal constructor(
     /** Opens or closes the options the list is arranged by, which a selection gives way to. */
     fun toggleListOptions() {
         if (!isListOptionsOpen) {
-            exitSelection()
+            selection.end()
             closeCategory()
             isAddingSource = false
         }
@@ -103,8 +103,6 @@ class SourcesPageState internal constructor(
         closeCategory()
         selection.pick(uid)
     }
-
-    fun exitSelection() = selection.end()
 
     /** Opens the actions of the [category] long-pressed. */
     fun openCategory(category: Category) {
@@ -122,7 +120,7 @@ class SourcesPageState internal constructor(
      * of [category] are listed and moved when it is given.
      */
     fun startReorder(category: CategoryGroup<PatchBundleSource>?) {
-        exitSelection()
+        selection.end()
         reorder = SourceReorder.Sources(category)
     }
 
@@ -137,7 +135,7 @@ class SourcesPageState internal constructor(
     }
 
     fun showIssues() {
-        exitSelection()
+        selection.end()
         closeCategory()
         exitReorder()
         isShowingIssues = true

@@ -1683,6 +1683,8 @@ Details: %2$s"</string>
     <string name="accessibility_app_moved_announcement">%1$s moved to position %2$s of %3$s</string>
     <string name="accessibility_scroll_to_top">Scroll to top of list</string>
     <string name="rename">Rename</string>
+    <!-- Short label under the button that opens the rest of the actions on what is selected -->
+    <string name="more">More</string>
     <string name="more_options">More options</string>
     <string name="import_">Import</string>
     <string name="export">Export</string>

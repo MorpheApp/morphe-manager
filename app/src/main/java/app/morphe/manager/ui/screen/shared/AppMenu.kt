@@ -116,7 +116,8 @@ fun AppDropdownMenuItem(
     selected: Boolean = false,
     leadingIcon: ImageVector? = null,
     trailing: (@Composable () -> Unit)? = null,
-    destructive: Boolean = false
+    destructive: Boolean = false,
+    enabled: Boolean = true
 ) {
     val accent = LocalAccent.current ?: MaterialTheme.colorScheme.primary
     val contentColor = if (destructive) destructiveColor() else MaterialTheme.colorScheme.onSurface
@@ -134,6 +135,7 @@ fun AppDropdownMenuItem(
         trailingIcon = trailing ?: if (selected) {
             { Icon(MaterialSymbols.Rounded.Check, contentDescription = null) }
         } else null,
+        enabled = enabled,
         interactionSource = interactionSource,
         colors = MenuDefaults.itemColors(
             textColor = contentColor,
@@ -144,10 +146,31 @@ fun AppDropdownMenuItem(
 }
 
 /**
+ * [actions] as an [AppDropdownMenu] opening from whatever holds it, each under its full name. Picking
+ * one also closes the menu. One toned [ActionTone.Destructive] is listed in [destructiveColor].
+ */
+@Composable
+fun ActionsMenu(expanded: Boolean, onDismissRequest: () -> Unit, actions: List<SelectionAction>) {
+    AppDropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest) {
+        actions.forEach { action ->
+            AppDropdownMenuItem(
+                text = action.label,
+                leadingIcon = action.icon,
+                destructive = action.tone == ActionTone.Destructive,
+                enabled = action.enabled,
+                onClick = {
+                    onDismissRequest()
+                    action.onClick()
+                }
+            )
+        }
+    }
+}
+
+/**
  * Button opening what can be done with one row of a list, besides what a tap on the row does, as
- * a menu of [actions] under their full names. One button rather than one per action, so the row
- * keeps its room for what it shows in any language, and a removal takes a step more than a slip of
- * the finger. An action toned [ActionTone.Destructive] is listed in [destructiveColor].
+ * an [ActionsMenu]. One button rather than one per action, so the row keeps its room for what it
+ * shows in any language, and a removal takes a step more than a slip of the finger.
  */
 @Composable
 fun RowActionsMenu(actions: List<SelectionAction>, modifier: Modifier = Modifier) {
@@ -170,18 +193,6 @@ fun RowActionsMenu(actions: List<SelectionAction>, modifier: Modifier = Modifier
             // As faint as the chevron a row that opens something carries in its place
             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
         )
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            actions.forEach { action ->
-                AppDropdownMenuItem(
-                    text = action.label,
-                    leadingIcon = action.icon,
-                    destructive = action.tone == ActionTone.Destructive,
-                    onClick = {
-                        expanded = false
-                        action.onClick()
-                    }
-                )
-            }
-        }
+        ActionsMenu(expanded = expanded, onDismissRequest = { expanded = false }, actions = actions)
     }
 }

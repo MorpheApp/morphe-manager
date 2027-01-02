@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.home
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
 import androidx.compose.animation.EnterExitState
@@ -20,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.pluralStringResource
@@ -33,18 +35,19 @@ import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.HeaderBar
-import app.morphe.manager.ui.screen.shared.LocalAccent
+import app.morphe.manager.ui.screen.shared.HeaderTakeover
 import app.morphe.manager.ui.screen.shared.ListOptionsButton
-import app.morphe.manager.ui.screen.shared.ListReorder
+import app.morphe.manager.ui.screen.shared.LocalAccent
 import app.morphe.manager.ui.screen.shared.MorpheWordmark
 import app.morphe.manager.ui.screen.shared.PageSubtitle
+import app.morphe.manager.ui.screen.shared.PageTitle
 import app.morphe.manager.ui.screen.shared.RefreshAction
-import app.morphe.manager.ui.screen.shared.ReorderHeaderActions
 import app.morphe.manager.ui.screen.shared.SearchFieldState
 import app.morphe.manager.ui.screen.shared.TitleAction
 import app.morphe.manager.ui.screen.shared.TitleActionStyle
 import app.morphe.manager.ui.screen.shared.WordmarkDecoration
 import app.morphe.manager.ui.screen.shared.rememberLatest
+import app.morphe.manager.ui.screen.shared.rememberTitleTransition
 import app.morphe.manager.ui.theme.contrastingContent
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -52,12 +55,12 @@ import com.composables.icons.materialsymbols.rounded.*
 /**
  * Heads the apps page with the Morphe wordmark. Its controls bring back the alerts swiped aside,
  * while there are any, refresh the list on a TV, open its order and filter, patch an app the list
- * does not hold from its APK and search the list. While [reorder] is under way they give way to its
- * own, see [ReorderHeaderActions].
+ * does not hold from its APK and search the list.
  *
  * @param wordmarkDecoration What the wordmark wears, see [MorpheWordmark].
- * @param editing Whether a selection is under way, which holds off the refresh and the list's options.
+ * @param editing Whether the actions of a group are open, which holds off the refresh and the list's options.
  * @param sortOpen Whether the list's options are docked under the list, which the button then closes.
+ * @param takeover What the header is given over to for now, a selection in the list or its reorder.
  */
 @Composable
 internal fun HomeHeader(
@@ -70,37 +73,45 @@ internal fun HomeHeader(
     onSortClick: () -> Unit,
     onPatchFileClick: () -> Unit,
     wordmarkDecoration: WordmarkDecoration? = null,
-    reorder: ListReorder? = null,
+    takeover: HeaderTakeover? = null,
     // Set while the tour runs, which points at the button for other apps
     tour: OnboardingState? = null
 ) {
     val appName = stringResource(R.string.app_name)
     HeaderBar(
         title = {
+            val transition = rememberTitleTransition()
             // At the start of the room the controls leave it, as a page's title is
             Column(modifier = Modifier.fillMaxWidth()) {
-                MorpheWordmark(
-                    modifier = Modifier
-                        .height(WordmarkHeight)
-                        .semantics {
-                            heading()
-                            contentDescription = appName
-                        },
-                    decoration = wordmarkDecoration
-                )
-                if (reorder != null) PageSubtitle(reorder.subtitle)
+                AnimatedContent(
+                    targetState = takeover?.title,
+                    transitionSpec = transition,
+                    contentAlignment = Alignment.CenterStart,
+                    label = "home_title",
+                    contentKey = { it != null }
+                ) { takenTitle ->
+                    if (takenTitle != null) {
+                        PageTitle(takenTitle, transition, announced = true)
+                    } else {
+                        MorpheWordmark(
+                            modifier = Modifier
+                                .height(WordmarkHeight)
+                                .semantics {
+                                    heading()
+                                    contentDescription = appName
+                                },
+                            decoration = wordmarkDecoration
+                        )
+                    }
+                }
+                takeover?.subtitle?.let { PageSubtitle(it) }
             }
         },
         modifier = Modifier.fillMaxWidth(),
-        // A query would narrow the list the order is being dragged on
-        search = search.takeIf { reorder == null },
+        search = search,
         searchLabel = stringResource(R.string.home_search_apps),
+        takeover = takeover,
         actions = {
-            if (reorder != null) {
-                ReorderHeaderActions(reorder)
-                return@HeaderBar
-            }
-
             // Comes and goes with what it brings back, as the alerts it stands for do
             val snoozedCount = alerts.snoozedCount
             AnimatedVisibility(

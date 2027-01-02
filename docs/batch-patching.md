@@ -10,8 +10,8 @@ whole set as one queue.
 ## Starting a batch
 
 **From the home screen** - long-press a card to enter multi-select, tap the other apps you
-want, then tap **Patch selected** in the panel at the bottom. While a queue is waiting, the
-button reads **Add to queue** and the apps join it.
+want, then tap **Patch** in the bar at the bottom. While a queue is waiting, the button reads
+**Add to queue** and the apps join it.
 
 **From the launcher** - long-press the Morphe icon and pick **Re-patch outdated apps**. Morphe
 works out which patched apps are behind their patch source and queues those. If everything is

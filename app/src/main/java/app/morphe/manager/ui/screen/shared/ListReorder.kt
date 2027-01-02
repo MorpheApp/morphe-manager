@@ -6,9 +6,13 @@
 package app.morphe.manager.ui.screen.shared
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListItemInfo
 import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -16,8 +20,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.notification.UserMessages
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -32,17 +40,65 @@ import sh.calvin.reorderable.rememberReorderableLazyListState
  * [onReset] goes back to the default one, and [onCancel] drops the changes. A list with no order
  * of its own to go back to leaves [onReset] out, and one with nothing to drop [onCancel].
  * [groupTitle] names the group being dragged alone, whose own header the list then leaves out.
+ *
+ * Back leaves the reorder, dropping the changes where it can.
  */
 @Immutable
 internal class ListReorder(
-    val onDone: () -> Unit,
-    val onReset: (() -> Unit)? = null,
-    val onCancel: (() -> Unit)? = null,
-    val groupTitle: String? = null
-) {
-    /** The line under the page's title while the list is dragged. */
-    val subtitle: String
+    private val onDone: () -> Unit,
+    private val onReset: (() -> Unit)? = null,
+    private val onCancel: (() -> Unit)? = null,
+    private val groupTitle: String? = null
+) : HeaderTakeover {
+    override val subtitle: String
         @Composable get() = listOfNotNull(groupTitle, stringResource(R.string.reorder_list_hint)).joinToString(" • ")
+
+    @Composable
+    override fun Actions() {
+        val messages = koinInject<UserMessages>()
+        val onDone = messages.confirming(stringResource(R.string.reorder_done), onDone)
+        val onReset = onReset?.let { messages.confirming(stringResource(R.string.reset_order_done), it) }
+        var confirmReset by rememberSaveable { mutableStateOf(false) }
+
+        BackHandler(onBack = onCancel ?: onDone)
+
+        // An order dragged by hand is lost to a stray tap, so going back to the default one is asked first
+        if (confirmReset && onReset != null) {
+            ConfirmDialog(
+                title = stringResource(R.string.reset_order_confirm_title),
+                message = stringResource(R.string.reset_order_confirm_message),
+                primaryText = stringResource(R.string.reset_order),
+                onConfirm = {
+                    confirmReset = false
+                    onReset()
+                },
+                onDismiss = { confirmReset = false }
+            )
+        }
+
+        if (onReset != null) {
+            TitleAction(
+                icon = MaterialSymbols.Rounded.History,
+                contentDescription = stringResource(R.string.reset_order),
+                onClick = { confirmReset = true },
+                style = TitleActionStyle.Destructive
+            )
+        }
+        if (onCancel != null) {
+            TitleAction(
+                icon = MaterialSymbols.Rounded.Close,
+                contentDescription = stringResource(android.R.string.cancel),
+                onClick = onCancel,
+                style = TitleActionStyle.Neutral
+            )
+        }
+        TitleAction(
+            icon = MaterialSymbols.Rounded.Check,
+            contentDescription = stringResource(R.string.done),
+            onClick = onDone,
+            style = TitleActionStyle.Accent
+        )
+    }
 }
 
 /**
@@ -70,54 +126,27 @@ internal fun <T : Any> ScopedReorderEnd(scope: T?, onEnd: (T) -> Unit) {
 }
 
 /**
- * The page header's controls while [reorder] is under way, in place of its own, so the whole page
- * is left to the list being dragged. Back leaves the reorder, dropping the changes where it can.
+ * The handle a list item is dragged into a new order by, to be given the reorderable library's
+ * `draggableHandle` through [modifier] so its state stays with the list.
+ *
+ * @param tint Color of the glyph, the card's own text color on one drawn in a color of its own.
  */
 @Composable
-internal fun ReorderHeaderActions(reorder: ListReorder) {
-    val messages = koinInject<UserMessages>()
-    val onDone = messages.confirming(stringResource(R.string.reorder_done), reorder.onDone)
-    val onReset = reorder.onReset?.let { messages.confirming(stringResource(R.string.reset_order_done), it) }
-    var confirmReset by rememberSaveable { mutableStateOf(false) }
-
-    BackHandler(onBack = reorder.onCancel ?: onDone)
-
-    // An order dragged by hand is lost to a stray tap, so going back to the default one is asked first
-    if (confirmReset && onReset != null) {
-        ConfirmDialog(
-            title = stringResource(R.string.reset_order_confirm_title),
-            message = stringResource(R.string.reset_order_confirm_message),
-            primaryText = stringResource(R.string.reset_order),
-            onConfirm = {
-                confirmReset = false
-                onReset()
-            },
-            onDismiss = { confirmReset = false }
+internal fun DragHandle(
+    modifier: Modifier = Modifier,
+    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant
+) {
+    Box(
+        modifier = modifier.size(32.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = MaterialSymbols.Rounded.Drag_handle,
+            contentDescription = stringResource(R.string.reorder_list),
+            modifier = Modifier.size(24.dp),
+            tint = tint
         )
     }
-
-    if (onReset != null) {
-        TitleAction(
-            icon = MaterialSymbols.Rounded.History,
-            contentDescription = stringResource(R.string.reset_order),
-            onClick = { confirmReset = true },
-            style = TitleActionStyle.Destructive
-        )
-    }
-    reorder.onCancel?.let { onCancel ->
-        TitleAction(
-            icon = MaterialSymbols.Rounded.Close,
-            contentDescription = stringResource(android.R.string.cancel),
-            onClick = onCancel,
-            style = TitleActionStyle.Neutral
-        )
-    }
-    TitleAction(
-        icon = MaterialSymbols.Rounded.Check,
-        contentDescription = stringResource(R.string.done),
-        onClick = onDone,
-        style = TitleActionStyle.Accent
-    )
 }
 
 /** This list with the item at [from] moved to [to], or as it is when it has no such places. */

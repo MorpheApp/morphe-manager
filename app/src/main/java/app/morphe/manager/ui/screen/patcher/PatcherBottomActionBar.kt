@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.ui.screen.shared.ActionGlassButton
-import app.morphe.manager.ui.screen.shared.BottomActionTone
+import app.morphe.manager.ui.screen.shared.ActionTone
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.GlassButtonDefaults
 import app.morphe.manager.ui.screen.shared.labelsFitSlots
@@ -110,7 +110,7 @@ fun PatcherBottomActionBar(
                     text = cancelLabel,
                     showLabel = showLabels,
                     animateEntry = animateEntry,
-                    tone = BottomActionTone.Destructive
+                    tone = ActionTone.Destructive
                 )
             }
 
@@ -143,7 +143,7 @@ fun PatcherBottomActionBar(
                     text = reopenLabel,
                     showLabel = showLabels,
                     animateEntry = animateEntry,
-                    tone = BottomActionTone.Accent
+                    tone = ActionTone.Accent
                 )
             }
         }
@@ -161,7 +161,7 @@ private fun RowScope.BarButton(
     text: String,
     showLabel: Boolean,
     animateEntry: Boolean,
-    tone: BottomActionTone = BottomActionTone.Neutral
+    tone: ActionTone = ActionTone.Neutral
 ) {
     // Entry is animated through the weight, so the row genuinely reflows and neighbors can never
     // be drawn over each other. A button that arrives with the bar is laid out at full width
@@ -200,7 +200,7 @@ internal fun PatcherActionButton(
     text: String,
     modifier: Modifier = Modifier,
     showLabel: Boolean = false,
-    tone: BottomActionTone = BottomActionTone.Neutral,
+    tone: ActionTone = ActionTone.Neutral,
     enabled: Boolean = true,
     showProgress: Boolean = false,
     shape: Shape = Defaults.PillShape,

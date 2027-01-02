@@ -102,21 +102,28 @@ in the header to bring back every one.
 
 ## Multi-select
 
-Long-press any card to select it, then tap others to add them. The panel that appears shows
-how many are selected, with **Select all**, **Reorder list** and **Close** next to the count, and
-offers:
+Long-press any card to select it, then tap others to add them. The header shows how many are
+selected, next to **Reorder list**, **Select all** and **Cancel**. The bar at the bottom offers:
 
-- **Patch selected** - patches everything you selected in one queue, see
+- **Patch** - patches everything you selected in one queue, see
   [Patching several apps at once](batch-patching.md). While a queue is waiting, the button reads
   **Add to queue** instead.
-- **Patch sources** - decides which of your sources the selected apps are patched from, see
+- **Sources** - decides which of your sources the selected apps are patched from, see
   [Choosing sources per app](patch-sources.md#choosing-sources-per-app).
+- **Hide** - takes the selected cards off the home screen.
+
+**More** at its end holds the rest:
+
 - **Move to category** - while the list is grouped by categories.
 - **Reinstall** - for selected apps that are uninstalled but still have a saved patched APK.
 - **Delete** - uninstalls the selected patched apps along with their data and deletes their saved
   patched and original APKs. Your patch selection and options are kept. To uninstall apps but
   keep their APKs, use the [saved APKs list](storage-and-saved-data.md#saved-apks).
-- **Hide** - takes the selected cards off the home screen.
+
+With a large font the buttons that no longer fit move to **More** too.
+
+**Select all** takes the cards the list shows, so search or filter it first to pick just a part.
+In a grouped list it keeps to the group you started in.
 
 **Reorder list** lets you drag the apps into place. In a grouped list it orders the apps of one
 group at a time.

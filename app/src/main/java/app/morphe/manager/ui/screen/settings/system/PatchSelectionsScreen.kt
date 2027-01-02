@@ -249,7 +249,15 @@ private fun PatchSelectionsContent(
     val isSearchable = selections.size >= 2
     // Hoisted out of the list so the title action can drive it
     val search = rememberSearchFieldState(searchable = isSearchable)
-    val canResetAll = !selectedPackages.isActive && selections.isNotEmpty()
+    // Named and in order already, so the search only narrows them down
+    val shownApps = remember(apps, search.query) {
+        val query = search.query
+        if (query.isBlank()) apps.orEmpty()
+        else apps.orEmpty().filter {
+            it.packageName.contains(query, ignoreCase = true) || it.displayName.contains(query, ignoreCase = true)
+        }
+    }
+    val isSelecting = selectedPackages.isActive && selectionPanel == null
 
     PageScaffold(
         header = {
@@ -263,14 +271,21 @@ private fun PatchSelectionsContent(
                 onBack = onBack,
                 search = search,
                 searchLabel = stringResource(R.string.home_search_apps),
-                searchEnabled = isSearchable
+                searchEnabled = isSearchable,
+                takeover = if (isSelecting) {
+                    ListSelection(
+                        selection = selectedPackages,
+                        // An app with only sets kept for it has nothing to reset
+                        scope = shownApps.filter { it.bundles.isNotEmpty() }.map { it.packageName }
+                    )
+                } else null
             ) {
                 TitleAction(
                     icon = MaterialSymbols.Rounded.History,
                     contentDescription = stringResource(R.string.reset),
                     onClick = onShowResetAllConfirmation,
                     style = TitleActionStyle.Destructive,
-                    enabled = canResetAll
+                    enabled = selections.isNotEmpty()
                 )
             }
         },
@@ -284,25 +299,19 @@ private fun PatchSelectionsContent(
                 )
             }
         },
-        bottomBar = selectionPanel ?: if (selectedPackages.isActive) {
+        bottomBar = selectionPanel ?: if (isSelecting) {
             {
-                DockedPanel(visible = true, onBack = selectedPackages::end) {
-                    SelectionActionBar(
-                        selectedCount = selectedPackages.size,
-                        totalCount = selections.size,
-                        onSelectAll = { selectedPackages.setAll(selections.keys) },
-                        onDeselectAll = selectedPackages::clear,
-                        onCancel = selectedPackages::end,
-                        actions = listOf(
-                            SelectionAction(
-                                icon = MaterialSymbols.Rounded.Delete,
-                                label = stringResource(R.string.reset),
-                                onClick = onShowResetSelectedConfirmation,
-                                tone = ActionTone.Destructive
-                            )
+                SelectionBar(
+                    selection = selectedPackages,
+                    actions = listOf(
+                        SelectionAction(
+                            icon = MaterialSymbols.Rounded.History,
+                            label = stringResource(R.string.reset),
+                            onClick = onShowResetSelectedConfirmation,
+                            tone = ActionTone.Destructive
                         )
                     )
-                }
+                )
             }
         } else null,
         hideFooterWhileTyping = true
@@ -318,11 +327,11 @@ private fun PatchSelectionsContent(
                 return@PageBody
             }
             SelectionList(
-                apps = apps,
+                apps = shownApps,
                 bundleNames = data.bundleNames,
                 selectedPackages = selectedPackages,
                 importExportViewModel = importExportViewModel,
-                search = search,
+                query = search.query,
                 onSetResetTarget = onSetResetTarget,
                 onOpen = onOpen,
                 onOpenCopyFromBundle = onOpenCopyFromBundle,
@@ -344,7 +353,7 @@ private fun SelectionList(
     bundleNames: Map<Int, String>,
     selectedPackages: SelectionState<String>,
     importExportViewModel: ImportExportViewModel,
-    search: SearchFieldState,
+    query: String,
     onSetResetTarget: (ResetTarget) -> Unit,
     onOpen: (SavedSelection) -> Unit,
     onOpenCopyFromBundle: (CopyTarget) -> Unit,
@@ -353,14 +362,6 @@ private fun SelectionList(
     onImport: () -> Unit
 ) {
     var expandedPackages by rememberSaveable { mutableStateOf(emptySet<String>()) }
-    // Named and in order already, so the search only narrows them down
-    val shownApps = remember(apps, search.query) {
-        val query = search.query
-        if (query.isBlank()) apps
-        else apps.filter {
-            it.packageName.contains(query, ignoreCase = true) || it.displayName.contains(query, ignoreCase = true)
-        }
-    }
 
     val toggleExpanded = { packageName: String ->
         expandedPackages = if (packageName in expandedPackages) {
@@ -371,13 +372,13 @@ private fun SelectionList(
     }
 
     PageLazyList(
-        query = search.query,
+        query = query,
         verticalArrangement = Arrangement.spacedBy(SegmentGap),
-        empty = if (shownApps.isEmpty()) { { NoSearchResults() } } else null
+        empty = if (apps.isEmpty()) { { NoSearchResults() } } else null
     ) {
         // Each app a block: its header, then a row for every source it has a selection from and
         // for every set kept for it
-        shownApps.forEach { app ->
+        apps.forEach { app ->
             val packageName = app.packageName
             val bundleMap = app.bundles
             // Folded in selection mode, so a tap on the header always selects the app

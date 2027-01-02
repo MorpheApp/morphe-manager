@@ -69,6 +69,12 @@ class SelectionState<K : Any> internal constructor() {
         backing.clear()
     }
 
+    /** [action], once done giving the list back from the selection it was for. */
+    fun ending(action: () -> Unit): () -> Unit = {
+        action()
+        end()
+    }
+
     /** Drops the keys the list no longer holds, which ends a selection left with none. */
     fun retain(predicate: (K) -> Boolean) {
         backing.removeAll { !predicate(it) }
@@ -93,8 +99,8 @@ private fun <K : Any> selectionSaver() = listSaver<SelectionState<K>, K>(
 )
 
 /**
- * Scrolls the row out from under the panel its selection docks over the list once it is the one
- * [picked] last, see [SelectionState.latest], and again should the panel grow.
+ * Scrolls the row out from under the bar its selection docks over the list once it is the one
+ * [picked] last, see [SelectionState.latest], and again should the bar grow.
  */
 @Composable
 fun Modifier.risesOverPanel(picked: Boolean): Modifier {

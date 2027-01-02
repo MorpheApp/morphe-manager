@@ -37,7 +37,7 @@ private const val CARDS_NEAR_HEADER = 3
 internal fun List<HomeCategoryGroup>.rowOf(groupKey: String, ids: Set<String>): Int? {
     var header = 0
     forEach { group ->
-        if (group.selectionKey() == groupKey) {
+        if (group.key == groupKey) {
             val card = if (group.collapsed) -1 else group.items.indexOfFirst { it.id in ids }
             return if (card < CARDS_NEAR_HEADER) header else header + 1 + card
         }

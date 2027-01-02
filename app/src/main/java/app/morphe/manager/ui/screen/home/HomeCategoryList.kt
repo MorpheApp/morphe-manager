@@ -24,7 +24,8 @@ import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
-internal const val SOURCE_CATEGORY_ID_PREFIX = "source_"
+/** The id of the [HomeCategoryGroup] of this source. */
+internal val HomeAppSourceGroup.groupId: String get() = "source_$uid"
 
 /**
  * UI-side group backing one collapsible section in the home list. Represents either a
@@ -43,7 +44,10 @@ internal data class HomeCategoryGroup(
     val collapsed: Boolean,
     val collapsible: Boolean,
     val editable: Boolean
-)
+) {
+    /** What the list knows the group by, which the uncategorized one has too. */
+    val key: String get() = "category_${id ?: "uncategorized"}"
+}
 
 /** The user's custom categories of [items], see [groupedByCategory] for [ignoreCollapsed]. */
 internal fun buildHomeCategoryGroups(
@@ -100,7 +104,7 @@ internal fun buildHomeSourceGroups(
             null
         } else {
             HomeCategoryGroup(
-                id = "$SOURCE_CATEGORY_ID_PREFIX${sourceGroup.uid}",
+                id = sourceGroup.groupId,
                 sourceUid = sourceGroup.uid,
                 sourceAvatarUrl = sourceGroup.avatarUrl,
                 sourceFallbackAvatarUrl = sourceGroup.fallbackAvatarUrl,

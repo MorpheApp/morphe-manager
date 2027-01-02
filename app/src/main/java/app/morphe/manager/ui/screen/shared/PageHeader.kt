@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -23,7 +24,9 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import app.morphe.manager.R
@@ -41,6 +44,7 @@ import com.composables.icons.materialsymbols.rounded.Arrow_back
  * @param searchLabel What the field searches, as its label and the toggle's description.
  * @param searchEnabled Whether there is anything to search yet. The toggle stays in place while
  *   there is not, so the title does not reflow when a loading list fills in.
+ * @param takeover What the header is given over to for now, such as a selection in the page's list.
  */
 @Composable
 fun PageHeader(
@@ -52,30 +56,18 @@ fun PageHeader(
     search: SearchFieldState? = null,
     searchLabel: String? = null,
     searchEnabled: Boolean = true,
+    takeover: HeaderTakeover? = null,
     actions: (@Composable RowScope.() -> Unit)? = null
 ) {
     HeaderBar(
         title = {
-            val loaded = rememberLoadedTransition()
-            // Faded alone, as easing the size too would unfold a text out of its corner where there
-            // was none
-            val transition: AnimatedContentTransitionScope<*>.() -> ContentTransform = { loaded(this) using null }
+            val transition = rememberTitleTransition()
+            val takenTitle = takeover?.title
+            val takenSubtitle = takeover?.subtitle
             Column {
-                // One line, so every page's header stands as tall beside its controls. A title
-                // too long for it scrolls through and settles at its start
-                CrossfadeText(
-                    text = title,
-                    style = MaterialTheme.typography.headlineSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    transitionSpec = transition,
-                    modifier = Modifier
-                        .semantics { if (title != null) heading() }
-                        .marquee()
-                )
-                if (subtitle != null || subtitleLoading) {
-                    LoadedSubtitle(subtitle.takeUnless { subtitleLoading }, transition)
+                PageTitle(takenTitle ?: title, transition, announced = takenTitle != null)
+                if (takenSubtitle != null || subtitle != null || subtitleLoading) {
+                    LoadedSubtitle(takenSubtitle ?: subtitle.takeUnless { subtitleLoading }, transition)
                 }
             }
         },
@@ -93,7 +85,48 @@ fun PageHeader(
         actions = actions,
         search = search,
         searchLabel = searchLabel,
-        searchEnabled = searchEnabled
+        searchEnabled = searchEnabled,
+        takeover = takeover
+    )
+}
+
+/**
+ * [rememberLoadedTransition] of the texts in a header. Faded alone, as easing the size too would
+ * unfold a text out of its corner where there was none.
+ */
+@Composable
+internal fun rememberTitleTransition(): AnimatedContentTransitionScope<*>.() -> ContentTransform {
+    val loaded = rememberLoadedTransition()
+    return remember(loaded) { { loaded(this) using null } }
+}
+
+/**
+ * A page's title, eased from one text to the next by [transitionSpec]. Kept to one line, so every
+ * page's header stands as tall beside its controls. One too long for it scrolls through and settles
+ * at its start.
+ *
+ * @param announced Whether a screen reader says each change, such as the count of a selection, which
+ *   changes with a tap elsewhere on the page.
+ */
+@Composable
+internal fun PageTitle(
+    text: String?,
+    transitionSpec: AnimatedContentTransitionScope<*>.() -> ContentTransform,
+    announced: Boolean = false
+) {
+    CrossfadeText(
+        text = text,
+        style = MaterialTheme.typography.headlineSmall,
+        fontWeight = FontWeight.SemiBold,
+        color = MaterialTheme.colorScheme.onSurface,
+        maxLines = 1,
+        transitionSpec = transitionSpec,
+        modifier = Modifier
+            .semantics {
+                if (text != null) heading()
+                if (announced) liveRegion = LiveRegionMode.Polite
+            }
+            .marquee()
     )
 }
 

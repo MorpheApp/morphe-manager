@@ -80,10 +80,10 @@ The pill row at the bottom of a card holds the actions available for that source
 The pre-installed source cannot be renamed or deleted.
 
 Long-press a card to select it, then tap other cards to add them. The bar that appears updates,
-disables, enables, or deletes every selected source at once, and switches their pre-release
-patches and experimental app versions. **Reorder list** lets you drag them into place. While the
-page is grouped, **Move to category** is there too, see
-[Sorting, filtering and grouping](#sorting-filtering-and-grouping).
+disables, enables, or deletes every selected source at once. **More** at its end switches their
+pre-release patches and experimental app versions, and while the page is grouped, holds **Move to
+category** too, see [Sorting, filtering and grouping](#sorting-filtering-and-grouping). While
+**Sort** is **Manual**, **Reorder list** in the header lets you drag the sources into place.
 
 ## Adding a source
 
@@ -206,8 +206,8 @@ A source that is on is offered to every app it has patches for. If you patch You
 source and Reddit from another, you can say so per app instead of switching sources off
 globally.
 
-Long-press an app on the home screen, select as many as you like, and tap **Patch sources** in
-the bar. The page lists the sources that have patches for them, and unticking one stops it
+Long-press an app on the home screen, select as many as you like, and tap **Sources** in the
+bar. The page lists the sources that have patches for them, and unticking one stops it
 being offered to those apps. A source you untick keeps its patches and stays on everywhere
 else, and the patches it adds later never join a selection for these apps on their own.
 

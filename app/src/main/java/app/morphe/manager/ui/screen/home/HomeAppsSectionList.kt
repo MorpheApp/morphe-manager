@@ -15,7 +15,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.zIndex
-import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeSwipes
@@ -75,32 +74,9 @@ internal fun LazyListScope.reorderableAppCards(
                 dragHandleModifier = Modifier.draggableHandle(
                     onDragStarted = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        val currentPkg = item.id
-                        val selected = selectedPackages.keys
-                        state.reorderGroupFollowers = if (selected.size > 1 && currentPkg in selected) {
-                            (state.scopedSourceOrder ?: state.localOrder)
-                                .filter { it in selected && it != currentPkg }
-                        } else null
+                        state.startDrag(item.id)
                     },
-                    onDragStopped = {
-                        val followers = state.reorderGroupFollowers
-                        state.reorderGroupFollowers = null
-                        if (followers.isNullOrEmpty()) return@draggableHandle
-                        val currentOrder = state.scopedSourceOrder ?: state.localOrder
-                        val withoutFollowers = currentOrder.filter { it !in followers }
-                        val dropIdx = withoutFollowers.indexOf(item.id)
-                        if (dropIdx < 0) return@draggableHandle
-                        val nextOrder = buildList {
-                            addAll(withoutFollowers.take(dropIdx + 1))
-                            addAll(followers)
-                            addAll(withoutFollowers.drop(dropIdx + 1))
-                        }
-                        if (state.scopedSourceOrder != null) {
-                            state.scopedSourceOrder = nextOrder
-                        } else {
-                            state.localOrder = nextOrder
-                        }
-                    }
+                    onDragStopped = { state.endDrag(item.id) }
                 ),
                 modifier = Modifier.zIndex(if (itemIsDragging) 1f else 0f)
             )
@@ -112,7 +88,6 @@ internal fun LazyListScope.reorderableAppCards(
 internal fun LazyListScope.groupedAppCards(
     state: HomeAppsSectionState,
     groups: List<HomeCategoryGroup>,
-    appGrouping: HomeAppCategoryViewMode,
     firstFilteredPackage: String?,
     swipes: HomeSwipes,
     showGestureHint: Boolean,
@@ -124,8 +99,7 @@ internal fun LazyListScope.groupedAppCards(
 ) {
     val selectedPackages = state.selectedPackages
     groups.forEach { group ->
-        val headerKey = "category_${group.id ?: "uncategorized"}"
-        item(key = headerKey, contentType = HEADER_CONTENT_TYPE) {
+        item(key = group.key, contentType = HEADER_CONTENT_TYPE) {
             // Long-press is gated while any other footer mode is already using the slot
             val isFooterBusy = state.isMultiSelectMode || state.isReordering
             val headerLongPress: (() -> Unit)? = when {
@@ -152,13 +126,9 @@ internal fun LazyListScope.groupedAppCards(
                 )
             }
 
-            val canReorderHeader = when (appGrouping) {
-                HomeAppCategoryViewMode.SOURCES -> group.sourceUid != null
-                HomeAppCategoryViewMode.CUSTOM -> group.editable
-                HomeAppCategoryViewMode.ALL_APPS -> false
-            }
-            if (canReorderHeader && state.isCategoryReorderMode) {
-                ReorderableItem(categoryReorderableState, key = headerKey) { _ ->
+            // The uncategorized group alone has no place of its own to be dragged from
+            if (state.isGroupReorderMode && group.id != null) {
+                ReorderableItem(categoryReorderableState, key = group.key) { _ ->
                     headerContent {
                         DragHandle(
                             modifier = Modifier.draggableHandle(
@@ -175,17 +145,16 @@ internal fun LazyListScope.groupedAppCards(
         }
 
         if (!group.collapsed) {
-            val groupKey = group.selectionKey()
             items(
                 items = group.items,
-                key = { item -> "category_${group.id ?: "uncategorized"}_${item.id}" },
+                key = { item -> "${group.key}_${item.id}" },
                 contentType = { APP_CARD_CONTENT_TYPE }
             ) { item ->
                 DynamicAppCard(
                     item = item,
                     onAppClick = {
                         if (state.isMultiSelectMode) {
-                            state.toggleInGroup(item.id, groupKey)
+                            state.toggleInGroup(item.id, group.key)
                         } else {
                             appActions.onAppClick(item)
                         }
@@ -201,13 +170,13 @@ internal fun LazyListScope.groupedAppCards(
                         // Skip so the category bar doesn't overlap with app multi-select
                         if (!state.isCategoryBarVisible) {
                             state.isMultiSelectMode = true
-                            state.toggleInGroup(item.id, groupKey)
+                            state.toggleInGroup(item.id, group.key)
                         }
                     },
                     modifier = Modifier
                         .animatedAppRow(this, state)
                         // An app can stand in several groups, and only the card tapped is to rise
-                        .risesOverPanel(selectedPackages.latest == item.id && state.pickedGroupKey == groupKey)
+                        .risesOverPanel(selectedPackages.latest == item.id && state.pickedGroupKey == group.key)
                 )
             }
         }

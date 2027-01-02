@@ -234,6 +234,10 @@ fun PatchChoiceScreen(
     // The source whose controls head the selection panel: the lone one, or the one whose tab is open
     val openBundle = displayedBundles.getOrNull(pagerState.openIndex)?.first
 
+    // Back unwinds the filter before the page itself. Ahead of the header, whose search is then asked
+    // first as the handler registered last
+    BackHandler(enabled = isSelectedOnly) { selectedOnly = null }
+
     PageScaffold(
         header = {
             // Headed by the app, as its other pages are
@@ -356,9 +360,6 @@ fun PatchChoiceScreen(
         } else null,
         hideFooterWhileTyping = true
     ) {
-        // Back unwinds the filter before the page itself, the way the search field does
-        BackHandler(enabled = isSelectedOnly) { selectedOnly = null }
-
         RetireUnstableNotice(
             bundleUid = openBundle?.uid?.takeIf { it in markers.unstableNotices },
             onRetire = { retiredNotices += it }

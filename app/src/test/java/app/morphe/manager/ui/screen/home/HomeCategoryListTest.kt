@@ -88,8 +88,8 @@ class HomeCategoryListTest {
 
         assertEquals(0, groups.rowOf("category_folded", setOf("app1")))
         assertEquals(1, groups.rowOf("category_open", setOf("app3")))
-        assertEquals(4, groups.rowOf("uncategorized", setOf("app6")))
-        assertEquals(8, groups.rowOf("uncategorized", setOf("app9", "app7")))
+        assertEquals(4, groups.rowOf("category_uncategorized", setOf("app6")))
+        assertEquals(8, groups.rowOf("category_uncategorized", setOf("app9", "app7")))
         assertEquals(null, groups.rowOf("category_gone", setOf("app1")))
     }
 }

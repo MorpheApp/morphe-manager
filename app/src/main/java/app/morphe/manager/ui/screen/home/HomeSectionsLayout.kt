@@ -11,6 +11,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListItemInfo
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
@@ -42,7 +43,6 @@ import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.model.LeftOutApp
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.screen.sources.appMatchesQuery
 import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.viewmodel.CategoryActions
 import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
@@ -51,9 +51,6 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.flow.first
 import org.koin.compose.koinInject
-
-internal fun HomeCategoryGroup.selectionKey(): String =
-    sourceUid?.let { "source_$it" } ?: id?.let { "category_$it" } ?: "uncategorized"
 
 /** Visible and hidden app lists with their loading state. */
 @Immutable
@@ -75,7 +72,15 @@ data class HomeAppListUi(
     val batchQueuePending: Boolean = false,
     /** Whether the list ends on the card leading to the community patches. */
     val showMoreAppsCard: Boolean = false
-)
+) {
+    /** The ids of the groups the list is shown in, as the user arranged them, those with no card left included. */
+    val groupIds: List<String>
+        get() = when (categoryViewMode) {
+            HomeAppCategoryViewMode.ALL_APPS -> emptyList()
+            HomeAppCategoryViewMode.CUSTOM -> categoryState.categories.map { it.id }
+            HomeAppCategoryViewMode.SOURCES -> sourceGroups.map { it.groupId }
+        }
+}
 
 /** Callbacks fired from an app card. */
 @Stable
@@ -123,7 +128,8 @@ class HomeChromeActions(
 
 /**
  * The apps page of the main screen: the list of apps under the page's header, opened by the
- * greeting, with the bars of a selection or a reorder docked over its lower edge.
+ * greeting. A selection and a reorder each take the header over, and a selection docks what can be
+ * done with it over the lower edge.
  *
  * @param wordmarkDecoration What the wordmark in the header wears, see [HomeHeader].
  * @param state The list's selection and reorder, held by the screen, whose navigation gives way to
@@ -151,7 +157,7 @@ internal fun SectionsLayout(
 ) {
     val windowSize = rememberWindowSize()
     val search = rememberSearchFieldState()
-    val footerBar = remember { HomeFooterBarHost() }
+    val rows = rememberHomeAppRows(apps, state, search.query)
     // The options share the footer slot, so they make way for a selection or a reorder started
     // under them
     LaunchedEffect(state.isEditing) {
@@ -163,27 +169,61 @@ internal fun SectionsLayout(
         { GreetingSection(message = message, onRefresh = chromeActions.onRefresh) }
     }
 
+    val selection = if (state.isMultiSelectMode) {
+        ListSelection(
+            selection = state.selectedPackages,
+            scope = rows.selectable.map { it.id },
+            onReorder = {
+                search.collapse()
+                state.startReorder(rows.selectionGroup, leadingItemCount = if (greeting != null) 1 else 0)
+            },
+            // A grouped view orders each group on its own, so a selection spread over several has no order to edit
+            canReorder = rows.selectionGroup != null || apps.categoryViewMode == HomeAppCategoryViewMode.ALL_APPS
+        )
+    } else null
+
     PageScaffold(
         header = {
             HomeHeader(
                 apps = apps,
                 search = search,
                 alerts = alerts,
-                editing = state.isEditing,
+                editing = state.isCategoryBarVisible,
                 sortOpen = state.isListOptionsOpen,
                 onRefresh = chromeActions.onRefresh,
                 onSortClick = { state.isListOptionsOpen = !state.isListOptionsOpen },
                 onPatchFileClick = chromeActions.onOtherAppsClick,
                 wordmarkDecoration = wordmarkDecoration,
-                reorder = footerBar.content?.listReorder(),
+                takeover = state.listReorder(apps, appActions) ?: selection,
                 tour = onboardingState
             )
         },
-        bottomBar = {
-            HomeFooterBarDock(
-                host = footerBar,
-                modifier = Modifier.fillMaxWidth()
-            )
+        bottomBar = when {
+            state.isMultiSelectMode -> {
+                { HomeSelectionBar(state, apps, appActions) }
+            }
+            state.isCategoryBarVisible -> {
+                {
+                    HomeGroupBar(
+                        state = state,
+                        apps = apps,
+                        onReorder = {
+                            search.collapse()
+                            state.startGroupReorder(apps.groupIds)
+                        }
+                    )
+                }
+            }
+            state.isListOptionsOpen -> {
+                {
+                    ListOptionsPanel(
+                        visible = state.isListOptionsOpen,
+                        sections = homeListOptions(apps, appActions),
+                        onClose = { state.isListOptionsOpen = false }
+                    )
+                }
+            }
+            else -> null
         },
         bottomInsets = WindowInsets(bottom = bottomBarHeight),
         underHeader = alertsFocus,
@@ -192,11 +232,11 @@ internal fun SectionsLayout(
         MainAppsSection(
             apps = apps,
             appActions = appActions,
+            rows = rows,
             state = state,
             search = search,
             onOpenSources = chromeActions.onOpenSources,
             onHideMoreAppsCard = chromeActions.onHideMoreAppsCard,
-            footerBar = footerBar,
             itemSpacing = windowSize.itemSpacing,
             onboardingState = onboardingState,
             showFadeOverlay = !isLandscape(),
@@ -244,12 +284,12 @@ private fun GreetingSection(
 @Composable
 internal fun MainAppsSection(
     apps: HomeAppListUi,
+    rows: HomeAppRows,
     appActions: HomeAppActions,
     state: HomeAppsSectionState,
     search: SearchFieldState,
     onOpenSources: () -> Unit,
     onHideMoreAppsCard: () -> Unit,
-    footerBar: HomeFooterBarHost,
     modifier: Modifier = Modifier,
     itemSpacing: Dp = 16.dp,
     onboardingState: OnboardingState? = null,
@@ -269,25 +309,22 @@ internal fun MainAppsSection(
     val isFilteringList = searchQuery.isNotBlank() || isFilterActive
     val appGrouping = apps.categoryViewMode
     val isGroupedAppView = appGrouping != HomeAppCategoryViewMode.ALL_APPS
-    val isCustomCategoryView = appGrouping == HomeAppCategoryViewMode.CUSTOM
-
-    val selectedPackages = state.selectedPackages
     val haptic = LocalHapticFeedback.current
-    val scope = rememberCoroutineScope()
-
-    val isSourceCategoryView = appGrouping == HomeAppCategoryViewMode.SOURCES
 
     val insets = LocalPageInsets.current
     // Room above the first row, for the page's header the list scrolls on under
     val topPadding = insets.top + Defaults.SpaceMedium
 
     // Retire stale header action state when switching grouping modes.
-    LaunchedEffect(appGrouping) { state.closeCategoryBar() }
-    LaunchedEffect(apps.categoryState.categories) {
-        val currentIds = apps.categoryState.categories.mapTo(mutableSetOf()) { it.id }
-        if (state.activeCategoryId != null && state.activeCategoryId !in currentIds) {
-            state.activeCategoryId = null
-        }
+    LaunchedEffect(appGrouping) {
+        state.closeCategoryBar()
+        state.exitGroupReorder()
+    }
+    // A group gone from under its actions takes them along
+    LaunchedEffect(apps.groupIds) {
+        val isListed = apps.categoryState.categories.any { it.id == state.activeCategoryId } ||
+                apps.sourceGroups.any { it.uid == state.activeSourceUid }
+        if (!isListed) state.closeCategoryBar()
     }
     // Sync selection and local order with current item list
     LaunchedEffect(homeAppItems) { state.syncApps(homeAppItems.map { it.id }) }
@@ -304,7 +341,7 @@ internal fun MainAppsSection(
             // tells the first rows by it
             if (state.isLoading && homeAppItems.isNotEmpty()) {
                 snapshotFlow { state.listState.layoutInfo.visibleItemsInfo }
-                    .first { rows -> rows.none { it.contentType == PLACEHOLDER_CONTENT_TYPE } }
+                    .first { shown -> shown.none { it.contentType == PLACEHOLDER_CONTENT_TYPE } }
             }
             state.isLoading = false
         }
@@ -330,211 +367,23 @@ internal fun MainAppsSection(
         searchQuery = searchQuery
     )
 
-    // By the package a clone is installed as too, which is all that tells it from its app
-    fun HomeAppItem.matchesSearch(): Boolean =
-        appMatchesQuery(packageName, displayName, searchQuery) || id.contains(searchQuery, ignoreCase = true)
-
-    // Filtered visible items based on selected status filter and search query
-    val filteredItems = remember(homeAppItems, searchQuery, filterMode) {
-        homeAppItems.filter { item ->
-            filterMode.matches(item) && item.matchesSearch()
-        }
-    }
-
-    // Hidden items surface only while searching, and still obey the status filter
-    val filteredHiddenItems = remember(hiddenAppItems, searchQuery, filterMode) {
-        if (searchQuery.isBlank()) emptyList()
-        else hiddenAppItems.filter { item ->
-            filterMode.matches(item) && item.matchesSearch()
-        }
-    }
-
-    // Apps the sources left out surface only while searching, and only with no status filter on,
-    // as none of its statuses is theirs
-    val filteredLeftOutApps = remember(apps.leftOut, searchQuery, filterMode) {
-        if (searchQuery.isBlank() || filterMode.isActive) emptyList()
-        else apps.leftOut.filter { appMatchesQuery(it.packageName, it.displayName, searchQuery) }
-    }
-
-    // Only the grouping on screen is built, since the query rebuilds it on every keystroke
-    val uncategorizedTitle = stringResource(R.string.home_category_uncategorized)
-    val categoryGroups = remember(
-        isCustomCategoryView,
-        filteredItems,
-        apps.categoryState,
-        isFilteringList,
-        uncategorizedTitle
-    ) {
-        if (!isCustomCategoryView) return@remember emptyList()
-        buildHomeCategoryGroups(
-            items = filteredItems,
-            categoryState = apps.categoryState,
-            uncategorizedTitle = uncategorizedTitle,
-            ignoreCollapsed = isFilteringList
-        )
-    }
-    val sourceCategoryGroups = remember(
-        isSourceCategoryView,
-        filteredItems,
-        apps.sourceGroups,
-        apps.categoryState.uncategorizedCollapsed,
-        isFilteringList,
-        uncategorizedTitle
-    ) {
-        if (!isSourceCategoryView) return@remember emptyList()
-        buildHomeSourceGroups(
-            items = filteredItems,
-            sourceGroups = apps.sourceGroups,
-            uncategorizedTitle = uncategorizedTitle,
-            uncategorizedCollapsed = apps.categoryState.uncategorizedCollapsed,
-            ignoreCollapsed = isFilteringList
-        )
-    }
-    LaunchedEffect(apps.sourceGroups, state.isCategoryReorderMode, isSourceCategoryView) {
-        if (state.isCategoryReorderMode && isSourceCategoryView) return@LaunchedEffect
-        state.localSourceGroupOrder =
-            state.localSourceGroupOrder.reconciledWith(apps.sourceGroups.map { it.uid })
-    }
-    val displayedSourceCategoryGroups = remember(
-        sourceCategoryGroups,
-        state.localSourceGroupOrder,
-        state.isCategoryReorderMode,
-        isSourceCategoryView
-    ) {
-        if (!state.isCategoryReorderMode || !isSourceCategoryView) {
-            sourceCategoryGroups
-        } else {
-            sourceCategoryGroups.orderedBy(state.localSourceGroupOrder) { it.sourceUid }
-        }
-    }
-    LaunchedEffect(apps.categoryState.categories, state.isCategoryReorderMode, isSourceCategoryView) {
-        if (state.isCategoryReorderMode && !isSourceCategoryView) return@LaunchedEffect
-        state.localCategoryOrder =
-            state.localCategoryOrder.reconciledWith(apps.categoryState.categories.map { it.id })
-    }
-    val displayedCategoryGroups = remember(
-        categoryGroups,
-        state.localCategoryOrder,
-        state.isCategoryReorderMode,
-        isSourceCategoryView
-    ) {
-        if (!state.isCategoryReorderMode || isSourceCategoryView) {
-            categoryGroups
-        } else {
-            categoryGroups.orderedBy(state.localCategoryOrder) { it.id }
-        }
-    }
-    LaunchedEffect(sourceCategoryGroups) {
-        val currentUids = sourceCategoryGroups.mapNotNullTo(mutableSetOf()) { it.sourceUid }
-        if (state.activeSourceUid != null && state.activeSourceUid !in currentUids) {
-            state.activeSourceUid = null
-        }
-    }
-    val hasSelection = selectedPackages.isNotEmpty
-    // Unfiltered groups, read only to find the group a selection belongs to
-    val selectionLookupGroups = remember(
-        appGrouping,
-        hasSelection,
-        homeAppItems,
-        apps.categoryState,
-        apps.sourceGroups,
-        uncategorizedTitle
-    ) {
-        if (!hasSelection) return@remember emptyList()
-        when (appGrouping) {
-            HomeAppCategoryViewMode.SOURCES -> buildHomeSourceGroups(
-                items = homeAppItems,
-                sourceGroups = apps.sourceGroups,
-                uncategorizedTitle = uncategorizedTitle,
-                uncategorizedCollapsed = false,
-                ignoreCollapsed = true
-            )
-
-            HomeAppCategoryViewMode.CUSTOM -> buildHomeCategoryGroups(
-                items = homeAppItems,
-                categoryState = apps.categoryState.copy(uncategorizedCollapsed = false),
-                uncategorizedTitle = uncategorizedTitle,
-                ignoreCollapsed = true
-            )
-
-            HomeAppCategoryViewMode.ALL_APPS -> emptyList()
-        }
-    }
-    // The one group holding the whole selection, which "select all" and reorder stay inside. A
-    // selection spread over several groups has none. Derived, so a toggle only reruns the lookup
-    val groupedSelectionGroup by remember(selectionLookupGroups) {
-        val groupPackages = selectionLookupGroups.map { group -> group to group.items.mapTo(hashSetOf()) { it.id } }
-        derivedStateOf {
-            val selected = selectedPackages.keys
-            if (selected.isEmpty()) return@derivedStateOf null
-            val holding = groupPackages.filter { [_, packages] -> packages.containsAll(selected) }
-            val picked = holding.firstOrNull { [group, _] -> group.selectionKey() == state.pickedGroupKey }
-            (picked ?: holding.firstOrNull())?.first
-        }
-    }
-
     val listState = state.listState
-
-    fun moveReorderOrder(fromIndex: Int, toIndex: Int) {
-        val sourceOrder = state.scopedSourceOrder
-        if (sourceOrder != null) {
-            state.scopedSourceOrder = sourceOrder.moved(fromIndex, toIndex)
-        } else {
-            state.localOrder = state.localOrder.movedWithin(state.reorderScopePackages, fromIndex, toIndex)
-        }
-    }
 
     // Rows above the cards, which the reorder indices count
     val leadingItemCount = if (header != null) 1 else 0
     val reorderableState = rememberPageReorderState(listState, insets.top, insets.bottom) { from, to ->
-        moveReorderOrder(from.index - leadingItemCount, to.index - leadingItemCount)
-    }
-    fun headerGroupAtListIndex(listIndex: Int): HomeCategoryGroup? {
-        val index = listIndex - leadingItemCount
-        val groups = when (appGrouping) {
-            HomeAppCategoryViewMode.SOURCES -> displayedSourceCategoryGroups
-            HomeAppCategoryViewMode.CUSTOM -> displayedCategoryGroups
-            HomeAppCategoryViewMode.ALL_APPS -> emptyList()
-        }
-        var currentIndex = 0
-        groups.forEach { group ->
-            if (currentIndex == index) {
-                return when (appGrouping) {
-                    HomeAppCategoryViewMode.SOURCES -> group.takeIf { it.sourceUid != null }
-                    HomeAppCategoryViewMode.CUSTOM -> group.takeIf { it.editable }
-                    HomeAppCategoryViewMode.ALL_APPS -> null
-                }
-            }
-            currentIndex += 1
-            if (!group.collapsed) currentIndex += group.items.size
-        }
-        return null
+        state.moveCard(from.index - leadingItemCount, to.index - leadingItemCount)
     }
     // Two reorder states share `listState`: app cards drag only in isReorderMode,
     // category headers drag only in CUSTOM view via editable headers. They are never
     // active at the same time, so the shared list state does not double-handle drags.
     val categoryReorderableState = rememberPageReorderState(listState, insets.top, insets.bottom) { from, to ->
-        val fromGroup = headerGroupAtListIndex(from.index) ?: return@rememberPageReorderState
-        val toGroup = headerGroupAtListIndex(to.index) ?: return@rememberPageReorderState
-        if (fromGroup.selectionKey() == toGroup.selectionKey()) return@rememberPageReorderState
-
-        when (appGrouping) {
-            HomeAppCategoryViewMode.SOURCES -> {
-                val fromUid = fromGroup.sourceUid ?: return@rememberPageReorderState
-                val toUid = toGroup.sourceUid ?: return@rememberPageReorderState
-                val order = state.localSourceGroupOrder
-                state.localSourceGroupOrder = order.moved(order.indexOf(fromUid), order.indexOf(toUid))
-            }
-
-            HomeAppCategoryViewMode.CUSTOM -> {
-                val fromId = fromGroup.id ?: return@rememberPageReorderState
-                val toId = toGroup.id ?: return@rememberPageReorderState
-                val order = state.localCategoryOrder
-                state.localCategoryOrder = order.moved(order.indexOf(fromId), order.indexOf(toId))
-            }
-
-            HomeAppCategoryViewMode.ALL_APPS -> Unit
-        }
+        // Dragged over the cards too, where a header has nothing to trade places with
+        fun groupAt(row: LazyListItemInfo) = rows.groups.find { it.key == row.key }?.id
+        state.moveGroup(
+            id = groupAt(from) ?: return@rememberPageReorderState,
+            target = groupAt(to) ?: return@rememberPageReorderState
+        )
     }
     // Overscroll left over by the list reaches the pull-to-refresh wrapping the screen, which would
     // otherwise fire a source update while the user is only picking or rearranging cards
@@ -552,34 +401,10 @@ internal fun MainAppsSection(
         }
     }
 
-    val homeItemsByPackage = remember(homeAppItems) {
-        homeAppItems.associateBy { it.id }
-    }
-    val orderedItems = remember(state.localOrder, homeItemsByPackage) {
-        state.localOrder.mapNotNull { homeItemsByPackage[it] }
-    }
-    val reorderItems = remember(orderedItems, state.reorderScopePackages, state.scopedSourceOrder, homeItemsByPackage) {
-        state.scopedSourceOrder?.let { sourceOrder ->
-            sourceOrder.mapNotNull { homeItemsByPackage[it] }
-        } ?: state.reorderScopePackages?.let { scopePackages ->
-            orderedItems.filter { it.id in scopePackages }
-        } ?: orderedItems
-    }
-    val displayedAppGroups = remember(
-        appGrouping,
-        displayedSourceCategoryGroups,
-        displayedCategoryGroups
-    ) {
-        when (appGrouping) {
-            HomeAppCategoryViewMode.SOURCES -> displayedSourceCategoryGroups
-            HomeAppCategoryViewMode.CUSTOM -> displayedCategoryGroups
-            HomeAppCategoryViewMode.ALL_APPS -> emptyList()
-        }
-    }
     // The rows of the scoped list say nothing about those of the grouped one, which would open on
     // some other card or group
     ScopedReorderEnd(state.reorderScopeGroup) { scope ->
-        displayedAppGroups.rowOf(scope.selectionKey(), state.reorderFocusPackages)?.let { row ->
+        rows.groups.rowOf(scope.key, state.reorderFocusPackages)?.let { row ->
             listState.requestScrollToItem(leadingItemCount + row)
         }
     }
@@ -587,21 +412,19 @@ internal fun MainAppsSection(
     val alphabetScrollMode = (apps.sortMode == HomeAppSortMode.NAME_ASC ||
             apps.sortMode == HomeAppSortMode.NAME_DESC) &&
             appGrouping != HomeAppCategoryViewMode.SOURCES &&
-            !state.isReorderMode &&
-            !state.isCategoryReorderMode
+            !state.isReordering
     val scrollTargets = remember(
         alphabetScrollMode,
         state.isLoading,
         homeAppItems.isEmpty(),
         isGroupedAppView,
-        filteredItems,
-        displayedAppGroups
+        rows
     ) {
         when {
             !alphabetScrollMode -> emptyList()
             state.isLoading && homeAppItems.isEmpty() -> emptyList()
-            isGroupedAppView -> buildGroupedHomeScrollTargets(displayedAppGroups)
-            else -> buildFlatHomeScrollTargets(filteredItems)
+            isGroupedAppView -> buildGroupedHomeScrollTargets(rows.groups)
+            else -> buildFlatHomeScrollTargets(rows.items)
         }
     }
 
@@ -622,18 +445,6 @@ internal fun MainAppsSection(
         enabled = apps.sortMode != HomeAppSortMode.MANUAL
     )
 
-    // Flat-only: grouped scrolls in enterReorder before the items list swaps
-    LaunchedEffect(state.isReorderMode) {
-        if (state.isReorderMode && state.reorderScopePackages == null) {
-            val targets = state.reorderFocusPackages
-            if (targets.isNotEmpty()) {
-                val topIndex = reorderItems.indexOfFirst { it.id in targets }
-                if (topIndex >= 0) listState.scrollToItem(topIndex + leadingItemCount)
-            }
-            state.reorderFocusPackages = emptySet()
-        }
-    }
-
     // Polite TalkBack announcement after a screen-reader-triggered Move action.
     // Empty until the first move; cleared by the next compose if needed
     var moveAnnouncement by remember { mutableStateOf("") }
@@ -646,7 +457,7 @@ internal fun MainAppsSection(
     val isEmptyState = isNoSourcesState || isAllHiddenState
     // Nothing left to show: items exist but neither the filter nor the query matches any of them
     val isListEmpty = !state.isLoading && homeAppItems.isNotEmpty() &&
-            filteredItems.isEmpty() && filteredHiddenItems.isEmpty() && filteredLeftOutApps.isEmpty()
+            rows.items.isEmpty() && rows.hidden.isEmpty() && rows.leftOut.isEmpty()
     // An active filter takes the empty state, since clearing it is the way out the user needs
     val isFilterEmpty = isListEmpty && isFilterActive
     val isSearchEmpty = isListEmpty && !isFilterActive && searchQuery.isNotBlank()
@@ -743,7 +554,7 @@ internal fun MainAppsSection(
                                 } else if (state.isReorderMode) {
                                     reorderableAppCards(
                                         state = state,
-                                        items = reorderItems,
+                                        items = rows.reordered,
                                         reorderableState = reorderableState,
                                         haptic = haptic
                                     )
@@ -751,9 +562,8 @@ internal fun MainAppsSection(
                                     if (isGroupedAppView) {
                                         groupedAppCards(
                                             state = state,
-                                            groups = displayedAppGroups,
-                                            appGrouping = appGrouping,
-                                            firstFilteredPackage = filteredItems.firstOrNull()?.id,
+                                            groups = rows.groups,
+                                            firstFilteredPackage = rows.items.firstOrNull()?.id,
                                             swipes = apps.swipes,
                                             showGestureHint = apps.showGestureHint,
                                             appActions = appActions,
@@ -765,7 +575,7 @@ internal fun MainAppsSection(
                                     } else {
                                         flatAppCards(
                                             state = state,
-                                            items = filteredItems,
+                                            items = rows.items,
                                             swipes = apps.swipes,
                                             showGestureHint = apps.showGestureHint,
                                             // Direct reorder a11y actions are exposed only when the list is
@@ -799,8 +609,8 @@ internal fun MainAppsSection(
 
                                     hiddenSearchAndShowHiddenItems(
                                         hiddenAppItems = hiddenAppItems,
-                                        filteredHiddenItems = filteredHiddenItems,
-                                        filteredLeftOutApps = filteredLeftOutApps,
+                                        filteredHiddenItems = rows.hidden,
+                                        filteredLeftOutApps = rows.leftOut,
                                         searchQuery = searchQuery,
                                         isSearchEmpty = isSearchEmpty,
                                         appActions = appActions,
@@ -858,26 +668,6 @@ internal fun MainAppsSection(
                             scrollToTop = !state.isReordering
                         )
                     }
-
-                    val footerBarContent = HomeFooterBarContent(
-                        state = state,
-                        apps = apps,
-                        appActions = appActions,
-                        search = search,
-                        listedItems = filteredItems,
-                        reorderItems = reorderItems,
-                        orderedItems = orderedItems,
-                        itemsByPackage = homeItemsByPackage,
-                        groupedSelectionGroup = groupedSelectionGroup,
-                        sourceGroups = displayedSourceCategoryGroups,
-                        isCustomCategoryView = isCustomCategoryView,
-                        isSourceCategoryView = isSourceCategoryView,
-                        listState = listState,
-                        leadingItemCount = leadingItemCount,
-                        scope = scope
-                    )
-                    SideEffect { footerBar.content = footerBarContent }
-                    DisposableEffect(footerBar) { onDispose { footerBar.content = null } }
                 }
             }
         }

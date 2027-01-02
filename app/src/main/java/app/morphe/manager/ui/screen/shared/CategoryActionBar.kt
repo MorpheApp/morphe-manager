@@ -24,7 +24,7 @@ private data class CategoryDisplay(
  * reordering: its name and its apps come from the source, not from the user.
  *
  * @param onEnterReorder Starts dragging the headers into a new order, whose controls the page header
- *   then takes, see [ReorderHeaderActions].
+ *   then takes, see [ListReorder].
  */
 @Composable
 internal fun CategoryActionBar(
@@ -63,16 +63,13 @@ internal fun CategoryActionBar(
                 )
             }
             if (category.showEditActions) {
-                PanelActions(
-                    actions = listOf(
-                        SelectionAction(MaterialSymbols.Rounded.Edit, renameLabel, onRename),
-                        SelectionAction(
-                            icon = MaterialSymbols.Rounded.Delete,
-                            label = deleteLabel,
-                            onClick = onDelete,
-                            tone = ActionTone.Destructive
-                        )
-                    )
+                PanelRow(title = renameLabel, onClick = onRename, icon = MaterialSymbols.Rounded.Edit)
+                PanelRow(
+                    title = deleteLabel,
+                    onClick = onDelete,
+                    icon = MaterialSymbols.Rounded.Delete,
+                    iconTint = destructiveColor(),
+                    titleColor = destructiveColor()
                 )
             }
         }

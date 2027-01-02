@@ -365,8 +365,22 @@ private fun SourcesPageContent(
         )
     }
 
-    // Each category orders its sources on its own, so a selection spread over several has no order to edit
-    val selectedCategory = if (isGrouped) list.categoryHolding(state.selection.keys.toSet()) else null
+    val listSelection = if (state.isSelecting) {
+        // Each category orders its sources on its own, so a selection spread over several has no order to edit
+        val selectedCategory = if (isGrouped) list.categoryHolding(state.selection.keys.toSet()) else null
+        ListSelection(
+            selection = state.selection,
+            scope = rows.filterIsInstance<SourceRow.Card>().map { it.source.uid },
+            // Reorder maps list positions onto the full order, so a filtered list would move the wrong
+            // sources. A search is only put away, being typed again in a moment
+            onReorder = {
+                search.collapse()
+                state.startReorder(selectedCategory)
+            }.takeIf { isManualSort && !sourceFilter.isActive },
+            canReorder = !isGrouped || selectedCategory != null
+        )
+    } else null
+    val activeCategory = state.activeCategory
 
     // Every source an update reaches, the same as selecting them all and updating
     val refresh = { onUpdate(sources.filter { it is RemotePatchBundle && it.uid !in blockedSources }) }
@@ -377,17 +391,14 @@ private fun SourcesPageContent(
         header = {
             PageHeader(
                 title = stringResource(R.string.sources),
-                subtitle = listReorder?.subtitle
-                    ?: pluralStringResource(R.plurals.sources_management_subtitle, sources.size, sources.size.toString()),
-                // A query would narrow the list the order is being dragged on
-                search = search.takeIf { listReorder == null },
+                subtitle = pluralStringResource(
+                    R.plurals.sources_management_subtitle, sources.size, sources.size.toString()
+                ),
+                search = search,
                 searchLabel = searchLabel,
-                searchEnabled = isSearchable
+                searchEnabled = isSearchable,
+                takeover = listReorder ?: listSelection
             ) {
-                if (listReorder != null) {
-                    ReorderHeaderActions(listReorder)
-                    return@PageHeader
-                }
                 RefreshAction(onRefresh = refresh, enabled = canRefresh)
                 AnimatedVisibility(visible = isSearchable) {
                     ListOptionsButton(
@@ -406,57 +417,58 @@ private fun SourcesPageContent(
                 )
             }
         },
-        bottomBar = {
-            addSourcePanel()
-            ListOptionsPanel(
-                visible = state.isListOptionsOpen,
-                sections = listOptions,
-                onClose = { state.isListOptionsOpen = false },
-                modifier = Modifier.fillMaxWidth()
-            )
-            SourcesSelectionBar(
-                state = state,
-                sources = sources,
-                listed = rows.filterIsInstance<SourceRow.Card>().map { it.source },
-                blocked = blockedSources.keys,
-                withExperimentalVersions = withExperimentalVersions,
-                experimentalVersionsEnabled = experimentalVersionsEnabled,
-                onUpdate = onUpdate,
-                onToggleEnabled = onToggleEnabled,
-                onSetPrerelease = ::setPrerelease,
-                onSetExperimentalVersions = ::setExperimentalVersions,
-                onDelete = { bundlesToDelete.value = it },
-                onMoveToCategory = { state.categoryDialogs.isMovingSelection = true }.takeIf { isGrouped },
-                // Reorder maps list positions onto the full order, so a filtered list would move
-                // the wrong sources. A search is only put away, being typed again in a moment
-                onStartReorder = if (
-                    isManualSort && !sourceFilter.isActive && (!isGrouped || selectedCategory != null)
-                ) {
-                    {
-                        search.collapse()
-                        state.startReorder(selectedCategory)
-                    }
-                } else null,
-                modifier = Modifier.fillMaxWidth()
-            )
-            CategoryActionBar(
-                activeCategoryTitle = state.activeCategory?.name,
-                visible = state.activeCategory != null,
-                onRename = {
-                    state.categoryDialogs.renaming = state.activeCategory
-                    state.closeCategory()
-                },
-                onDelete = {
-                    state.categoryDialogs.deleting = state.activeCategory
-                    state.closeCategory()
-                },
-                onEnterReorder = {
-                    search.collapse()
-                    state.startCategoryReorder(list.categoryState.categories.map { it.id })
-                },
-                onClose = state::closeCategory,
-                modifier = Modifier.fillMaxWidth()
-            )
+        bottomBar = when {
+            state.isSelecting -> {
+                {
+                    SourcesSelectionBar(
+                        selection = state.selection,
+                        sources = sources,
+                        blocked = blockedSources.keys,
+                        withExperimentalVersions = withExperimentalVersions,
+                        experimentalVersionsEnabled = experimentalVersionsEnabled,
+                        onUpdate = onUpdate,
+                        onToggleEnabled = onToggleEnabled,
+                        onSetPrerelease = ::setPrerelease,
+                        onSetExperimentalVersions = ::setExperimentalVersions,
+                        onDelete = { bundlesToDelete.value = it },
+                        onMoveToCategory = { state.categoryDialogs.isMovingSelection = true }.takeIf { isGrouped }
+                    )
+                }
+            }
+            state.isAddingSource -> addSourcePanel
+            state.isListOptionsOpen -> {
+                {
+                    ListOptionsPanel(
+                        visible = true,
+                        sections = listOptions,
+                        onClose = { state.isListOptionsOpen = false },
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+            activeCategory != null -> {
+                {
+                    CategoryActionBar(
+                        activeCategoryTitle = activeCategory.name,
+                        visible = true,
+                        onRename = {
+                            state.categoryDialogs.renaming = activeCategory
+                            state.closeCategory()
+                        },
+                        onDelete = {
+                            state.categoryDialogs.deleting = activeCategory
+                            state.closeCategory()
+                        },
+                        onEnterReorder = {
+                            search.collapse()
+                            state.startCategoryReorder(list.categoryState.categories.map { it.id })
+                        },
+                        onClose = state::closeCategory,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+            else -> null
         },
         bottomInsets = WindowInsets(bottom = bottomBarHeight),
         onHeaderHeightChange = onHeaderHeightChange
@@ -686,7 +698,7 @@ private fun SourcesPageContent(
             onConfirm = {
                 onDelete(bundles)
                 bundlesToDelete.value = emptyList()
-                state.exitSelection()
+                state.selection.end()
             }
         )
     }
@@ -702,7 +714,7 @@ private fun SourcesPageContent(
             onConfirm = {
                 bundlesToConfirmPrerelease.value = emptyList()
                 onSetUsePrerelease(bundles, true)
-                state.exitSelection()
+                state.selection.end()
             }
         )
     }
@@ -715,7 +727,7 @@ private fun SourcesPageContent(
         nameDescription = R.string.sources_category_name_description,
         deleteMessage = R.string.sources_category_delete_moves_sources,
         selection = { state.selection.keys.toSet() },
-        onSelectionMoved = state::exitSelection
+        onSelectionMoved = state.selection::end
     )
 
     bundleToRename?.let { bundle ->

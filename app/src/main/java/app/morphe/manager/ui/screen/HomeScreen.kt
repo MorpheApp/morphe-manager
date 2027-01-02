@@ -46,7 +46,6 @@ import app.morphe.manager.ui.screen.sources.SourcesPage
 import app.morphe.manager.ui.screen.sources.rememberSourcesPageState
 import app.morphe.manager.ui.theme.SeasonalEvent
 import app.morphe.manager.ui.viewmodel.*
-import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay
@@ -168,8 +167,6 @@ fun HomeScreen(
     // navigation, which gives way to them
     val sectionState = rememberHomeAppsSectionState(
         initialOrder = homeAppItems.map { it.id },
-        initialSourceGroupOrder = homeAppSourceGroups.map { it.uid },
-        initialCategoryOrder = homeAppCategoryState.categories.map { it.id },
         hasContent = homeAppItems.isNotEmpty() || hiddenAppItems.isNotEmpty()
     )
 

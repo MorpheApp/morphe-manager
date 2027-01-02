@@ -75,15 +75,11 @@ object GlassButtonDefaults {
     }
 }
 
-/** Emphasis of an [ActionGlassButton] or a [FloatingPillItem], resolved through [GlassButtonDefaults]. */
-enum class BottomActionTone {
-    Neutral,
-    Accent,
-    Destructive
-}
+/** Emphasis of an action: the main one of those beside it, one that removes something, or any other. */
+enum class ActionTone { Neutral, Accent, Destructive }
 
 @Immutable
-internal data class BottomActionColors(
+internal data class ActionColors(
     val container: Color,
     val content: Color,
     val border: Color
@@ -91,25 +87,25 @@ internal data class BottomActionColors(
 
 /** Colors of an action in this tone, on [liquid] glass or on any other surface. */
 @Composable
-internal fun BottomActionTone.colors(liquid: Boolean): BottomActionColors {
+internal fun ActionTone.colors(liquid: Boolean): ActionColors {
     // Every tone but Neutral borrows the selected treatment of the tab bar, so an emphasized
     // action reads at the same weight as the active settings tab
     return when (this) {
-        BottomActionTone.Neutral -> BottomActionColors(
+        ActionTone.Neutral -> ActionColors(
             container = GlassButtonDefaults.containerColor(),
             // Clear glass takes the brightness of what is under it, which a muted color is lost on
             content = if (liquid) MaterialTheme.colorScheme.onSurface else GlassButtonDefaults.contentColor(),
             border = GlassButtonDefaults.borderColor()
         )
 
-        BottomActionTone.Accent -> BottomActionColors(
+        ActionTone.Accent -> ActionColors(
             container = GlassButtonDefaults.containerColor(selected = true),
             content = GlassButtonDefaults.contentColor(selected = true),
             border = GlassButtonDefaults.borderColor(selected = true)
         )
 
         // The neutral glass with a red label and edge, see [destructiveColor]
-        BottomActionTone.Destructive -> BottomActionColors(
+        ActionTone.Destructive -> ActionColors(
             container = GlassButtonDefaults.containerColor(),
             content = GlassButtonDefaults.contentColor(destructiveColor(), selected = false),
             border = GlassButtonDefaults.borderColor(destructiveColor(), selected = true)

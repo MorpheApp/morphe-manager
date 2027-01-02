@@ -5,20 +5,16 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -46,10 +42,9 @@ import com.composables.icons.materialsymbols.rounded.*
 private val PanelBackSlide = 96.dp
 
 /**
- * Slide-up surface docked over the bottom of a list: a selection panel, a reorder bar, the options
- * the list is arranged by, or a form such as the one sources are added from. It sits on the bottom
- * edge of the screen like a sheet, its content clear of the navigation bar and of the keyboard.
- * Unlike a sheet it leaves the list above it live.
+ * Slide-up surface docked over the bottom of a list, such as the options the list is arranged by or
+ * the form sources are added from. It sits on the bottom edge of the screen like a sheet, its content
+ * clear of the navigation bar and of the keyboard. Unlike a sheet it leaves the list above it live.
  *
  * Meant for the home screen's footer dock and the bottom bar of a [PageScaffold], so the surface,
  * blur and enter/exit animations stay the same everywhere one is docked.
@@ -192,24 +187,6 @@ private fun PanelHandle() {
 /** How fast a flick down a panel has to be to close it however little it has moved. */
 private val DismissVelocity = 600.dp
 
-private class LastVisibleValue<T>(var value: T)
-
-/**
- * Returns [value] while [visible] is true, and the last value seen before that afterward.
- *
- * Action handlers clear the selection in the same pass that hides the bar, so a row rendered
- * from live state loses buttons and zeroes its counter while it is still sliding out.
- *
- * This holds only while both writes land in one snapshot. A handler that hides the bar and
- * clears its state in separate frames has nothing left to freeze by the time [visible] flips.
- */
-@Composable
-fun <T> rememberWhileVisible(visible: Boolean, value: T): T {
-    val holder = remember { LastVisibleValue(value) }
-    if (visible) holder.value = value
-    return holder.value
-}
-
 /**
  * Top line of a panel in a [DockedPanel]: what it is about at the start, and its controls at the end,
  * which are [TitleAction]s so they read like the ones in a page's header.
@@ -270,204 +247,6 @@ fun PanelSubtitle(text: String) {
     )
 }
 
-/** Gap between a panel's edge and the plate a pressed action row lights up. */
-private val PanelActionInset = Defaults.SpaceSmall
-
-private val PanelActionShape = RoundedCornerShape(Defaults.CornerMedium)
-
-/** Share of the window's height a [SelectionActionBar] reaches up to at most. */
-private const val SELECTION_PANEL_MAX_HEIGHT_FRACTION = 0.6f
-
-/** What an action of a panel does, as far as its color goes. */
-enum class ActionTone { Neutral, Primary, Secondary, Tertiary, Destructive }
-
-/**
- * One action of a panel, listed by [PanelActions] under its [label]. The label also keys its row,
- * so no two actions of one panel share a label.
- */
-@Immutable
-data class SelectionAction(
-    val icon: ImageVector,
-    val label: String,
-    val onClick: () -> Unit,
-    val enabled: Boolean = true,
-    val tone: ActionTone = ActionTone.Neutral
-)
-
-/**
- * Selection panel: the "N selected" counter with SelectAll (or DeselectAll) and Cancel, over every
- * one of [actions] as a row under its full name. Meant to be placed inside a [DockedPanel].
- *
- * None of the actions has anything to act on until something is selected.
- *
- * @param onReorder Leaves the selection for dragging the list into order. Kept in the header with
- *   the controls of the selection itself, as it acts on the list rather than on what is picked.
- */
-@Composable
-fun SelectionActionBar(
-    selectedCount: Int,
-    totalCount: Int,
-    onSelectAll: () -> Unit,
-    actions: List<SelectionAction>,
-    modifier: Modifier = Modifier,
-    subtitle: String? = null,
-    onDeselectAll: (() -> Unit)? = null,
-    onCancel: (() -> Unit)? = null,
-    onReorder: (() -> Unit)? = null
-) {
-    val selectAllLabel = stringResource(R.string.select_all)
-    val deselectAllLabel = stringResource(R.string.deselect_all)
-    val reorderListLabel = stringResource(R.string.reorder_list)
-    val selectedLabel = stringResource(R.string.state_selected).lowercase()
-    val allSelected = totalCount in 1..selectedCount
-    val canToggleToDeselect = allSelected && onDeselectAll != null
-    val selectionToggleLabel = if (canToggleToDeselect) deselectAllLabel else selectAllLabel
-    val hasSelection = selectedCount > 0
-    // However many actions there are, the page above stays in view
-    val maxHeight = windowSizeDp().height * SELECTION_PANEL_MAX_HEIGHT_FRACTION
-
-    Column(modifier = modifier.fillMaxWidth().heightIn(max = maxHeight)) {
-        PanelHeader(
-            title = {
-                Column {
-                    AnimatedContent(
-                        targetState = selectedCount,
-                        transitionSpec = Animations.compactCounterTransitionSpec,
-                        label = "selected_count"
-                    ) { count ->
-                        PanelTitle(text = "$count $selectedLabel")
-                    }
-                    if (subtitle != null) {
-                        AnimatedContent(
-                            targetState = subtitle,
-                            transitionSpec = Animations.compactCounterTransitionSpec,
-                            label = "selection_subtitle"
-                        ) { text ->
-                            PanelSubtitle(text = text)
-                        }
-                    }
-                }
-            },
-            onClose = onCancel,
-            closeLabel = stringResource(android.R.string.cancel)
-        ) {
-            if (onReorder != null) {
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Reorder,
-                    contentDescription = reorderListLabel,
-                    onClick = onReorder,
-                    style = TitleActionStyle.Neutral,
-                    enabled = hasSelection
-                )
-            }
-            TitleAction(
-                icon = if (canToggleToDeselect) MaterialSymbols.Rounded.Remove_done else MaterialSymbols.Rounded.Done_all,
-                contentDescription = selectionToggleLabel,
-                onClick = { if (canToggleToDeselect) onDeselectAll() else onSelectAll() },
-                style = TitleActionStyle.Toggle,
-                active = canToggleToDeselect,
-                enabled = canToggleToDeselect || selectedCount < totalCount
-            )
-        }
-
-        // The header stays put while rows the panel has no room for scroll under it, as they do
-        // on a short screen or in landscape
-        val actionsScroll = rememberScrollState()
-        Column(
-            modifier = Modifier
-                .weight(1f, fill = false)
-                .verticalScrollFade(actionsScroll)
-                .verticalScroll(actionsScroll)
-        ) {
-            PanelActions(actions = actions, enabled = hasSelection)
-        }
-    }
-}
-
-/**
- * The actions of a panel in a [DockedPanel], one row each under its full name, so what every
- * one does reads without guessing from an icon. Nothing is folded away, and the rows are kept
- * short enough for the panel to leave the list above it usable. Destructive actions are kept
- * apart from the rest by a divider. [enabled] holds them all back at once, as an empty selection
- * does.
- *
- * An action that comes or goes while the panel is open folds in or out, so the rows around it
- * slide rather than jump.
- */
-@Composable
-fun PanelActions(actions: List<SelectionAction>, enabled: Boolean = true) {
-    val slots = remember { PanelActionSlots() }.update(actions)
-    slots.forEachIndexed { index, slot ->
-        val action = slot.action
-        val startsDestructiveGroup = action.tone == ActionTone.Destructive &&
-                index > 0 && slots[index - 1].action.tone != ActionTone.Destructive
-        if (startsDestructiveGroup) {
-            SettingsDivider(modifier = Modifier.padding(vertical = Defaults.SpaceExtraSmall))
-        }
-        // Keyed so a row keeps its own state when an action ahead of it comes or goes
-        key(action.label) {
-            SideEffect { slot.visibility.targetState = slot.present }
-            AnimatedVisibility(
-                visibleState = slot.visibility,
-                enter = Animations.expandFadeEnter,
-                exit = Animations.shrinkFadeExit
-            ) {
-                PanelActionRow(action = action, enabled = enabled && action.enabled)
-            }
-        }
-    }
-}
-
-/** One row of a [PanelActions], kept after its action is gone until it has folded away. */
-private class PanelActionSlot(var action: SelectionAction, foldIn: Boolean) {
-    var present = true
-    val visibility = MutableTransitionState(!foldIn).apply { targetState = true }
-    val isFolded: Boolean get() = !present && visibility.isIdle && !visibility.currentState
-}
-
-/**
- * The rows of a [PanelActions] by label: the actions given, with each one that left still where
- * it stood until folded away. The rows the panel opens with are simply there.
- */
-private class PanelActionSlots {
-    private var slots = emptyList<PanelActionSlot>()
-    private var opened = false
-
-    fun update(actions: List<SelectionAction>): List<PanelActionSlot> {
-        val byLabel = slots.associateBy { it.action.label }
-        val next = actions.mapTo(ArrayList()) { action ->
-            byLabel[action.label]?.apply {
-                this.action = action
-                present = true
-            } ?: PanelActionSlot(action, foldIn = opened)
-        }
-        slots.forEachIndexed { index, slot ->
-            if (slot in next || slot.isFolded) return@forEachIndexed
-            slot.present = false
-            val anchor = slots.subList(0, index).lastOrNull { it in next }
-            next.add(if (anchor == null) 0 else next.indexOf(anchor) + 1, slot)
-        }
-        slots = next
-        opened = true
-        return next
-    }
-}
-
-@Composable
-private fun PanelActionRow(action: SelectionAction, enabled: Boolean) {
-    val accent = action.tone.accentColor()
-    // The icon carries the tone; the label only takes it as a warning, so the list reads as one
-    // piece with its destructive entries standing out
-    PanelRow(
-        title = action.label,
-        onClick = action.onClick,
-        icon = action.icon,
-        iconTint = accent,
-        titleColor = if (action.tone == ActionTone.Destructive) accent else MaterialTheme.colorScheme.onSurface,
-        enabled = enabled
-    )
-}
-
 /**
  * One row of a panel in a [DockedPanel]: [icon] and [title] at the start and [trailing] after it,
  * such as the value the row opens. [trailing] takes what the title leaves, and at least half the row
@@ -493,22 +272,22 @@ fun PanelRow(
             .fillMaxWidth()
             // Pressed like a menu item, on a rounded plate held off the panel's edge, so the
             // highlight does not run into the border and the corners the panel is drawn with
-            .padding(horizontal = PanelActionInset)
+            .padding(horizontal = PanelRowInset)
             .heightIn(min = 48.dp)
             .then(
                 if (onLongClick != null) {
                     Modifier.shapedCombinedClickable(
-                        PanelActionShape,
+                        PanelRowShape,
                         enabled = enabled,
                         onLongClickLabel = onLongClickLabel,
                         onLongClick = onLongClick,
                         onClick = onClick
                     )
                 } else {
-                    Modifier.shapedClickable(PanelActionShape, enabled = enabled, role = Role.Button, onClick = onClick)
+                    Modifier.shapedClickable(PanelRowShape, enabled = enabled, role = Role.Button, onClick = onClick)
                 }
             )
-            .padding(horizontal = Defaults.SpaceLarge - PanelActionInset),
+            .padding(horizontal = Defaults.SpaceLarge - PanelRowInset),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
     ) {
@@ -557,12 +336,7 @@ fun PanelRow(
     }
 }
 
-/** The tone as a color that stands on the plain surface a panel is drawn over. */
-@Composable
-private fun ActionTone.accentColor(): Color = when (this) {
-    ActionTone.Neutral -> MaterialTheme.colorScheme.onSurfaceVariant
-    ActionTone.Primary -> MaterialTheme.colorScheme.primary
-    ActionTone.Secondary -> MaterialTheme.colorScheme.secondary
-    ActionTone.Tertiary -> MaterialTheme.colorScheme.tertiary
-    ActionTone.Destructive -> destructiveColor()
-}
+/** Gap between a panel's edge and the plate a pressed row lights up. */
+private val PanelRowInset = Defaults.SpaceSmall
+
+private val PanelRowShape = RoundedCornerShape(Defaults.CornerMedium)
