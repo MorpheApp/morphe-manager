@@ -582,7 +582,7 @@ private fun SourcesPageContent(
                                     tour = onboardingState?.takeIf { isFirstCard },
                                     modifier = Modifier
                                         .zIndex(if (itemIsDragging) 1f else 0f)
-                                        .risesOverPanel(state.selection.latest == bundle.uid)
+                                        .risesOverBar(state.selection.latest == bundle.uid)
                                 )
                             }
                         }

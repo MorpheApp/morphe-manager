@@ -38,9 +38,9 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-private const val PANEL = "panel"
+private const val BAR = "bar"
 
-/** The row picked last in a list, over whose lower edge the selection docks its panel. */
+/** The row picked last in a list, over whose lower edge the selection docks its bar. */
 @RunWith(RobolectricTestRunner::class)
 @Config(application = Application::class, qualifiers = "w411dp-h867dp")
 class PickedRowTest {
@@ -48,7 +48,7 @@ class PickedRowTest {
     val rule = createComposeRule()
 
     private val listState = LazyListState()
-    private var panelHeight by mutableStateOf(150.dp)
+    private var barHeight by mutableStateOf(150.dp)
     private lateinit var selection: SelectionState<Int>
 
     // The page reads from the settings whether its buttons fold
@@ -66,18 +66,14 @@ class PickedRowTest {
             PageScaffold(
                 header = null,
                 bottomBar = if (selection.isActive) {
-                    {
-                        DockedPanel(visible = true, onBack = selection::end, modifier = Modifier.testTag(PANEL)) {
-                            Spacer(modifier = Modifier.height(panelHeight))
-                        }
-                    }
+                    { Spacer(modifier = Modifier.testTag(BAR).fillMaxWidth().height(barHeight)) }
                 } else null
             ) {
                 PageLazyList(state = listState) {
                     items(100) { row ->
                         BasicText(
                             text = "Row $row",
-                            modifier = Modifier.fillMaxWidth().height(60.dp).risesOverPanel(selection.latest == row)
+                            modifier = Modifier.fillMaxWidth().height(60.dp).risesOverBar(selection.latest == row)
                         )
                     }
                 }
@@ -87,19 +83,19 @@ class PickedRowTest {
 
     private fun bottomOf(row: Int) = rule.onNodeWithText("Row $row").getUnclippedBoundsInRoot().bottom
 
-    private fun panelTop() = rule.onNodeWithTag(PANEL).getUnclippedBoundsInRoot().top
+    private fun barTop() = rule.onNodeWithTag(BAR).getUnclippedBoundsInRoot().top
 
     @Test
-    fun `a row picked at the lower edge comes out from under the panel, a taller one too`() {
+    fun `a row picked at the lower edge comes out from under the bar, a taller one too`() {
         showList()
         val row = rule.runOnIdle { listState.layoutInfo.visibleItemsInfo.last().index }
-        assertTrue(bottomOf(row) > rule.onRoot().getUnclippedBoundsInRoot().bottom - panelHeight)
+        assertTrue(bottomOf(row) > rule.onRoot().getUnclippedBoundsInRoot().bottom - barHeight)
 
         rule.runOnIdle { selection.pick(row) }
-        assertTrue(bottomOf(row) <= panelTop())
+        assertTrue(bottomOf(row) <= barTop())
 
-        panelHeight = 300.dp
-        assertTrue(bottomOf(row) <= panelTop())
+        barHeight = 300.dp
+        assertTrue(bottomOf(row) <= barTop())
     }
 
     @Test

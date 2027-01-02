@@ -111,7 +111,7 @@ private class ListPadding(
  * @param alwaysShowBand Keeps the band down at rest too, for a page about one app or source rather
  *   than a list to browse.
  * @param footer The page's actions, of which those in a [FoldsOnScroll] make way for the list.
- * @param bottomBar Takes the place of the [footer] while there is one, such as a [DockedPanel] while
+ * @param bottomBar Takes the place of the [footer] while there is one, such as a [SelectionBar] while
  *   a selection is being made. It clears the navigation bar itself.
  * @param hideFooterWhileTyping Folds the [footer] away while the keyboard is up, for a list whose
  *   search wants every row of room. A page whose actions work on what is typed leaves it off.
@@ -193,7 +193,7 @@ fun PageScaffold(
                                 exit = Animations.springSlideDownExit,
                                 modifier = Modifier.footerColumn(split)
                             ) {
-                                // Held to the bottom edge, so a panel coming in as a taller one leaves rises
+                                // Held to the bottom edge, so a bar coming in as a taller one leaves rises
                                 // from there rather than from the top of the room the other still takes
                                 Box(contentAlignment = Alignment.BottomCenter) { shownBar?.invoke() }
                             }

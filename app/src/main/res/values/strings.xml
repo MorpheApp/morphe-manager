@@ -526,7 +526,6 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="header_creator_guide_positioning_body">Drag and pinch the image in the editor, or size it with the slider. The dashed box marks where the stock logo sits, and guides appear when the image lines up with it.</string>
 
     <!-- Batch patching -->
-    <string name="batch_patch_action">Patch selected</string>
     <string name="batch_patch_title">Batch patching</string>
     <string name="batch_patch_planning">Preparing the queue…</string>
     <string name="batch_patch_preparing_next">Preparing the next app…</string>

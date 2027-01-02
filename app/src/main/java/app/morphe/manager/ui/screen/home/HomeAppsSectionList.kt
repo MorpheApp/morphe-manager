@@ -21,7 +21,7 @@ import app.morphe.manager.ui.screen.shared.DragHandle
 import app.morphe.manager.ui.screen.shared.boundsOnScreen
 import app.morphe.manager.ui.screen.shared.groupActions
 import app.morphe.manager.ui.screen.shared.moved
-import app.morphe.manager.ui.screen.shared.risesOverPanel
+import app.morphe.manager.ui.screen.shared.risesOverBar
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.ReorderableLazyListState
 
@@ -169,7 +169,7 @@ internal fun LazyListScope.groupedAppCards(
                     modifier = Modifier
                         .animatedAppRow(this, state)
                         // An app can stand in several groups, and only the card tapped is to rise
-                        .risesOverPanel(selectedPackages.latest == item.id && state.pickedGroupKey == group.key)
+                        .risesOverBar(selectedPackages.latest == item.id && state.pickedGroupKey == group.key)
                 )
             }
         }
@@ -240,7 +240,7 @@ internal fun LazyListScope.flatAppCards(
             } else null,
             modifier = Modifier
                 .animatedAppRow(this, state)
-                .risesOverPanel(selectedPackages.latest == item.id)
+                .risesOverBar(selectedPackages.latest == item.id)
                 .then(
                     if (index == 0 && onboardingState != null)
                         Modifier.onGloballyPositioned { coords ->

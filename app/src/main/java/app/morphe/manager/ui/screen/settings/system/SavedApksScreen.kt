@@ -280,7 +280,7 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
                             .takeIf { item.isInstalledOnDevice },
                         onDelete = { question = ApkQuestion.Delete(listOf(item)) },
                         // Moves to its new place when the list is sorted another way
-                        modifier = Modifier.animatedListItem(this).risesOverPanel(selection.latest == item.selectionKey)
+                        modifier = Modifier.animatedListItem(this).risesOverBar(selection.latest == item.selectionKey)
                     )
                 }
             }

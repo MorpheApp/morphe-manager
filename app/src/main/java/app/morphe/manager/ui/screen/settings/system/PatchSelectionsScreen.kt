@@ -398,7 +398,7 @@ private fun SelectionList(
                     segment = ListSegment.of(0, rows),
                     modifier = Modifier
                         .animatedListItem(this)
-                        .risesOverPanel(selectedPackages.latest == packageName)
+                        .risesOverBar(selectedPackages.latest == packageName)
                 )
             }
 
