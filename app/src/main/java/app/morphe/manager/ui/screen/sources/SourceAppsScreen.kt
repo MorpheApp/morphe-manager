@@ -110,8 +110,6 @@ fun SourceAppsScreen(
         },
         accentColor = rememberSourceHeaderColor(source)
     ) {
-        SearchFieldBackHandler(search)
-
         PageBody(loading = state == null) {
             PageLazyList(
                 query = search.query,

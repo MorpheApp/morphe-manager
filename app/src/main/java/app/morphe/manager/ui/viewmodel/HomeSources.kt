@@ -10,8 +10,6 @@ import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.RemotePatchBundle
@@ -26,7 +24,6 @@ import app.morphe.manager.ui.model.SourceScope
 import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.*
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -34,7 +31,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.InputStream
-import java.util.Locale
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
@@ -59,55 +55,7 @@ class HomeSources(
     private val contentResolver: ContentResolver = app.contentResolver
 
     /**
-     * A file picked in the add source panel, with the bundle name its manifest declares and what
-     * importing it would do, both null while they are read.
-     */
-    data class PickedBundle(val uri: Uri, val name: String, val bundleName: String?, val check: LocalFileCheck?) {
-        /** Whether importing it adds a source or updates one, see [importOf]. */
-        val adds: Boolean get() = check is LocalFileCheck.New || check is LocalFileCheck.Update
-    }
-
-    /** Files picked in the add source panel, kept here so they outlive the picker's round trip. */
-    private var pickedBundles by mutableStateOf<List<PickedBundle>>(emptyList())
-
-    /**
-     * [pickedBundles] as they would import together: a file landing on the same source as an
-     * earlier one adds nothing of its own. Two versions of one new bundle would each add a source,
-     * so they are told apart by the bundle name, and the first picked is the one kept.
-     */
-    val pickedBundleImports: List<PickedBundle>
-        get() {
-            val targets = mutableSetOf<String>()
-            return pickedBundles.map { picked ->
-                val target = when (val check = picked.check) {
-                    is LocalFileCheck.New -> picked.bundleName?.lowercase(Locale.US) ?: "uid:${check.uid}"
-                    is LocalFileCheck.Update -> "uid:${check.uid}"
-                    else -> null
-                }
-                if (target != null && !targets.add(target)) picked.copy(check = LocalFileCheck.Duplicate) else picked
-            }
-        }
-
-    /** Adds files to the add source panel and reads what importing each would do. */
-    fun pickBundles(uris: List<Uri>) {
-        val fresh = uris.distinct().filter { uri -> pickedBundles.none { it.uri == uri } }.map { uri ->
-            val name = uri.displayName(contentResolver) ?: uri.toString()
-            val isBundle = name.endsWith(".$MPP_EXTENSION", ignoreCase = true)
-            PickedBundle(uri, name, bundleName = null, check = if (isBundle) null else LocalFileCheck.NotBundle)
-        }
-        pickedBundles = pickedBundles + fresh
-        fresh.filter { it.check == null }.forEach { picked ->
-            coroutineScope.launch {
-                val file = withContext(Dispatchers.IO) { patchBundleRepository.readBundleFile(contentResolver, picked.uri) }
-                pickedBundles = pickedBundles.map {
-                    if (it.uri == picked.uri) it.copy(bundleName = file.manifest?.name, check = file.check) else it
-                }
-            }
-        }
-    }
-
-    /**
-     * The import [check] calls for, as [importLocalSources] takes it: a new bundle as a source of its
+     * The import [check] calls for, as [importLocalFiles] takes it: a new bundle as a source of its
      * own, another version of a local source into it. Null for a file that adds nothing.
      */
     private fun importOf(uri: Uri, check: LocalFileCheck?): Pair<Uri, Int?>? = when (check) {
@@ -116,38 +64,17 @@ class HomeSources(
         else -> null
     }
 
-    /** Imports the file at [uri] the way the add source panel would, updating the source it is a version of. */
-    fun importFile(uri: Uri, check: LocalFileCheck, options: NewSourceOptions) {
-        importOf(uri, check)?.let { importLocalSources(listOf(it), options) }
-    }
-
-    fun unpickBundle(uri: Uri) {
-        pickedBundles = pickedBundles.filterNot { it.uri == uri }
-    }
-
-    fun clearPickedBundles() {
-        pickedBundles = emptyList()
-    }
+    /** Imports the file at [uri], into the local source it is another version of, if any. */
+    fun importFile(uri: Uri, check: LocalFileCheck, options: NewSourceOptions) =
+        add(imports = listOfNotNull(importOf(uri, check)), options = options)
 
     /**
-     * Adds a remote source for each of [urls] and imports the picked files, a new bundle as a source
-     * of its own and another version of a local source into it, as its update action would. Files
-     * already added are left out. Each new source starts with [options], see [onSourcesAdded].
+     * Adds a remote source for each of [urls] and imports [files], a new bundle as a source of its
+     * own and another version of a local source into it, as its update action would. Files already
+     * added are left out. Each new source starts with [options], see [onSourcesAdded].
      */
-    fun addSources(urls: List<String>, options: NewSourceOptions) = coroutineScope.launch {
-        val imports = pickedBundleImports.mapNotNull { importOf(it.uri, it.check) }
-        pickedBundles = emptyList()
-        val added = withContext(NonCancellable) {
-            val remote = if (urls.isEmpty()) emptyList() else {
-                patchBundleRepository.createRemotes(urls, usePrerelease = options.usePrerelease)
-            }
-            remote + importLocalFiles(imports)
-        }
-        onSourcesAdded(added, options)
-    }
-
-    /** Local source waiting for a replacement file, so the picker result knows what it updates. */
-    var localBundleUpdateUid by mutableStateOf<Int?>(null)
+    fun addSources(urls: List<String>, files: List<PickedBundle>, options: NewSourceOptions) =
+        add(urls, files.mapNotNull { importOf(it.uri, it.check) }, options)
 
     /** Downloads the patch updates a check left to the user, as the user asked for them. */
     fun downloadPendingUpdates() {
@@ -155,12 +82,25 @@ class HomeSources(
     }
 
     /**
-     * Imports each file through [importLocalFiles]. Each new source starts with [options], see
-     * [onSourcesAdded].
+     * Adds a remote source for each of [urls], downloaded together as one update, and imports each of
+     * [imports], see [importLocalFiles]. Each new source starts with [options], see [onSourcesAdded],
+     * and brings as much as [scope] asks for.
      */
-    private fun importLocalSources(imports: List<Pair<Uri, Int?>>, options: NewSourceOptions) = coroutineScope.launch {
-        val added = withContext(NonCancellable) { importLocalFiles(imports) }
-        onSourcesAdded(added, options)
+    private fun add(
+        urls: List<String> = emptyList(),
+        imports: List<Pair<Uri, Int?>> = emptyList(),
+        options: NewSourceOptions = NewSourceOptions(),
+        scope: SourceScope = SourceScope.Whole
+    ) = coroutineScope.launch {
+        val added = withContext(NonCancellable) {
+            val remote = if (urls.isEmpty()) emptyList() else {
+                patchBundleRepository.createRemotes(
+                    urls, keptApps = scope.keptApps, usePrerelease = options.usePrerelease
+                )
+            }
+            remote + importLocalFiles(imports)
+        }
+        onSourcesAdded(added, options, scope)
     }
 
     /**
@@ -184,21 +124,6 @@ class HomeSources(
     }
 
     /**
-     * Adds a remote source for each of [urls], downloaded together as one update. Each added source
-     * starts with [options], see [onSourcesAdded], and brings as much as [scope] asks for.
-     */
-    fun createRemoteSources(
-        urls: List<String>,
-        options: NewSourceOptions,
-        scope: SourceScope
-    ) = coroutineScope.launch {
-        val added = withContext(NonCancellable) {
-            patchBundleRepository.createRemotes(urls, keptApps = scope.keptApps, usePrerelease = options.usePrerelease)
-        }
-        onSourcesAdded(added, options, scope)
-    }
-
-    /**
      * With [NewSourceOptions.chooseApps] opens the app list of each of [uids] that has apps to list
      * as its patches load, then hints at the swipe gestures of the source cards. The lists come up
      * one after another once the user is back on the main screen.
@@ -211,7 +136,7 @@ class HomeSources(
      * [PatchBundleRepository.createRemotes]. They were never offered, so none of them is new to the
      * user, and a source that turns out not to have what [scope] asks for is added as any other.
      */
-    private suspend fun onSourcesAdded(uids: List<Int>, options: NewSourceOptions, scope: SourceScope = SourceScope.Whole) {
+    private suspend fun onSourcesAdded(uids: List<Int>, options: NewSourceOptions, scope: SourceScope) {
         if (uids.isEmpty()) return
 
         val pending = uids.toMutableList()
@@ -244,7 +169,7 @@ class HomeSources(
      * Points an existing local source at a newly picked file. Adding the updated file instead
      * would create a second source and strand the patch selection on the old one.
      */
-    fun updateLocalSource(uid: Int, patchBundle: Uri) = importLocalSources(listOf(patchBundle to uid), NewSourceOptions())
+    fun updateLocalSource(uid: Int, patchBundle: Uri) = add(imports = listOf(patchBundle to uid))
 
     fun removeSources(bundles: List<PatchBundleSource>) = coroutineScope.launch {
         patchBundleRepository.remove(*bundles.toTypedArray())
@@ -337,7 +262,7 @@ class HomeSources(
         if (scope is SourceScope.App && existingUid != null) {
             coroutineScope.launch { sourceMuteRepository.unmuteApps(existingUid, listOf(scope.packageName)) }
         } else {
-            createRemoteSources(listOf(link.url), options, scope)
+            add(urls = listOf(link.url), options = options, scope = scope)
         }
     }
 

@@ -7,8 +7,6 @@ package app.morphe.manager.ui.screen.sources
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
@@ -81,7 +79,6 @@ fun SourcePatchesScreen(
 
     val search = rememberSearchFieldState(initialQuery = initialQuery)
     var selectedKey by rememberSaveable { mutableStateOf(initialApp) }
-    var isFilterOpen by rememberSaveable { mutableStateOf(false) }
     // A block the list no longer holds cannot stay picked, or the filter would hide everything
     val selected = selectedKey?.takeIf { key -> sections.any { it.key == key } }
     var foldedKeys by rememberSaveable { mutableStateOf(emptySet<String>()) }
@@ -117,6 +114,9 @@ fun SourcePatchesScreen(
     val isFiltering = search.isFiltering || selected != null
     val saveStateKey = "source_$uid"
 
+    // Ahead of the header, whose search is then asked first as the handler registered last
+    BackHandler(enabled = selected != null) { selectedKey = null }
+
     PageScaffold(
         header = {
             PageHeader(
@@ -133,14 +133,19 @@ fun SourcePatchesScreen(
             ) {
                 // A source can patch dozens of apps, more than a row of chips could hold
                 if (hasSections) {
-                    TitleAction(
-                        icon = MaterialSymbols.Rounded.Filter_list,
-                        contentDescription = stringResource(R.string.filter),
-                        onClick = { isFilterOpen = !isFilterOpen },
-                        style = TitleActionStyle.Toggle,
-                        // Engaged while the panel is open, and marked while one block is shown alone
-                        active = isFilterOpen,
-                        marked = selected != null
+                    // In the order the list has the blocks
+                    val blocks = sections.map { ListOption<String?>(it.key, it.title) }
+                    ListOptionsAction(
+                        sections = listOf(
+                            ListOptionSection(
+                                titleRes = R.string.filter,
+                                current = selected,
+                                options = listOf(ListOption<String?>(null, stringResource(R.string.all))) + blocks,
+                                narrows = selected != null,
+                                onSelect = { selectedKey = it }
+                            )
+                        ),
+                        icon = MaterialSymbols.Rounded.Filter_list
                     )
                 }
             }
@@ -148,24 +153,8 @@ fun SourcePatchesScreen(
         },
         accentColor = rememberSourceHeaderColor(source),
         footer = translateFooter(hasContent = shownSections.isNotEmpty()),
-        // Docked under the list rather than over it, so the list stays live and narrows as a block is picked
-        bottomBar = if (isFilterOpen && hasSections) {
-            {
-                SectionFilterPanel(
-                    sections = sections,
-                    selectedKey = selected,
-                    onSelect = { selectedKey = it },
-                    onClose = { isFilterOpen = false }
-                )
-            }
-        } else null,
         hideFooterWhileTyping = true
     ) {
-        // Back closes the search, then the filter, before the page itself. The last handler
-        // registered is the first one asked, so they go in reverse
-        BackHandler(enabled = selected != null) { selectedKey = null }
-        SearchFieldBackHandler(search)
-
         PageBody(loading = patches == null) {
             PageLazyList(
                 query = search.query,
@@ -272,48 +261,3 @@ private fun patchSections(patches: SourcePatches, universalTitle: String): List<
             )
         }
     }
-
-/** Panel picking one block of the list to show alone, in the order the list has them. */
-@Composable
-private fun SectionFilterPanel(
-    sections: List<PatchListSection>,
-    selectedKey: String?,
-    onSelect: (String?) -> Unit,
-    onClose: () -> Unit
-) {
-    DockedPanel(visible = true, onBack = onClose) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            PanelHeader(title = { PanelTitle(text = stringResource(R.string.filter)) }, onClose = onClose)
-            val scrollState = rememberScrollState()
-            // Held short of the list it filters, which stays in view above it
-            Box(Modifier.fillMaxWidth().heightIn(max = SectionFilterMaxHeight)) {
-                FlowRow(
-                    modifier = Modifier
-                        .verticalScrollFade(scrollState)
-                        .verticalScroll(scrollState)
-                        .padding(start = Defaults.SpaceLarge, end = Defaults.SpaceLarge, bottom = Defaults.SpaceLarge),
-                    horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-                ) {
-                    AppFilterChip(
-                        selected = selectedKey == null,
-                        onClick = { onSelect(null) },
-                        label = stringResource(R.string.all),
-                        selectedIcon = MaterialSymbols.Rounded.Done_all
-                    )
-                    sections.forEach { section ->
-                        val isSelected = section.key == selectedKey
-                        AppFilterChip(
-                            selected = isSelected,
-                            onClick = { onSelect(if (isSelected) null else section.key) },
-                            label = section.title
-                        )
-                    }
-                }
-
-                ListScrollbar(scrollState = scrollState, modifier = Modifier.padding(vertical = Defaults.SpaceMedium))
-            }
-        }
-    }
-}
-
-private val SectionFilterMaxHeight = 280.dp

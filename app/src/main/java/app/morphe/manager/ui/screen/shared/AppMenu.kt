@@ -8,8 +8,10 @@ package app.morphe.manager.ui.screen.shared
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -18,6 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -27,6 +30,8 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
@@ -105,6 +110,7 @@ fun ExposedDropdownMenuBoxScope.AppExposedDropdownMenu(
  * the surrounding color, see [LocalAccent], so the current choice shows at a glance.
  *
  * @param selected Whether this entry is the one in effect.
+ * @param value What the entry stands at, for one leading to a choice of its own.
  * @param trailing Takes the place of the check, for an entry that shows its state another way.
  * @param destructive Whether the entry removes something, which it says in [destructiveColor].
  */
@@ -115,15 +121,35 @@ fun AppDropdownMenuItem(
     modifier: Modifier = Modifier,
     selected: Boolean = false,
     leadingIcon: ImageVector? = null,
+    value: String? = null,
     trailing: (@Composable () -> Unit)? = null,
-    destructive: Boolean = false
+    destructive: Boolean = false,
+    enabled: Boolean = true
 ) {
     val accent = LocalAccent.current ?: MaterialTheme.colorScheme.primary
     val contentColor = if (destructive) destructiveColor() else MaterialTheme.colorScheme.onSurface
     val interactionSource = remember { MutableInteractionSource() }
 
     DropdownMenuItem(
-        text = { Text(text = text, style = MaterialTheme.typography.bodyLarge) },
+        text = {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(text = text, style = MaterialTheme.typography.bodyLarge)
+                if (value != null) {
+                    Text(
+                        text = value,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.End,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        },
         onClick = onClick,
         modifier = modifier
             .padding(horizontal = MenuItemInset)
@@ -134,6 +160,7 @@ fun AppDropdownMenuItem(
         trailingIcon = trailing ?: if (selected) {
             { Icon(MaterialSymbols.Rounded.Check, contentDescription = null) }
         } else null,
+        enabled = enabled,
         interactionSource = interactionSource,
         colors = MenuDefaults.itemColors(
             textColor = contentColor,
@@ -143,11 +170,36 @@ fun AppDropdownMenuItem(
     )
 }
 
+/** Sets entries of an [AppDropdownMenu] apart from those above them. */
+@Composable
+fun MenuDivider() = SettingsDivider(modifier = Modifier.padding(vertical = Defaults.SpaceSmall))
+
+/**
+ * [actions] as an [AppDropdownMenu] opening from whatever holds it, each under its full name. Picking
+ * one also closes the menu. One toned [ActionTone.Destructive] is listed in [destructiveColor].
+ */
+@Composable
+fun ActionsMenu(expanded: Boolean, onDismissRequest: () -> Unit, actions: List<SelectionAction>) {
+    AppDropdownMenu(expanded = expanded, onDismissRequest = onDismissRequest) {
+        actions.forEach { action ->
+            AppDropdownMenuItem(
+                text = action.label,
+                leadingIcon = action.icon,
+                destructive = action.tone == ActionTone.Destructive,
+                enabled = action.enabled,
+                onClick = {
+                    onDismissRequest()
+                    action.onClick()
+                }
+            )
+        }
+    }
+}
+
 /**
  * Button opening what can be done with one row of a list, besides what a tap on the row does, as
- * a menu of [actions] under their full names. One button rather than one per action, so the row
- * keeps its room for what it shows in any language, and a removal takes a step more than a slip of
- * the finger. An action toned [ActionTone.Destructive] is listed in [destructiveColor].
+ * an [ActionsMenu]. One button rather than one per action, so the row keeps its room for what it
+ * shows in any language, and a removal takes a step more than a slip of the finger.
  */
 @Composable
 fun RowActionsMenu(actions: List<SelectionAction>, modifier: Modifier = Modifier) {
@@ -170,18 +222,6 @@ fun RowActionsMenu(actions: List<SelectionAction>, modifier: Modifier = Modifier
             // As faint as the chevron a row that opens something carries in its place
             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
         )
-        AppDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            actions.forEach { action ->
-                AppDropdownMenuItem(
-                    text = action.label,
-                    leadingIcon = action.icon,
-                    destructive = action.tone == ActionTone.Destructive,
-                    onClick = {
-                        expanded = false
-                        action.onClick()
-                    }
-                )
-            }
-        }
+        ActionsMenu(expanded = expanded, onDismissRequest = { expanded = false }, actions = actions)
     }
 }

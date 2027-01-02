@@ -5,361 +5,149 @@
 
 package app.morphe.manager.ui.screen.home
 
-import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.domain.manager.HomeAppSortMode
 import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.screen.shared.ActionTone
-import app.morphe.manager.ui.screen.shared.CategoryActionBar
 import app.morphe.manager.ui.screen.shared.ListOptionSection
-import app.morphe.manager.ui.screen.shared.ListOptionsPanel
 import app.morphe.manager.ui.screen.shared.ListReorder
-import app.morphe.manager.ui.screen.shared.MultiSelectBar
-import app.morphe.manager.ui.screen.shared.SearchFieldState
 import app.morphe.manager.ui.screen.shared.SelectionAction
+import app.morphe.manager.ui.screen.shared.SelectionBar
 import app.morphe.manager.ui.screen.shared.autoMirrored
 import app.morphe.manager.ui.screen.shared.listOptionSection
+import app.morphe.manager.ui.screen.shared.orderedBy
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 /**
- * Hands the apps section's footer bar to the page that docks it. The bar acts on what the section
- * holds, but docks to the bottom edge of the page over controls a selection has no use for, which
- * the section cannot reach from inside its own bounds.
- *
- * What passes is what the bar is drawn from rather than the bar itself: a value that changes with
- * the section, so the dock is drawn again whenever the section is, which a composable handed over
- * once and kept by the composition is not.
+ * The reorder under way on the apps page, of its cards or of their groups, with the ways out of it
+ * the header offers in place of its own controls. Null while neither is dragged.
  */
-@Stable
-internal class HomeFooterBarHost {
-    /** What the bar is drawn from, or null while no section is on screen. */
-    var content by mutableStateOf<HomeFooterBarContent?>(null)
-}
+internal fun HomeAppsSectionState.listReorder(apps: HomeAppListUi, appActions: HomeAppActions): ListReorder? {
+    groupOrder?.let { order ->
+        return ListReorder(
+            onDone = {
+                if (apps.categoryViewMode == HomeAppCategoryViewMode.SOURCES) {
+                    appActions.onSaveSourceGroupOrder(apps.sourceGroups.orderedBy(order) { it.groupId }.map { it.uid })
+                } else {
+                    appActions.categories.saveOrder(order)
+                }
+                exitGroupReorder()
+            },
+            onCancel = ::exitGroupReorder
+        )
+    }
+    if (!isReorderMode) return null
 
-/** Everything [HomeAppsFooterBars] is drawn from, see there. */
-internal data class HomeFooterBarContent(
-    val state: HomeAppsSectionState,
-    val apps: HomeAppListUi,
-    val appActions: HomeAppActions,
-    val search: SearchFieldState,
-    val listedItems: List<HomeAppItem>,
-    val reorderItems: List<HomeAppItem>,
-    val orderedItems: List<HomeAppItem>,
-    val itemsByPackage: Map<String, HomeAppItem>,
-    val groupedSelectionGroup: HomeCategoryGroup?,
-    val sourceGroups: List<HomeCategoryGroup>,
-    val isCustomCategoryView: Boolean,
-    val isSourceCategoryView: Boolean,
-    val listState: LazyListState,
-    val leadingItemCount: Int,
-    val scope: CoroutineScope
-)
-
-/** Draws the bar [host] carries, docked to the bottom of whatever [modifier] aligns it to. */
-@Composable
-internal fun HomeFooterBarDock(host: HomeFooterBarHost, modifier: Modifier = Modifier) {
-    val content = host.content ?: return
-    HomeAppsFooterBars(
-        state = content.state,
-        apps = content.apps,
-        appActions = content.appActions,
-        search = content.search,
-        listedItems = content.listedItems,
-        reorderItems = content.reorderItems,
-        orderedItems = content.orderedItems,
-        itemsByPackage = content.itemsByPackage,
-        groupedSelectionGroup = content.groupedSelectionGroup,
-        sourceGroups = content.sourceGroups,
-        isCustomCategoryView = content.isCustomCategoryView,
-        isSourceCategoryView = content.isSourceCategoryView,
-        listState = content.listState,
-        leadingItemCount = content.leadingItemCount,
-        scope = content.scope,
-        modifier = modifier
-    )
-}
-
-/**
- * The reorder under way in the section [this] draws, of its apps or of their groups, with the ways
- * out of it the page header offers in its place, or null while neither is dragged.
- */
-internal fun HomeFooterBarContent.listReorder(): ListReorder? = when {
-    state.isReorderMode -> ListReorder(
+    val sourceUid = reorderScopeGroup?.source?.uid
+    val cancel = { exitReorder(apps.visible.map { it.id }) }
+    return ListReorder(
         onDone = {
-            val sourceUid = state.reorderScopeGroup?.sourceUid
             if (sourceUid != null) {
-                appActions.onSaveSourceOrder(sourceUid, state.scopedSourceOrder ?: reorderItems.map { it.id })
+                appActions.onSaveSourceOrder(sourceUid, reorderedIds)
             } else {
-                appActions.onSaveOrder(state.localOrder)
+                appActions.onSaveOrder(localOrder)
             }
-            state.exitReorder()
+            exitReorder()
         },
         onReset = {
-            val sourceUid = state.reorderScopeGroup?.sourceUid
-            if (sourceUid != null) {
-                appActions.onResetSourceOrder(sourceUid)
-            } else {
-                appActions.onResetOrder()
-            }
-            state.exitReorder(apps.visible.map { it.id })
+            if (sourceUid != null) appActions.onResetSourceOrder(sourceUid) else appActions.onResetOrder()
+            cancel()
         },
-        onCancel = { state.exitReorder(apps.visible.map { it.id }) },
-        groupTitle = state.reorderScopeGroup?.title
+        onCancel = cancel,
+        groupTitle = reorderScopeGroup?.title
     )
-
-    state.isCategoryReorderMode -> ListReorder(
-        onDone = {
-            if (isSourceCategoryView) {
-                appActions.onSaveSourceGroupOrder(state.localSourceGroupOrder)
-            } else {
-                appActions.categories.saveOrder(state.localCategoryOrder)
-            }
-            state.isCategoryReorderMode = false
-        },
-        onCancel = state::closeCategoryBar
-    )
-
-    else -> null
 }
 
-/**
- * The bar that occupies the footer slot: app multi-select, the category context
- * actions, or the options the list is arranged by. Only one is ever visible - [HomeAppsSectionState]
- * keeps the modes exclusive - so they live together here, out of the section body.
- */
+/** What can be done with all the apps picked on the page at once. */
 @Composable
-private fun HomeAppsFooterBars(
-    state: HomeAppsSectionState,
-    apps: HomeAppListUi,
-    appActions: HomeAppActions,
-    search: SearchFieldState,
-    listedItems: List<HomeAppItem>,
-    reorderItems: List<HomeAppItem>,
-    orderedItems: List<HomeAppItem>,
-    itemsByPackage: Map<String, HomeAppItem>,
-    groupedSelectionGroup: HomeCategoryGroup?,
-    sourceGroups: List<HomeCategoryGroup>,
-    isCustomCategoryView: Boolean,
-    isSourceCategoryView: Boolean,
-    listState: LazyListState,
-    leadingItemCount: Int,
-    scope: CoroutineScope,
-    modifier: Modifier = Modifier
-) {
-    val homeAppItems = apps.visible
-    val selectedPackages = state.selectedPackages
-
-    // What "select all" covers: the scope being reordered, the group holding the selection, or
-    // whatever the search and filter left on screen when neither narrows it
-    val activeAppScopeItems = when {
-        state.isReorderMode -> reorderItems
-        groupedSelectionGroup != null -> groupedSelectionGroup.items
-        else -> listedItems
-    }
-    val selectedAppItems = remember(selectedPackages.keys.toList(), homeAppItems) {
-        val selected = selectedPackages.keys.toSet()
-        homeAppItems.filter { it.id in selected }
-    }
-    // Reinstall and delete each reach only the picked apps they apply to, so a selection
-    // mixing them offers both. Apps that were never patched here have nothing Morphe can
-    // delete, so they sit that one out
-    val selectedPatchedItems = remember(selectedAppItems) {
-        selectedAppItems.filter { it.installedApp != null }
-    }
-    val selectedReinstallItems = remember(selectedAppItems) {
-        selectedAppItems.filter { it.canReinstall }
-    }
+internal fun HomeSelectionBar(state: HomeAppsSectionState, apps: HomeAppListUi, appActions: HomeAppActions) {
+    val selection = state.selectedPackages
+    val pickedIds = selection.keys.toSet()
+    val picked = apps.visible.filter { it.id in pickedIds }
+    // Reinstalling and deleting each reach only the picked apps they apply to. Apps that were never
+    // patched here have nothing Morphe can delete, so they sit that one out
+    val reinstallable = picked.filter { it.canReinstall }
+    val deletable = picked.filter { it.installedApp != null }
     val messages = koinInject<UserMessages>()
-    val reinstallLabel = stringResource(R.string.reinstall)
-    val deleteLabel = stringResource(R.string.delete)
-    val patchSelectedLabel = stringResource(
-        if (apps.batchQueuePending) R.string.batch_queue_add_action else R.string.batch_patch_action
-    )
-    val patchSourcesLabel = stringResource(R.string.sources_management_title)
-    val moveToCategoryLabel = stringResource(R.string.home_category_move_to)
-    val hideLabel = stringResource(R.string.hide)
-    val hiddenMessage = appsHiddenMessage(selectedPackages.keys.mapNotNull(itemsByPackage::get))
 
-    val enterReorder: () -> Unit = {
-        val scopePackages = groupedSelectionGroup?.items?.mapTo(linkedSetOf()) { it.id }
-        state.reorderScopePackages = scopePackages
-        state.reorderScopeGroup = groupedSelectionGroup
-        val sourceOrder = groupedSelectionGroup
-            ?.takeIf { it.sourceUid != null }
-            ?.items
-            ?.map { it.id }
-        state.scopedSourceOrder = sourceOrder
-        val focusTargets = selectedPackages.keys.toSet()
-        state.reorderFocusPackages = focusTargets
-        // A lone card is not a group, so keeping it highlighted only dims everything else for nothing
-        if (selectedPackages.size == 1) selectedPackages.clear()
-        state.isMultiSelectMode = false
-        search.collapse()
-        // Grouped pre-scrolls (before flipping mode) so the LazyColumn doesn't hold a
-        // stale offset when items swap to the scoped list; flat defers to the LaunchedEffect
-        // after flipping
-        if (scopePackages != null) {
-            val scopedItems = sourceOrder
-                ?.mapNotNull { itemsByPackage[it] }
-                ?: orderedItems.filter { it.id in scopePackages }
-            val focusIndex = scopedItems.indexOfFirst { it.id in focusTargets }
-            scope.launch {
-                listState.scrollToItem(focusIndex.coerceAtLeast(0) + leadingItemCount)
-                state.isReorderMode = true
-            }
-        } else {
-            state.isReorderMode = true
-        }
-    }
-
-    val actions = buildList {
-        add(
+    SelectionBar(
+        selection = selection,
+        actions = listOf(
             SelectionAction(
-                icon = if (apps.batchQueuePending) MaterialSymbols.Rounded.Playlist_add.autoMirrored else MaterialSymbols.Rounded.Auto_fix_high,
-                label = patchSelectedLabel,
-                onClick = {
-                    appActions.onPatchMultiple(selectedAppItems)
-                    state.exitMultiSelect()
+                icon = if (apps.batchQueuePending) {
+                    MaterialSymbols.Rounded.Playlist_add.autoMirrored
+                } else {
+                    MaterialSymbols.Rounded.Auto_fix_high
                 },
-                tone = ActionTone.Primary
-            )
-        )
-        // Next to "Patch selected" rather than next to "Hide": both answer what patching these
-        // apps does, while "Hide" is about this screen
-        add(
+                label = stringResource(if (apps.batchQueuePending) R.string.batch_queue_add_action else R.string.patch),
+                onClick = selection.ending { appActions.onPatchMultiple(picked) },
+                tone = ActionTone.Accent
+            ),
             SelectionAction(
                 icon = MaterialSymbols.Rounded.Folder_code,
-                label = patchSourcesLabel,
+                label = stringResource(R.string.sources),
                 // By the app rather than the card, as sources know a clone by the app it was copied from
-                onClick = {
-                    appActions.onShowPatchSources(selectedAppItems.mapTo(mutableSetOf()) { it.packageName })
-                    state.exitMultiSelect()
-                },
-                tone = ActionTone.Secondary
-            )
-        )
-        if (isCustomCategoryView) {
-            add(
-                SelectionAction(
-                    icon = MaterialSymbols.Rounded.Folder_open,
-                    label = moveToCategoryLabel,
-                    onClick = { state.categoryDialogs.isMovingSelection = true }
-                )
-            )
-        }
-        if (selectedReinstallItems.isNotEmpty()) {
-            add(
-                SelectionAction(
-                    icon = MaterialSymbols.Rounded.Install_mobile,
-                    label = reinstallLabel,
-                    onClick = {
-                        appActions.onReinstallMultiple(selectedReinstallItems)
-                        state.exitMultiSelect()
-                    }
-                )
-            )
-        }
-        if (selectedPatchedItems.isNotEmpty()) {
-            add(
-                SelectionAction(
-                    icon = MaterialSymbols.Rounded.Delete,
-                    label = deleteLabel,
-                    onClick = { state.pendingDeleteItems = selectedPatchedItems },
-                    tone = ActionTone.Destructive
-                )
-            )
-        }
-        add(
+                onClick = selection.ending {
+                    appActions.onShowPatchSources(picked.mapTo(mutableSetOf()) { it.packageName })
+                }
+            ),
             SelectionAction(
                 icon = MaterialSymbols.Rounded.Visibility_off,
-                label = hideLabel,
-                onClick = messages.confirming(hiddenMessage) {
-                    appActions.onHideMultiple(selectedPackages.keys.toSet())
-                    state.exitMultiSelect()
-                },
+                label = stringResource(R.string.hide),
+                onClick = messages.confirming(
+                    done = appsHiddenMessage(picked),
+                    action = selection.ending { appActions.onHideMultiple(pickedIds) }
+                )
+            )
+        ),
+        more = listOfNotNull(
+            SelectionAction(
+                icon = MaterialSymbols.Rounded.Folder_open,
+                label = stringResource(R.string.home_category_move_to),
+                onClick = { state.categoryDialogs.isMovingSelection = true }
+            ).takeIf { apps.categoryViewMode == HomeAppCategoryViewMode.CUSTOM },
+            SelectionAction(
+                icon = MaterialSymbols.Rounded.Install_mobile,
+                label = stringResource(R.string.reinstall),
+                onClick = selection.ending { appActions.onReinstallMultiple(reinstallable) },
+                enabled = reinstallable.isNotEmpty()
+            ),
+            SelectionAction(
+                icon = MaterialSymbols.Rounded.Delete,
+                label = stringResource(R.string.delete),
+                onClick = { state.pendingDeleteItems = deletable },
+                enabled = deletable.isNotEmpty(),
                 tone = ActionTone.Destructive
             )
         )
-    }
-
-    MultiSelectBar(
-        selectedCount = selectedPackages.size,
-        totalCount = activeAppScopeItems.size,
-        visible = state.isMultiSelectMode,
-        onSelectAll = {
-            selectedPackages.setAll(activeAppScopeItems.map { it.id })
-        },
-        onDeselectAll = selectedPackages::clear,
-        actions = actions,
-        onCancel = { state.exitMultiSelect() },
-        // A grouped view orders each group on its own, so a selection spread over several has no order to edit
-        onReorder = enterReorder.takeIf {
-            groupedSelectionGroup != null || !(isCustomCategoryView || isSourceCategoryView)
-        },
-        modifier = modifier
-    )
-
-    val activeCategory = state.activeCategoryId?.let { id ->
-        apps.categoryState.categories.firstOrNull { it.id == id }
-    }
-    val activeSourceTitle = state.activeSourceUid?.let { uid ->
-        sourceGroups.firstOrNull { it.sourceUid == uid }?.title
-    }
-    CategoryActionBar(
-        activeCategoryTitle = activeCategory?.name ?: activeSourceTitle,
-        visible = state.activeCategoryId != null || state.activeSourceUid != null,
-        onRename = {
-            state.categoryDialogs.renaming = activeCategory
-            state.closeCategoryBar()
-        },
-        onDelete = {
-            // Hand off to the confirmation dialog; actual deletion runs only if the user
-            // confirms. Close the bar so the dialog isn't shadowed.
-            state.categoryDialogs.deleting = activeCategory
-            state.closeCategoryBar()
-        },
-        onEnterReorder = {
-            // localSourceGroupOrder is kept in sync by the section's LaunchedEffect, so it
-            // already reflects the current source list when reorder begins
-            state.closeCategoryBar()
-            search.collapse()
-            state.isCategoryReorderMode = true
-        },
-        onClose = state::closeCategoryBar,
-        modifier = modifier,
-        showEditActions = state.activeSourceUid == null && !isSourceCategoryView
-    )
-
-    ListOptionsPanel(
-        visible = state.isListOptionsOpen,
-        sections = homeListOptions(apps, appActions),
-        onClose = { state.isListOptionsOpen = false },
-        modifier = modifier
     )
 }
 
-/** How the home list is sorted, filtered and grouped, as its options panel offers it. */
+/** How the home list is sorted, filtered and grouped, as the menu in the header offers it. */
 @Composable
-private fun homeListOptions(apps: HomeAppListUi, appActions: HomeAppActions): List<ListOptionSection<*>> = listOf(
+internal fun homeListOptions(apps: HomeAppListUi, appActions: HomeAppActions): List<ListOptionSection<*>> = listOf(
     listOptionSection(
-        R.string.sort, MaterialSymbols.Rounded.Sort.autoMirrored, apps.sortMode, HomeAppSortMode.RECOMMENDED,
-        appActions.onSortModeChange
+        titleRes = R.string.sort,
+        current = apps.sortMode,
+        default = HomeAppSortMode.RECOMMENDED,
+        onSelect = appActions.onSortModeChange
     ),
     listOptionSection(
-        R.string.filter, MaterialSymbols.Rounded.Filter_list, apps.filterMode, HomeAppFilterMode.ALL,
-        appActions.onFilterModeChange
+        titleRes = R.string.filter,
+        current = apps.filterMode,
+        default = HomeAppFilterMode.ALL,
+        narrows = apps.filterMode.isActive,
+        onSelect = appActions.onFilterModeChange
     ),
     listOptionSection(
-        R.string.group, MaterialSymbols.Rounded.Category, apps.categoryViewMode, HomeAppCategoryViewMode.ALL_APPS,
-        appActions.onCategoryViewModeChange
+        titleRes = R.string.group,
+        current = apps.categoryViewMode,
+        default = HomeAppCategoryViewMode.ALL_APPS,
+        onSelect = appActions.onCategoryViewModeChange
     )
 )

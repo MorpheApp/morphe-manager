@@ -61,8 +61,9 @@ apps**, and **Search apps**. Long lists get a floating button to jump back to th
 
 ## Searching and sorting
 
-**Search apps** opens a field that filters the list by app name. **Sort** opens the **Sort and
-filter** panel, with three rows: **Sort**, **Filter**, and **Group**. **Sort** offers:
+**Search apps** opens a field that filters the list by app name. **Sort** opens a menu with the
+orders of the list, and with **Filter** and **Group** under them, each leading to options of its
+own. The orders are:
 
 | Order | What it does |
 | --- | --- |
@@ -75,12 +76,12 @@ filter** panel, with three rows: **Sort**, **Filter**, and **Group**. **Sort** o
 **Filter** narrows the list to apps you have patched, apps you have not, apps currently
 installed, apps installed but not patched, apps no longer on the device, or **Clones**, the
 builds that carry a package name of their own and sit next to the original app. Filtering is
-temporary and leaves your order untouched, and the sort button stays highlighted while one is
-active. **Reset** in the panel header puts everything back to the defaults.
+temporary and leaves your order untouched. The sort button carries a dot while a filter is on, and
+**All** turns it off.
 
 ## Grouping
 
-**Group** in the same panel splits the list, with:
+**Group** in the same menu splits the list, with:
 
 - **None** - one flat list.
 - **Sources** - apps grouped by the patch source that provides them, handy when you run more
@@ -102,21 +103,28 @@ in the header to bring back every one.
 
 ## Multi-select
 
-Long-press any card to select it, then tap others to add them. The panel that appears shows
-how many are selected, with **Select all**, **Reorder list** and **Close** next to the count, and
-offers:
+Long-press any card to select it, then tap others to add them. The header shows how many are
+selected, next to **Reorder list**, **Select all** and **Cancel**. The bar at the bottom offers:
 
-- **Patch selected** - patches everything you selected in one queue, see
+- **Patch** - patches everything you selected in one queue, see
   [Patching several apps at once](batch-patching.md). While a queue is waiting, the button reads
   **Add to queue** instead.
-- **Patch sources** - decides which of your sources the selected apps are patched from, see
+- **Sources** - decides which of your sources the selected apps are patched from, see
   [Choosing sources per app](patch-sources.md#choosing-sources-per-app).
+- **Hide** - takes the selected cards off the home screen.
+
+**More** at its end holds the rest:
+
 - **Move to category** - while the list is grouped by categories.
 - **Reinstall** - for selected apps that are uninstalled but still have a saved patched APK.
 - **Delete** - uninstalls the selected patched apps along with their data and deletes their saved
   patched and original APKs. Your patch selection and options are kept. To uninstall apps but
   keep their APKs, use the [saved APKs list](storage-and-saved-data.md#saved-apks).
-- **Hide** - takes the selected cards off the home screen.
+
+With a large font the buttons that no longer fit move to **More** too.
+
+**Select all** takes the cards the list shows, so search or filter it first to pick just a part.
+In a grouped list it keeps to the group you started in.
 
 **Reorder list** lets you drag the apps into place. In a grouped list it orders the apps of one
 group at a time.

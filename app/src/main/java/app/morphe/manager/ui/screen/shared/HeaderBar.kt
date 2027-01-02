@@ -5,6 +5,8 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -14,6 +16,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -43,6 +46,9 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import app.morphe.manager.R
+import com.composables.icons.materialsymbols.MaterialSymbols
+import com.composables.icons.materialsymbols.rounded.Search
+import com.composables.icons.materialsymbols.rounded.Search_off
 import kotlin.math.roundToInt
 
 /**
@@ -51,10 +57,13 @@ import kotlin.math.roundToInt
  *
  * Opening the search draws the toggle out into the field along the same line, covering the title
  * and pushing everything ahead of it off the screen, so only the toggle stays to close it again.
+ * Back closes it too, before it does anything else on the page.
  *
  * @param searchLabel What the field searches, as its placeholder and the toggle's description.
  * @param searchEnabled Whether there is anything to search yet. The toggle stays in place while
  *   there is not, so the title does not reflow when a loading list fills in.
+ * @param takeover Stands in for the way back and the [actions] while there is one. A search is not
+ *   offered then, while one under way is put away and can be taken up again from its toggle.
  */
 @Composable
 fun HeaderBar(
@@ -64,14 +73,19 @@ fun HeaderBar(
     actions: (@Composable RowScope.() -> Unit)? = null,
     search: SearchFieldState? = null,
     searchLabel: String? = null,
-    searchEnabled: Boolean = true
+    searchEnabled: Boolean = true,
+    takeover: HeaderTakeover? = null
 ) {
     val label = searchLabel ?: stringResource(R.string.search)
-    val open = search?.visible == true
-    // A field restored open, such as on coming back to the page, stands open rather than opening again,
-    // and leaves the keyboard down until it is closed and opened anew. Not told from the morph, which
-    // is already over by the time the field composes when the system turns animations off
-    var restoredOpen by remember { mutableStateOf(open) }
+    val taken = takeover != null
+    // Put away the field leaves the header to the takeover, with its query still narrowing the list
+    var putAway by remember(taken) { mutableStateOf(taken) }
+    val open = search?.visible == true && !putAway
+    // Registered as the field opens, so it is asked ahead of whatever else back does on the page
+    if (open) BackHandler(onBack = search::collapse)
+    // Only a field opened from its toggle takes the keyboard, not one that stands open as the page
+    // comes back or as a takeover ends
+    var openedByHand by remember { mutableStateOf(false) }
     val progress = remember { Animatable(if (open) 1f else 0f) }
     val focusManager = LocalFocusManager.current
     // Cleared only off the field itself: a header composed closed, as a page turned to is, would
@@ -81,7 +95,7 @@ fun HeaderBar(
         // The keyboard goes as the field starts to close, so what it leaves room for settles alongside
         // rather than jumping once the field is gone
         if (!open) {
-            restoredOpen = false
+            openedByHand = false
             if (fieldFocused) focusManager.clearFocus()
         }
         progress.animateTo(if (open) 1f else 0f, SearchMorphSpec)
@@ -93,16 +107,28 @@ fun HeaderBar(
 
     Layout(
         contents = listOf(
-            { if (navigation != null) Box(covered) { navigation() } },
+            {
+                if (navigation != null) {
+                    AnimatedVisibility(
+                        visible = !taken,
+                        enter = Animations.headerActionEnter,
+                        exit = Animations.headerActionExit
+                    ) {
+                        // With its gap, for the title to slide into all of the room it leaves
+                        Box(covered.padding(end = GroupGap)) { navigation() }
+                    }
+                }
+            },
             { Box(covered) { title() } },
             {
-                if (actions != null) {
+                if (takeover != null || actions != null) {
                     Row(
                         modifier = covered,
                         horizontalArrangement = Arrangement.spacedBy(ControlGap),
-                        verticalAlignment = Alignment.CenterVertically,
-                        content = actions
-                    )
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        if (takeover != null) takeover.Actions() else actions?.invoke(this)
+                    }
                 }
             },
             {
@@ -110,8 +136,7 @@ fun HeaderBar(
                     ListSearchField(
                         state = search.textField,
                         label = label,
-                        // Only a field opened here takes the keyboard, not one restored open
-                        requestFocus = remember { !restoredOpen },
+                        requestFocus = openedByHand,
                         // Drawn out of the toggle's circle and back into it, fading as it nears the
                         // toggle so the two never show as one darker circle
                         modifier = Modifier.onFocusChanged { fieldFocused = it.hasFocus }.graphicsLayer {
@@ -127,7 +152,21 @@ fun HeaderBar(
                     )
                 }
             },
-            { if (search != null) Box { SearchToggleAction(search, label, enabled = searchEnabled) } }
+            {
+                if (search != null && (takeover == null || search.visible)) {
+                    TitleAction(
+                        icon = if (open) MaterialSymbols.Rounded.Search_off else MaterialSymbols.Rounded.Search,
+                        contentDescription = label,
+                        onClick = {
+                            openedByHand = !open
+                            if (putAway) putAway = false else search.toggle()
+                        },
+                        style = TitleActionStyle.Toggle,
+                        active = search.visible,
+                        enabled = searchEnabled
+                    )
+                }
+            }
         ),
         modifier = modifier.heightIn(min = minHeight)
     ) { [navigationM, titleM, actionsM, fieldM, toggleM], constraints ->
@@ -140,7 +179,7 @@ fun HeaderBar(
         val actionsP = actionsM.firstOrNull()?.measure(loose)
         val toggleP = toggleM.firstOrNull()?.measure(loose)
 
-        val navigationWidth = navigationP?.let { it.width + groupGap } ?: 0
+        val navigationWidth = navigationP?.width ?: 0
         val toggleWidth = toggleP?.width ?: 0
         val controlsWidth = (actionsP?.width ?: 0) +
                 (if (actionsP != null && toggleP != null) controlGap else 0) + toggleWidth

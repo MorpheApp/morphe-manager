@@ -80,20 +80,20 @@ The pill row at the bottom of a card holds the actions available for that source
 The pre-installed source cannot be renamed or deleted.
 
 Long-press a card to select it, then tap other cards to add them. The bar that appears updates,
-disables, enables, or deletes every selected source at once, and switches their pre-release
-patches and experimental app versions. **Reorder list** lets you drag them into place. While the
-page is grouped, **Move to category** is there too, see
-[Sorting, filtering and grouping](#sorting-filtering-and-grouping).
+disables, enables, or deletes every selected source at once. **More** at its end switches their
+pre-release patches and experimental app versions, and while the page is grouped, holds **Move to
+category** too, see [Sorting, filtering and grouping](#sorting-filtering-and-grouping). While
+**Sort** is **Manual**, **Reorder list** in the header lets you drag the sources into place.
 
 ## Adding a source
 
-Tap **+** to open the **Add patch source** panel. It takes addresses and files together, and its
+Tap **+** to open the **Add patch source** page. It takes addresses and files together, and its
 two switches apply to everything you add: **Choose apps**, see
 [Choosing which apps a source brings](#choosing-which-apps-a-source-brings), and **Pre-release
 patches**, for sources that publish them.
 
 <p align="center">
-  <img src="images/patch-sources/02-add-source.jpg" width="320" alt="Add patch source panel" />
+  <img src="images/patch-sources/02-add-source.jpg" width="320" alt="Add patch source page" />
 </p>
 
 ### Remote
@@ -127,7 +127,7 @@ back to it instead. Opening a link hands the repository to Morphe, which asks **
 add this patch source to Morphe?** before anything is added. Only GitHub, GitLab and Codeberg
 repositories are accepted this way.
 
-**Community patches** in the header of the panel opens the community patches website, where
+**Community patches** in the header of the page opens the community patches website, where
 third-party sources can be added with one tap through such a link. Morphe reminds you first that
 it does not review or verify those patches.
 
@@ -206,8 +206,8 @@ A source that is on is offered to every app it has patches for. If you patch You
 source and Reddit from another, you can say so per app instead of switching sources off
 globally.
 
-Long-press an app on the home screen, select as many as you like, and tap **Patch sources** in
-the bar. The page lists the sources that have patches for them, and unticking one stops it
+Long-press an app on the home screen, select as many as you like, and tap **Sources** in the
+bar. The page lists the sources that have patches for them, and unticking one stops it
 being offered to those apps. A source you untick keeps its patches and stays on everywhere
 else, and the patches it adds later never join a selection for these apps on their own.
 
@@ -240,15 +240,15 @@ and warns you before patching with a source that has one waiting.
 
 ## Sorting, filtering and grouping
 
-With two or more sources the header gets a sort button. **Sort** offers **Manual** (long-press a
+With two or more sources the header gets a **Sort** button. Its menu offers **Manual** (long-press a
 card to reorder), **Last updated**, **Name (A-Z)** and **(Z-A)**, and **Enabled first**.
-**Filter** narrows the page to enabled or disabled sources, or to the ones that **Need
+**Filter** under them narrows the page to enabled or disabled sources, or to the ones that **Need
 attention** because they are blocked, failed to load, or need a newer Morphe.
 
-**Group** set to **Categories** splits the page into categories of your own. Long-press a source,
-tap **Move to category**, and pick one or make a new one with **Add category**. Tap a category to
-fold it, or long-press it to rename, reorder, or delete it. Deleting one moves its sources back to
-**Uncategorized**. Setting **Group** back to **None** keeps your categories for later.
+**Group** in the same menu, set to **Categories**, splits the page into categories of your own.
+Long-press a source, tap **Move to category**, and pick one or make a new one with **Add category**.
+Tap a category to fold it, or long-press it to rename, reorder, or delete it. Deleting one moves its
+sources back to **Uncategorized**. Setting **Group** back to **None** keeps your categories for later.
 
 ## Troubleshooting
 

@@ -197,15 +197,27 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
                 onBack = onBack,
                 search = search,
                 searchLabel = stringResource(R.string.home_search_apps),
-                searchEnabled = isSearchable
+                searchEnabled = isSearchable,
+                takeover = if (selection.isActive) {
+                    ListSelection(
+                        selection = selection,
+                        scope = shownItems.map { it.selectionKey },
+                        detail = stringResource(
+                            R.string.settings_system_apks_size,
+                            context.formatBytes(selectedItems.sumOf { it.fileSize })
+                        )
+                    )
+                } else null
             ) {
-                SortModeAction(
-                    icon = MaterialSymbols.Rounded.Sort.autoMirrored,
-                    contentDescription = stringResource(R.string.sort),
-                    current = sortMode,
-                    default = viewModel.sortMode.default,
-                    options = sortModeOptions(viewModel.sortMode.default),
-                    onSelect = viewModel::sortBy,
+                ListOptionsAction(
+                    sections = listOf(
+                        listOptionSection(
+                            titleRes = R.string.sort,
+                            current = sortMode,
+                            default = viewModel.sortMode.default,
+                            onSelect = viewModel::sortBy
+                        )
+                    ),
                     enabled = isSearchable
                 )
                 TitleAction(
@@ -213,45 +225,30 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
                     contentDescription = stringResource(R.string.delete_all),
                     onClick = { question = ApkQuestion.DeleteAll },
                     style = TitleActionStyle.Destructive,
-                    enabled = items.isNotEmpty() && !selection.isActive
+                    enabled = items.isNotEmpty()
                 )
             }
         },
         bottomBar = if (selection.isActive) {
             {
-                DockedPanel(visible = true, onBack = selection::end) {
-                    SelectionActionBar(
-                        selectedCount = selectedItems.size,
-                        // Scoped to the filtered list so "select all" never reaches hidden entries
-                        totalCount = shownItems.size,
-                        subtitle = stringResource(
-                            R.string.settings_system_apks_size,
-                            context.formatBytes(selectedItems.sumOf { it.fileSize })
-                        ),
-                        onSelectAll = { selection.setAll(shownItems.map { it.selectionKey }) },
-                        onDeselectAll = selection::clear,
-                        onCancel = selection::end,
-                        actions = selectionActions(
-                            items = selectedItems,
-                            onInstall = { installable ->
-                                startInstallQueue(viewModel.installRequests(installable))
-                                selection.end()
-                            },
-                            onShare = ::share,
-                            onExport = { exports ->
-                                zipExports = exports
-                                zipSaver(FilenameUtils.timestamped(zipName))
-                            },
-                            onUninstall = { question = ApkQuestion.Uninstall(it) },
-                            onDelete = { question = ApkQuestion.Delete(selectedItems) }
-                        )
-                    )
-                }
+                ApkSelectionBar(
+                    selection = selection,
+                    picked = selectedItems,
+                    onInstall = { installable ->
+                        startInstallQueue(viewModel.installRequests(installable))
+                        selection.end()
+                    },
+                    onShare = ::share,
+                    onExport = { exports ->
+                        zipExports = exports
+                        zipSaver(FilenameUtils.timestamped(zipName))
+                    },
+                    onUninstall = { question = ApkQuestion.Uninstall(it) },
+                    onDelete = { question = ApkQuestion.Delete(selectedItems) }
+                )
             }
         } else null
     ) {
-        SearchFieldBackHandler(search)
-
         PageLazyList(
             query = search.query,
             order = sortMode,
@@ -283,7 +280,7 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
                             .takeIf { item.isInstalledOnDevice },
                         onDelete = { question = ApkQuestion.Delete(listOf(item)) },
                         // Moves to its new place when the list is sorted another way
-                        modifier = Modifier.animatedListItem(this).risesOverPanel(selection.latest == item.selectionKey)
+                        modifier = Modifier.animatedListItem(this).risesOverBar(selection.latest == item.selectionKey)
                     )
                 }
             }
@@ -314,63 +311,64 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
 }
 
 /**
- * What can be done with the picked [items] at once. Installing and uninstalling each reach only
+ * What can be done with the [picked] files at once. Installing and uninstalling each reach only
  * those they apply to, so a selection mixing them offers both.
  */
 @Composable
-private fun selectionActions(
-    items: List<ApkItemData>,
+private fun ApkSelectionBar(
+    selection: SelectionState<String>,
+    picked: List<ApkItemData>,
     onInstall: (List<ApkItemData>) -> Unit,
     onShare: (Map<File, String>) -> Unit,
     onExport: (Map<File, String>) -> Unit,
     onUninstall: (List<ApkItemData>) -> Unit,
     onDelete: () -> Unit
-): List<SelectionAction> {
-    val installed = items.filter { it.isInstalledOnDevice }
-    val installable = items.filter { !it.isInstalledOnDevice && it.isInstallableFromStorage }
-    val exports = items.exportedFiles()
+) {
+    val installed = picked.filter { it.isInstalledOnDevice }
+    val installable = picked.filter { !it.isInstalledOnDevice && it.isInstallableFromStorage }
+    val exports = picked.exportedFiles()
 
-    val installLabel = stringResource(
-        installable.map { it.installLabelRes }.distinct().singleOrNull() ?: R.string.install
-    )
-    val shareLabel = stringResource(R.string.share)
-    val exportLabel = stringResource(R.string.export)
-    val uninstallLabel = stringResource(R.string.uninstall)
-    val deleteLabel = stringResource(R.string.delete)
-    return buildList {
-        if (installable.isNotEmpty()) {
-            add(
-                SelectionAction(
-                    icon = MaterialSymbols.Rounded.Install_mobile,
-                    label = installLabel,
-                    onClick = { onInstall(installable) },
-                    tone = ActionTone.Primary
-                )
-            )
-        }
-        if (exports.isNotEmpty()) {
-            add(SelectionAction(MaterialSymbols.Rounded.Share, shareLabel, { onShare(exports) }))
-            add(SelectionAction(MaterialSymbols.Rounded.Upload, exportLabel, { onExport(exports) }))
-        }
-        if (installed.isNotEmpty()) {
-            add(
-                SelectionAction(
-                    icon = MaterialSymbols.Rounded.Delete_forever,
-                    label = uninstallLabel,
-                    onClick = { onUninstall(installed) },
-                    tone = ActionTone.Destructive
-                )
-            )
-        }
-        add(
+    SelectionBar(
+        selection = selection,
+        actions = listOf(
+            SelectionAction(
+                icon = MaterialSymbols.Rounded.Install_mobile,
+                label = stringResource(
+                    installable.map { it.installLabelRes }.distinct().singleOrNull() ?: R.string.install
+                ),
+                onClick = { onInstall(installable) },
+                enabled = installable.isNotEmpty(),
+                tone = ActionTone.Accent
+            ),
+            SelectionAction(
+                icon = MaterialSymbols.Rounded.Share,
+                label = stringResource(R.string.share),
+                onClick = { onShare(exports) },
+                enabled = exports.isNotEmpty()
+            ),
             SelectionAction(
                 icon = MaterialSymbols.Rounded.Delete,
-                label = deleteLabel,
+                label = stringResource(R.string.delete),
                 onClick = onDelete,
                 tone = ActionTone.Destructive
             )
+        ),
+        more = listOf(
+            SelectionAction(
+                icon = MaterialSymbols.Rounded.Upload,
+                label = stringResource(R.string.export),
+                onClick = { onExport(exports) },
+                enabled = exports.isNotEmpty()
+            ),
+            SelectionAction(
+                icon = MaterialSymbols.Rounded.Delete_forever,
+                label = stringResource(R.string.uninstall),
+                onClick = { onUninstall(installed) },
+                enabled = installed.isNotEmpty(),
+                tone = ActionTone.Destructive
+            )
         )
-    }
+    )
 }
 
 /** Asks [question], naming the app where it is about one APK and counting them where about more. */

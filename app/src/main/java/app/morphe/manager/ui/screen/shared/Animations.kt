@@ -26,6 +26,24 @@ private class LatestValue<T : Any> {
     var value: T? = null
 }
 
+private class LastVisibleValue<T>(var value: T)
+
+/**
+ * Returns [value] while [visible] is true, and the last value seen before that afterward.
+ *
+ * Action handlers clear the selection in the same pass that hides the bar, so a row rendered
+ * from live state loses buttons and zeroes its counter while it is still sliding out.
+ *
+ * This holds only while both writes land in one snapshot. A handler that hides the bar and
+ * clears its state in separate frames has nothing left to freeze by the time [visible] flips.
+ */
+@Composable
+fun <T> rememberWhileVisible(visible: Boolean, value: T): T {
+    val holder = remember { LastVisibleValue(value) }
+    if (visible) holder.value = value
+    return holder.value
+}
+
 /**
  * Placement and fade animation for a lazy list row, so a list that filters, folds or reorders
  * settles instead of jumping. Kept next to the transitions below so a list stays in step with what

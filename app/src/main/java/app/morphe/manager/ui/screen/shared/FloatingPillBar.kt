@@ -49,6 +49,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -59,7 +61,9 @@ import kotlin.math.roundToInt
  *
  * @param selected Set for a tab: whether it is the one on screen, which the pill's indicator
  *   slides under. Null for a plain action.
+ * @param tone Emphasis of a plain action, which only its icon and name carry.
  * @param modifier Applied to the action's slot, for callers that track where it sits.
+ * @param menu What the action opens, which hangs off its slot.
  */
 @Immutable
 class FloatingPillItem(
@@ -68,8 +72,16 @@ class FloatingPillItem(
     val onClick: () -> Unit,
     val selected: Boolean? = null,
     val contentDescription: String? = null,
-    val modifier: Modifier = Modifier
+    val tone: ActionTone = ActionTone.Neutral,
+    val enabled: Boolean = true,
+    val modifier: Modifier = Modifier,
+    val menu: (@Composable () -> Unit)? = null
 )
+
+/** A [FloatingPillBar] of the same [items] however wide it is. */
+@Composable
+fun FloatingPillBar(items: List<FloatingPillItem>, modifier: Modifier = Modifier) =
+    FloatingPillBar(modifier) { items }
 
 /**
  * Screen-level actions or tabs on a pill floating over the bottom of the content, which scrolls
@@ -77,93 +89,92 @@ class FloatingPillItem(
  *
  * The bar takes the navigation bar inset itself, so the content under it should not, and should
  * leave room for the bar's height at the end of its scroll, which [FloatingBarsLayout] hands it.
+ *
+ * @param items The actions, told the room their slots have between them.
  */
 @Composable
-fun FloatingPillBar(items: List<FloatingPillItem>, modifier: Modifier = Modifier) {
+fun FloatingPillBar(modifier: Modifier = Modifier, items: @Composable (room: Dp) -> List<FloatingPillItem>) {
     Box(
         modifier = modifier
             .fillMaxWidth()
             .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal)),
         contentAlignment = Alignment.Center
     ) {
-        Row(
+        BoxWithConstraints(
             modifier = Modifier
                 .contentColumn()
                 .padding(horizontal = rememberWindowSize().contentPadding)
                 .windowInsetsPadding(WindowInsets.navigationBars.only(WindowInsetsSides.Bottom))
                 .padding(bottom = Defaults.SpaceMedium),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
+            contentAlignment = Alignment.Center
         ) {
-            val selected = items.indexOfFirst { it.selected == true }
-            val drag = rememberIndicatorDrag(selected)
-            val liquid = isLiquidGlass()
-            // The bar with its tabs on it, for the lens over them to bend
-            val bar = rememberGlassBackdrop(behind = LocalGlassBackdrop.current)
+            val room = maxWidth - PillInset * 2
+            FloatingPill(items(room), room)
+        }
+    }
+}
 
-            Box(
-                // As wide as its actions need up to the room there is, so a few of them sit on a
-                // compact pill in the middle rather than spread across the whole screen
-                modifier = Modifier
-                    .weight(1f, fill = false)
-                    .widthIn(max = PillInset * 2 + PillSlotMaxWidth * items.size)
-                    .fillMaxWidth()
-                    .height(FloatingPillHeight)
-            ) {
-                Surface(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .then(if (liquid) Modifier.backdropSource(bar) else Modifier)
-                        .glassFill(GlassButtonDefaults.containerColor(), CircleShape),
-                    shape = CircleShape,
-                    color = Color.Transparent,
-                    border = glassBorder(CardBorder.of(GlassButtonDefaults.borderColor()))
+/** The pill of a [FloatingPillBar], with [room] for its slots. */
+@Composable
+private fun FloatingPill(items: List<FloatingPillItem>, room: Dp) {
+    val slots = PillSlots(rememberLabelWidths(items.map { it.label }, pillLabelStyle), room)
+    val selected = items.indexOfFirst { it.selected == true }
+    val drag = rememberIndicatorDrag(selected)
+    val liquid = isLiquidGlass()
+    // The bar with its tabs on it, for the lens over them to bend
+    val bar = rememberGlassBackdrop(behind = LocalGlassBackdrop.current)
+
+    Box(modifier = Modifier.size(width = slots.width + PillInset * 2, height = FloatingPillHeight)) {
+        Surface(
+            modifier = Modifier
+                .fillMaxSize()
+                .then(if (liquid) Modifier.backdropSource(bar) else Modifier)
+                .glassFill(GlassButtonDefaults.containerColor(), CircleShape),
+            shape = CircleShape,
+            color = Color.Transparent,
+            border = glassBorder(CardBorder.of(GlassButtonDefaults.borderColor()))
+        ) {
+            Box(modifier = Modifier.padding(horizontal = PillInset)) {
+                // Placed from the left on either layout direction, as the slots are measured
+                SelectionIndicator(
+                    drag = drag,
+                    selected = selected,
+                    modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
+                )
+                Row(
+                    modifier = Modifier.fillMaxSize(),
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    BoxWithConstraints(modifier = Modifier.padding(horizontal = PillInset)) {
-                        val weights = pillLabelWeights(items.map { it.label }, maxWidth)
-
-                        // Placed from the left on either layout direction, as the slots are measured
-                        SelectionIndicator(
-                            drag = drag,
-                            selected = selected,
-                            modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
-                        )
-                        Row(
-                            modifier = Modifier.fillMaxSize(),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            items.forEachIndexed { index, item ->
-                                PillAction(
-                                    item = item,
-                                    weight = weights?.get(index) ?: 1f,
-                                    showLabel = weights != null,
-                                    modifier = Modifier
-                                        .onPlaced { coordinates ->
-                                            val left = coordinates.positionInParent().x.roundToInt()
-                                            drag.slots[index] = left until left + coordinates.size.width
-                                        }
-                                        .then(
-                                            if (index == selected) {
-                                                Modifier.drawsIndicator(drag, index) { items[it].onClick() }
-                                            } else {
-                                                Modifier
-                                            }
-                                        )
+                    items.forEachIndexed { index, item ->
+                        PillAction(
+                            item = item,
+                            weight = slots.weights[index],
+                            labelFits = slots.labelsFit,
+                            modifier = Modifier
+                                .onPlaced { coordinates ->
+                                    val left = coordinates.positionInParent().x.roundToInt()
+                                    drag.slots[index] = left until left + coordinates.size.width
+                                }
+                                .then(
+                                    if (index == selected) {
+                                        Modifier.drawsIndicator(drag, index) { items[it].onClick() }
+                                    } else {
+                                        Modifier
+                                    }
                                 )
-                            }
-                        }
+                        )
                     }
                 }
-                // Beside the bar rather than in it, which would cut the lens off at its edge
-                if (liquid) {
-                    IndicatorLens(
-                        drag = drag,
-                        selected = selected,
-                        bar = bar,
-                        modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
-                    )
-                }
             }
+        }
+        // Beside the bar rather than in it, which would cut the lens off at its edge
+        if (liquid) {
+            IndicatorLens(
+                drag = drag,
+                selected = selected,
+                bar = bar,
+                modifier = Modifier.align(AbsoluteAlignment.CenterLeft)
+            )
         }
     }
 }
@@ -321,7 +332,7 @@ private fun SelectionIndicator(drag: IndicatorDrag, selected: Int, modifier: Mod
     val motion = drag.motion(selected) ?: return
     val density = LocalDensity.current
     val liquid = isLiquidGlass()
-    val colors = BottomActionTone.Accent.colors(liquid)
+    val colors = ActionTone.Accent.colors(liquid)
 
     Box(
         modifier = modifier
@@ -366,92 +377,112 @@ private fun IndicatorLens(drag: IndicatorDrag, selected: Int, bar: GlassBackdrop
 private fun lensAlpha(lift: Float) = (lift * 4).coerceIn(0f, 1f)
 
 /**
- * One action of the pill: its icon over a short label, in a [weight] share of the pill, a selected
- * tab on the shared indicator. Without its label the action explains itself through a tooltip.
+ * One action of the pill: its icon over its name, in a [weight] share of the pill, a selected tab on
+ * the shared indicator. Where the names do not all fit, a tab goes by its icon and a tooltip, while
+ * a plain action keeps as much of its name as the slot holds, as its icon alone would say too little.
  */
 @Composable
 private fun RowScope.PillAction(
     item: FloatingPillItem,
     weight: Float,
-    showLabel: Boolean,
+    labelFits: Boolean,
     modifier: Modifier = Modifier
 ) {
-    val tone = if (item.selected == true) BottomActionTone.Accent else BottomActionTone.Neutral
-    val colors = tone.colors(isLiquidGlass())
-    val contentColor by animateColorAsState(colors.content, label = "pill_action_content")
+    val contentColor by animateColorAsState(pillContentColor(item), label = "pill_action_content")
+    val showLabel = labelFits || item.selected == null
     val description = item.contentDescription ?: item.label
     val interactionSource = remember { MutableInteractionSource() }
-    val shape = rememberPressShape(interactionSource, CircleShape)
+    val shape = rememberPressShape(interactionSource, CircleShape, item.enabled)
 
-    val action: @Composable () -> Unit = {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(PillActionHeight)
-                // Without a fill of its own the slot has no outline to round, so it sinks instead
-                .pressScale(interactionSource, label = "pill_action_press_scale")
-                .clip(shape)
-                .clickable(
-                    interactionSource = interactionSource,
-                    indication = shapedIndication(shape),
-                    role = if (item.selected != null) Role.Tab else Role.Button,
-                    onClick = rememberHapticClick(item.onClick)
+    Box(modifier = item.modifier.then(modifier).weight(weight)) {
+        IconTooltip(text = description.takeIf { !showLabel }) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(PillActionHeight)
+                    // Without a fill of its own the slot has no outline to round, so it sinks instead
+                    .pressScale(interactionSource, item.enabled, label = "pill_action_press_scale")
+                    .clip(shape)
+                    .clickable(
+                        interactionSource = interactionSource,
+                        indication = shapedIndication(shape),
+                        enabled = item.enabled,
+                        role = if (item.selected != null) Role.Tab else Role.Button,
+                        onClick = rememberHapticClick(item.onClick)
+                    )
+                    .semantics {
+                        contentDescription = description
+                        item.selected?.let { selected = it }
+                    },
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = item.icon,
+                    contentDescription = null,
+                    tint = contentColor,
+                    modifier = Modifier.size(22.dp)
                 )
-                .semantics {
-                    contentDescription = description
-                    item.selected?.let { selected = it }
-                },
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            Icon(
-                imageVector = item.icon,
-                contentDescription = null,
-                tint = contentColor,
-                modifier = Modifier.size(22.dp)
-            )
-            if (showLabel) {
-                Text(
-                    text = item.label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = contentColor,
-                    maxLines = 1,
-                    modifier = Modifier
-                        .padding(horizontal = PillLabelPadding)
-                        .clearAndSetSemantics {}
-                )
+                if (showLabel) {
+                    Text(
+                        text = item.label,
+                        style = pillLabelStyle,
+                        color = contentColor,
+                        // A slot sized to its name can come out a pixel short of it
+                        softWrap = false,
+                        overflow = if (labelFits) TextOverflow.Clip else TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .padding(horizontal = PillLabelPadding)
+                            .clearAndSetSemantics {}
+                    )
+                }
             }
         }
+        item.menu?.invoke()
     }
+}
 
-    IconTooltip(
-        text = description.takeIf { !showLabel },
-        modifier = item.modifier.then(modifier).weight(weight),
-        content = action
-    )
+/** Color of [item]'s icon and name, on the indicator for the selected tab and on the bare pill for the rest. */
+@Composable
+private fun pillContentColor(item: FloatingPillItem): Color {
+    val liquid = isLiquidGlass()
+    val color = when {
+        item.selected == true -> ActionTone.Accent.colors(liquid).content
+        item.tone == ActionTone.Accent -> LocalAccent.current ?: MaterialTheme.colorScheme.primary
+        else -> item.tone.colors(liquid).content
+    }
+    return if (item.enabled) color else color.copy(alpha = color.alpha * Defaults.DISABLED_ALPHA)
 }
 
 /**
- * Shares of the pill's [width] for actions labelled [labels]: equal while every label fits its
- * equal share, sized to the labels while they fit together, and null once they cannot all fit,
- * which leaves the actions to their icons rather than cutting any label short.
+ * How a pill shares its [room] between names as wide as [labels]: equally while each fits its equal
+ * share, else by what each takes.
  */
-@Composable
-private fun pillLabelWeights(labels: List<String>, width: Dp): List<Float>? {
-    val labelWidths = rememberLabelWidths(labels, MaterialTheme.typography.labelSmall)
+internal class PillSlots(labels: List<Dp>, room: Dp) {
+    private val needed = labels.map { it + PillLabelPadding * 2 }
+    private val total = needed.fold(0.dp, Dp::plus)
 
-    return remember(labelWidths, width) {
-        if (labels.isEmpty()) return@remember null
-        val needed = labelWidths.map { it + PillLabelPadding * 2 }
-        val total = needed.fold(0.dp) { sum, labelWidth -> sum + labelWidth }
-        when {
-            needed.all { it <= width / labels.size } -> labels.map { 1f }
-            // Room left over is shared evenly, so a short label is not squeezed against a long one
-            total <= width -> needed.map { (it + (width - total) / labels.size).value }
-            else -> null
-        }
+    /** Whether every name has the room to be read in full. */
+    val labelsFit = total <= room
+
+    /**
+     * What the slots take between them, no more than they need, so a few actions sit on a compact
+     * pill in the middle rather than spread across the whole screen.
+     */
+    val width = minOf(room, maxOf(total, PillSlotWidth * labels.size))
+
+    /** The share of each slot. */
+    val weights: List<Float> = if (!labelsFit || needed.all { it <= width / labels.size }) {
+        labels.map { 1f }
+    } else {
+        // Room left over is shared evenly, so a short name is not squeezed against a long one
+        needed.map { (it + (width - total) / labels.size).value }
     }
 }
+
+/** Typography of an action's name, shared so a measured fit matches what gets drawn. */
+internal val pillLabelStyle: TextStyle
+    @Composable get() = MaterialTheme.typography.labelSmall
 
 private val FloatingPillHeight = 64.dp
 private val PillActionHeight = 52.dp
@@ -459,6 +490,8 @@ private val PillInset = 6.dp
 
 /** How much larger than the indicator the lens is, enough to reach over both edges of the bar. */
 private val LensGrowth = 24.dp
-private val PillSlotMaxWidth = 96.dp
+
+/** How wide a slot is where the names leave it the choice. */
+private val PillSlotWidth = 96.dp
 private val PillLabelPadding = 4.dp
 private val SelectedEdgeWidth = 1.dp

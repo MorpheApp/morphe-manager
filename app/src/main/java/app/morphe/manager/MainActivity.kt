@@ -74,6 +74,8 @@ class MainActivity : ComponentActivity() {
 
     private val foregroundWork: ForegroundWork by inject()
 
+    private val updateNotifications: UpdateNotifications by inject()
+
     private val mainViewModel: MainViewModel by viewModel()
 
     // Scoped to the activity rather than to the main screen, as other screens share it
@@ -232,18 +234,25 @@ class MainActivity : ComponentActivity() {
         when (intent.action) {
             // Changelog action of an update notification: checks for nothing on the way in, so the
             // notes are read against the installed version
-            ACTION_SHOW_BUNDLE_CHANGELOG -> mainViewModel.navigator.open(
-                Screen.Changelog(
-                    ChangelogRequest(
-                        intent.getIntExtra(EXTRA_CHANGELOG_BUNDLE_UID, PatchBundleRepository.DEFAULT_SOURCE_UID)
+            ACTION_SHOW_BUNDLE_CHANGELOG -> {
+                updateNotifications.cancelBundleUpdate()
+                mainViewModel.navigator.open(
+                    Screen.Changelog(
+                        ChangelogRequest(
+                            intent.getIntExtra(EXTRA_CHANGELOG_BUNDLE_UID, PatchBundleRepository.DEFAULT_SOURCE_UID)
+                        )
                     )
                 )
-            )
+            }
 
             // Same action on a manager update notification. This one does resolve the release on
             // the way in, because the notes it shows belong to a version that is not installed yet
-            ACTION_SHOW_MANAGER_CHANGELOG ->
-                mainViewModel.navigator.open(Screen.ManagerChangelog(expectsUpdate = true))
+            ACTION_SHOW_MANAGER_CHANGELOG -> {
+                updateNotifications.cancelManagerUpdate()
+                mainViewModel.navigator.open(
+                    Screen.ManagerChangelog(updateFrom = intent.getStringExtra(EXTRA_UPDATE_FROM_VERSION))
+                )
+            }
 
             // Batch result notification: reopens the queue it reports about
             ACTION_SHOW_BATCH_RESULT -> mainViewModel.openBatchResult()
@@ -331,6 +340,12 @@ class MainActivity : ComponentActivity() {
 
         /** Action behind the changelog button of a manager update notification. */
         const val ACTION_SHOW_MANAGER_CHANGELOG = "app.morphe.manager.action.SHOW_MANAGER_CHANGELOG"
+
+        /**
+         * Version installed when the manager update notification was posted. The task keeps the intent
+         * past the update, and by this it is told from one that is still to be installed.
+         */
+        const val EXTRA_UPDATE_FROM_VERSION = "update_from_version"
 
         /** Action behind a notification opening an app's information. */
         const val ACTION_SHOW_APP_INFO = "app.morphe.manager.action.SHOW_APP_INFO"

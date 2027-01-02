@@ -69,6 +69,7 @@ class MainNavigationTest {
     private val pagerState = PagerState(MainPage.APPS.ordinal) { MainPage.entries.size }
     private val gesture = DirectNavigationEventInput()
     private var isCovered by mutableStateOf(false)
+    private var isShown by mutableStateOf(true)
     private lateinit var inputModes: InputModeManager
     private lateinit var focusManager: FocusManager
 
@@ -84,7 +85,7 @@ class MainNavigationTest {
     private fun showPages() = rule.setContent {
         inputModes = LocalInputModeManager.current
         focusManager = LocalFocusManager.current
-        MaterialTheme {
+        if (isShown) MaterialTheme {
             MainPagerScaffold(
                 pagerState = pagerState,
                 pageScroll = { listState },
@@ -125,6 +126,26 @@ class MainNavigationTest {
 
         rule.runOnIdle { isCovered = false }
         tab().assertIsDisplayed()
+    }
+
+    @Test
+    fun `a page turned to from a screen over this one is there as that uncovers it`() {
+        showPages()
+        rule.runOnIdle { pagerState.requestScrollToPage(MainPage.SOURCES.ordinal) }
+        rule.onNodeWithTag(LIST).assertIsNotDisplayed()
+
+        rule.runOnIdle { isShown = false }
+        rule.runOnIdle { pagerState.requestScrollToPage(MainPage.APPS.ordinal) }
+        rule.mainClock.autoAdvance = false
+        rule.runOnUiThread { isShown = true }
+        // Composed in one frame and laid out by the next, which leaves no time for a turn to be seen
+        repeat(2) {
+            rule.mainClock.advanceTimeByFrame()
+            rule.waitForIdle()
+        }
+
+        rule.onNodeWithTag(LIST).assertIsDisplayed()
+        assertEquals(MainPage.APPS.ordinal to 0f, pagerState.position)
     }
 
     /** Opens [page] and holds a back gesture on it, as far as it goes before it is let go. */

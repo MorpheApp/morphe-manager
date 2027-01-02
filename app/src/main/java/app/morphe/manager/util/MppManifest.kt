@@ -22,12 +22,15 @@ data class MppManifest(
 )
 
 /**
- * Whether the URI holds a patch bundle: named .mpp, or carrying a bundle manifest under any name, as
- * messengers rename the files they pass on. Reads the file, so it is called off the main thread.
+ * Whether a file is a patch bundle: one with the [name] of a bundle, or with a bundle's [manifest]
+ * under any name, as messengers rename the files they pass on.
  */
+fun isPatchBundle(name: String?, manifest: MppManifest?): Boolean =
+    manifest != null || name?.endsWith(".$MPP_EXTENSION", ignoreCase = true) == true
+
+/** Whether the URI holds a patch bundle. Reads the file, so it is called off the main thread. */
 fun Uri.isPatchBundle(contentResolver: ContentResolver): Boolean =
-    displayName(contentResolver)?.endsWith(".$MPP_EXTENSION", ignoreCase = true) == true ||
-            readMppManifest(contentResolver) != null
+    isPatchBundle(displayName(contentResolver), readMppManifest(contentResolver))
 
 /**
  * The manifest of a .mpp patch bundle, or null when it cannot be read or declares none of a bundle's

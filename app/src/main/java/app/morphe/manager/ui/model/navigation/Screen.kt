@@ -9,6 +9,7 @@ import android.net.Uri
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.navigation3.runtime.NavKey
+import app.morphe.manager.BuildConfig
 import app.morphe.manager.domain.batch.BatchTarget
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.manager.Category
@@ -76,6 +77,10 @@ sealed interface Screen : NavKey {
     /** Which of its apps the source [uid] brings, searched by [query] at first. */
     @Serializable
     data class SourceApps(val uid: Int, val query: String = "") : Screen
+
+    /** Where sources are added, from links and from files on the device. */
+    @Serializable
+    data object AddSource : Screen
 
     /** The source a [link] from outside the app asks to add, or the part of it the link names. */
     @Serializable
@@ -176,11 +181,22 @@ sealed interface Screen : NavKey {
     /**
      * The changelog of the manager, which its updates are installed from.
      *
-     * @param expectsUpdate Whether it is opened for an update, which it then keeps to even when the
-     *   check comes back empty.
+     * @param updateFrom The version installed when it was opened for an update, or null where it was
+     *   opened for the changelog alone.
      */
     @Serializable
-    data class ManagerChangelog(val expectsUpdate: Boolean = false) : Screen
+    data class ManagerChangelog(val updateFrom: String? = null) : Screen {
+        /**
+         * Whether an update is still to come, which the screen then keeps to even when the check comes
+         * back empty. Installing one restarts the app on this same screen, with nothing left to expect.
+         */
+        val expectsUpdate: Boolean get() = updateFrom == BuildConfig.VERSION_NAME
+
+        companion object {
+            /** The screen opened to update the version installed now. */
+            fun forUpdate() = ManagerChangelog(updateFrom = BuildConfig.VERSION_NAME)
+        }
+    }
 
     /** The open-source licenses the manager is built on, a list of its own opened from the settings. */
     @Serializable

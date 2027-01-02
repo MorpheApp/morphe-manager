@@ -54,11 +54,11 @@ fun HiddenAppsScreen(
                 title = stringResource(R.string.home_app_hidden_apps_title),
                 subtitle = pluralStringResource(R.plurals.home_category_app_count, items.size, items.size.toString()),
                 subtitleLoading = homeAppState == null,
-                onBack = onBack
+                onBack = onBack,
+                takeover = if (selection.isActive) ListSelection(selection, scope = items.map { it.id }) else null
             ) {
-                // Gives way to the selection bar, which brings back whatever part of the list is picked
                 AnimatedVisibility(
-                    visible = items.isNotEmpty() && !selection.isActive,
+                    visible = items.isNotEmpty(),
                     enter = Animations.headerActionEnter,
                     exit = Animations.headerActionExit
                 ) {
@@ -73,23 +73,17 @@ fun HiddenAppsScreen(
         },
         bottomBar = if (selection.isActive) {
             {
-                DockedPanel(visible = true, onBack = selection::end) {
-                    SelectionActionBar(
-                        selectedCount = selection.size,
-                        totalCount = items.size,
-                        onSelectAll = { selection.setAll(items.map { it.id }) },
-                        onDeselectAll = selection::clear,
-                        actions = listOf(
-                            SelectionAction(
-                                icon = MaterialSymbols.Rounded.Visibility,
-                                label = stringResource(R.string.unhide),
-                                onClick = { pendingUnhide = items.filter { selection.contains(it.id) } },
-                                tone = ActionTone.Tertiary
-                            )
-                        ),
-                        onCancel = selection::end
+                SelectionBar(
+                    selection = selection,
+                    actions = listOf(
+                        SelectionAction(
+                            icon = MaterialSymbols.Rounded.Visibility,
+                            label = stringResource(R.string.unhide),
+                            onClick = { pendingUnhide = items.filter { selection.contains(it.id) } },
+                            tone = ActionTone.Accent
+                        )
                     )
-                }
+                )
             }
         } else null
     ) {
@@ -112,7 +106,7 @@ fun HiddenAppsScreen(
                         onToggleSelection = { selection.pick(item.id) },
                         onUnhide = unhideReporting(item, homeApps::unhideApp),
                         onOpenPatches = { onOpenPatches(item) },
-                        modifier = Modifier.animatedListItem(this).risesOverPanel(selection.latest == item.id)
+                        modifier = Modifier.animatedListItem(this).risesOverBar(selection.latest == item.id)
                     )
                 }
             }

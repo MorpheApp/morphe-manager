@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import app.morphe.manager.domain.bundles.PatchBundleSource
-import app.morphe.manager.domain.manager.Category
 import app.morphe.manager.ui.model.CategoryGroup
 import app.morphe.manager.ui.screen.shared.CategoryDialogsState
 import app.morphe.manager.ui.screen.shared.SelectionState
@@ -28,33 +27,21 @@ sealed interface SourceReorder {
 }
 
 /**
- * What the sources page docks over its lower edge: the panel sources are added from, the options
- * the list is arranged by, a selection of sources and the reorder it leads to, or the same for a
- * category of them. Held by the screen, whose navigation gives way to whichever is up. Only one
- * ever is, as entering one leaves the others.
+ * What the sources page is taken up with: a selection of sources, or a reorder of them or of their
+ * categories. Held by the screen, whose navigation gives way to either. Only one is ever up, as
+ * entering it leaves the other.
  */
 @Stable
 class SourcesPageState internal constructor(
     /** The sources picked, by uid. */
     val selection: SelectionState<Int>,
     val listState: LazyListState,
-    addingSource: MutableState<Boolean>,
     showingIssues: MutableState<Boolean>
 ) {
-    /** Whether the add panel is open. Kept while the picker it opens for files covers the page. */
-    var isAddingSource by addingSource
-        private set
-
-    var isListOptionsOpen by mutableStateOf(false)
-
     val isSelecting: Boolean
         get() = selection.isActive
 
     var reorder by mutableStateOf<SourceReorder?>(null)
-        private set
-
-    /** The category whose actions are open. */
-    var activeCategory by mutableStateOf<Category?>(null)
         private set
 
     val categoryDialogs = CategoryDialogsState()
@@ -70,65 +57,21 @@ class SourcesPageState internal constructor(
     var isShowingIssues by showingIssues
         private set
 
-    /** True while a panel owns the page's lower edge, which the navigation then gives way to. */
-    val isFooterBarVisible: Boolean
-        get() = isAddingSource || isListOptionsOpen || isSelecting || activeCategory != null || isReordering
-
-    /** Opens the panel sources are added from, which the options and a selection give way to. */
-    fun openAddSource() {
-        exitSelection()
-        closeCategory()
-        isListOptionsOpen = false
-        isAddingSource = true
-    }
-
-    fun closeAddSource() {
-        isAddingSource = false
-    }
-
-    /** Opens or closes the options the list is arranged by, which a selection gives way to. */
-    fun toggleListOptions() {
-        if (!isListOptionsOpen) {
-            exitSelection()
-            closeCategory()
-            isAddingSource = false
-        }
-        isListOptionsOpen = !isListOptionsOpen
-    }
-
-    /** Starts a selection on the source [uid] was long-pressed on. */
-    fun startSelection(uid: Int) {
-        isAddingSource = false
-        isListOptionsOpen = false
-        closeCategory()
-        selection.pick(uid)
-    }
-
-    fun exitSelection() = selection.end()
-
-    /** Opens the actions of the [category] long-pressed. */
-    fun openCategory(category: Category) {
-        isAddingSource = false
-        isListOptionsOpen = false
-        activeCategory = category
-    }
-
-    fun closeCategory() {
-        activeCategory = null
-    }
+    /** True while a selection or a reorder is under way, which the navigation gives way to. */
+    val isEditing: Boolean
+        get() = isSelecting || isReordering
 
     /**
      * Leaves the selection for dragging the sources into a new order, which picks none. Only those
      * of [category] are listed and moved when it is given.
      */
     fun startReorder(category: CategoryGroup<PatchBundleSource>?) {
-        exitSelection()
+        selection.end()
         reorder = SourceReorder.Sources(category)
     }
 
-    /** Leaves the actions of a category for dragging all of them, now in [order], into a new one. */
+    /** Starts dragging the categories, by id and now in [order], into a new one. */
     fun startCategoryReorder(order: List<String>) {
-        closeCategory()
         reorder = SourceReorder.Categories(order)
     }
 
@@ -137,8 +80,7 @@ class SourcesPageState internal constructor(
     }
 
     fun showIssues() {
-        exitSelection()
-        closeCategory()
+        selection.end()
         exitReorder()
         isShowingIssues = true
     }
@@ -152,9 +94,8 @@ class SourcesPageState internal constructor(
 fun rememberSourcesPageState(): SourcesPageState {
     val selection = rememberSelectionState<Int>()
     val listState = rememberLazyListState()
-    val addingSource = rememberSaveable { mutableStateOf(false) }
     val showingIssues = rememberSaveable { mutableStateOf(false) }
-    return remember(selection, listState, addingSource, showingIssues) {
-        SourcesPageState(selection, listState, addingSource, showingIssues)
+    return remember(selection, listState, showingIssues) {
+        SourcesPageState(selection, listState, showingIssues)
     }
 }

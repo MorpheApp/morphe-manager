@@ -76,7 +76,6 @@
     <string name="home_sources_are_loading">Sources are loading, please wait…</string>
     <string name="home_sources_no_patches">None of the enabled sources has patches</string>
     <string name="home_search_apps">Search apps</string>
-    <string name="list_options_title">Sort and filter</string>
     <string name="list_options_state_description">Sorted by %1$s, filtered by %2$s</string>
     <!-- Orders every sortable list offers -->
     <string name="list_sort_manual">Manual</string>
@@ -257,7 +256,6 @@
     <string name="sources_dialog_paste_no_links">No links found on the clipboard</string>
     <string name="sources_dialog_local">Local</string>
     <string name="sources_dialog_local_files">Select patch source files</string>
-    <string name="sources_dialog_local_invalid_extension">File must have a .mpp extension</string>
     <!-- %s is the name of the local source that another version of the same bundle replaces -->
     <string name="sources_dialog_local_updates">Updates %s</string>
     <string name="sources_dialog_url_valid">Valid repository or JSON URL</string>
@@ -528,7 +526,6 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="header_creator_guide_positioning_body">Drag and pinch the image in the editor, or size it with the slider. The dashed box marks where the stock logo sits, and guides appear when the image lines up with it.</string>
 
     <!-- Batch patching -->
-    <string name="batch_patch_action">Patch selected</string>
     <string name="batch_patch_title">Batch patching</string>
     <string name="batch_patch_planning">Preparing the queue…</string>
     <string name="batch_patch_preparing_next">Preparing the next app…</string>
@@ -1683,6 +1680,8 @@ Details: %2$s"</string>
     <string name="accessibility_app_moved_announcement">%1$s moved to position %2$s of %3$s</string>
     <string name="accessibility_scroll_to_top">Scroll to top of list</string>
     <string name="rename">Rename</string>
+    <!-- Short label under the button that opens the rest of the actions on what is selected -->
+    <string name="more">More</string>
     <string name="more_options">More options</string>
     <string name="import_">Import</string>
     <string name="export">Export</string>
@@ -1786,6 +1785,7 @@ Details: %2$s"</string>
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
     <string name="manager_update_progress_size">%1$s / %2$s MB</string>
     <string name="manager_update_not_ready">This release is still being published. Try again in a few minutes</string>
+    <string name="manager_update_check_failed">Couldn\'t check for the update. Check your internet connection and try again</string>
     <string name="update_download_missing">The downloaded update is no longer available. Download it again</string>
     <string name="failed_to_check_updates">Failed to check for updates: %s</string>
     <string name="failed_to_download_update">Failed to download update: %s</string>

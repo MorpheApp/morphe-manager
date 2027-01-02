@@ -110,8 +110,6 @@ private fun LanguageList(
             )
         }
     ) {
-        SearchFieldBackHandler(search)
-
         PageLazyList(
             query = search.query,
             verticalArrangement = Arrangement.spacedBy(SegmentGap),

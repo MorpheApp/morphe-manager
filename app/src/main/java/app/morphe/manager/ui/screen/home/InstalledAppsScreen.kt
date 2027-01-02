@@ -51,20 +51,26 @@ fun InstalledAppsScreen(
     }
     // Picked from a menu as every list's filter is, in the order the filters narrow the list
     val filterOptions = listOf(
-        SortModeOption(AppFilter.All, stringResource(R.string.home_category_all_apps)),
-        SortModeOption(AppFilter.UserOnly, stringResource(R.string.home_installed_app_picker_filter_user)),
-        SortModeOption(AppFilter.SystemOnly, stringResource(R.string.home_installed_app_picker_filter_system))
+        ListOption(AppFilter.All, stringResource(R.string.home_category_all_apps)),
+        ListOption(AppFilter.UserOnly, stringResource(R.string.home_installed_app_picker_filter_user)),
+        ListOption(AppFilter.SystemOnly, stringResource(R.string.home_installed_app_picker_filter_system))
     )
-    val filterLabel = filterOptions.first { it.value == appFilter }.title
+    val filter = ListOptionSection(
+        titleRes = R.string.filter,
+        current = appFilter,
+        options = filterOptions,
+        narrows = appFilter != AppFilter.UserOnly,
+        onSelect = { appFilter = it }
+    )
 
     PageScaffold(
         header = {
             PageHeader(
                 title = stringResource(R.string.home_installed_app_picker_title),
                 // The filter names itself here, so switching it says what the list now holds
-                subtitle = listOf(
+                subtitle = listOfNotNull(
                     pluralStringResource(R.plurals.home_category_app_count, filtered.size, filtered.size.toString()),
-                    filterLabel
+                    filter.currentTitle
                 ).joinToString(" · "),
                 subtitleLoading = isLoading,
                 onBack = onBack,
@@ -72,19 +78,10 @@ fun InstalledAppsScreen(
                 searchLabel = stringResource(R.string.home_search_apps),
                 searchEnabled = !isLoading
             ) {
-                SortModeAction(
-                    icon = MaterialSymbols.Rounded.Filter_list,
-                    contentDescription = stringResource(R.string.filter),
-                    current = appFilter,
-                    default = AppFilter.UserOnly,
-                    options = filterOptions,
-                    onSelect = { appFilter = it }
-                )
+                ListOptionsAction(sections = listOf(filter), icon = MaterialSymbols.Rounded.Filter_list)
             }
         }
     ) {
-        SearchFieldBackHandler(search)
-
         PageLazyList(
             query = search.query,
             order = appFilter,

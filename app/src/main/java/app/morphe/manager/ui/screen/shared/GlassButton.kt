@@ -172,7 +172,7 @@ fun ActionGlassButton(
     modifier: Modifier = Modifier,
     text: String? = null,
     showLabel: Boolean = false,
-    tone: BottomActionTone = BottomActionTone.Neutral,
+    tone: ActionTone = ActionTone.Neutral,
     enabled: Boolean = true,
     showProgress: Boolean = false,
     contentDescription: String? = null,

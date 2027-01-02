@@ -100,8 +100,6 @@ fun AppPatchesScreen(cardId: String, homeViewModel: HomeViewModel, onBack: () ->
         footer = translateFooter(hasContent = shownSources.isNotEmpty()),
         hideFooterWhileTyping = true
     ) {
-        SearchFieldBackHandler(search)
-
         PageBody(loading = sources == null) {
             if (shownSources.isEmpty()) {
                 PageCenter { PatchesListEmptyState() }

@@ -261,8 +261,6 @@ fun PatchOptionsScreen(
         accentColor = rememberAppColor(editor.packageName),
         alwaysShowBand = true
     ) {
-        SearchFieldBackHandler(search)
-
         PageScrollColumn(
             query = search.query,
             // Spaced as the patch list the page opens from

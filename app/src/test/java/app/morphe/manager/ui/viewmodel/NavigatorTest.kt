@@ -289,6 +289,22 @@ class NavigatorTest {
     }
 
     @Test
+    fun `the changelog opened for an update expects it until the app is updated`() {
+        val pending = Screen.ManagerChangelog.forUpdate()
+        val installed = Screen.ManagerChangelog(updateFrom = "0.0.1")
+        listOf(installed, pending).forEach(navigator::open)
+
+        val restored = startedOver(savedState.savedStateProvider().saveState())
+
+        assertOpen(Screen.Home, installed, pending, on = restored)
+        assertEquals(
+            listOf(false, true),
+            restored.screens.filterIsInstance<Screen.ManagerChangelog>().map { it.expectsUpdate }
+        )
+        assertFalse(Screen.ManagerChangelog().expectsUpdate)
+    }
+
+    @Test
     fun `the steps of a run are gone with the run once the system has ended the app`() {
         listOf(appInfo, Screen.ApkSource(), Screen.ApkDownload()).forEach(navigator::open)
 

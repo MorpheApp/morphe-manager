@@ -12,6 +12,7 @@ import android.os.Environment
 import android.text.format.DateUtils
 import android.util.LruCache
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.SortModeSpec
 import app.morphe.manager.util.APK_EXTENSIONS
 import app.morphe.manager.util.APK_MIMETYPE
 import app.morphe.manager.util.APPLICATION_MIMETYPE
@@ -180,17 +182,13 @@ private fun decodeSampledThumbnail(open: () -> InputStream): ImageBitmap? {
     }
 }
 
-private enum class SortMode {
-    NAME_ASC, NAME_DESC, SIZE_DESC, SIZE_ASC, DATE_DESC, DATE_ASC;
-
-    fun labelRes() = when (this) {
-        NAME_ASC  -> R.string.list_sort_name_asc
-        NAME_DESC -> R.string.list_sort_name_desc
-        SIZE_DESC -> R.string.file_picker_sort_size_desc
-        SIZE_ASC  -> R.string.file_picker_sort_size_asc
-        DATE_DESC -> R.string.file_picker_sort_date_desc
-        DATE_ASC  -> R.string.file_picker_sort_date_asc
-    }
+private enum class SortMode(@param:StringRes override val labelRes: Int) : SortModeSpec {
+    NAME_ASC(R.string.list_sort_name_asc),
+    NAME_DESC(R.string.list_sort_name_desc),
+    SIZE_DESC(R.string.file_picker_sort_size_desc),
+    SIZE_ASC(R.string.file_picker_sort_size_asc),
+    DATE_DESC(R.string.file_picker_sort_date_desc),
+    DATE_ASC(R.string.file_picker_sort_date_asc)
 }
 
 // Returns null when the directory cannot be read (permission denied or I/O error)
@@ -257,7 +255,6 @@ fun FilePickerScreen(
         mutableStateOf(enumByNameOrNull<SortMode>(prefs.filePickerSortMode.getBlocking()) ?: SortMode.DATE_DESC)
     }
     var showHiddenFiles by remember { mutableStateOf(prefs.filePickerShowHiddenFiles.getBlocking()) }
-    var showViewMenu by remember { mutableStateOf(false) }
     var showNewFolder by remember { mutableStateOf(false) }
     val search = rememberSearchFieldState(searchable = currentDir != null)
     val checkedFiles = rememberSaveable(
@@ -318,7 +315,6 @@ fun FilePickerScreen(
 
     // Back goes up through the folders first, while the arrow in the header leaves the picker
     BackHandler(enabled = currentDir != null) { navigateBack() }
-    SearchFieldBackHandler(search)
 
     PageScaffold(
         header = {
@@ -347,54 +343,33 @@ fun FilePickerScreen(
                         enabled = currentDir != null
                     )
                 }
-                Box {
-                    TitleAction(
-                        icon = MaterialSymbols.Rounded.Sort.autoMirrored,
-                        contentDescription = stringResource(R.string.sort),
-                        onClick = { showViewMenu = true },
-                        style = TitleActionStyle.Toggle,
-                        active = showViewMenu
-                    )
-                    AppDropdownMenu(
-                        expanded = showViewMenu,
-                        onDismissRequest = { showViewMenu = false }
-                    ) {
-                        SortMode.entries.forEach { mode ->
-                            AppDropdownMenuItem(
-                                text = stringResource(mode.labelRes()),
-                                selected = sortMode == mode,
-                                onClick = {
-                                    sortMode = mode
-                                    showViewMenu = false
-                                    coroutineScope.launch { prefs.filePickerSortMode.update(mode.name) }
-                                }
-                            )
+                ListOptionsAction(
+                    sections = listOf(
+                        listOptionSection(R.string.sort, sortMode, default = SortMode.DATE_DESC) { mode ->
+                            sortMode = mode
+                            coroutineScope.launch { prefs.filePickerSortMode.update(mode.name) }
                         }
-                        SettingsDivider(fullWidth = true)
-                        AppDropdownMenuItem(
-                            text = stringResource(R.string.file_picker_show_hidden_files),
-                            trailing = {
-                                SelectionCheckIndicator(
-                                    ToggleableState(showHiddenFiles)
-                                )
-                            },
-                            modifier = Modifier.semantics { role = Role.Checkbox },
-                            onClick = {
-                                val next = !showHiddenFiles
-                                showHiddenFiles = next
-                                coroutineScope.launch { prefs.filePickerShowHiddenFiles.update(next) }
-                            }
-                        )
-                        // Pulling the list down does the same, but a gesture is out of reach on a
-                        // D-pad and for screen readers
-                        AppDropdownMenuItem(
-                            text = stringResource(R.string.refresh),
-                            onClick = {
-                                refresh()
-                                showViewMenu = false
-                            }
-                        )
-                    }
+                    )
+                ) { closeMenu ->
+                    AppDropdownMenuItem(
+                        text = stringResource(R.string.file_picker_show_hidden_files),
+                        trailing = { SelectionCheckIndicator(ToggleableState(showHiddenFiles)) },
+                        modifier = Modifier.semantics { role = Role.Checkbox },
+                        onClick = {
+                            val next = !showHiddenFiles
+                            showHiddenFiles = next
+                            coroutineScope.launch { prefs.filePickerShowHiddenFiles.update(next) }
+                        }
+                    )
+                    // Pulling the list down does the same, but a gesture is out of reach on a
+                    // D-pad and for screen readers
+                    AppDropdownMenuItem(
+                        text = stringResource(R.string.refresh),
+                        onClick = {
+                            refresh()
+                            closeMenu()
+                        }
+                    )
                 }
             }
             // With a single storage its list holds nothing the trail does not already lead to

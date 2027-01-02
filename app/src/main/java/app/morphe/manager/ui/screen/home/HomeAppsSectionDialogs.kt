@@ -41,7 +41,7 @@ internal fun HomeAppsSectionDialogs(
         nameDescription = R.string.home_category_name_description,
         deleteMessage = R.string.home_category_delete_moves_apps,
         selection = { state.selectedPackages.keys.toSet() },
-        onSelectionMoved = state::exitMultiSelect
+        onSelectionMoved = state.selectedPackages::end
     )
 
     state.pendingHideItem?.let { item ->
@@ -66,7 +66,7 @@ internal fun HomeAppsSectionDialogs(
             primaryText = stringResource(R.string.delete),
             onConfirm = {
                 appActions.onDeleteMultiple(pendingItems)
-                state.exitMultiSelect()
+                state.selectedPackages.end()
                 state.pendingDeleteItems = null
             },
             onDismiss = { state.pendingDeleteItems = null },

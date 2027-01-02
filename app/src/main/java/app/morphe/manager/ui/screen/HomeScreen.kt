@@ -9,7 +9,7 @@ import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -46,7 +46,6 @@ import app.morphe.manager.ui.screen.sources.SourcesPage
 import app.morphe.manager.ui.screen.sources.rememberSourcesPageState
 import app.morphe.manager.ui.theme.SeasonalEvent
 import app.morphe.manager.ui.viewmodel.*
-import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.delay
@@ -59,6 +58,7 @@ import kotlin.time.Duration.Companion.milliseconds
  * The main screen: the sources, the apps and the settings as pages side by side, see
  * [MainPagerScaffold], with the dialogs any of them can raise.
  *
+ * @param pagerState Which of the pages is shown, kept outside for a screen over this one to turn them.
  * @param onOpen Opens another screen, such as a part of the settings.
  * @param onStartTour Restarts the onboarding tour.
  * @param onboardingState What the tour is shown by, null while none runs.
@@ -66,6 +66,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun HomeScreen(
     homeViewModel: HomeViewModel,
+    pagerState: PagerState,
     onOpen: (Screen) -> Unit,
     onStartTour: () -> Unit,
     onboardingState: OnboardingState?,
@@ -86,7 +87,6 @@ fun HomeScreen(
         homeViewModel.apps.refreshHiddenMounts()
     }
 
-    val pagerState = rememberPagerState(initialPage = MainPage.APPS.ordinal) { MainPage.entries.size }
     val openPage: (MainPage) -> Unit = { page ->
         scope.launch { pagerState.turnTo(page) }
     }
@@ -168,12 +168,10 @@ fun HomeScreen(
     // navigation, which gives way to them
     val sectionState = rememberHomeAppsSectionState(
         initialOrder = homeAppItems.map { it.id },
-        initialSourceGroupOrder = homeAppSourceGroups.map { it.uid },
-        initialCategoryOrder = homeAppCategoryState.categories.map { it.id },
         hasContent = homeAppItems.isNotEmpty() || hiddenAppItems.isNotEmpty()
     )
 
-    // Held here for the same reason, the sources' panels docking over their page's lower edge
+    // Held here for the same reason
     val sourcesPageState = rememberSourcesPageState()
     val settingsScroll = rememberScrollState()
     // Opened on just the sources in trouble, which a long list would otherwise bury
@@ -223,7 +221,7 @@ fun HomeScreen(
             // By the version found, so a newer release brings a swiped one back
             alert = AlertState.about(
                 listOfNotNull(homeViewModel.updatedManagerVersion?.takeIf(String::isNotEmpty))
-            ) { onOpen(Screen.ManagerChangelog(expectsUpdate = true)) },
+            ) { onOpen(Screen.ManagerChangelog.forUpdate()) },
             stage = updateViewModel.state,
             failed = updateViewModel.failure != null,
             download = updateViewModel::download,
@@ -282,8 +280,8 @@ fun HomeScreen(
         // By whatever the page on screen docks over its lower edge
         navigationCovered = {
             when (MainPage.entries[pagerState.currentPage]) {
-                MainPage.APPS -> sectionState.isFooterBarVisible
-                MainPage.SOURCES -> sourcesPageState.isFooterBarVisible
+                MainPage.APPS -> sectionState.isEditing
+                MainPage.SOURCES -> sourcesPageState.isEditing
                 MainPage.SETTINGS -> false
             }
         },
@@ -321,9 +319,7 @@ fun HomeScreen(
                 onboardingState = onboardingState,
                 alertsHeight = { alertsHeight.value },
                 onHeaderHeightChange = { pageHeaderHeights[MainPage.SOURCES] = it },
-                onOpen = onOpen,
-                // The new source's apps come up on the list, so that is where adding one ends
-                onSourceAdded = { openPage(MainPage.APPS) }
+                onOpen = onOpen
             )
 
             MainPage.SETTINGS -> SettingsPage(

@@ -5,17 +5,15 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
-import com.composables.icons.materialsymbols.MaterialSymbols
-import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * Toggle and query behind the search field over a list. Collapsing always clears the query, so a field the user can no longer reach cannot leave a list filtered.
+ * Toggle and query behind the search field over a list. Collapsing always clears the query, so a
+ * field the user can no longer reach cannot leave a list filtered.
  */
 @Stable
 class SearchFieldState internal constructor(initialQuery: String = "") {
@@ -58,8 +56,7 @@ class SearchFieldState internal constructor(initialQuery: String = "") {
 }
 
 /**
- * Remembers a [SearchFieldState]. Pair it with [SearchFieldBackHandler] inside the
- * content of the page to make the back gesture close the field.
+ * Remembers a [SearchFieldState] for the field of a [HeaderBar].
  *
  * @param searchable Whether the caller still offers the toggle. Turning it off collapses the field.
  * @param initialQuery Query the field opens with, carried over from a search that led here. Read
@@ -74,23 +71,4 @@ fun rememberSearchFieldState(searchable: Boolean = true, initialQuery: String = 
     }
 
     return state
-}
-
-/** Routes the back gesture to close [state] before the page around it reacts to it. */
-@Composable
-fun SearchFieldBackHandler(state: SearchFieldState) {
-    BackHandler(enabled = state.visible) { state.collapse() }
-}
-
-/** The [TitleAction] of a header that opens and closes [state]'s field, see [HeaderBar]. */
-@Composable
-fun SearchToggleAction(state: SearchFieldState, label: String, enabled: Boolean = true) {
-    TitleAction(
-        icon = if (state.visible) MaterialSymbols.Rounded.Search_off else MaterialSymbols.Rounded.Search,
-        contentDescription = label,
-        onClick = { state.toggle() },
-        style = TitleActionStyle.Toggle,
-        active = state.visible,
-        enabled = enabled
-    )
 }

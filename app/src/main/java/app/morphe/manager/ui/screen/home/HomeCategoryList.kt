@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
+import app.morphe.manager.domain.manager.Category
 import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.groupedByCategory
@@ -24,26 +25,28 @@ import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
-internal const val SOURCE_CATEGORY_ID_PREFIX = "source_"
+/** The id of the [HomeCategoryGroup] of this source. */
+internal val HomeAppSourceGroup.groupId: String get() = "source_$uid"
 
 /**
- * UI-side group backing one collapsible section in the home list. Represents either a
- * user-defined category (has [id], [editable] true, no source fields), a source group
- * (has [sourceUid] and avatar fields, [editable] false), or the uncategorized bucket
- * ([id] null). None is [collapsible] while a search or a filter keeps them all open.
+ * One collapsible section of the home list: a [category] of the user's, the apps of a [source], or
+ * the uncategorized ones, which have neither. None is [collapsible] while a search or a filter keeps
+ * them all open.
  */
 internal data class HomeCategoryGroup(
-    val id: String?,
-    val sourceUid: Int? = null,
-    val sourceAvatarUrl: String? = null,
-    val sourceFallbackAvatarUrl: String? = null,
-    val sourceIsDefault: Boolean = false,
     val title: String,
     val items: List<HomeAppItem>,
     val collapsed: Boolean,
     val collapsible: Boolean,
-    val editable: Boolean
-)
+    val category: Category? = null,
+    val source: HomeAppSourceGroup? = null
+) {
+    /** What the order of the groups knows this one by, null for the uncategorized one, which has no place in it. */
+    val id: String? get() = category?.id ?: source?.groupId
+
+    /** What the list knows the group by, which the uncategorized one has too. */
+    val key: String get() = "category_${id ?: "uncategorized"}"
+}
 
 /** The user's custom categories of [items], see [groupedByCategory] for [ignoreCollapsed]. */
 internal fun buildHomeCategoryGroups(
@@ -54,12 +57,11 @@ internal fun buildHomeCategoryGroups(
 ): List<HomeCategoryGroup> {
     return items.groupedByCategory(categoryState, expandAll = ignoreCollapsed) { it.id }.map { group ->
         HomeCategoryGroup(
-            id = group.category?.id,
             title = group.category?.name ?: uncategorizedTitle,
             items = group.items,
             collapsed = group.collapsed,
             collapsible = !ignoreCollapsed,
-            editable = group.category != null
+            category = group.category
         )
     }
 }
@@ -100,16 +102,11 @@ internal fun buildHomeSourceGroups(
             null
         } else {
             HomeCategoryGroup(
-                id = "$SOURCE_CATEGORY_ID_PREFIX${sourceGroup.uid}",
-                sourceUid = sourceGroup.uid,
-                sourceAvatarUrl = sourceGroup.avatarUrl,
-                sourceFallbackAvatarUrl = sourceGroup.fallbackAvatarUrl,
-                sourceIsDefault = sourceGroup.isDefault,
                 title = sourceGroup.name,
                 items = sourceItems,
                 collapsed = !ignoreCollapsed && sourceGroup.collapsed,
                 collapsible = !ignoreCollapsed && sourceGroup.collapsible,
-                editable = false
+                source = sourceGroup
             )
         }
     }
@@ -117,12 +114,10 @@ internal fun buildHomeSourceGroups(
     val uncategorizedItems = items.filter { item -> item.id !in claimedCards }
     val uncategorizedGroup = uncategorizedItems.takeIf { it.isNotEmpty() }?.let {
         HomeCategoryGroup(
-            id = null,
             title = uncategorizedTitle,
             items = it,
             collapsed = !ignoreCollapsed && uncategorizedCollapsed,
-            collapsible = !ignoreCollapsed,
-            editable = false
+            collapsible = !ignoreCollapsed
         )
     }
 
@@ -137,33 +132,29 @@ private fun List<HomeAppItem>.arrangedBy(cardOrder: List<String>): List<HomeAppI
     return sortedBy { orderIndex[it.id] ?: Int.MAX_VALUE }
 }
 
-/** Row that titles one collapsible section in the home list. */
+/** Row that titles one collapsible section in the home list, see [CategoryHeader] for its [actions]. */
 @Composable
 internal fun HomeCategoryHeader(
     group: HomeCategoryGroup,
     onToggle: () -> Unit,
+    actions: List<SelectionAction>?,
     modifier: Modifier = Modifier,
-    onLongPress: (() -> Unit)? = null,
     dragHandle: (@Composable () -> Unit)? = null
 ) {
     // Surface pending updates on the header so collapsed groups still hint at work to do
     val hasPendingUpdate = group.items.any { it.status.offersRebuild }
-    val isSourceGroup = group.sourceUid != null
+    val source = group.source
 
     CategoryHeader(
         title = group.title,
         count = pluralStringResource(R.plurals.home_category_app_count, group.items.size, group.items.size.toString()),
         collapsed = group.collapsed,
         onToggle = onToggle.takeIf { group.collapsible },
-        onLongPress = onLongPress,
+        actions = actions,
         folderTint = if (hasPendingUpdate) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-        leading = if (isSourceGroup) {
-            { SourceCategoryIcon(group = group, modifier = Modifier.size(24.dp)) }
-        } else null,
+        leading = source?.let { { SourceCategoryIcon(source = it, modifier = Modifier.size(24.dp)) } },
         // A source's group takes on the color of its icon, as the source's own screens do
-        accent = if (isSourceGroup) {
-            rememberSourceAccent(group.sourceIsDefault, group.sourceAvatarUrl, group.sourceFallbackAvatarUrl)
-        } else null,
+        accent = source?.let { rememberSourceAccent(it.isDefault, it.avatarUrl, it.fallbackAvatarUrl) },
         dragHandle = dragHandle,
         modifier = modifier
     )
@@ -176,24 +167,24 @@ internal fun HomeCategoryHeader(
  */
 @Composable
 private fun SourceCategoryIcon(
-    group: HomeCategoryGroup,
+    source: HomeAppSourceGroup,
     modifier: Modifier = Modifier
 ) {
     Surface(
         modifier = modifier,
         shape = CircleShape,
-        color = if (group.sourceIsDefault)
+        color = if (source.isDefault)
             Color.White
         else
             MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
     ) {
         when {
-            group.sourceIsDefault -> MorpheLauncherLogo(modifier = Modifier.fillMaxSize())
+            source.isDefault -> MorpheLauncherLogo(modifier = Modifier.fillMaxSize())
 
-            group.sourceAvatarUrl != null -> {
+            source.avatarUrl != null -> {
                 RemoteAvatar(
-                    url = group.sourceAvatarUrl,
-                    fallbackUrl = group.sourceFallbackAvatarUrl,
+                    url = source.avatarUrl,
+                    fallbackUrl = source.fallbackAvatarUrl,
                     modifier = Modifier.fillMaxSize()
                 )
             }
