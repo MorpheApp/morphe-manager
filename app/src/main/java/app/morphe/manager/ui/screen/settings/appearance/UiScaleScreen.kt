@@ -19,6 +19,7 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.manager.UI_SCALE_DEFAULT
 import app.morphe.manager.domain.manager.UI_SCALE_MAX
 import app.morphe.manager.domain.manager.UI_SCALE_MIN
+import app.morphe.manager.domain.manager.UI_SCALE_STEP
 import app.morphe.manager.domain.manager.coerceToUiScale
 import app.morphe.manager.domain.manager.toUiScalePercent
 import app.morphe.manager.ui.screen.shared.*
@@ -90,13 +91,18 @@ fun UiScaleScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = koinVi
             )
         }
     ) {
-        val sliderState = remember { SliderState(trackRange = UI_SCALE_MIN..UI_SCALE_MAX) }
+        val sliderState = remember {
+            SliderState(
+                steps = tickCount(UI_SCALE_MIN, UI_SCALE_MAX, UI_SCALE_STEP),
+                trackRange = UI_SCALE_MIN..UI_SCALE_MAX
+            )
+        }
         sliderState.value = pickedScale
         SettingsSliderItem(
             title = title,
             value = pickedScale.toUiScaleLabel(),
             state = sliderState,
-            // Snapped here rather than on read, so the handle rests on the stops the scale has
+            // The slider rounds its stops its own way, which would not equal the applied scale
             onValueChange = { pickedScale = it.coerceToUiScale() }
         )
     }

@@ -113,6 +113,9 @@ internal fun formatSliderValue(value: Float, isInteger: Boolean, step: Float?): 
 /**
  * Tick marks to draw, or 0 for a continuous looking track. The slider quantizes the value
  * itself when this is not 0, which stays consistent with [snapSliderValue].
+ *
+ * An arrow key goes from tick to tick. Without any it moves the value by a hundredth of the range,
+ * which snapping to a coarser [step] takes back.
  */
 internal fun tickCount(min: Float, max: Float, step: Float?): Int {
     if (step == null || step <= 0f) return 0

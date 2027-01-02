@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.GLASS_BLUR_MAX
+import app.morphe.manager.domain.manager.GLASS_BLUR_STEP
 import app.morphe.manager.domain.manager.GlassStyle
 import app.morphe.manager.domain.manager.toGlassBlur
 import app.morphe.manager.ui.model.navigation.SettingsSubpage
@@ -80,14 +81,19 @@ fun EffectsSettings(viewModel: ThemeSettingsViewModel = koinViewModel()) {
 /** How much liquid glass blurs what is under it, applied once the slider is let go. */
 @Composable
 private fun GlassBlurSetting(blur: Int, onBlurPicked: (Int) -> Unit) {
-    val sliderState = remember(blur) {
-        SliderState(value = blur.toFloat(), trackRange = 0f..GLASS_BLUR_MAX.toFloat())
+    // Not keyed by the blur, as a pick is stored with a delay and would come back over the next one
+    val sliderState = remember {
+        SliderState(
+            value = blur.toFloat(),
+            steps = tickCount(0f, GLASS_BLUR_MAX.toFloat(), GLASS_BLUR_STEP.toFloat()),
+            trackRange = 0f..GLASS_BLUR_MAX.toFloat()
+        )
     }
     SettingsSliderItem(
         title = stringResource(R.string.settings_appearance_blur),
         value = "${sliderState.value.toGlassBlur()}%",
         state = sliderState,
-        onValueChange = { sliderState.value = it.toGlassBlur().toFloat() },
+        onValueChange = { sliderState.value = it },
         onValueChangeFinished = { onBlurPicked(sliderState.value.toGlassBlur()) }
     )
 }
