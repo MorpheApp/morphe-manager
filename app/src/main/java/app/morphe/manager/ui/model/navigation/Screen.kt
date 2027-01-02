@@ -78,6 +78,10 @@ sealed interface Screen : NavKey {
     @Serializable
     data class SourceApps(val uid: Int, val query: String = "") : Screen
 
+    /** Where sources are added, from links and from files on the device. */
+    @Serializable
+    data object AddSource : Screen
+
     /** The source a [link] from outside the app asks to add, or the part of it the link names. */
     @Serializable
     data class LinkedSource(val link: SourceLink) : Screen

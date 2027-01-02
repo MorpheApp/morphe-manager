@@ -12,6 +12,7 @@ import androidx.compose.foundation.gestures.ScrollableState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -43,6 +44,11 @@ enum class MainPage(@param:StringRes val titleRes: Int, val icon: ImageVector) {
     APPS(R.string.apps, MaterialSymbols.Rounded.Apps),
     SETTINGS(R.string.settings, MaterialSymbols.Rounded.Settings)
 }
+
+/** What the main screen shows of its [MainPage]s, the apps at first. */
+@Composable
+fun rememberMainPagerState(): PagerState =
+    rememberPagerState(initialPage = MainPage.APPS.ordinal) { MainPage.entries.size }
 
 /**
  * Turns the main pager to [page], sliding across one page at most. A page further away is jumped

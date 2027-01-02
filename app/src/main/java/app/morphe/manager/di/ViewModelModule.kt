@@ -67,6 +67,7 @@ val viewModelModule = module {
     viewModelOf(::StorageManagementViewModel)
     viewModelOf(::SourceAppsViewModel)
     viewModelOf(::SourcePatchesViewModel)
+    viewModelOf(::AddSourceViewModel)
     viewModelOf(::LinkedSourceViewModel)
     viewModelOf(::SourceFileViewModel)
     viewModelOf(::AppPatchSourcesViewModel)

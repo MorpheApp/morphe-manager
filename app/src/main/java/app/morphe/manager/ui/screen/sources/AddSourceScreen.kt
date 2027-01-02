@@ -7,21 +7,16 @@ package app.morphe.manager.ui.screen.sources
 
 import android.net.Uri
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.delete
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,109 +37,85 @@ import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.NewSourceOptions
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.viewmodel.HomeSources.PickedBundle
+import app.morphe.manager.ui.viewmodel.AddSourceViewModel
+import app.morphe.manager.ui.viewmodel.PickedBundle
 import app.morphe.manager.util.CodeHost
+import app.morphe.manager.util.MPP_FILE_MIME_TYPES
 import app.morphe.manager.util.REMOTE_URL_PLACEHOLDER
 import app.morphe.manager.util.toFilePath
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.launch
+import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 import java.util.Locale
 
 /**
- * Panel sources are added from, several at once: links pasted in any form and files attached from
- * storage, listed together above the field. Each pending source says whether it will be added, and
- * only those that will are counted and submitted.
- *
- * @param localFiles Files picked so far with what importing each would do, held by the caller
- * since the picker opens outside.
- * @param onCheckUrl Checks a link the way the add will, so a refusal shows before submitting.
+ * Page sources are added from, several at once: links pasted in any form and files picked from
+ * storage, listed together under both. Each pending source says whether it will be added, and only
+ * those that will are counted and handed to [onAdd].
  */
 @Composable
-fun AddSourcePanel(
-    visible: Boolean,
-    onClose: () -> Unit,
-    onSubmit: (urls: List<String>, options: NewSourceOptions) -> Unit,
-    onPickFiles: () -> Unit,
-    onRemoveFile: (Uri) -> Unit,
-    localFiles: List<PickedBundle>,
-    onCheckUrl: (String) -> RemoteUrlCheck,
-    modifier: Modifier = Modifier
+fun AddSourceScreen(
+    onAdd: (links: List<String>, files: List<PickedBundle>, options: NewSourceOptions) -> Unit,
+    onBack: () -> Unit,
+    viewModel: AddSourceViewModel = koinViewModel()
 ) {
+    // Checked the way the add will, so a refusal shows before submitting
+    val remote = rememberRemoteLinksState(viewModel::checkLink)
+    val files = viewModel.files
+    val readyCount = remote.readyLinks.size + files.count { it.adds }
+    var options by rememberSaveable { mutableStateOf(NewSourceOptions()) }
+    val pickFiles = rememberAdaptiveMultiFilePicker(mimeTypes = MPP_FILE_MIME_TYPES, onResult = viewModel::pickFiles)
+
     var showCommunityNotice by rememberSaveable { mutableStateOf(false) }
     val openCommunityPatches = rememberOpenCommunityPatches(onNoticeNeeded = { showCommunityNotice = true })
-
     if (showCommunityNotice) {
         CommunityPatchesNoticeDialog(onDismiss = { showCommunityNotice = false })
     }
 
-    // Submitting clears the files, which would otherwise drop out of the panel as it slides away
-    val files = rememberWhileVisible(visible, localFiles)
-
-    DockedPanel(visible = visible, onBack = onClose, modifier = modifier) {
-        // Composed only while the panel is up, so the links typed and the choices made start over
-        // each time it opens
-        var options by rememberSaveable { mutableStateOf(NewSourceOptions()) }
-        val remote = rememberRemoteLinksState(onCheckUrl)
-        val readyCount = remote.readyLinks.size + files.count { it.adds }
-
-        Column(modifier = Modifier.padding(bottom = Defaults.SpaceSmall)) {
-            PanelHeader(
-                title = { PanelTitle(text = stringResource(R.string.sources_dialog_add_source)) },
-                onClose = onClose
-            ) {
-                // Where sources are found rather than a way of adding one, so it stays out of the actions
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Groups,
-                    contentDescription = stringResource(R.string.sources_dialog_community),
-                    onClick = openCommunityPatches,
-                    style = TitleActionStyle.Neutral
-                )
-            }
-            // Scrolled between the header and the actions once the keyboard leaves too little room
-            // for it all, so adding stays in reach however many sources are pending
-            val scrollState = rememberScrollState()
-            Column(
-                modifier = Modifier
-                    .weight(1f, fill = false)
-                    .verticalScrollFade(scrollState)
-                    .verticalScroll(scrollState)
-                    .padding(horizontal = Defaults.SpaceLarge)
-                    .padding(bottom = Defaults.SpaceMedium),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-            ) {
-                PendingSources(state = remote, files = files, onRemoveFile = onRemoveFile)
-                // The two ways a source comes in, kept together apart from what is asked of it
-                Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                    LinkField(state = remote, showHint = remote.entries.isEmpty() && files.isEmpty())
-                    // Files join the same list as links, picked from storage rather than typed
-                    AppOutlinedButton(
-                        text = stringResource(R.string.sources_dialog_local_files),
-                        onClick = onPickFiles,
-                        icon = MaterialSymbols.Rounded.Upload_file,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-                NewSourceOptionsGroup(
-                    options = options,
-                    onOptionsChange = { options = it },
-                    offersChooseApps = true,
-                    offersPrerelease = remote.offersPrerelease
-                )
-            }
-            Box(modifier = Modifier.padding(horizontal = Defaults.SpaceLarge)) {
-                AppButtonRow(
-                    primaryText = if (readyCount > 1) {
-                        pluralStringResource(R.plurals.sources_dialog_add_count, readyCount, readyCount.toString())
-                    } else {
-                        stringResource(R.string.add)
-                    },
-                    onPrimaryClick = { onSubmit(remote.readyLinks, options) },
-                    primaryEnabled = readyCount > 0
-                )
-            }
+    SubpageScaffold(
+        title = stringResource(R.string.sources_dialog_add_source),
+        onBack = onBack,
+        actions = {
+            // Where sources are found rather than a way of adding one, so it stays out of the form
+            TitleAction(
+                icon = MaterialSymbols.Rounded.Groups,
+                contentDescription = stringResource(R.string.sources_dialog_community),
+                onClick = openCommunityPatches,
+                style = TitleActionStyle.Neutral
+            )
+        },
+        footer = {
+            AppButtonRow(
+                primaryText = if (readyCount > 1) {
+                    pluralStringResource(R.plurals.sources_dialog_add_count, readyCount, readyCount.toString())
+                } else {
+                    stringResource(R.string.add)
+                },
+                onPrimaryClick = { onAdd(remote.readyLinks, files, options) },
+                primaryEnabled = readyCount > 0
+            )
         }
+    ) {
+        // The two ways a source comes in, kept together apart from what is asked of it
+        Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
+            LinkField(remote)
+            AppOutlinedButton(
+                text = stringResource(R.string.sources_dialog_local_files),
+                onClick = pickFiles,
+                icon = MaterialSymbols.Rounded.Upload_file,
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+        // Under both of them, so the field stays where it is as the list grows
+        PendingSources(state = remote, files = files, onRemoveFile = viewModel::removeFile)
+        NewSourceOptionsGroup(
+            options = options,
+            onOptionsChange = { options = it },
+            offersChooseApps = true,
+            offersPrerelease = remote.offersPrerelease
+        )
     }
 }
 
@@ -202,20 +173,20 @@ private val LINK_PATTERN = Regex(
 private fun extractLinks(text: String): List<String> =
     LINK_PATTERN.findAll(text).map { it.value.trimEnd('.') }.toList()
 
-/** A link waiting in the panel, with what adding it would do. */
-private class RemoteLinkEntry(val link: String, val check: RemoteUrlCheck) {
+/** A link waiting to be added, with what that would do. */
+internal class RemoteLinkEntry(val link: String, val check: RemoteUrlCheck) {
     /** Two links reading the same bundle are the same source, however each was written. */
     val key = ((check as? RemoteUrlCheck.Accepted)?.endpoint ?: link).lowercase(Locale.US)
 }
 
 /**
- * Links of the panel: the ones taken into the list, and the ones still in the field, which
- * count as well. A paste of several links or the keyboard's Done moves the field into the list.
+ * The links to add: the ones taken into the list, and the ones still in the field, which count as
+ * well. A paste of several links or the keyboard's Done moves the field into the list.
  *
  * Typing is never rewritten, so links typed one after another simply stay in the field until Done.
  */
 @Stable
-private class RemoteLinksState(
+internal class RemoteLinksState(
     private val check: (String) -> RemoteUrlCheck,
     linksState: MutableState<List<String>>,
     /** The field's text. */
@@ -282,9 +253,7 @@ private class RemoteLinksState(
 
 @Composable
 private fun rememberRemoteLinksState(check: (String) -> RemoteUrlCheck): RemoteLinksState {
-    val links = rememberSaveable(
-        stateSaver = listSaver<List<String>, String>(save = { it }, restore = { it })
-    ) { mutableStateOf(emptyList()) }
+    val links = rememberSaveable { mutableStateOf(emptyList<String>()) }
     val input = rememberTextFieldState()
     return remember(check) { RemoteLinksState(check, links, input) }
 }
@@ -314,7 +283,7 @@ internal fun remoteLinkTitle(link: String): String {
 internal fun remoteLinkIcon(link: String): ImageVector = link.codeHost()?.icon ?: MaterialSymbols.Rounded.Link
 
 @Composable
-private fun LinkField(state: RemoteLinksState, showHint: Boolean) {
+private fun LinkField(state: RemoteLinksState) {
     val context = LocalContext.current
     val messages = koinInject<UserMessages>()
     val clipboard = LocalClipboard.current
@@ -322,21 +291,7 @@ private fun LinkField(state: RemoteLinksState, showHint: Boolean) {
     val inputCheck = state.inputCheck
     val noLinksMessage = stringResource(R.string.sources_dialog_paste_no_links)
 
-    // Links taken from the field into the list above push it down, out of the room the keyboard
-    // leaves, so it is scrolled back into view as the list grows. A row removed leaves it be
-    val inView = remember { BringIntoViewRequester() }
-    val entryCount = state.entries.size
-    var lastEntryCount by remember { mutableIntStateOf(entryCount) }
-    LaunchedEffect(entryCount) {
-        if (entryCount > lastEntryCount) {
-            // The rows are laid out by the next frame, and the field's place with them
-            withFrameNanos { }
-            inView.bringIntoView()
-        }
-        lastEntryCount = entryCount
-    }
-
-    FoldingColumn(spacing = Defaults.SpaceSmall, modifier = Modifier.bringIntoViewRequester(inView)) {
+    Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
         AppTextField(
             state = state.input,
             label = { Text(stringResource(R.string.sources_dialog_remote_url)) },
@@ -371,8 +326,7 @@ private fun LinkField(state: RemoteLinksState, showHint: Boolean) {
             onDone = state::commitInput
         )
 
-        // What a link can be until the first source is in the list
-        RemoteUrlCheckHint(check = inputCheck, showHint = showHint)
+        RemoteUrlCheckHint(check = inputCheck, showHint = true)
     }
 }
 
@@ -451,7 +405,7 @@ private fun PendingSources(
                 detail = when (check) {
                     is LocalFileCheck.Update -> stringResource(R.string.sources_dialog_local_updates, check.title)
                     LocalFileCheck.Duplicate -> stringResource(R.string.sources_management_already_exists)
-                    LocalFileCheck.NotBundle -> stringResource(R.string.sources_dialog_local_invalid_extension)
+                    LocalFileCheck.NotBundle -> stringResource(R.string.incoming_file_not_patch_source)
                     // Where it is read from, while it is checked and once it is known to be new
                     else -> file.uri.toFilePath().takeIf { it.startsWith("/") }?.substringBeforeLast("/").orEmpty()
                 },

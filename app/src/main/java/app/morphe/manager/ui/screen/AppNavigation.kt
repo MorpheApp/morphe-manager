@@ -8,6 +8,7 @@ package app.morphe.manager.ui.screen
 import androidx.compose.animation.EnterExitState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -61,11 +62,14 @@ import app.morphe.manager.ui.screen.shared.IconCreatorScreen
 import app.morphe.manager.ui.screen.shared.LocalNavigator
 import app.morphe.manager.ui.screen.shared.LocalPageSettled
 import app.morphe.manager.ui.screen.shared.LocalWindowPane
+import app.morphe.manager.ui.screen.shared.MainPage
 import app.morphe.manager.ui.screen.shared.MoveToCategoryScreen
 import app.morphe.manager.ui.screen.shared.getAsState
 import app.morphe.manager.ui.screen.shared.keepsFocus
 import app.morphe.manager.ui.screen.shared.rememberLatest
+import app.morphe.manager.ui.screen.shared.rememberMainPagerState
 import app.morphe.manager.ui.screen.shared.sharedViewModel
+import app.morphe.manager.ui.screen.sources.AddSourceScreen
 import app.morphe.manager.ui.screen.sources.ChangelogScreen
 import app.morphe.manager.ui.screen.sources.LinkedSourceScreen
 import app.morphe.manager.ui.screen.sources.SigningKeyScreen
@@ -126,6 +130,8 @@ fun AppNavigation(
         if (!patching) background.completed = false
     }
 
+    val mainPager = rememberMainPagerState()
+
     // Kept here for a queue to share its view model with the screens its apps are set up on
     val stores = rememberViewModelStoreProvider()
 
@@ -146,6 +152,7 @@ fun AppNavigation(
                 entry<Screen.Home> {
                     HomeScreen(
                         homeViewModel = homeViewModel,
+                        pagerState = mainPager,
                         onOpen = navigator::openFromHome,
                         onStartTour = mainViewModel::startTour,
                         onboardingState = tour.takeIf { mainViewModel.tourRunning }
@@ -207,7 +214,7 @@ fun AppNavigation(
 
                 installedAppScreens(navigator, homeViewModel)
                 appListScreens(navigator, homeViewModel)
-                sourceScreens(navigator, homeViewModel)
+                sourceScreens(navigator, homeViewModel, mainPager)
                 settingsScreens(navigator, homeViewModel, onStartTour = mainViewModel::startTour)
 
                 pickerScreens(navigator)
@@ -495,8 +502,29 @@ private fun EntryProviderScope<Screen>.appListScreens(navigator: Navigator, home
     }
 }
 
-/** What a source holds and what is new in it. */
-private fun EntryProviderScope<Screen>.sourceScreens(navigator: Navigator, homeViewModel: HomeViewModel) {
+/** The ways a source is added, what it holds and what is new in it. */
+private fun EntryProviderScope<Screen>.sourceScreens(
+    navigator: Navigator,
+    homeViewModel: HomeViewModel,
+    mainPager: PagerState
+) {
+    /** Leaves the [screen] a source was added on for the apps, among which those it brings come up. */
+    fun leaveForApps(screen: Screen) {
+        // Without the slide, as the main screen is under the one leaving or widens into its room
+        mainPager.requestScrollToPage(MainPage.APPS.ordinal)
+        navigator.close(screen)
+    }
+
+    entry<Screen.AddSource> { screen ->
+        AddSourceScreen(
+            onAdd = { links, files, options ->
+                homeViewModel.sources.addSources(links, files, options)
+                leaveForApps(screen)
+            },
+            onBack = { navigator.close(screen) }
+        )
+    }
+
     entry<Screen.SourcePatches> { screen ->
         SourcePatchesScreen(
             uid = screen.uid,
@@ -520,7 +548,7 @@ private fun EntryProviderScope<Screen>.sourceScreens(navigator: Navigator, homeV
             link = screen.link,
             onAdd = { options ->
                 homeViewModel.sources.addLinked(screen.link, options)
-                navigator.close(screen)
+                leaveForApps(screen)
             },
             onBack = { navigator.close(screen) }
         )
@@ -531,7 +559,7 @@ private fun EntryProviderScope<Screen>.sourceScreens(navigator: Navigator, homeV
             uri = screen.uri,
             onImport = { check, options ->
                 homeViewModel.sources.importFile(screen.uri, check, options)
-                navigator.close(screen)
+                leaveForApps(screen)
             },
             onBack = { navigator.close(screen) }
         )

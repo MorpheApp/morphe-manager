@@ -62,7 +62,6 @@ private val SourceShimmerRows = (0 until 4).toList()
  * @param alertsHeight How far down the alerts reach under the header, which the list starts below.
  * @param onHeaderHeightChange Told the header's height, for the alerts floating over the page below it.
  * @param onOpen Opens another screen, such as what a source holds.
- * @param onSourceAdded Called once sources are submitted from the add source panel.
  */
 @Composable
 fun SourcesPage(
@@ -72,10 +71,8 @@ fun SourcesPage(
     onboardingState: OnboardingState? = null,
     alertsHeight: () -> Dp = { 0.dp },
     onHeaderHeightChange: (Dp) -> Unit = {},
-    onOpen: (Screen) -> Unit = {},
-    onSourceAdded: () -> Unit = {}
+    onOpen: (Screen) -> Unit = {}
 ) {
-
     // Replacing the file of a local source keeps its uid, so the patch selection and options
     // stay attached instead of being stranded on a freshly added second source
     val openLocalBundleUpdatePicker = rememberAdaptiveFilePicker(
@@ -86,16 +83,6 @@ fun SourcesPage(
             if (uri != null && uid != null) homeViewModel.sources.updateLocalSource(uid, uri)
         }
     )
-
-    val openBundlePicker = rememberAdaptiveMultiFilePicker(
-        mimeTypes = MPP_FILE_MIME_TYPES,
-        onResult = homeViewModel.sources::pickBundles
-    )
-
-    // The files picked are held outside for the picker's round trip, so they go once the panel does
-    LaunchedEffect(state.isAddingSource) {
-        if (!state.isAddingSource) homeViewModel.sources.clearPickedBundles()
-    }
 
     // Read here rather than by the screen, so an update recomposes this page alone
     val list by homeViewModel.sourceList.state.collectAsStateWithLifecycle()
@@ -108,22 +95,6 @@ fun SourcesPage(
         alertsHeight = alertsHeight,
         onHeaderHeightChange = onHeaderHeightChange,
         onOpen = onOpen,
-        addSourcePanel = {
-            AddSourcePanel(
-                visible = state.isAddingSource,
-                onClose = state::closeAddSource,
-                onSubmit = { urls, options ->
-                    homeViewModel.sources.addSources(urls, options)
-                    state.closeAddSource()
-                    onSourceAdded()
-                },
-                onPickFiles = { openBundlePicker() },
-                onRemoveFile = homeViewModel.sources::unpickBundle,
-                localFiles = homeViewModel.sources.pickedBundleImports,
-                onCheckUrl = homeViewModel.patchBundleRepository::checkRemoteUrl,
-                modifier = Modifier.fillMaxWidth()
-            )
-        },
         onDelete = homeViewModel.sources::removeSources,
         onToggleEnabled = homeViewModel.sources::toggleSources,
         onUpdate = { bundles ->
@@ -158,7 +129,6 @@ private fun SourcesPageContent(
     alertsHeight: () -> Dp,
     onHeaderHeightChange: (Dp) -> Unit,
     onOpen: (Screen) -> Unit,
-    addSourcePanel: @Composable () -> Unit,
     onDelete: (List<PatchBundleSource>) -> Unit,
     // Flips each source, on or off
     onToggleEnabled: (List<PatchBundleSource>) -> Unit,
@@ -396,33 +366,29 @@ private fun SourcesPageContent(
                 TitleAction(
                     icon = MaterialSymbols.RoundedFilled.Add,
                     contentDescription = stringResource(R.string.add),
-                    onClick = state::openAddSource,
+                    onClick = { onOpen(Screen.AddSource) },
                     style = TitleActionStyle.Accent,
                     modifier = Modifier.tourTarget(TourTarget.ADD_SOURCE, onboardingState)
                 )
             }
         },
-        bottomBar = when {
-            state.isSelecting -> {
-                {
-                    SourcesSelectionBar(
-                        selection = state.selection,
-                        sources = sources,
-                        blocked = blockedSources.keys,
-                        withExperimentalVersions = withExperimentalVersions,
-                        experimentalVersionsEnabled = experimentalVersionsEnabled,
-                        onUpdate = onUpdate,
-                        onToggleEnabled = onToggleEnabled,
-                        onSetPrerelease = ::setPrerelease,
-                        onSetExperimentalVersions = ::setExperimentalVersions,
-                        onDelete = { bundlesToDelete.value = it },
-                        onMoveToCategory = { state.categoryDialogs.isMovingSelection = true }.takeIf { isGrouped }
-                    )
-                }
+        bottomBar = if (state.isSelecting) {
+            {
+                SourcesSelectionBar(
+                    selection = state.selection,
+                    sources = sources,
+                    blocked = blockedSources.keys,
+                    withExperimentalVersions = withExperimentalVersions,
+                    experimentalVersionsEnabled = experimentalVersionsEnabled,
+                    onUpdate = onUpdate,
+                    onToggleEnabled = onToggleEnabled,
+                    onSetPrerelease = ::setPrerelease,
+                    onSetExperimentalVersions = ::setExperimentalVersions,
+                    onDelete = { bundlesToDelete.value = it },
+                    onMoveToCategory = { state.categoryDialogs.isMovingSelection = true }.takeIf { isGrouped }
+                )
             }
-            state.isAddingSource -> addSourcePanel
-            else -> null
-        },
+        } else null,
         bottomInsets = WindowInsets(bottom = bottomBarHeight),
         onHeaderHeightChange = onHeaderHeightChange
     ) {
@@ -517,7 +483,7 @@ private fun SourcesPageContent(
                                 }
                             }
                             val selectOnLongPress = {
-                                if (state.isSelecting) toggleSelected() else state.startSelection(bundle.uid)
+                                if (state.isSelecting) toggleSelected() else state.selection.pick(bundle.uid)
                             }
                             ReorderableItem(
                                 reorderableState,

@@ -87,13 +87,13 @@ category** too, see [Sorting, filtering and grouping](#sorting-filtering-and-gro
 
 ## Adding a source
 
-Tap **+** to open the **Add patch source** panel. It takes addresses and files together, and its
+Tap **+** to open the **Add patch source** page. It takes addresses and files together, and its
 two switches apply to everything you add: **Choose apps**, see
 [Choosing which apps a source brings](#choosing-which-apps-a-source-brings), and **Pre-release
 patches**, for sources that publish them.
 
 <p align="center">
-  <img src="images/patch-sources/02-add-source.jpg" width="320" alt="Add patch source panel" />
+  <img src="images/patch-sources/02-add-source.jpg" width="320" alt="Add patch source page" />
 </p>
 
 ### Remote
@@ -127,7 +127,7 @@ back to it instead. Opening a link hands the repository to Morphe, which asks **
 add this patch source to Morphe?** before anything is added. Only GitHub, GitLab and Codeberg
 repositories are accepted this way.
 
-**Community patches** in the header of the panel opens the community patches website, where
+**Community patches** in the header of the page opens the community patches website, where
 third-party sources can be added with one tap through such a link. Morphe reminds you first that
 it does not review or verify those patches.
 

@@ -168,8 +168,8 @@ private fun ScopeRow(
  * Asks whether to import the file of patches at [uri], headed by the name its manifest gives, or
  * the file's where it gives none.
  *
- * As in the add source panel, another version of a local source updates it, and a file already
- * added has nothing to confirm.
+ * As on the page sources are added from, another version of a local source updates it, and a file
+ * already added has nothing to confirm.
  */
 @Composable
 fun SourceFileScreen(

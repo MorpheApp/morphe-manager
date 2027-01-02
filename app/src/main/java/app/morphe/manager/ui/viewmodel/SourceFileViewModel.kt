@@ -15,6 +15,7 @@ import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import app.morphe.manager.util.MppManifest
 import app.morphe.manager.util.displayName
+import app.morphe.manager.util.isPatchBundle
 import app.morphe.manager.util.readMppManifest
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
@@ -48,11 +49,12 @@ data class PatchBundleFile(val name: String?, val manifest: MppManifest?, val ch
 
 /** What the file at [uri] holds and what importing it would do, one that cannot be read being no bundle. */
 internal suspend fun PatchBundleRepository.readBundleFile(contentResolver: ContentResolver, uri: Uri): PatchBundleFile {
+    val name = uri.displayName(contentResolver)
     val manifest = uri.readMppManifest(contentResolver)
-    val check = runCatching {
+    val check = if (!isPatchBundle(name, manifest)) null else runCatching {
         checkLocal(manifest?.name) { contentResolver.openBundleFile(uri) }
-    }.getOrElse { LocalFileCheck.NotBundle }
-    return PatchBundleFile(uri.displayName(contentResolver), manifest, check)
+    }.getOrNull()
+    return PatchBundleFile(name, manifest, check ?: LocalFileCheck.NotBundle)
 }
 
 /** Opens [uri] for reading, closed by whoever reads it. */

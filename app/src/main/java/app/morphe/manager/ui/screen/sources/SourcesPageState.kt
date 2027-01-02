@@ -27,22 +27,17 @@ sealed interface SourceReorder {
 }
 
 /**
- * What the sources page is taken up with: the panel sources are added from, a selection of sources, or
- * a reorder of them or of their categories. Held by the screen, whose navigation gives way to whichever
- * is up. Only one ever is, as entering one leaves the others.
+ * What the sources page is taken up with: a selection of sources, or a reorder of them or of their
+ * categories. Held by the screen, whose navigation gives way to either. Only one is ever up, as
+ * entering it leaves the other.
  */
 @Stable
 class SourcesPageState internal constructor(
     /** The sources picked, by uid. */
     val selection: SelectionState<Int>,
     val listState: LazyListState,
-    addingSource: MutableState<Boolean>,
     showingIssues: MutableState<Boolean>
 ) {
-    /** Whether the add panel is open. Kept while the picker it opens for files covers the page. */
-    var isAddingSource by addingSource
-        private set
-
     val isSelecting: Boolean
         get() = selection.isActive
 
@@ -62,25 +57,9 @@ class SourcesPageState internal constructor(
     var isShowingIssues by showingIssues
         private set
 
-    /** True while any of these is up, which the navigation gives way to. */
+    /** True while a selection or a reorder is under way, which the navigation gives way to. */
     val isEditing: Boolean
-        get() = isAddingSource || isSelecting || isReordering
-
-    /** Opens the panel sources are added from, which a selection gives way to. */
-    fun openAddSource() {
-        selection.end()
-        isAddingSource = true
-    }
-
-    fun closeAddSource() {
-        isAddingSource = false
-    }
-
-    /** Starts a selection on the source [uid] was long-pressed on. */
-    fun startSelection(uid: Int) {
-        isAddingSource = false
-        selection.pick(uid)
-    }
+        get() = isSelecting || isReordering
 
     /**
      * Leaves the selection for dragging the sources into a new order, which picks none. Only those
@@ -93,7 +72,6 @@ class SourcesPageState internal constructor(
 
     /** Starts dragging the categories, by id and now in [order], into a new one. */
     fun startCategoryReorder(order: List<String>) {
-        isAddingSource = false
         reorder = SourceReorder.Categories(order)
     }
 
@@ -116,9 +94,8 @@ class SourcesPageState internal constructor(
 fun rememberSourcesPageState(): SourcesPageState {
     val selection = rememberSelectionState<Int>()
     val listState = rememberLazyListState()
-    val addingSource = rememberSaveable { mutableStateOf(false) }
     val showingIssues = rememberSaveable { mutableStateOf(false) }
-    return remember(selection, listState, addingSource, showingIssues) {
-        SourcesPageState(selection, listState, addingSource, showingIssues)
+    return remember(selection, listState, showingIssues) {
+        SourcesPageState(selection, listState, showingIssues)
     }
 }

@@ -256,7 +256,6 @@
     <string name="sources_dialog_paste_no_links">No links found on the clipboard</string>
     <string name="sources_dialog_local">Local</string>
     <string name="sources_dialog_local_files">Select patch source files</string>
-    <string name="sources_dialog_local_invalid_extension">File must have a .mpp extension</string>
     <!-- %s is the name of the local source that another version of the same bundle replaces -->
     <string name="sources_dialog_local_updates">Updates %s</string>
     <string name="sources_dialog_url_valid">Valid repository or JSON URL</string>

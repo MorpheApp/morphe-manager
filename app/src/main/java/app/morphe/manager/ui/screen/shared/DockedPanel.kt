@@ -42,8 +42,9 @@ import com.composables.icons.materialsymbols.rounded.*
 private val PanelBackSlide = 96.dp
 
 /**
- * Slide-up surface docked over the bottom of a list, such as the form sources are added from. It sits on the bottom edge of the screen like a sheet, its content
- * clear of the navigation bar and of the keyboard. Unlike a sheet it leaves the list above it live.
+ * Slide-up surface docked over the bottom of a list, such as the saved selections over the patches
+ * they pick. It sits on the bottom edge of the screen like a sheet, its content clear of the
+ * navigation bar and of the keyboard. Unlike a sheet it leaves the list above it live.
  *
  * Meant for the home screen's footer dock and the bottom bar of a [PageScaffold], so the surface,
  * blur and enter/exit animations stay the same everywhere one is docked.
