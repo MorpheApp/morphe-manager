@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Error en exportar el fitxer de pegats</string>
     <string name="sources_management_failed_to_open_url">Error en obrir l\'URL</string>
     <string name="sources_apps">Aplicacions</string>
-    <string name="sources_apps_description">Les aplicacions marcades provenen d\'aquesta font. Toqueu una aplicació per excloure-la o recuperar-la, i deslliseu-la per veure els seus retalls. Una aplicació sense font surt de la pantalla d\'inici, a menys que l\'hayeu retallat</string>
+    <string name="sources_apps_description">Les aplicacions marcades provenen d\'aquesta font. Una aplicació sense font desapareix de la pantalla d\'inici, a menys que l\'hayeu patxat</string>
     <string name="sources_apps_brought">Portades per aquesta font</string>
     <string name="sources_apps_left_out">Excludes d\'aquesta font</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="adaptive_icon_select_image">Selecciona la imatge</string>
     <string name="adaptive_icon_change_image">Canvia la imatge</string>
     <string name="image_load_failed">No s\'ha pogut carregar aquesta imatge</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Icona del llançador</string>
     <string name="adaptive_icon_gesture_hint">Arrossega per moure, pessiga per redimensionar</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Previsualització</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Estàndard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ L'aplicació amb el petxe no s'instal·larà aquí. Tria un APK construit per a 
     <string name="adaptive_icon_guide_notification_body">Tallat de la part visible de la imatge i amb una mida similar a la de les altres icones de la barra d\'estat, independentment del marge que tingui el fitxer. Ajusteu-lo amb el lliscator sota la previsualització. Android el mostra en un únic color.</string>
     <string name="adaptive_icon_guide_monochrome_title">Icona tematitzada</string>
     <string name="adaptive_icon_guide_monochrome_body">Tallada de la imatge amb la mateixa posició i mida que la icona del llançador. A Android 13 i versions posteriors, els llançadors amb icones tematitzades activades n\'extreuen el color del fons de pantalla.</string>
-    <string name="notification_icon_preview">Notificació</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Crea una capçalera personalitzada</string>
-    <string name="header_creator_light_theme">Capçalera de tema clar</string>
-    <string name="header_creator_dark_theme">Capçalera de tema fosc</string>
     <string name="header_creator_success">Capçalera creada correctament</string>
     <string name="header_creator_failed">Error en crear la capçalera</string>
     <string name="header_creator_guide">Guia de creació de capçalera</string>
@@ -877,7 +872,6 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <string name="automatic">Automàtic</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animació de fons</string>
-    <string name="settings_appearance_background_description">L\'animació que es reprodueix darrere les pantalles de l\'aplicació</string>
     <string name="settings_appearance_background_circles">Círcles</string>
     <string name="settings_appearance_background_rings">Anells</string>
     <string name="settings_appearance_background_mesh">Malla</string>
@@ -946,7 +940,6 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <string name="settings_appearance_repatch_notice">Avís de re-patch</string>
     <string name="settings_appearance_repatch_notice_description">Mostra un bàner quan les apps retallades es puguin actualitzar</string>
     <string name="settings_appearance_swipes">Desllisigments de la targeta</string>
-    <string name="settings_appearance_swipes_description">Tria què fa el desllisigment d\'una targeta d\'aplicació en cada sentit i després prova-ho en aquesta targeta</string>
     <string name="settings_appearance_swipes_left">Desllisa a l\'esquerra</string>
     <string name="settings_appearance_swipes_right">Desllisa a la dreta</string>
     <string name="home_swipe_none">Cap</string>
@@ -981,7 +974,6 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
     <string name="settings_appearance_app_card_colors_bundle_description">Utilitza aquí el color propi de cada aplicació o font, amb un ombratge automàtic per adaptar-lo</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Icona de l\'aplicació</string>
-    <string name="settings_appearance_app_icon_selector_description">Com es veu Morphe a la pantalla d\'inici i al calaix d\'aplicacions</string>
     <string name="settings_appearance_app_icon_default">Per defecte</string>
     <string name="settings_appearance_app_icon_light_2">Cel</string>
     <string name="settings_appearance_app_icon_light_3">Posta de sol</string>
@@ -1019,7 +1011,6 @@ Desinstal·lar-la esborrarà permanentment totes les dades de l'aplicació"</str
 Els pegats no s'en veuen afectats: activa els pegats de pre-llançament per a cada origen a la llista d'orígens de pegats"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Actualitzacions automàtiques</string>
-    <string name="settings_auto_updates_description">El que Morphe fa amb les actualitzacions quan s\'obre. Un desllisement per actualitzar sempre comprova</string>
     <string name="settings_auto_updates_download">Descarrega automàticament</string>
     <string name="settings_auto_updates_download_description">Comprova si hi ha actualitzacions quan Morphe s\'obre i descarrega actualitzacions de patchs en qualsevol xarxa</string>
     <string name="settings_auto_updates_wifi_only">Descarrega només per Wi-Fi</string>
@@ -1279,13 +1270,12 @@ Detalls: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Clau de signatura</string>
     <string name="settings_system_signing_key_description">Fa una còpia de seguretat o restaura la clau que signa les aplicacions patxades</string>
-    <string name="settings_system_signing_key_dialog_description">Cada aplicació que Morphe patxa està signada amb aquesta clau. Conserveu-ne una còpia: sense ella, les aplicacions patxades només es poden actualitzar després de desinstal·lar-les</string>
     <string name="settings_system_signing_key_missing">Morphe en crearà una amb el vostre primer pegat</string>
     <string name="settings_system_signing_key_created">Creat %s</string>
     <string name="settings_system_signing_key_fingerprint">Emprenta SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Còpia de seguretat feta el %s</string>
-    <string name="settings_system_signing_key_not_copied">Encara no hi ha cap còpia enregistrada. Exporteu la clau i guardeu el fitxer en un lloc segur</string>
+    <string name="settings_system_signing_key_not_copied">Encara no hi ha cap còpia enregistrada. Exporteu la clau i conserveu-la en un lloc segur: sense ella, les aplicacions patxades només es poden actualitzar després de desinstal·lar-les</string>
     <string name="settings_system_signing_key_apps">Signat amb aquesta clau</string>
     <string name="settings_system_signing_key_other_apps">Signat amb una altra clau</string>
     <string name="settings_system_signing_key_other_apps_hint">Aquestes aplicacions només es poden actualitzar amb la clau amb la qual estan signades. Importeu aquesta clau, o desinstal·leu les aplicacions primer, cosa que esborrarà les seves dades</string>
@@ -1311,7 +1301,7 @@ Detalls: %2$s"</string>
     <string name="settings_system_export_keystore_failed">S\'ha produït un error en exportar el magatzem de claus</string>
     <string name="settings_system_show_password_field">Mostra la contrasenya</string>
     <string name="settings_system_hide_password_field">Oculta la contrasenya</string>
-    <string name="settings_system_morphe_settings">Configuració de Morphe</string>
+    <string name="settings_system_settings_backup">Còpia de seguretat de la configuració</string>
     <string name="settings_system_import_manager_settings_description">Fa una còpia de seguretat i restaura la configuració de Morphe</string>
     <string name="settings_system_export_manager_settings_title">Exporta la configuració de Morphe</string>
     <string name="settings_system_export_manager_settings_description">Desa la configuració que triïs en un arxiu</string>
@@ -1499,7 +1489,6 @@ Detalls: %2$s"</string>
     <string name="contributor_commits_search">Cerca els seus commits a GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Suports</string>
-    <string name="supporters_description">Patrocinadors a Open Collective</string>
     <string name="supporters_become">Convertiu-vos en un suport</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">I %s més</string>
@@ -1692,8 +1681,6 @@ Detalls: %2$s"</string>
     <string name="changelog_show_less">Mostra menys</string>
     <string name="no_network_toast">No hi ha connexió a internet disponible</string>
     <string name="download_waiting_for_network">Esperant la xarxa</string>
-    <string name="update_available">Hi ha una actualització disponible</string>
-    <string name="ready_to_install_update">Preparada per instal·lar l\'actualització</string>
     <string name="update_completed">Actualització instal·lada</string>
     <string name="install_update_manager_failed">Error en instal·lar l\'actualització</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

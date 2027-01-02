@@ -5,6 +5,11 @@
         <item quantity="one">%s gebruiker</item>
         <item quantity="other">%s gebruikers</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s backer op Open Collective</item>
+        <item quantity="other">%s backers op Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -66,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s set</item>
         <item quantity="other">%s sets</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pakket</item>
-        <item quantity="other">%s pakketten</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s patch uitgevoerd</item>
@@ -201,6 +202,11 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%s wijziging</item>
         <item quantity="other">%s wijzigingen</item>
+    </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s van de %2$s app</item>
+        <item quantity="other">%1$s van de %2$s apps</item>
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">

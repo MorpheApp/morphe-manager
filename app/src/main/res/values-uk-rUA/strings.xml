@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Не вдалося експортувати файл патчів</string>
     <string name="sources_management_failed_to_open_url">Не вдалося відкрити URL</string>
     <string name="sources_apps">Застосунки</string>
-    <string name="sources_apps_description">Позначені застосунки надходять із цього джерела. Натисніть на застосунок, щоб виключити його або повернути, проведіть по ньому, щоб переглянути його патчі. Застосунок, якого не надає жодне джерело, зникає з головного екрана, якщо ви його не пропатчили</string>
+    <string name="sources_apps_description">Позначені застосунки надходять із цього джерела. Застосунок, якого не надає жодне джерело, зникає з головного екрана, якщо ви його не пропатчили</string>
     <string name="sources_apps_brought">Додано цим джерелом</string>
     <string name="sources_apps_left_out">Виключено з цього джерела</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">Вибрати зображення</string>
     <string name="adaptive_icon_change_image">Змінити зображення</string>
     <string name="image_load_failed">Не вдалося завантажити це зображення</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Значок застосунку</string>
     <string name="adaptive_icon_gesture_hint">Перетягуйте, щоб перемістити, зводьте пальці, щоб змінити розмір</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Попередній перегляд</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Стандартний</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">Вирізається з видимої частини зображення та має такий самий розмір, як і інші значки рядка стану, незалежно від полів файлу. Налаштуйте його повзунком під попереднім переглядом. Android показує його в одному кольорі.</string>
     <string name="adaptive_icon_guide_monochrome_title">Тематичний значок</string>
     <string name="adaptive_icon_guide_monochrome_body">Вирізається із зображення з тим самим положенням і розміром, що й значок застосунку. На Android 13 і новіших лаунчери з увімкненими тематичними значками фарбують його за кольорами шпалер.</string>
-    <string name="notification_icon_preview">Сповіщення</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Створити власний заголовок</string>
-    <string name="header_creator_light_theme">Заголовок для світлої теми</string>
-    <string name="header_creator_dark_theme">Заголовок для темної теми</string>
     <string name="header_creator_success">Заголовок успішно створено</string>
     <string name="header_creator_failed">Не вдалося створити заголовок</string>
     <string name="header_creator_guide">Інструкція зі створення заголовка</string>
@@ -877,7 +872,6 @@
     <string name="automatic">Автоматична</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Анімація фону</string>
-    <string name="settings_appearance_background_description">Анімація, що відтворюється за екранами застосунку</string>
     <string name="settings_appearance_background_circles">Кола</string>
     <string name="settings_appearance_background_rings">Кільця</string>
     <string name="settings_appearance_background_mesh">Полігони</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">Сповіщення про перепатчинг</string>
     <string name="settings_appearance_repatch_notice_description">Показує банер, коли пропатчені застосунки можна оновити</string>
     <string name="settings_appearance_swipes">Жести на картках</string>
-    <string name="settings_appearance_swipes_description">Виберіть, що робить жест по картці застосунку в кожен бік, а потім випробуйте це на цій картці</string>
     <string name="settings_appearance_swipes_left">Жест ліворуч</string>
     <string name="settings_appearance_swipes_right">Жест праворуч</string>
     <string name="home_swipe_none">Немає</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">Використовувати тут власний колір кожного застосунку чи джерела, автоматично відтінений для відповідності</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Значок застосунку</string>
-    <string name="settings_appearance_app_icon_selector_description">Як Morphe виглядає на головному екрані та в списку застосунків</string>
     <string name="settings_appearance_app_icon_default">Типовий</string>
     <string name="settings_appearance_app_icon_light_2">Небо</string>
     <string name="settings_appearance_app_icon_light_3">Захід сонця</string>
@@ -1019,7 +1011,6 @@
 Це не стосується патчів: увімкніть передрелізні версії патчів для кожного джерела у списку джерел патчів"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Автоматичні оновлення</string>
-    <string name="settings_auto_updates_description">Що Morphe робить щодо оновлень під час відкриття. Потягування вниз для оновлення завжди виконує перевірку</string>
     <string name="settings_auto_updates_download">Завантажувати автоматично</string>
     <string name="settings_auto_updates_download_description">Перевіряє наявність оновлень під час відкриття Morphe та завантажує оновлення патчів у будь-якій мережі</string>
     <string name="settings_auto_updates_wifi_only">Завантажувати лише через Wi-Fi</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Ключ підпису</string>
     <string name="settings_system_signing_key_description">Створює резервну копію або відновлює ключ, яким підписуються пропатчені застосунки</string>
-    <string name="settings_system_signing_key_dialog_description">Кожен застосунок, який патчить Morphe, підписується цим ключем. Зберігайте копію: без нього пропатчені застосунки можна оновити лише після їх видалення</string>
     <string name="settings_system_signing_key_missing">Morphe створює його при першому патчингу</string>
     <string name="settings_system_signing_key_created">Створено %s</string>
     <string name="settings_system_signing_key_fingerprint">Відбиток SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Резервну копію створено %s</string>
-    <string name="settings_system_signing_key_not_copied">Копії ще немає. Експортуйте ключ і збережіть файл у безпечному місці</string>
+    <string name="settings_system_signing_key_not_copied">Копії ще немає. Експортуйте ключ і зберігайте його в надійному місці: без нього пропатчені застосунки можна оновити лише після їх видалення</string>
     <string name="settings_system_signing_key_apps">Підписано цим ключем</string>
     <string name="settings_system_signing_key_other_apps">Підписано іншим ключем</string>
     <string name="settings_system_signing_key_other_apps_hint">Ці застосунки можна оновити лише за допомогою ключа, яким вони підписані. Імпортуйте цей ключ або спочатку видаліть застосунки, що призведе до стирання їхніх даних</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">Не вдалося експортувати сховище ключів</string>
     <string name="settings_system_show_password_field">Показати пароль</string>
     <string name="settings_system_hide_password_field">Приховати пароль</string>
-    <string name="settings_system_morphe_settings">Налаштування Morphe</string>
+    <string name="settings_system_settings_backup">Резервне копіювання налаштувань</string>
     <string name="settings_system_import_manager_settings_description">Створює резервну копію та відновлює ваші налаштування Morphe</string>
     <string name="settings_system_export_manager_settings_title">Експорт налаштувань Morphe</string>
     <string name="settings_system_export_manager_settings_description">Зберігає вибрані вами налаштування у файл</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">Пошук їхніх комітів на GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Підтримувачі</string>
-    <string name="supporters_description">Спонсори в Open Collective</string>
     <string name="supporters_become">Стати підтримувачем</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">І ще %s</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">Менше</string>
     <string name="no_network_toast">Немає підключення до Інтернету</string>
     <string name="download_waiting_for_network">Очікування мережі</string>
-    <string name="update_available">Доступне оновлення</string>
-    <string name="ready_to_install_update">Готово до встановлення оновлення</string>
     <string name="update_completed">Оновлення встановлено</string>
     <string name="install_update_manager_failed">Не вдалося встановити оновлення</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

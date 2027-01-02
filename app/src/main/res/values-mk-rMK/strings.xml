@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Не успеа извозот на датотеката со поправки</string>
     <string name="sources_management_failed_to_open_url">Не успеа да се отвори URL адреса</string>
     <string name="sources_apps">Апликации</string>
-    <string name="sources_apps_description">Означените апликации доаѓаат од овој извор. Допрете апликација за да ја исклучите или вратите, прелистајте ја за да ги видите нејзините закрпи. Апликацијата ја напушта почетната страница кога ниту еден извор не ја носи, освен ако не сте ја закрпиле</string>
+    <string name="sources_apps_description">Одбележените апликации доаѓаат од овој извор. Апликација без извор ја напушта почетната страна, освен ако не сте ја модифицирале</string>
     <string name="sources_apps_brought">Донесено од овој извор</string>
     <string name="sources_apps_left_out">Исклучено од овој извор</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -479,11 +479,9 @@
     <string name="adaptive_icon_select_image">Избери слика</string>
     <string name="adaptive_icon_change_image">Промени слика</string>
     <string name="image_load_failed">Не можеше да се вчита оваа слика</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Икона на ланчер</string>
     <string name="adaptive_icon_gesture_hint">Влечете за да поместите, стиснете за да промените големина</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Преглед</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Стандардна</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -502,11 +500,8 @@
     <string name="adaptive_icon_guide_notification_body">Исечено од видливиот дел од сликата и со големина како другите икони во лентата за статус, без оглед на маргините што ги има датотеката. Прилагодете ја со клизачот под прегледот. Android ја прикажува во една боја.</string>
     <string name="adaptive_icon_guide_monochrome_title">Тематска икона</string>
     <string name="adaptive_icon_guide_monochrome_body">Исечено од сликата со иста позиција и големина како иконата на ланчерот. Во Android 13 и поновите верзии, ланчерите со вклучени тематски икони ја бојат според позадината.</string>
-    <string name="notification_icon_preview">Известување</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Креирај прилагоден горни дел</string>
-    <string name="header_creator_light_theme">Светла тема за горниот дел</string>
-    <string name="header_creator_dark_theme">Темна тема за горниот дел</string>
     <string name="header_creator_success">Горниот дел е успешно креиран</string>
     <string name="header_creator_failed">Неуспешно креирање на горниот дел</string>
     <string name="header_creator_guide">Прирачник за креирање на заглавие</string>
@@ -876,7 +871,6 @@
     <string name="automatic">Автоматски</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Анимација на позадината</string>
-    <string name="settings_appearance_background_description">Анимацијата што се репродуцира зад екраните на апликацијата</string>
     <string name="settings_appearance_background_circles">Кругови</string>
     <string name="settings_appearance_background_rings">Прстени</string>
     <string name="settings_appearance_background_mesh">Мрежа</string>
@@ -945,7 +939,6 @@
     <string name="settings_appearance_repatch_notice">Известување за повторно закрпување</string>
     <string name="settings_appearance_repatch_notice_description">Прикажува банер кога закрпените апликации можат да се ажурираат</string>
     <string name="settings_appearance_swipes">Повлекување на картички</string>
-    <string name="settings_appearance_swipes_description">Изберете што да прави повлекувањето на картичката на апликацијата во секој правец, па пробајте го на оваа картичка</string>
     <string name="settings_appearance_swipes_left">Повлечи лево</string>
     <string name="settings_appearance_swipes_right">Повлечи десно</string>
     <string name="home_swipe_none">Ниту едно</string>
@@ -980,7 +973,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">Тука користете ја сопствената боја на секоја апликација или извор, автоматски нијансирана за да одговара</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Икона на апликација</string>
-    <string name="settings_appearance_app_icon_selector_description">Како Morphe изгледа на вашиот почетен екран и во менито со апликации</string>
     <string name="settings_appearance_app_icon_default">Стандардно</string>
     <string name="settings_appearance_app_icon_light_2">Небо</string>
     <string name="settings_appearance_app_icon_light_3">Заоѓање на сонцето</string>
@@ -1018,7 +1010,6 @@
 Крпежите не се засегнати: овозможете пре-релизни крпежи за секој извор во листата на извори за крпежи"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Автоматски ажурирања</string>
-    <string name="settings_auto_updates_description">Што прави Morphe за ажурирањата при отворање. Влечењето за освежување секогаш проверува</string>
     <string name="settings_auto_updates_download">Преземи автоматски</string>
     <string name="settings_auto_updates_download_description">Проверува за ажурирања кога Morphe се отвора и презема ажурирања на закрпи на која било мрежа</string>
     <string name="settings_auto_updates_wifi_only">Преземај само преку Wi-Fi</string>
@@ -1278,13 +1269,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Клуч за потпишување</string>
     <string name="settings_system_signing_key_description">Прави резервна копија или го враќа клучот што ги потпишува закрпените апликации</string>
-    <string name="settings_system_signing_key_dialog_description">Секоја апликација што Morphe ја закрпува е потпишана со овој клуч. Чувајте копија: без неа, закрпените апликации можат да се ажурираат само по нивното деинсталирање</string>
     <string name="settings_system_signing_key_missing">Morphe ќе создаде еден со вашата прва закрпа</string>
     <string name="settings_system_signing_key_created">Создадено %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 отпечаток</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Архивирано на %s</string>
-    <string name="settings_system_signing_key_not_copied">Уште нема зачувано копија. Експортирајте го клучот и чувајте го фајлот на безбедно место</string>
+    <string name="settings_system_signing_key_not_copied">Уште нема зачувано копија. Извезете го клучот и чувајте го на безбедно место: без него, модифицираните апликации можат да се ажурираат само по нивното деинсталирање</string>
     <string name="settings_system_signing_key_apps">Потпишано со овој клуч</string>
     <string name="settings_system_signing_key_other_apps">Потпишано со друг клуч</string>
     <string name="settings_system_signing_key_other_apps_hint">Овие апликации можат да се ажурираат само со клучот со кој се потпишани. Внесете го тој клуч или прво деинсталирајте ги апликациите, со што ќе се избришат нивните податоци</string>
@@ -1310,7 +1300,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">Неуспешно извезување на keystore</string>
     <string name="settings_system_show_password_field">Прикажи лозинка</string>
     <string name="settings_system_hide_password_field">Скриј лозинка</string>
-    <string name="settings_system_morphe_settings">Поставки на Morphe</string>
+    <string name="settings_system_settings_backup">Резервна копија на поставките</string>
     <string name="settings_system_import_manager_settings_description">Прави резервна копија и враќа поставки на Morphe</string>
     <string name="settings_system_export_manager_settings_title">Извези поставки од Morphe</string>
     <string name="settings_system_export_manager_settings_description">Ги зачувува избраните поставки во датотека</string>
@@ -1498,7 +1488,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">Пребарај ги нивните коммити на GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Поддржувачи</string>
-    <string name="supporters_description">Поддржувачи на Open Collective</string>
     <string name="supporters_become">Станете поддржувач</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">И уште %s</string>
@@ -1691,8 +1680,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">Прикажи помалку</string>
     <string name="no_network_toast">Нема достапна интернет врска</string>
     <string name="download_waiting_for_network">Чекање на мрежа</string>
-    <string name="update_available">Достапно е ажурирање</string>
-    <string name="ready_to_install_update">Готово за инсталирање ажурирање</string>
     <string name="update_completed">Ажурирањето е инсталирано</string>
     <string name="install_update_manager_failed">Не успеа да се инсталира ажурирањето</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

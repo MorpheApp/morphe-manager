@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Falha ao exportar arquivo de modificações</string>
     <string name="sources_management_failed_to_open_url">Falha ao abrir URL</string>
     <string name="sources_apps">Aplicativos</string>
-    <string name="sources_apps_description">Os aplicativos selecionados vêm desta fonte. Toque em um aplicativo para excluí-lo ou reincluí-lo, deslize-o para ver suas modificações. Um aplicativo sem fonte sai da tela inicial, a menos que você o tenha modificado</string>
+    <string name="sources_apps_description">Apps marcados vêm desta fonte. Um app sem fonte sai da tela inicial, a menos que você o tenha patcheado</string>
     <string name="sources_apps_brought">Trazidos por esta fonte</string>
     <string name="sources_apps_left_out">Deixados de fora desta fonte</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ O aplicativo modificado não será instalado aqui. Em vez disso, escolha um APK 
     <string name="adaptive_icon_select_image">Selecionar imagem</string>
     <string name="adaptive_icon_change_image">Alterar imagem</string>
     <string name="image_load_failed">Não foi possível carregar esta imagem</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Ícone do iniciador</string>
     <string name="adaptive_icon_gesture_hint">Arraste para mover, use a pinça para redimensionar</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Pré-visualização</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Padrão</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ O aplicativo modificado não será instalado aqui. Em vez disso, escolha um APK 
     <string name="adaptive_icon_guide_notification_body">Recortado da parte visível da imagem e com o mesmo tamanho dos outros ícones da barra de status, independentemente da margem que o arquivo tenha. Ajuste-o com o controle deslizante abaixo da pré-visualização. O Android o exibe em uma única cor.</string>
     <string name="adaptive_icon_guide_monochrome_title">Ícone temático</string>
     <string name="adaptive_icon_guide_monochrome_body">Recorte da imagem com a mesma posição e tamanho do ícone do launcher. No Android 13 e posterior, os launchers com os ícones temáticos ativados o colorem com base no papel de parede.</string>
-    <string name="notification_icon_preview">Notificação</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Criar cabeçalho personalizado</string>
-    <string name="header_creator_light_theme">Cabeçalho do tema claro</string>
-    <string name="header_creator_dark_theme">Cabeçalho do tema escuro</string>
     <string name="header_creator_success">Cabeçalho criado com sucesso</string>
     <string name="header_creator_failed">Falha ao criar cabeçalho</string>
     <string name="header_creator_guide">Guia de criação de cabeçalho</string>
@@ -877,7 +872,6 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="automatic">Automático</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animação de fundo</string>
-    <string name="settings_appearance_background_description">A animação que é reproduzida atrás das telas do app</string>
     <string name="settings_appearance_background_circles">Círculos</string>
     <string name="settings_appearance_background_rings">Anéis</string>
     <string name="settings_appearance_background_mesh">Malha</string>
@@ -946,7 +940,6 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="settings_appearance_repatch_notice">Aviso de reaplicação de modificações</string>
     <string name="settings_appearance_repatch_notice_description">Exibe um banner quando aplicativos modificados podem ser atualizados</string>
     <string name="settings_appearance_swipes">Deslizes de cartão</string>
-    <string name="settings_appearance_swipes_description">Escolha o que o deslize do cartão de um app faz em cada direção e, em seguida, teste-o neste cartão</string>
     <string name="settings_appearance_swipes_left">Deslizar para a esquerda</string>
     <string name="settings_appearance_swipes_right">Deslizar para a direita</string>
     <string name="home_swipe_none">Nenhum</string>
@@ -981,7 +974,6 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
     <string name="settings_appearance_app_card_colors_bundle_description">Usar a cor própria de cada aplicativo ou fonte aqui, sombreada automaticamente para se ajustar</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Ícone do aplicativo</string>
-    <string name="settings_appearance_app_icon_selector_description">Como o Morphe aparece na tela inicial e na gaveta de aplicativos</string>
     <string name="settings_appearance_app_icon_default">Padrão</string>
     <string name="settings_appearance_app_icon_light_2">Céu</string>
     <string name="settings_appearance_app_icon_light_3">Pôr do sol</string>
@@ -1019,7 +1011,6 @@ A desinstalação apagará permanentemente todos os dados do aplicativo"</string
 As modificações não são afetadas: ative as modificações de pré-lançamento para cada fonte na lista de fontes de modificações"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Atualizações automáticas</string>
-    <string name="settings_auto_updates_description">O que o Morphe faz em relação às atualizações ao abrir. Arrastar para atualizar sempre verifica</string>
     <string name="settings_auto_updates_download">Baixar automaticamente</string>
     <string name="settings_auto_updates_download_description">Verifica atualizações quando o Morphe abre e baixa atualizações de modificações em qualquer rede</string>
     <string name="settings_auto_updates_wifi_only">Baixar apenas via Wi-Fi</string>
@@ -1279,13 +1270,12 @@ Detalhes: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Chave de assinatura</string>
     <string name="settings_system_signing_key_description">Faz backup ou restaura a chave que assina os aplicativos modificados</string>
-    <string name="settings_system_signing_key_dialog_description">Todo aplicativo que o Morphe modifica é assinado com esta chave. Guarde uma cópia: sem ela, os aplicativos modificados só podem ser atualizados após serem desinstalados</string>
     <string name="settings_system_signing_key_missing">O Morphe cria uma com sua primeira modificação</string>
     <string name="settings_system_signing_key_created">Criada em %s</string>
     <string name="settings_system_signing_key_fingerprint">Impressão digital SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Backup feito em %s</string>
-    <string name="settings_system_signing_key_not_copied">Nenhuma cópia registrada ainda. Exporte a chave e guarde o arquivo em um local seguro</string>
+    <string name="settings_system_signing_key_not_copied">Nenhuma cópia registrada ainda. Exporte a chave e guarde-a com segurança: sem ela, apps patcheados só podem ser atualizados após a desinstalação</string>
     <string name="settings_system_signing_key_apps">Assinado com esta chave</string>
     <string name="settings_system_signing_key_other_apps">Assinado com outra chave</string>
     <string name="settings_system_signing_key_other_apps_hint">Esses apps só podem ser atualizados com a chave com a qual foram assinados. Importe essa chave ou desinstale os apps primeiro, o que apagará os dados deles</string>
@@ -1311,7 +1301,7 @@ Detalhes: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Falha ao exportar a chave de assinatura</string>
     <string name="settings_system_show_password_field">Mostrar senha</string>
     <string name="settings_system_hide_password_field">Esconder senha</string>
-    <string name="settings_system_morphe_settings">Configurações do Morphe</string>
+    <string name="settings_system_settings_backup">Backup das configurações</string>
     <string name="settings_system_import_manager_settings_description">Faz backup e restaura suas configurações do Morphe</string>
     <string name="settings_system_export_manager_settings_title">Exportar configurações do Morphe</string>
     <string name="settings_system_export_manager_settings_description">Salva as configurações escolhidas em um arquivo</string>
@@ -1499,7 +1489,6 @@ Detalhes: %2$s"</string>
     <string name="contributor_commits_search">Pesquisar commits no GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Apoiadores</string>
-    <string name="supporters_description">Apoiadores no Open Collective</string>
     <string name="supporters_become">Torne-se um apoiador</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">E mais %s</string>
@@ -1692,8 +1681,6 @@ Detalhes: %2$s"</string>
     <string name="changelog_show_less">Mostrar menos</string>
     <string name="no_network_toast">Não há conexão com a internet disponível</string>
     <string name="download_waiting_for_network">Aguardando rede</string>
-    <string name="update_available">Uma atualização está disponível</string>
-    <string name="ready_to_install_update">Pronto para instalar a atualização</string>
     <string name="update_completed">Atualização instalada</string>
     <string name="install_update_manager_failed">Falha ao instalar a atualização</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

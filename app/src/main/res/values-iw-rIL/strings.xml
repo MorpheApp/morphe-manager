@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">ייצוא קובץ התיקונים נכשל</string>
     <string name="sources_management_failed_to_open_url">כישלון בפתיחת כתובת אינטרנט</string>
     <string name="sources_apps">אפליקציות</string>
-    <string name="sources_apps_description">אפליקציות מסומנות מגיעות ממקור זה. הקישו על אפליקציה כדי להוציא אותה או להחזירה, והחליקו אותה כדי לראות את התיקונים שלה. אפליקציה ללא מקור המביא אותה תעזוב את המסך הביתי, אלא אם תיקנתם אותה</string>
+    <string name="sources_apps_description">אפליקציות מסומנות מגיעות ממקור זה. אפליקציה ללא מקור תסור ממסך הבית, אלא אם תיקנת אותה</string>
     <string name="sources_apps_brought">מסופקות על ידי המקור הזה</string>
     <string name="sources_apps_left_out">הוחרגו מהמקור הזה</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">בחר תמונה</string>
     <string name="adaptive_icon_change_image">שנה תמונה</string>
     <string name="image_load_failed">לא ניתן היה לטעון את התמונה</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">סמל ההפעלה</string>
     <string name="adaptive_icon_gesture_hint">גרור כדי להזיז, צבוט כדי לשנות גודל</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">תצוגה מקדימה</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">רגיל</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">נחתך מהחלק הנראה של התמונה ובגודל כמו סמלי שורת המצב האחרים, לא משנה אילו שוליים יש לקובץ. כוונן אותו עם המחוון מתחת לתצוגה המקדימה. Android מציג אותו בצבע אחד.</string>
     <string name="adaptive_icon_guide_monochrome_title">סמל נושא</string>
     <string name="adaptive_icon_guide_monochrome_body">נחתך מהתמונה באותו מיקום ובאותו גודל כמו סמל המשגר. ב-Android 13 ואילך, משגרים עם סמלי נושא מופעלים צובעים אותו לפי הטפט.</string>
-    <string name="notification_icon_preview">עדכון</string>
     <!-- Header Creator -->
     <string name="header_creator_create">צור כותרת מותאמת</string>
-    <string name="header_creator_light_theme">כותרת נושא בהירה</string>
-    <string name="header_creator_dark_theme">כותרת נושא כהה</string>
     <string name="header_creator_success">הכותרת נוצרה בהצלחה</string>
     <string name="header_creator_failed">שגיאה ביצירת הכותרת</string>
     <string name="header_creator_guide">מדריך ליצירת כותרת</string>
@@ -877,7 +872,6 @@
     <string name="automatic">אוטומטי</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">אנימציית רקע</string>
-    <string name="settings_appearance_background_description">האנימציה שמופעלת מאחורי מסכי האפליקציה</string>
     <string name="settings_appearance_background_circles">מעגלים</string>
     <string name="settings_appearance_background_rings">טבעות</string>
     <string name="settings_appearance_background_mesh">רשת</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">הודעת תיקון מחדש</string>
     <string name="settings_appearance_repatch_notice_description">מציג באנר כאשר ניתן לעדכן אפליקציות שעברו תיקון</string>
     <string name="settings_appearance_swipes">החלקות כרטיס</string>
-    <string name="settings_appearance_swipes_description">בחר מה תעשה החלקת כרטיס אפליקציה בכל כיוון, ואז נסה זאת בכרטיס זה</string>
     <string name="settings_appearance_swipes_left">החלק שמאלה</string>
     <string name="settings_appearance_swipes_right">החלק ימינה</string>
     <string name="home_swipe_none">אין</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">השתמש כאן בצבע של כל אפליקציה או מקור, עם גוון שיתואם אוטומטית</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">אייקון האפליקציה</string>
-    <string name="settings_appearance_app_icon_selector_description">איך Morphe נראה על מסך הבית ובמגירת האפליקציות</string>
     <string name="settings_appearance_app_icon_default">ברירת מחדל</string>
     <string name="settings_appearance_app_icon_light_2">שמיים</string>
     <string name="settings_appearance_app_icon_light_3">שקיעה</string>
@@ -1019,7 +1011,6 @@
 תיקונים אינם מושפעים: הפעל תיקוני טרום-שחרור עבור כל מקור ברשימת מקורות התיקונים"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">עדכונים אוטומטיים</string>
-    <string name="settings_auto_updates_description">מה Morphe עושה בנוגע לעדכונים בעת הפתיחה. משיכה לרענון תמיד בודקת</string>
     <string name="settings_auto_updates_download">הורדה באופן אוטומטי</string>
     <string name="settings_auto_updates_download_description">בודק עדכונים כאשר Morphe נפתח ומוריד עדכוני התאמה בכל רשת</string>
     <string name="settings_auto_updates_wifi_only">הורדה ב-Wi-Fi בלבד</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">מפתח חתימה</string>
     <string name="settings_system_signing_key_description">גבה או שחזר את המפתח החותם את האפליקציות המתוקנות</string>
-    <string name="settings_system_signing_key_dialog_description">כל אפליקציה שעברה טלאי ב-Morphe נחתמת באמצעות המפתח הזה. שמור עותק: בלעדיו, אפליקציות שעברו טלאי ניתנות לעדכון רק לאחר הסרת ההתקנה שלהן</string>
     <string name="settings_system_signing_key_missing">Morphe יוצר מפתח עם הטלאי הראשון שלך</string>
     <string name="settings_system_signing_key_created">נוצר ב-%s</string>
     <string name="settings_system_signing_key_fingerprint">טביעת אצבע SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">גובה ב-%s</string>
-    <string name="settings_system_signing_key_not_copied">אין עדיין עותק ברשומות. ייצא את המפתח ושמור את הקובץ במקום בטוח</string>
+    <string name="settings_system_signing_key_not_copied">עדיין אין עותק רשום. ייצא את המפתח ושמור אותו בבטחה: בלעדיו, ניתן לעדכן אפליקציות מתוקנות רק לאחר הסרתן</string>
     <string name="settings_system_signing_key_apps">נחתם באמצעות מפתח זה</string>
     <string name="settings_system_signing_key_other_apps">נחתם באמצעות מפתח אחר</string>
     <string name="settings_system_signing_key_other_apps_hint">ניתן לעדכן אפליקציות אלו רק באמצעות המפתח שבו הן נחתמו. ייבא את המפתח הזה, או הסר תחילה את האפליקציות, פעולה שמוחקת את הנתונים שלהן</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">ייצוא מאגר המפתחות נכשל</string>
     <string name="settings_system_show_password_field">הצג סיסמה</string>
     <string name="settings_system_hide_password_field">הסתר סיסמה</string>
-    <string name="settings_system_morphe_settings">הגדרות Morphe</string>
+    <string name="settings_system_settings_backup">גיבוי הגדרות</string>
     <string name="settings_system_import_manager_settings_description">גיבוי ושחזור של הגדרות Morphe שלך</string>
     <string name="settings_system_export_manager_settings_title">ייצוא הגדרות Morphe</string>
     <string name="settings_system_export_manager_settings_description">שומר את ההגדרות שבחרת לקובץ</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">חפש את ה-commits שלהם ב-GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">תומכים</string>
-    <string name="supporters_description">תומכים ב-Open Collective</string>
     <string name="supporters_become">הפוך לתומך</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">ועוד %s אנשים</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">הצג פחות</string>
     <string name="no_network_toast">אין חיבור אינטרנט זמין</string>
     <string name="download_waiting_for_network">המתנה לרשת</string>
-    <string name="update_available">עדכון זמין</string>
-    <string name="ready_to_install_update">מוכן להתקנת עדכון</string>
     <string name="update_completed">העדכון הותקן</string>
     <string name="install_update_manager_failed">שגיאה בהתקנת עדכון</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

@@ -9,6 +9,15 @@
         <item quantity="many">%s مستخدمًا</item>
         <item quantity="other">%s مستخدم</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="zero">%s داعم على Open Collective</item>
+        <item quantity="one">%s داعم على Open Collective</item>
+        <item quantity="two">%s داعمين على Open Collective</item>
+        <item quantity="few">%s داعمين على Open Collective</item>
+        <item quantity="many">%s من الداعمين على Open Collective</item>
+        <item quantity="other">%s من الداعمين على Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="zero">+%s اعتماد</item>
@@ -126,14 +135,6 @@
         <item quantity="few">%s مجموعات</item>
         <item quantity="many">%s مجموعة</item>
         <item quantity="other">%s مجموعة</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="zero">%s حزمة</item>
-        <item quantity="one">%s حزمة</item>
-        <item quantity="two">%s حزمة</item>
-        <item quantity="few">%s حزمة</item>
-        <item quantity="many">%s حزمة</item>
-        <item quantity="other">%s حزمة</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="zero">تم تنفيذ %s تعديل</item>
@@ -393,6 +394,15 @@
         <item quantity="few">%s تغييرات</item>
         <item quantity="many">%s تغييرًا</item>
         <item quantity="other">%s تغيير</item>
+    </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="zero">%1$s من %2$s تطبيقات</item>
+        <item quantity="one">%1$s من تطبيق %2$s</item>
+        <item quantity="two">%1$s من أصل %2$s تطبيقين</item>
+        <item quantity="few">%1$s من أصل %2$s تطبيقات</item>
+        <item quantity="many">%1$s من أصل %2$s تطبيقاً</item>
+        <item quantity="other">%1$s من %2$s تطبيقات</item>
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">

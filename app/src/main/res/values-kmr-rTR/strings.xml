@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Exportkirina pela patchan têk çû</string>
     <string name="sources_management_failed_to_open_url">Vekirina URL têk çû</string>
     <string name="sources_apps">Sepan</string>
-    <string name="sources_apps_description">Aplîkasyonên nîşanî ji vê çavkaniyê tên. Ji bo derxistin an zivaran li aplikasyonê bisekinê, ji bo dîtina patchên wê wê bişike. Aplîkasyonek bê çavkanî ji ekrana sereke derdikeve, mêger te patch kiribe</string>
+    <string name="sources_apps_description">Appên hatine nîşankirin ji vê çavkaniyê tên. Appek bê çavkanî ji ekrana sereke winda dibe, mêger te wê patch kiriye</string>
     <string name="sources_apps_brought">Ji aliyê vê çavkaniyê ve tê</string>
     <string name="sources_apps_left_out">Ji vê çavkaniyê hatiye derxistin</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="adaptive_icon_select_image">Wêne hilbijartin</string>
     <string name="adaptive_icon_change_image">Wêne biguherîn</string>
     <string name="image_load_failed">Ev wêne nekarî were barkirin.</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Îkona destpêker</string>
     <string name="adaptive_icon_gesture_hint">Ji bo veguhestinê bikşîne, ji bo guhertina mezinahiyê bi du tiliyan nêzîk bibe/dûr bibe</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Pêşdîtin</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Bernameya patchkirî li vir nayê sazkirin. Li şûma wê, APKyeke ku ji bo vê 
     <string name="adaptive_icon_guide_notification_body">Ji beşa xuya wêneyî bibe û wekî îkonên din ên stûra rewşê mezin bike, bêyî girîngiyê dane marjên dosyayê. Bi sliderê ya bin pêşnêrînê rast bike. Android wê bi rengekî tenê nîşan dide.</string>
     <string name="adaptive_icon_guide_monochrome_title">Îkona tematik</string>
     <string name="adaptive_icon_guide_monochrome_body">Ji wêneyî bi heman pozîsyon û mezinahiyê wek îkona launcher bibe. Li ser Android 13 û paşê, launcherên ku îkonên tematik lê vekirî ne, rengê wê ji wallpaperê digirin.</string>
-    <string name="notification_icon_preview">Agahdarî</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Serî ya taybet çêke</string>
-    <string name="header_creator_light_theme">Serê temaya ronahî</string>
-    <string name="header_creator_dark_theme">Serê temaya tarî</string>
     <string name="header_creator_success">Serî bi serkeftî hat çêkirin</string>
     <string name="header_creator_failed">Çêkirina serî bi ser neket</string>
     <string name="header_creator_guide">Rêbernameya çêkirina serê</string>
@@ -877,7 +872,6 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <string name="automatic">Otomatîk</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animasyona paşver</string>
-    <string name="settings_appearance_background_description">Anîmasyona ku li pişt ekranên sepanê dilîze.</string>
     <string name="settings_appearance_background_circles">Çember</string>
     <string name="settings_appearance_background_rings">Halqe</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
@@ -946,7 +940,6 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <string name="settings_appearance_repatch_notice">Agahdariya ji nû ve patchkirinê</string>
     <string name="settings_appearance_repatch_notice_description">Dema appên patchkirî dikarin werin nûkirin, bannerekê nîşan dide</string>
     <string name="settings_appearance_swipes">Xulandina karta</string>
-    <string name="settings_appearance_swipes_description">Bijêre ku xulandina karta sepanê di her alîkî de çi bike, piştre li ser vê kartê ceribîne</string>
     <string name="settings_appearance_swipes_left">Ber bi çepê ve bikişîne</string>
     <string name="settings_appearance_swipes_right">Ber bi rastê ve bikişîne</string>
     <string name="home_swipe_none">Tune</string>
@@ -981,7 +974,6 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Li vir rengê her aplikasyon an çavkaniyê bikar bîne, ku bi awayekî otomatîk li gorî şêweyê wê tê guhertin</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Îkonê sepanê</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe li ser ekrana te ya malê û di dolaba sepanan de çawa xuya dike.</string>
     <string name="settings_appearance_app_icon_default">Bixweber</string>
     <string name="settings_appearance_app_icon_light_2">Semaw</string>
     <string name="settings_appearance_app_icon_light_3">Êvar</string>
@@ -1019,7 +1011,6 @@ Jêbirin dê hemû daneyên appê bi domdarî jê bibe"</string>
 Patch ne bandor in: ji bo her çavkaniyê di lîsteya çavkaniyên patch de patchên pêş-weşanê çalak bike."</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Nûvekirinên otomatîk</string>
-    <string name="settings_auto_updates_description">Tiştê ku Morphe li ser nûvekirinan dike gava vedibe. Kêşandinek ji bo nûkirinê her tim kontrol dike</string>
     <string name="settings_auto_updates_download">Bi awayê otomatîk daxirkîne</string>
     <string name="settings_auto_updates_download_description">Gava Morphe vedibe nûvekirinan kontrol dike û nûvekirinên patchê li ser her torekê daxirkîne</string>
     <string name="settings_auto_updates_wifi_only">Tenê li ser Wi-Fi daxirkîne</string>
@@ -1279,13 +1270,12 @@ Detay: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Mifteya îmzekirinê</string>
     <string name="settings_system_signing_key_description">Kilîta ku appên patchkirî îmze dike tomar dike an vedigerîne</string>
-    <string name="settings_system_signing_key_dialog_description">Her sepana ku Morphe patch dike bi vê mifteyê tê îmzekirin. Kopiyekê bigire: bêyî wê, sepanên patchkirî tenê piştî rakirina wan dikarin bên nûvekirin.</string>
     <string name="settings_system_signing_key_missing">Morphe bi patchê te yê yekem re yekê çêdike.</string>
     <string name="settings_system_signing_key_created">Hatiye çêkirin %s</string>
     <string name="settings_system_signing_key_fingerprint">Şopa tiliyê ya SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Yedekkirina %s</string>
-    <string name="settings_system_signing_key_not_copied">Hêj tu kopya li ser rekordê tune. Kîlîya xwe export bike û fîlê li cihekî ewle biparêze</string>
+    <string name="settings_system_signing_key_not_copied">Hêj tu kopya li ser rekordan tune ye. Keyê export bike û ewle bihêle: bêyî wê, appên hatine patchkirin tenê piştî ku werin jêbarkirin dikarin werin nûkirin</string>
     <string name="settings_system_signing_key_apps">Bi vê kêyê hatî îmzakirin</string>
     <string name="settings_system_signing_key_other_apps">Bi kêyekî din hatî îmzakirin</string>
     <string name="settings_system_signing_key_other_apps_hint">Ev sepan tenê dikarin bi wê kêya ku bi wê hatine îmzakirin bên nûkirin. Wê kêyê import bike, an jî berê sepan jê bibe, ku ev yek daneyên wan jê dibe</string>
@@ -1311,7 +1301,7 @@ Detay: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Exportkirina keystore bi ser neket</string>
     <string name="settings_system_show_password_field">Şîfreyê nîşan bide</string>
     <string name="settings_system_hide_password_field">Şifreyê veşêre</string>
-    <string name="settings_system_morphe_settings">Mîhengên Morphe</string>
+    <string name="settings_system_settings_backup">Bakupê mîhengên</string>
     <string name="settings_system_import_manager_settings_description">Mîhengên Morphe pişgirî dike û vedigerîne</string>
     <string name="settings_system_export_manager_settings_title">Mîhengên Morphe export bike</string>
     <string name="settings_system_export_manager_settings_description">Mîhengên ku tu hilbijêrî di fîlekê de diparêze</string>
@@ -1499,7 +1489,6 @@ Detay: %2$s"</string>
     <string name="contributor_commits_search">Li GitHub li commitên wan bigere</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Piştgir</string>
-    <string name="supporters_description">Piştgirên li ser Open Collective</string>
     <string name="supporters_become">Bibe piştgir</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Û %s din</string>
@@ -1692,8 +1681,6 @@ Detay: %2$s"</string>
     <string name="changelog_show_less">Kêmtir nîşan bide</string>
     <string name="no_network_toast">Girêdana înternetê tune</string>
     <string name="download_waiting_for_network">Li benda torê</string>
-    <string name="update_available">Nûvekirin heye</string>
-    <string name="ready_to_install_update">Amade ye ku nûvekirin saz bike</string>
     <string name="update_completed">Nûvekirin hate sazkirin</string>
     <string name="install_update_manager_failed">Sazkirina nûvekirinê têk çû</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

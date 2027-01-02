@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Nepavyko eksportuoti pataisų failo</string>
     <string name="sources_management_failed_to_open_url">Nepavyko atidaryti nuorodos</string>
     <string name="sources_apps">Programos</string>
-    <string name="sources_apps_description">Pažymėtos programėlės yra iš šio šaltinio. Bakstelėkite programėlę, kad ją pašalintumėte arba grąžintumėte, braukite per ją, kad pamatytumėte pataisymus. Programėlė be šaltinio išnyksta iš pagrindinio ekrano, nebent ją pataisėte</string>
+    <string name="sources_apps_description">Pažymėtos programėlės yra iš šio šaltinio. Programėlė be šaltinio išnyksta iš pagrindinio ekrano, nebent ją pataisėte</string>
     <string name="sources_apps_brought">Pateikia šis šaltinis</string>
     <string name="sources_apps_left_out">Pašalinta iš šio šaltinio</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Pataisyta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įrengi
     <string name="adaptive_icon_select_image">Pasirinkti vaizdą</string>
     <string name="adaptive_icon_change_image">Pakeisti vaizdą</string>
     <string name="image_load_failed">Nepavyko įkelti šio paveikslėlio</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Launcher piktograma</string>
     <string name="adaptive_icon_gesture_hint">Vilkite, kad perkeltumėte, žnaibykite, kad pakeistumėte dydį</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Peržiūra</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Tipinė</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Pataisyta programėlė čia nebus įdiegta. Vietoje to pasirinkite šiam įrengi
     <string name="adaptive_icon_guide_notification_body">Iškerpama iš matomos paveikslėlio dalies ir padidinama kaip kitos būsenos juostos piktogramos, nepriklausomai nuo failo paraščių. Sureguliuokite ją slankikliu po peržiūra. „Android“ rodo ją viena spalva.</string>
     <string name="adaptive_icon_guide_monochrome_title">Teminė piktograma</string>
     <string name="adaptive_icon_guide_monochrome_body">Iškerpama iš paveikslėlio ta pačia padėtimi ir dydžiu kaip launcher piktograma. „Android 13“ ir naujesnėse versijose launcheriai su įjungtomis teminėmis piktogramomis nuspalvina ją pagal foninį paveikslėlį.</string>
-    <string name="notification_icon_preview">Pranešimas</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Sukurti savo antraštę</string>
-    <string name="header_creator_light_theme">Šviesios temos antraštė</string>
-    <string name="header_creator_dark_theme">Tamsi temos antraštė</string>
     <string name="header_creator_success">Sėkmingai sukurtas antraštės failas</string>
     <string name="header_creator_failed">Nepavyko sukurti antraštės</string>
     <string name="header_creator_guide">Vadovas, kaip sukurti antraštę</string>
@@ -877,7 +872,6 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
     <string name="automatic">Automatinis</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Fono animacijos</string>
-    <string name="settings_appearance_background_description">Animacija, rodoma už programos ekranų</string>
     <string name="settings_appearance_background_circles">Apskritimai</string>
     <string name="settings_appearance_background_rings">Žiedai</string>
     <string name="settings_appearance_background_mesh">Tinklas</string>
@@ -946,7 +940,6 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
     <string name="settings_appearance_repatch_notice">Pakartotinio pataisymo pranešimas</string>
     <string name="settings_appearance_repatch_notice_description">Rodo pranešimą, kai pataisytas programėles galima atnaujinti</string>
     <string name="settings_appearance_swipes">Kortelių braukimas</string>
-    <string name="settings_appearance_swipes_description">Pasirinkite, ką atliks programėlės kortelės braukimas kiekviena puse, tada išbandykite tai su šia kortele</string>
     <string name="settings_appearance_swipes_left">Braukyti į kairę</string>
     <string name="settings_appearance_swipes_right">Braukyti į dešinę</string>
     <string name="home_swipe_none">Nieko</string>
@@ -981,7 +974,6 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Čia naudokite kiekvienos programėlės arba šaltinio spalvą, kuri automatiškai bus pritaikyta</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Programėlės piktograma</string>
-    <string name="settings_appearance_app_icon_selector_description">Kaip „Morphe“ atrodo pradiniame ekrane ir programų stalčiuje</string>
     <string name="settings_appearance_app_icon_default">Numatytasis</string>
     <string name="settings_appearance_app_icon_light_2">Dangus</string>
     <string name="settings_appearance_app_icon_light_3">Saulėlydis</string>
@@ -1019,7 +1011,6 @@ Pašalinus bus visam laikui ištrinti visi programos duomenys."</string>
 Pataisoms tai įtakos neturi: įjunkite išankstines pataisas kiekvienam šaltiniui pataisų šaltinių sąraše"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automatiniai atnaujinimai</string>
-    <string name="settings_auto_updates_description">Ką Morphe veikia dėl atnaujinimų atidarius programą. Traukiant žemyn atnaujinimui visada tikrinama</string>
     <string name="settings_auto_updates_download">Atsisiųsti automatiškai</string>
     <string name="settings_auto_updates_download_description">Atidarius Morphe tikrinami atnaujinimai ir pataisos atnaujinimai atsisiunčiami per bet kokį tinklą</string>
     <string name="settings_auto_updates_wifi_only">Atsisiųsti tik per Wi-Fi</string>
@@ -1279,13 +1270,12 @@ Išsami informacija: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Pasirašymo raktas</string>
     <string name="settings_system_signing_key_description">Sukuria atsarginę kopiją arba atkuria raktą, pasirašantį pataisytas programėles</string>
-    <string name="settings_system_signing_key_dialog_description">Kiekviena „Morphe“ pataisyta programa yra pasirašyta šiuo raktu. Pasilikite kopiją: be jos pataisytas programas bus galima atnaujinti tik jas pašalinus</string>
     <string name="settings_system_signing_key_missing">„Morphe“ sukurs jį su pirmąja jūsų pataisa</string>
     <string name="settings_system_signing_key_created">Sukurta %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 piršto atspaudas</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Atsarginė kopija sukurta %s</string>
-    <string name="settings_system_signing_key_not_copied">Kopijos dar nėra. Eksportuokite raktą ir saugokite failą saugioje vietoje</string>
+    <string name="settings_system_signing_key_not_copied">Kopijos dar nėra. Eksportuokite raktą ir saugokite jį: be jo pataisytas programėles galima atnaujinti tik jas išvalius</string>
     <string name="settings_system_signing_key_apps">Pasirašyta šiuo raktu</string>
     <string name="settings_system_signing_key_other_apps">Pasirašyta kitu raktu</string>
     <string name="settings_system_signing_key_other_apps_hint">Šias programėles galima atnaujinti tik tuo raktu, kuriuo jos yra pasirašytos. Importuokite tą raktą arba pirmiausia ištrinkite programėles, kas ištrins jų duomenis</string>
@@ -1311,7 +1301,7 @@ Išsami informacija: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Nepavyko eksportuoti rakto saugyklos</string>
     <string name="settings_system_show_password_field">Rodyti slaptažodį</string>
     <string name="settings_system_hide_password_field">Slėpti slaptažodį</string>
-    <string name="settings_system_morphe_settings">„Morphe“ nustatymai</string>
+    <string name="settings_system_settings_backup">Nustatymų atsarginė kopija</string>
     <string name="settings_system_import_manager_settings_description">Kuria atsargines kopijas ir atkuria jūsų „Morphe“ nustatymus</string>
     <string name="settings_system_export_manager_settings_title">Eksportuoti „Morphe“ nustatymus</string>
     <string name="settings_system_export_manager_settings_description">Išsaugo pasirinktus nustatymus į failą</string>
@@ -1499,7 +1489,6 @@ Išsami informacija: %2$s"</string>
     <string name="contributor_commits_search">Ieškoti jų įrašų „GitHub“</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Rėmėjai</string>
-    <string name="supporters_description">Rėmėjai platformoje Open Collective</string>
     <string name="supporters_become">Tapkite rėmėju</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Ir dar %s</string>
@@ -1692,8 +1681,6 @@ Išsami informacija: %2$s"</string>
     <string name="changelog_show_less">Rodyti mažiau</string>
     <string name="no_network_toast">Nėra interneto ryšio</string>
     <string name="download_waiting_for_network">Laukiama tinklo</string>
-    <string name="update_available">Yra naujinimas</string>
-    <string name="ready_to_install_update">Naujinimas paruoštas diegimui</string>
     <string name="update_completed">Naujinimas įdiegtas</string>
     <string name="install_update_manager_failed">Nepavyko įdiegti naujinimo</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

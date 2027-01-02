@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Gagal untuk mengeksport fail tampalan</string>
     <string name="sources_management_failed_to_open_url">Gagal membuka URL</string>
     <string name="sources_apps">Aplikasi</string>
-    <string name="sources_apps_description">Aplikasi yang ditanda berasal dari sumber ini. Ketik aplikasi untuk mengeluarkannya atau membawanya kembali, leretkannya untuk melihat tampalannya. Aplikasi tanpa sumber akan meninggalkan skrin utama, melainkan anda telah menampalnya</string>
+    <string name="sources_apps_description">Aplikasi yang ditanda datang dari sumber ini. Aplikasi tanpa sumber akan meninggalkan skrin utama, kecuali jika anda telah menampalnya</string>
     <string name="sources_apps_brought">Dibawa oleh sumber ini</string>
     <string name="sources_apps_left_out">Dikecualikan daripada sumber ini</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -481,11 +481,9 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="adaptive_icon_select_image">Pilih imej</string>
     <string name="adaptive_icon_change_image">Tukar imej</string>
     <string name="image_load_failed">Tidak dapat memuatkan imej ini</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Ikon pelancar</string>
     <string name="adaptive_icon_gesture_hint">Seret untuk mengalih, cubit untuk mengubah saiz</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Pratonton</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -504,11 +502,8 @@ Teruskannya mungkin boleh menyebabkan aplikasi tidak dapat berfungsi</string>
     <string name="adaptive_icon_guide_notification_body">Dipotong daripada bahagian imej yang kelihatan dan bersaiz seperti ikon bar status yang lain, tidak kira margin yang ada pada fail tersebut. Laraskan menggunakan gelongsor di bawah pratonton. Android memaparkannya dalam satu warna.</string>
     <string name="adaptive_icon_guide_monochrome_title">Ikon bertema</string>
     <string name="adaptive_icon_guide_monochrome_body">Dipotong daripada imej dengan kedudukan dan saiz yang sama seperti ikon pelancar. Pada Android 13 dan versi terbaharu, pelancar dengan ikon bertema diaktifkan akan mewarnakannya berdasarkan kertas dinding.</string>
-    <string name="notification_icon_preview">Pemberitahuan</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Cipta tajuk khusus</string>
-    <string name="header_creator_light_theme">Tajuk tema terang</string>
-    <string name="header_creator_dark_theme">Tajuk tema gelap</string>
     <string name="header_creator_success">Tajuk telah dicipta dengan jayanya</string>
     <string name="header_creator_failed">Gagal untuk mencipta tajuk</string>
     <string name="header_creator_guide">Panduan penciptaan pengepala</string>
@@ -878,7 +873,6 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="automatic">Automatik</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animasi latar belakang</string>
-    <string name="settings_appearance_background_description">Animasi yang dimainkan di belakang skrin aplikasi</string>
     <string name="settings_appearance_background_circles">Bulatan</string>
     <string name="settings_appearance_background_rings">Gelang</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
@@ -947,7 +941,6 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_repatch_notice">Notis tampalan semula</string>
     <string name="settings_appearance_repatch_notice_description">Menunjukkan banner apabila aplikasi yang ditampal boleh dikemas kini</string>
     <string name="settings_appearance_swipes">Leretan kad</string>
-    <string name="settings_appearance_swipes_description">Pilih tindakan leretan kad aplikasi untuk setiap arah, kemudian cuba pada kad ini</string>
     <string name="settings_appearance_swipes_left">Sapu kiri</string>
     <string name="settings_appearance_swipes_right">Sapu kanan</string>
     <string name="home_swipe_none">Tiada</string>
@@ -982,7 +975,6 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Gunakan warna asal setiap apl atau sumber di sini, dilaraskan secara automatik agar sesuai</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Ikon aplikasi</string>
-    <string name="settings_appearance_app_icon_selector_description">Rupa Morphe pada skrin utama anda dan dalam laci aplikasi</string>
     <string name="settings_appearance_app_icon_default">Lalai</string>
     <string name="settings_appearance_app_icon_light_2">Langit</string>
     <string name="settings_appearance_app_icon_light_3">Senja</string>
@@ -1020,7 +1012,6 @@ Nyahpasang akan memadam semua data aplikasi secara kekal"</string>
 Tampalan tidak terjejas: aktifkan tampalan prakeluaran untuk setiap sumber dalam senarai sumber tampalan"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Kemas kini automatik</string>
-    <string name="settings_auto_updates_description">Apa yang Morphe lakukan tentang kemas kini apabila ia dibuka. Tarik untuk menyegarkan sentiasa menyemak</string>
     <string name="settings_auto_updates_download">Muat turun secara automatik</string>
     <string name="settings_auto_updates_download_description">Menyemak kemas kini apabila Morphe dibuka dan memuat turun kemas kini tampalan pada mana-mana rangkaian</string>
     <string name="settings_auto_updates_wifi_only">Muat turun melalui Wi-Fi sahaja</string>
@@ -1280,13 +1271,12 @@ Butiran: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Kunci penandatanganan</string>
     <string name="settings_system_signing_key_description">Sandarkan atau pulihkan kunci yang menandatangani aplikasi yang ditambal</string>
-    <string name="settings_system_signing_key_dialog_description">Setiap aplikasi yang ditampal Morphe ditandatangani dengan kunci ini. Simpan salinan: tanpanya, aplikasi bertampal hanya boleh dikemas kini selepas menyahpasangnya</string>
     <string name="settings_system_signing_key_missing">Morphe mencipta satu dengan tampalan pertama anda</string>
     <string name="settings_system_signing_key_created">Dicipta %s</string>
     <string name="settings_system_signing_key_fingerprint">Cap jari SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Sandaran dibuat pada %s</string>
-    <string name="settings_system_signing_key_not_copied">Tiada salinan dalam rekod lagi. Eksport kunci dan simpan fail di tempat yang selamat</string>
+    <string name="settings_system_signing_key_not_copied">Tiada salinan dalam rekod lagi. Eksport kunci dan simpan dengan selamat: tanpanya, aplikasi yang ditampal hanya boleh dikemas kini selepas menyahpasangnya</string>
     <string name="settings_system_signing_key_apps">Ditandatangani dengan kunci ini</string>
     <string name="settings_system_signing_key_other_apps">Ditandatangani dengan kunci lain</string>
     <string name="settings_system_signing_key_other_apps_hint">Apl ini hanya boleh dikemas kini dengan kunci yang digunakan untuk menandatanganinya. Import kunci tersebut, atau nyahpasang apl terlebih dahulu, yang akan memadamkan data mereka</string>
@@ -1312,7 +1302,7 @@ Butiran: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Gagal mengeksport stor kunci</string>
     <string name="settings_system_show_password_field">Tunjukkan kata laluan</string>
     <string name="settings_system_hide_password_field">Sembunyikan kata laluan</string>
-    <string name="settings_system_morphe_settings">Tetapan Morphe</string>
+    <string name="settings_system_settings_backup">Sandaran tetapan</string>
     <string name="settings_system_import_manager_settings_description">Menyandarkan dan memulihkan tetapan Morphe anda</string>
     <string name="settings_system_export_manager_settings_title">Eksport tetapan Morphe</string>
     <string name="settings_system_export_manager_settings_description">Menyimpan tetapan yang anda pilih ke dalam fail</string>
@@ -1500,7 +1490,6 @@ Butiran: %2$s"</string>
     <string name="contributor_commits_search">Cari komit mereka di GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Penyokong</string>
-    <string name="supporters_description">Penyokong di Open Collective</string>
     <string name="supporters_become">Jadi penyokong</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Dan %s lagi</string>
@@ -1693,8 +1682,6 @@ Butiran: %2$s"</string>
     <string name="changelog_show_less">Paparkan kurang</string>
     <string name="no_network_toast">Tiada sambungan internet tersedia</string>
     <string name="download_waiting_for_network">Menunggu rangkaian</string>
-    <string name="update_available">Kemas kini tersedia</string>
-    <string name="ready_to_install_update">Sedia untuk memasang kemas kini</string>
     <string name="update_completed">Kemas kini dipasang</string>
     <string name="install_update_manager_failed">Gagal memasang kemas kini</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

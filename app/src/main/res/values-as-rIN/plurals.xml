@@ -5,6 +5,11 @@
         <item quantity="one">%s ব্যৱহাৰকাৰী</item>
         <item quantity="other">%s ব্যৱহাৰকাৰী</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">Open Collective-ত %s জন সমৰ্থক</item>
+        <item quantity="other">Open Collective-ত %s জন সমৰ্থক</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s কমিট</item>
@@ -66,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s ছেট</item>
         <item quantity="other">%s ছেট</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s প্যাকেজ</item>
-        <item quantity="other">%s টা প্যাকেজ</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s টা প্যাচ কাৰ্যান্বিত কৰা হৈছে</item>
@@ -201,6 +202,11 @@
     <plurals name="changelog_change_count">
         <item quantity="one">%s পৰিৱৰ্তন</item>
         <item quantity="other">%s পৰিৱৰ্তন</item>
+    </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s টা এপৰ ভিতৰত %1$s টা এপ</item>
+        <item quantity="other">%2$s টা এপৰ ভিতৰত %1$s টা এপ</item>
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">

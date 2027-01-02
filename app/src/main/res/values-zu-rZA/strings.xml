@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Kuhlulekile ukuthumela ifayela le-patches</string>
     <string name="sources_management_failed_to_open_url">Kwephuthelwa ukuvula i-URL</string>
     <string name="sources_apps">Izinhlelo</string>
-    <string name="sources_apps_description">Izinhlelo ezikhethiwe zivela kuleli mthombo. Thinta uhlelo ukuze ulukhiphe noma ulubuyisele, luswayize ukuze ubone ama-patch alo. Uhlelo olungenalo umthombo lushiya isikrini sasekhaya, ngaphandle kokuba ulupatche</string>
+    <string name="sources_apps_description">Izinhlelo ezikhethiwe zivela kuleli thuluzi. Uhlelo olungenalo ithuluzi liyashabalala esikrinini sasekhaya, ngaphandle kokuba ululungisile</string>
     <string name="sources_apps_brought">Kulethwe yilolu thombo</string>
     <string name="sources_apps_left_out">Kushiywe kuleli thombo</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ I-app eyilungisiwe ngeke ifakwe lapha. Khetha i-APK eyakhelwe le divayisi esikhu
     <string name="adaptive_icon_select_image">Khetha isithombe</string>
     <string name="adaptive_icon_change_image">Shintsha isithombe</string>
     <string name="image_load_failed">Kwenzeke ukuthi isithombe asilondwanga</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">I-icon ye-Launcher</string>
     <string name="adaptive_icon_gesture_hint">Kudonswa ukuze kuhishwe, kucindezelwe ukuze kushintshwe usayizi</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Ukubuka</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Okujwayelekile</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ I-app eyilungisiwe ngeke ifakwe lapha. Khetha i-APK eyakhelwe le divayisi esikhu
     <string name="adaptive_icon_guide_notification_body">Sikisizwa engxenyeni ebonakalayo yesithombe futhi sinikelwe isayizi efana nama-icon ama-status bar, noma yikuphi i-margin efakwe kufayela. Ilungise ngesilayida ngaphansi kokubuka. I-Android iyikhombisa ngombala owodwa.</string>
     <string name="adaptive_icon_guide_monochrome_title">I-icon ene-theme</string>
     <string name="adaptive_icon_guide_monochrome_body">Sikisizwa esithombeni sinesikhundla nesayizi efana ne-icon ye-launcher. Ku-Android 13 nangemva kwalokho, ama-launcher ane-themed icons evuliwe ayishintshela umbala ngokusekelwe ku-wallpaper.</string>
-    <string name="notification_icon_preview">Isaziso</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Dala i-header yakho</string>
-    <string name="header_creator_light_theme">I-header yetheme elikhanyayo</string>
-    <string name="header_creator_dark_theme">I-header yetheme elimnyama</string>
     <string name="header_creator_success">I-header idalwe ngempumelelo</string>
     <string name="header_creator_failed">Kuhleleke ukwakha i-header</string>
     <string name="header_creator_guide">Umhlahlandlela wokwakha i-Header</string>
@@ -877,7 +872,6 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <string name="automatic">Okuzenzela</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">I-animation yengemuva</string>
-    <string name="settings_appearance_background_description">I-animation edlala ngemuva kwezikhrini ze-app</string>
     <string name="settings_appearance_background_circles">Izindilinga</string>
     <string name="settings_appearance_background_rings">Amasongo</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
@@ -946,7 +940,6 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <string name="settings_appearance_repatch_notice">Isaziso sokuphinda ufake i-patch</string>
     <string name="settings_appearance_repatch_notice_description">Ikhombisa ibhena lapho izinhlelo eziphathwe zingaqhubezelwa</string>
     <string name="settings_appearance_swipes">Ukukhashela kwamakhadi</string>
-    <string name="settings_appearance_swipes_description">Khetha ukuthi ukukhashela ikhadi lehlelo kwenza njani ngaso sonke isicebi, bese uzama kuleli khadi</string>
     <string name="settings_appearance_swipes_left">Sula kwesokunxele</string>
     <string name="settings_appearance_swipes_right">Sula kwesokudla</string>
     <string name="home_swipe_none">Akukho</string>
@@ -981,7 +974,6 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Sebenzisa umbala weyo yohlelo (app) noma we-source lapha, oshintshwa ngokuzenzakalelayo ukuze uhambisane</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Isithombe sohlelo</string>
-    <string name="settings_appearance_app_icon_selector_description">Indlela i-Morphe ebukeka ngayo esikrinini sakho sasekhaya nasenkabeni ye-app</string>
     <string name="settings_appearance_app_icon_default">Okujwayelekile</string>
     <string name="settings_appearance_app_icon_light_2">Isibhakabhaka</string>
     <string name="settings_appearance_app_icon_light_3">Ukushona kwelanga</string>
@@ -1019,7 +1011,6 @@ Ukususa kuzosula uphakade yonke idatha yohlelo"</string>
 Ama-patch awathintikile: vumela ama-patch angaphambi kokukhishwa kuthumele wonke omthombo ohlelweni lwezithombo zama-patch"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Ukuvuselelwa okuzenzakalayo</string>
-    <string name="settings_auto_updates_description">Lokhu okwenza i-Morphe mayelana nokuvuselelwa lapho ivulwa. Ukudonsa ukuvuselela kuhlola njalo</string>
     <string name="settings_auto_updates_download">Download ngokuzenzakalayo</string>
     <string name="settings_auto_updates_download_description">Ihlola ukuvuselelwa lapho i-Morphe ivulwa futhi idownloada ukuvuselelwa kwe-patch kunoma iyiphi inethiwekhi</string>
     <string name="settings_auto_updates_wifi_only">Download ku-Wi-Fi kuphela</string>
@@ -1279,13 +1270,12 @@ Imininingwane: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">I-key yesayina</string>
     <string name="settings_system_signing_key_description">Yenza i-backup noma ubuyise isikhiyela esayina ama-app apatchiwe</string>
-    <string name="settings_system_signing_key_dialog_description">Yonke i-app i-Morphe eyenza i-patch isayinelwa ngale key. Gcina ikhophi: ngaphandle kwayo, ama-app ayenziwe i-patch angabuyekezwa kuphela ngemuva kokususa</string>
     <string name="settings_system_signing_key_missing">I-Morphe izenzela eyodwa lapho wenza i-patch yakho yokuqala</string>
     <string name="settings_system_signing_key_created">Idalwe %s</string>
     <string name="settings_system_signing_key_fingerprint">Isilondolo sika-SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Kwenziwe ukukopisha ngomhla %s</string>
-    <string name="settings_system_signing_key_not_copied">Ayikho ikhophi ebhalwe phansi okwamanje. Thumela ikhi ugcine ifayile endaweni ephephile</string>
+    <string name="settings_system_signing_key_not_copied">Ayikho ikhophi ebhalwe phansi okwamanje. Thumela i-key uyigcine iphephe: ngaphandle kwayo, izinhlelo ezilungisiwe zingaqhubezelwa kuphela ngemuva kokuzisusa</string>
     <string name="settings_system_signing_key_apps">Sayinwe ngalolu khiya</string>
     <string name="settings_system_signing_key_other_apps">Sayinwe ngelinye ikhiya</string>
     <string name="settings_system_signing_key_other_apps_hint">Lezi zinhlelo zingathuthukiswa kuphela ngokhiye ezisayiniwe ngakho. Genza ukungenisa lokho khiya, noma ususe lezi zinhlelo kuqala, okususa idatha yazo</string>
@@ -1311,7 +1301,7 @@ Imininingwane: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Kwehlulekile ukukhipha i-keystore</string>
     <string name="settings_system_show_password_field">Khombisa iphasiwudi</string>
     <string name="settings_system_hide_password_field">Fihla iphasiwudi</string>
-    <string name="settings_system_morphe_settings">Izilungiselelo ze-Morphe</string>
+    <string name="settings_system_settings_backup">Ukugcina izilungiselelo</string>
     <string name="settings_system_import_manager_settings_description">Yenza i-backup futhi ubuyise izilungiselelo zakho ze-Morphe</string>
     <string name="settings_system_export_manager_settings_title">Thumela izilungiselelo zeMorphe ngaphandle</string>
     <string name="settings_system_export_manager_settings_description">Ugcina izilungiselelo ozikhethile kufayela</string>
@@ -1499,7 +1489,6 @@ Imininingwane: %2$s"</string>
     <string name="contributor_commits_search">Sesha ama-commits abo ku-GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Abasekela</string>
-    <string name="supporters_description">Abaxhasi ku-Open Collective</string>
     <string name="supporters_become">Ba abe ngumsekeli</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Kanye nezinye u-%s</string>
@@ -1692,8 +1681,6 @@ Imininingwane: %2$s"</string>
     <string name="changelog_show_less">Khombisa okuncane</string>
     <string name="no_network_toast">Alikho uxhumano lwe-internet olutholakala</string>
     <string name="download_waiting_for_network">Kulindwe unethiwekhi</string>
-    <string name="update_available">Kukhona ukuvuselelwa okutholakalayo</string>
-    <string name="ready_to_install_update">Kulungele ukufaka ukuvuselelwa</string>
     <string name="update_completed">Ukuvuselelwa kufakiwe</string>
     <string name="install_update_manager_failed">Kuhlulekile ukufaka ukuvuselelwa</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">فشل تصدير ملف التعديلات</string>
     <string name="sources_management_failed_to_open_url">فشل في فتح الرابط</string>
     <string name="sources_apps">التطبيقات</string>
-    <string name="sources_apps_description">التطبيقات المحددة تأتي من هذا المصدر. انقر على تطبيق لاستبعاده أو إعادته، ومرره لرؤية تعديلاته. يغادر التطبيق الشاشة الرئيسية بمجرد توقف أي مصدر عن تقديمه، ما لم تكن قد قمت بتعديله</string>
+    <string name="sources_apps_description">التطبيقات المحددة تأتي من هذا المصدر. التطبيق الذي ليس له مصدر يغادر الشاشة الرئيسية، ما لم تقم بتعديله</string>
     <string name="sources_apps_brought">ما يجلبه هذا المصدر</string>
     <string name="sources_apps_left_out">المستبعدة من هذا المصدر</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">تحديد صورة</string>
     <string name="adaptive_icon_change_image">تغيير الصورة</string>
     <string name="image_load_failed">تعذر تحميل هذه الصورة</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">أيقونة المشغّل</string>
     <string name="adaptive_icon_gesture_hint">اسحب للتحريك، واضغط بالإصبع لتغيير الحجم</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">معاينة</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">عادية</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">تُقتطع من الجزء المرئي من الصورة ويكون حجمها مثل أيقونات شريط الحالة الأخرى، بغض النظر عن الهوامش الموجودة في الملف. اضبطها باستخدام شريط التمرير أسفل المعاينة. يعرضها أندرويد بلون واحد.</string>
     <string name="adaptive_icon_guide_monochrome_title">الأيقونة الملوّنة</string>
     <string name="adaptive_icon_guide_monochrome_body">تُقتطع من الصورة بنفس موضع وحجم أيقونة المشغّل. على أندرويد 13 والإصدارات الأحدث، تلوّنها المشغّلات التي تكون الأيقونات الملوّنة مفعّلة فيها من خلفية الشاشة.</string>
-    <string name="notification_icon_preview">الإشعار</string>
     <!-- Header Creator -->
     <string name="header_creator_create">إنشاء علامة شعار مخصصة</string>
-    <string name="header_creator_light_theme">علامة شعار المظهر الفاتح</string>
-    <string name="header_creator_dark_theme">علامة شعار المظهر الداكن</string>
     <string name="header_creator_success">تم إنشاء علامة الشعار بنجاح</string>
     <string name="header_creator_failed">تعذر إنشاء علامة الشعار</string>
     <string name="header_creator_guide">دليل إنشاء علامة الشعار</string>
@@ -655,7 +650,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">تم السؤال بينما تم تعيين %1$s على %2$s. لا يمكن تغيير وضع التعديل بعد عملية التعديل</string>
     <!-- Patcher Screen -->
-    <string name="patcher_in_progress">يتم حالياً تعديل تطبيق آخر</string>
+    <string name="patcher_in_progress">يتم حاليًا تعديل تطبيق آخر</string>
     <string name="patcher_error_copied">تم نسخ الخطأ إلى الحافظة</string>
     <string name="patcher_error_log">سجل الأخطاء</string>
     <string name="patcher_error_technical">التفاصيل التقنية</string>
@@ -878,7 +873,6 @@
     <string name="automatic">تلقائي</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">خلفيّات مُتحرِّكة</string>
-    <string name="settings_appearance_background_description">تأثيرات الحركة التي تُعرض خلف شاشات التطبيق</string>
     <string name="settings_appearance_background_circles">دوائر</string>
     <string name="settings_appearance_background_rings">حلقات</string>
     <string name="settings_appearance_background_mesh">مجسم</string>
@@ -947,7 +941,6 @@
     <string name="settings_appearance_repatch_notice">إشعار إعادة التعديل</string>
     <string name="settings_appearance_repatch_notice_description">يعرض شريطًا إعلاميًا عندما يمكن تحديث التطبيقات المعدلة</string>
     <string name="settings_appearance_swipes">سحب البطاقات</string>
-    <string name="settings_appearance_swipes_description">حدد الإجراء الذي يقوم به سحب بطاقة التطبيق في كل اتجاه، ثم جربه على هذه البطاقة</string>
     <string name="settings_appearance_swipes_left">سحب لليسار</string>
     <string name="settings_appearance_swipes_right">سحب لليمين</string>
     <string name="home_swipe_none">بدون</string>
@@ -982,7 +975,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">استخدام لون كل تطبيق أو مصدر هنا، مع تظليله تلقائيًا ليناسب المساحة المتاحة</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">أيقونة التطبيق</string>
-    <string name="settings_appearance_app_icon_selector_description">كيف يبدو Morphe على شاشتك الرئيسية وفي درج التطبيقات</string>
     <string name="settings_appearance_app_icon_default">الافتراضي</string>
     <string name="settings_appearance_app_icon_light_2">السماء</string>
     <string name="settings_appearance_app_icon_light_3">غروب الشمس</string>
@@ -1020,7 +1012,6 @@
 لا تتأثر التعديلات بذلك: قم بتفعيل تعديلات ما قبل الإطلاق لكل مصدر في قائمة مصادر التعديل"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">التحديثات التلقائية</string>
-    <string name="settings_auto_updates_description">ما يفعله Morphe بشأن التحديثات عند فتحه. السحب للتحديث يتحقق دائمًا</string>
     <string name="settings_auto_updates_download">التنزيل تلقائيًا</string>
     <string name="settings_auto_updates_download_description">يتحقق من وجود تحديثات عند فتح Morphe ويقوم بتنزيل تحديثات التعديل عبر أي شبكة</string>
     <string name="settings_auto_updates_wifi_only">التنزيل عبر Wi-Fi فقط</string>
@@ -1281,13 +1272,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">مفتاح التوقيع</string>
     <string name="settings_system_signing_key_description">يقوم بعمل نسخة احتياطية أو يستعيد المفتاح الذي يوقّع التطبيقات المعدّلة</string>
-    <string name="settings_system_signing_key_dialog_description">كل تطبيق يتم تعديله عبر Morphe يتم توقيعه بهذا المفتاح. احتفظ بنسخة: بدونه، لا يمكن تحديث التطبيقات المعدلة إلا بعد إلغاء تثبيتها.</string>
     <string name="settings_system_signing_key_missing">ينشئ Morphe مفتاحًا مع أول عملية تعديل تقوم بها</string>
     <string name="settings_system_signing_key_created">تم الإنشاء في %s</string>
     <string name="settings_system_signing_key_fingerprint">بصمة SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">تم النسخ الاحتياطي في %s</string>
-    <string name="settings_system_signing_key_not_copied">لا توجد نسخة مسجلة بعد. قم بتصدير المفتاح واحتفظ بالملف في مكان آمن</string>
+    <string name="settings_system_signing_key_not_copied">لا توجد نسخة مسجلة بعد. قم بتصدير المفتاح واحتفظ به في مكان آمن: بدونه، لا يمكن تحديث التطبيقات المعدلة إلا بعد إلغاء تثبيتها</string>
     <string name="settings_system_signing_key_apps">موقَّعة بهذا المفتاح</string>
     <string name="settings_system_signing_key_other_apps">موقَّعة بمفتاح آخر</string>
     <string name="settings_system_signing_key_other_apps_hint">يمكن تحديث هذه التطبيقات فقط باستخدام المفتاح الموقَّعة به. استورد ذلك المفتاح، أو قم بإلغاء تثبيت التطبيقات أولًا، وهو ما سيؤدي إلى مسح بياناتها</string>
@@ -1313,7 +1303,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">فشل تصدير Keystore</string>
     <string name="settings_system_show_password_field">عرض كلمة المرور</string>
     <string name="settings_system_hide_password_field">إخفاء كلمة المرور</string>
-    <string name="settings_system_morphe_settings">إعدادات Morphe</string>
+    <string name="settings_system_settings_backup">النسخ الاحتياطي للإعدادات</string>
     <string name="settings_system_import_manager_settings_description">ينسخ إعدادات Morphe احتياطيًا ويستعيدها</string>
     <string name="settings_system_export_manager_settings_title">تصدير إعدادات Morphe</string>
     <string name="settings_system_export_manager_settings_description">يحفظ الإعدادات التي تختارها في ملف</string>
@@ -1501,7 +1491,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">البحث عن اعتماداتهم على GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">الداعمون</string>
-    <string name="supporters_description">الداعمون على Open Collective</string>
     <string name="supporters_become">كن داعمًا</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more"> و %s أخرى</string>
@@ -1694,8 +1683,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">عرض أقل</string>
     <string name="no_network_toast">لا يوجد اتصال بالإنترنت متاح</string>
     <string name="download_waiting_for_network">بانتظار الشبكة</string>
-    <string name="update_available">يتوفر تحديث</string>
-    <string name="ready_to_install_update">جاهز لتثبيت التحديث</string>
     <string name="update_completed">تم تثبيت التحديث</string>
     <string name="install_update_manager_failed">فشل تثبيت التحديث</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

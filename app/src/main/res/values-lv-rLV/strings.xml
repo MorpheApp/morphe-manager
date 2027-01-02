@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Lāpīšanas faila eksportēšana neizdevās</string>
     <string name="sources_management_failed_to_open_url">Neizdevās atvērt URL</string>
     <string name="sources_apps">Lietotnes</string>
-    <string name="sources_apps_description">Atzīmētās lietotnes nāk no šī avota. Pieskarieties lietotnei, lai to izslēgtu vai atgrieztu, vai velciet, lai redzētu tās patchus. Lietotne pazūd no sākuma ekrāna, ja to vairs nepiedāvā neviens avots, ja vien neesat to patchējis</string>
+    <string name="sources_apps_description">Atzīmētās lietotnes nāk no šī avota. Lietotne bez avota tiek noņemta no sākumekrāna, ja vien tā nav labota</string>
     <string name="sources_apps_brought">Šī avota nodrošinātās</string>
     <string name="sources_apps_left_out">Izlaists no šī avota</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="adaptive_icon_select_image">Atlasīt attēlu</string>
     <string name="adaptive_icon_change_image">Mainīt attēlu</string>
     <string name="image_load_failed">Neizdevās ielādēt šo attēlu</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Palaišanas ikona</string>
     <string name="adaptive_icon_gesture_hint">Velciet, lai pārvietotu, saspiediet, lai mainītu izmēru</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Priekšskatījums</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standarts</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="adaptive_icon_guide_notification_body">Izgriezts no attēla redzamās daļas un izmērs kā citām statusa joslas ikonām, neatkarīgi no faila malām. Pielāgojiet to ar slaideri zem priekšskatījuma. Android rāda to vienā krāsā.</string>
     <string name="adaptive_icon_guide_monochrome_title">Tēmas ikona</string>
     <string name="adaptive_icon_guide_monochrome_body">Izgrieziet no attēla daļu ar to pašu pozīciju un izmēru kā palaidēja ikona. Android 13 un jaunākās versijās palaidēji, kurās ir iespējas tēmas ikonas, nokrāso to no tapetes.</string>
-    <string name="notification_icon_preview">Paziņojums</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Izveidot pielāgotu galvenu</string>
-    <string name="header_creator_light_theme">Gaišās tēmas galvene</string>
-    <string name="header_creator_dark_theme">Tumšās tēmas galvene</string>
     <string name="header_creator_success">Galvene veiksmīgi izveidota</string>
     <string name="header_creator_failed">Galvenes izveide neizdevās</string>
     <string name="header_creator_guide">Headera izveides rokasgrāmata</string>
@@ -877,7 +872,6 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <string name="automatic">Automātiski</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Fona animācija</string>
-    <string name="settings_appearance_background_description">Animācija, kas atskaņojas aiz lietotnes ekrāniem</string>
     <string name="settings_appearance_background_circles">Apļi</string>
     <string name="settings_appearance_background_rings">Ringi</string>
     <string name="settings_appearance_background_mesh">Režģis</string>
@@ -946,7 +940,6 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <string name="settings_appearance_repatch_notice">Paziņojums par atkārtotu labošanu</string>
     <string name="settings_appearance_repatch_notice_description">Rāda baneri, ja patchētas lietotnes var atjaunināt</string>
     <string name="settings_appearance_swipes">Kartes slīdīšana</string>
-    <string name="settings_appearance_swipes_description">Izvēlieties, ko darīt, slīdzot lietotnes karti katrā virzienā, pēc tam izmēģiniet to ar šo karti</string>
     <string name="settings_appearance_swipes_left">Slaucīt pa kreisi</string>
     <string name="settings_appearance_swipes_right">Slaucīt pa labi</string>
     <string name="home_swipe_none">Nav</string>
@@ -981,7 +974,6 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Šeit lietot katras lietotnes vai avota pašu krāsu, kas automātiski tiek noregulēta, lai tā būtu piemērota</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Lietotnes ikona</string>
-    <string name="settings_appearance_app_icon_selector_description">Kā Morphe izskatās jūsu sākumekrānā un lietotņu sarakstā</string>
     <string name="settings_appearance_app_icon_default">Noklusējums</string>
     <string name="settings_appearance_app_icon_light_2">Debesis</string>
     <string name="settings_appearance_app_icon_light_3">Saulrietumi</string>
@@ -1019,7 +1011,6 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
 Labojumus tas neietekmē: aktivizējiet pirmizlaiduma labojumus katram avotam labojumu avotu sarakstā"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automātiski atjauninājumi</string>
-    <string name="settings_auto_updates_description">Tas, ko Morphe dara attiecībā uz atjauninājumiem, atverot programmu. Velkot uz leju, lai atsvaidzinātu, vienmēr tiek veikta pārbaude</string>
     <string name="settings_auto_updates_download">Lejupielādēt automātiski</string>
     <string name="settings_auto_updates_download_description">Pārbauda atjauninājumus, kad tiek atvērta Morphe, un lejupielādē lāpījuma atjauninājumus jebkurā tīklā</string>
     <string name="settings_auto_updates_wifi_only">Lejupielādēt tikai caur Wi-Fi</string>
@@ -1279,13 +1270,12 @@ Sīkāk: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Paraksta atslēga</string>
     <string name="settings_system_signing_key_description">Izveido rezerves kopiju vai atjauno atslēgu, ar kuru tiek parakstītas patchētās lietotnes</string>
-    <string name="settings_system_signing_key_dialog_description">Katra lietotne, ko Morphe labo, tiek parakstīta ar šo atslēgu. Saglabājiet kopiju: bez tās labotās lietotnes var atjaunināt tikai pēc to atinstalēšanas</string>
     <string name="settings_system_signing_key_missing">Morphe izveidos vienu kopā ar jūsu pirmo labošanu</string>
     <string name="settings_system_signing_key_created">Izveidots %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 pirksta nospiedums</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Rezervkopija izveidota %s</string>
-    <string name="settings_system_signing_key_not_copied">Kopija vēl nav reģistrēta. Eksportējiet atslēgu un saglabājiet failu drošā vietā</string>
+    <string name="settings_system_signing_key_not_copied">Kopija vēl nav reģistrēta. Eksportējiet atslēgu un glabājiet to drošā vietā: bez tās labotās lietotnes var atjaunināt tikai pēc to atinstalēšanas</string>
     <string name="settings_system_signing_key_apps">Parakstīts ar šo atslēgu</string>
     <string name="settings_system_signing_key_other_apps">Parakstīts ar citu atslēgu</string>
     <string name="settings_system_signing_key_other_apps_hint">Šīs lietotnes var atjaunināt tikai ar atslēgu, ar kuru tās ir parakstītas. Importējiet šo atslēgu vai vispirms atinstalējiet lietotnes, kas izdzēs to datus</string>
@@ -1311,7 +1301,7 @@ Sīkāk: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Neizdevās eksportēt atslēgu kopu</string>
     <string name="settings_system_show_password_field">Rādīt paroli</string>
     <string name="settings_system_hide_password_field">Paslēpt paroli</string>
-    <string name="settings_system_morphe_settings">Morphe iestatījumi</string>
+    <string name="settings_system_settings_backup">Iestatījumu rezervkopija</string>
     <string name="settings_system_import_manager_settings_description">Veic Morphe iestatījumu kopijas izveidi un atjaunošanu</string>
     <string name="settings_system_export_manager_settings_title">Eksportēt Morphe iestatījumus</string>
     <string name="settings_system_export_manager_settings_description">Saglabā jūsu izvēlētos iestatījumus failā</string>
@@ -1499,7 +1489,6 @@ Sīkāk: %2$s"</string>
     <string name="contributor_commits_search">Meklēt viņu izmaiņas GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Atbalstītāji</string>
-    <string name="supporters_description">Atbalstītāji Open Collective</string>
     <string name="supporters_become">Kļuviet par atbalstītāju</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Un vēl %s</string>
@@ -1692,8 +1681,6 @@ Sīkāk: %2$s"</string>
     <string name="changelog_show_less">Rādīt mazāk</string>
     <string name="no_network_toast">Interneta pieslēgums nav pieejams</string>
     <string name="download_waiting_for_network">Gaidot tīklu</string>
-    <string name="update_available">Pieejams atjauninājums</string>
-    <string name="ready_to_install_update">Sagatavots atjauninājuma instalēšanai</string>
     <string name="update_completed">Atjauninājums uzstādīts</string>
     <string name="install_update_manager_failed">Atjauninājuma uzstādīšana neizdevās</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

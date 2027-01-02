@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">პატჩების ფაილის ექსპორტი ვერ მოხერხდა</string>
     <string name="sources_management_failed_to_open_url">URL-ის გახსნა ვერ მოხერხდა</string>
     <string name="sources_apps">აპლიკაციები</string>
-    <string name="sources_apps_description">მონიშნული აპლიკაციები მოდის ამ წყაროდან. შეეხეთ აპლიკაციას მის გამოსატოვებლად ან დასაბრუნებლად, გადასვით მისი პატჩების სანახავად. აპლიკაცია, რომელსაც არ აქვს წყარო, ტოვებს მთავარ ეკრანს, თუ მას არ დააპატჩეთ</string>
+    <string name="sources_apps_description">მონიშნული აპლიკაციები მოდის ამ წყაროდან. აპლიკაცია წყაროს გარეშე ქრება მთავარი ეკრანიდან, თუ მას არ გაპატჩეთ</string>
     <string name="sources_apps_brought">ამ წყაროს მიერ დამატებული</string>
     <string name="sources_apps_left_out">გამოტოვებულია ამ წყაროსგან</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">სურათის არჩევა</string>
     <string name="adaptive_icon_change_image">სურათის შეცვლა</string>
     <string name="image_load_failed">ამ სურათის ჩატვირთვა ვერ მოხერხდა</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">ლონჩერის ხატულა</string>
     <string name="adaptive_icon_gesture_hint">გაათრიეთ გადასატანად, შეკუმშეთ ზომის შესაცვლელად</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">წინასწარი ნახვა</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">სტანდარტული</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">გამოიჭრება სურათის ხილვადი ნაწილიდან და იქნება იმავე ზომის, როგორც სტატუსის ზოლის სხვა ხატულები, მიუხედავად იმისა, თუ რა დაშორებებს შეიცავს ფაილი. შეასწორეთ იგი წინასწარი ნახვის ქვემოთ მოცემული სლაიდერით. Android მას ერთ ფერში აჩვენებს.</string>
     <string name="adaptive_icon_guide_monochrome_title">თემატური ხატულა</string>
     <string name="adaptive_icon_guide_monochrome_body">გამოიჭრება სურათიდან ლაუნჩერის ხატულის იმავე პოზიციითა და ზომით. Android 13-სა და უფრო ახალ ვერსიებში, თემატური ხატულების მქონე ლაუნჩერები მას შპალერის ფერით შეღებავენ.</string>
-    <string name="notification_icon_preview">შეტყობინება</string>
     <!-- Header Creator -->
     <string name="header_creator_create">საკუთარი ჰედერის შექმნა</string>
-    <string name="header_creator_light_theme">ჰედერის ღია თემა</string>
-    <string name="header_creator_dark_theme">ჰედერის მუქი თემა</string>
     <string name="header_creator_success">ჰედერი წარმატებით შეიქმნა</string>
     <string name="header_creator_failed">ჰედერის შექმნა ვერ მოხერხდა</string>
     <string name="header_creator_guide">ჰედერის შექმნის სახელმძღვანელო</string>
@@ -877,7 +872,6 @@
     <string name="automatic">ავტომატური</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ფონის ანიმაცია</string>
-    <string name="settings_appearance_background_description">ანიმაცია, რომელიც უკრავს აპლიკაციის ეკრანების უკან</string>
     <string name="settings_appearance_background_circles">წრეები</string>
     <string name="settings_appearance_background_rings">რინგები</string>
     <string name="settings_appearance_background_mesh">ბადე</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">ხელახალი პატჩირების შეტყობინება</string>
     <string name="settings_appearance_repatch_notice_description">აჩვენებს ბანერს, როდესაც პატჩირებული აპლიკაციების განახლებაა შესაძლებელი</string>
     <string name="settings_appearance_swipes">ბარათის გადასმევა</string>
-    <string name="settings_appearance_swipes_description">აირჩიეთ, რას გააკეთებს აპლიკაციის ბარათის გადასმევა თითოეული მიმართულებით, შემდეგ სცადეთ ეს ბარათზე</string>
     <string name="settings_appearance_swipes_left">გადაისვით მარცხნივ</string>
     <string name="settings_appearance_swipes_right">გადაისვით მარჯვნივ</string>
     <string name="home_swipe_none">არცერთი</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">გამოიყენეთ აქ თითოეული აპლიკაციის ან წყაროს საკუთარი ფერი, რომელიც ავტომატურად შეესაბამება ტონალობას</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">აპლიკაციის ხატულა</string>
-    <string name="settings_appearance_app_icon_selector_description">როგორ ჩანს Morphe თქვენს მთავარ ეკრანზე და აპლიკაციების ჩამონათვალში</string>
     <string name="settings_appearance_app_icon_default">ნაგულისხმები</string>
     <string name="settings_appearance_app_icon_light_2">ცისფერი</string>
     <string name="settings_appearance_app_icon_light_3">მზის ჩასვლა</string>
@@ -1019,7 +1011,6 @@
 პატჩები ამაზე არ მოქმედებს: ჩართეთ წინასწარი პატჩები თითოეული წყაროსთვის პატჩების წყაროების სიაში"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">ავტომატური განახლებები</string>
-    <string name="settings_auto_updates_description">რას აკეთებს Morphe განახლებებთან დაკავშირებით გახსნისას. გვერდის ჩამოთრევა (pull to refresh) ყოველთვის ამოწმებს სიახლეებს</string>
     <string name="settings_auto_updates_download">გადმოწერეთ ავტომატურად</string>
     <string name="settings_auto_updates_download_description">ამოწმებს განახლებებს Morphe-ის გახსნისას და გადმოწერს პატჩის განახლებებს ნებისმიერ ქსელში</string>
     <string name="settings_auto_updates_wifi_only">გადმოწერა მხოლოდ Wi-Fi-ით</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">ხელმოწერის გასაღები</string>
     <string name="settings_system_signing_key_description">აკეთებს სარეზერვო ასლს ან აღადგენს გასაღებს, რომელიც ხელს აწერს პატჩირებულ აპლიკაციებს</string>
-    <string name="settings_system_signing_key_dialog_description">ყოველი Morphe-ის მიერ დაპატჩული აპლიკაცია ხელმოწერილია ამ გასაღებით. შეინახეთ ასლი: ამის გარეშე, დაპატჩული აპლიკაციების განახლება მხოლოდ მათი წაშლის შემდეგაა შესაძლებელი</string>
     <string name="settings_system_signing_key_missing">Morphe შექმნის მას თქვენი პირველი პატჩის დროს</string>
     <string name="settings_system_signing_key_created">შექმნილია %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 თითის ანაბეჭდი</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">სარეზერვო ასლი შექმნილია %s</string>
-    <string name="settings_system_signing_key_not_copied">კოპირების ჩანაწერი ჯერ არ არსებობს. მოახდინეთ გასაღების ექსპორტი და შეინახეთ ფაილი უსაფრთხო ადგილას</string>
+    <string name="settings_system_signing_key_not_copied">არიქივში ასლი ჯერ არ არის. მოახდინეთ გასაღების ექსპორტი და შეინახეთ ის უსაფრთხოდ: მის გარეშე, გაპატჩული აპლიკაციების განახლება შესაძლებელია მხოლოდ მათი წაშლის შემდეგ</string>
     <string name="settings_system_signing_key_apps">ამ გასაღებისით సంతგადმოწმებულია</string>
     <string name="settings_system_signing_key_other_apps">სხვა გასაღებისით సంతგადმოწმებულია</string>
     <string name="settings_system_signing_key_other_apps_hint">ამ აპლიკაციების განახლება შესაძლებელია მხოლოდ იმ გასაღებით, რომლითაც ისინი არიან సంతგადმოწმებული. შემოიტანეთ ეს გასაღები, ან ჯერ წაშალეთ აპლიკაციები, რაც წაშლის მათ მონაცემებს</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">keystore-ის ექსპორტმა ვერ იმუშავა</string>
     <string name="settings_system_show_password_field">პაროლის ჩვენება</string>
     <string name="settings_system_hide_password_field">პაროლის დამალვა</string>
-    <string name="settings_system_morphe_settings">Morphe-ის პარამეტრები</string>
+    <string name="settings_system_settings_backup">პარამეტრების სარეზერვო ასლი</string>
     <string name="settings_system_import_manager_settings_description">აკეთებს Morphe-ის პარამეტრების სარეზერვო ასლს და აღადგენს მათ</string>
     <string name="settings_system_export_manager_settings_title">Morphe-ის პარამეტრების ექსპორტი</string>
     <string name="settings_system_export_manager_settings_description">ინახავს თქვენ მიერ არჩეულ პარამეტრებს ფაილში</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">მოძებნეთ მათი კომიტები GitHub-ზე</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">მხარდამჭერები</string>
-    <string name="supporters_description">მხარდამჭერები Open Collective-ზე</string>
     <string name="supporters_become">გახდით მხარდამჭერი</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">და კიდევ %s</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">ნაკლების ჩვენება</string>
     <string name="no_network_toast">ინტერნეტთან კავშირი არ არის ხელმისაწვდომი</string>
     <string name="download_waiting_for_network">ქსელის მოლოდინი</string>
-    <string name="update_available">ხელმისაწვდომია განახლება</string>
-    <string name="ready_to_install_update">მზადაა განახლების დასაინსტალირებლად</string>
     <string name="update_completed">განახლება დაინსტალირებულია</string>
     <string name="install_update_manager_failed">ვერ მოხერხდა განახლების ინსტალაცია</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

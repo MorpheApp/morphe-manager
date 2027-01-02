@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Патчуудын файлыг экспортлох үйлдэл амжилтгүй боллоо</string>
     <string name="sources_management_failed_to_open_url">URL нээхэд алдаа гарлаа</string>
     <string name="sources_apps">Аппликейшнүүд</string>
-    <string name="sources_apps_description">Тэмдэглэгдсэн аппликейшнүүд энэ эх сурвалжаас ирсэн байна. Аппликейшн дээр дарж хасах эсвэл буцаан нэмэх, хасах чиглэлд гүйлгэж патч-уудыг нь харна уу. Хэрэв аппликейшн эх сурвалжгүй болвол, патч хийгдээгүй тохиолдолд нүүр дэлгэцээс алга болно</string>
+    <string name="sources_apps_description">Тэмдэглэсэн аппликейшнүүд энэ эх сурвалжаас ирнэ. Эх сурвалжгүй апп-ыг патч хийгээгүй бол нүүр дэлгэцээс алга болно</string>
     <string name="sources_apps_brought">Энэхүү эх сурвалжаас авсан</string>
     <string name="sources_apps_left_out">Энэхүү эх сурвалжаас хасагдсан</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="adaptive_icon_select_image">Зураг сонгох</string>
     <string name="adaptive_icon_change_image">Зураг өөрчлөх</string>
     <string name="image_load_failed">Энэхүү зургийг ачаалж чадсангүй</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Launcher-ийн дүрс</string>
     <string name="adaptive_icon_gesture_hint">Шилжүүлэх бол чирж, хэмжээг өөрчлөх бол хуруугаараа шахаарай</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Урьдчилан харах</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Стандарт</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="adaptive_icon_guide_notification_body">Зургийн харагдах хэсгээс таслагдаж, файлын ямар ч хүрээтэй байсан бусад статусын мөрний дүрсүүдтэй ижил хэмжээтэй болно. Урьдчилан харахын доорх гулсагчаар тохируулна уу. Android үүнийг нэг өнгөөр харуулна.</string>
     <string name="adaptive_icon_guide_monochrome_title">Сэдэвт дүрс</string>
     <string name="adaptive_icon_guide_monochrome_body">Лаунчерийн дүрстэй ижил байрлал, хэмжээтэйгээр зургаас таслагдсан байна. Android 13 болон түүнээс хойш хувилбаруудад сэдэвт дүрс идэвхжүүлсэн лаунчерууд нь үүний өнгийг дэлгэцийн зургаас авч тохируулна.</string>
-    <string name="notification_icon_preview">Мэдэгдэл</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Тусгай толгой хэсэг үүсгэх</string>
-    <string name="header_creator_light_theme">Гэрэлтэй сэдвийн толгой хэсэг</string>
-    <string name="header_creator_dark_theme">Харанхуй сэдвийн толгой хэсэг</string>
     <string name="header_creator_success">Толгой хэсгийг амжилттай үүсгэлээ</string>
     <string name="header_creator_failed">Толгой хэсгийг үүсгэхэд алдаа гарлаа</string>
     <string name="header_creator_guide">Толгой хэсгийг үүсгэх заавар</string>
@@ -877,7 +872,6 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="automatic">Автомат</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Арын дэвсгэр хөдөлгөөнт дүрс</string>
-    <string name="settings_appearance_background_description">Апп-ын дэлгэцүүдийн ард тоглогдох хөдөлгөөнт дүрс</string>
     <string name="settings_appearance_background_circles">Дугуй</string>
     <string name="settings_appearance_background_rings">Бөгж</string>
     <string name="settings_appearance_background_mesh">Тор</string>
@@ -946,7 +940,6 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="settings_appearance_repatch_notice">Дахин патчлах мэдэгдэл</string>
     <string name="settings_appearance_repatch_notice_description">Патлагдсан апп-уудыг шинэчлэх боломжтой үед баннер харуулна</string>
     <string name="settings_appearance_swipes">Картыг гүйлгэх</string>
-    <string name="settings_appearance_swipes_description">Апп-ын картыг гүйлгэх бүрд юу хийхийг сонгоод, энэ карт дээр туршаад үзээрэй</string>
     <string name="settings_appearance_swipes_left">Зүүн тийш гүйлгэх</string>
     <string name="settings_appearance_swipes_right">Баруун тийш гүйлгэх</string>
     <string name="home_swipe_none">Байхгүй</string>
@@ -981,7 +974,6 @@ APK-г хаанаас авахыг сонгоно уу"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Энд аппликейшн болон эх сурвалж бүрийн өөрийн өнгийг ашиглах бөгөөд тохирох байдлаар автоматаар сүүдэрлэнэ</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Апп-ын дүрс</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe нь таны үндсэн дэлгэц болон апп-ын жагсаалтад хэрхэн харагдахыг сонгох</string>
     <string name="settings_appearance_app_icon_default">Үндсэн</string>
     <string name="settings_appearance_app_icon_light_2">Тэнгэр</string>
     <string name="settings_appearance_app_icon_light_3">Нар жаргалт</string>
@@ -1019,7 +1011,6 @@ APK-г хаанаас авахыг сонгоно уу"</string>
 Патчуудад нөлөөлөхгүй: патчийн эх сурвалж бүрийн жагсаалтаас урьдчилсан хувилбарын патчийг идэвхжүүлнэ үү"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Автомат шинэчлэлт</string>
-    <string name="settings_auto_updates_description">Morphe нээгдэхэд шинэчлэлтийн талаарх үйлдэл. Доошоо татаж сэргээх үед үргэлж шалгана</string>
     <string name="settings_auto_updates_download">Автоматаар татаж авах</string>
     <string name="settings_auto_updates_download_description">Morphe нээгдэхэд шинэчлэлт байгаа эсэхийг шалгаж, ямар ч сүлжээгээр патчийн шинэчлэлтийг татаж авна</string>
     <string name="settings_auto_updates_wifi_only">Зөвхөн Wi-Fi-аар татаж авах</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Гарын үсгийн түлхүүр</string>
     <string name="settings_system_signing_key_description">Патч хийсэн апп-ыг гарын үсгээр баталгаажуулдаг түлхүүрийг нөөцлөх эсвэл сэргээнэ</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe-ийн патч хийсэн апп бүр энэ түлхүүрээр гарын үсэг зурагддаг. Хуулбарыг нь хадгалаарай: үүнгүйгээр патч хийсэн аппуудыг зөвхөн устгасны дараа шинэчлэх боломжтой</string>
     <string name="settings_system_signing_key_missing">Morphe таны анхны патчийн үеэр нэгийг үүсгэнэ</string>
     <string name="settings_system_signing_key_created">Үүсгэсэн хугацаа: %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 хурууны хээ</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">%s-нд нөөцлэлт хийсэн</string>
-    <string name="settings_system_signing_key_not_copied">Одоогоор хуулбар бүртгэгдээгүй байна. Түлхүүрийг экспортлоод файлыг аюулгүй газарт хадгалана уу</string>
+    <string name="settings_system_signing_key_not_copied">Одоогоор хуулбар бүртгэгдээгүй байна. Түлхүүрийг экспортлоод найдвартай хадгалаарай: түлхүүргүйгээр патч хийсэн апп-уудыг зөвхөн устгасны дараа шинэчлэх боломжтой</string>
     <string name="settings_system_signing_key_apps">Энэ түлхүүрээр гарын үсэг зурсан</string>
     <string name="settings_system_signing_key_other_apps">Өөр түлхүүрээр гарын үсэг зурсан</string>
     <string name="settings_system_signing_key_other_apps_hint">Эдгээр аппликейшнүүдийг зөвхөн гарын үсэг зурсан түлхүүрээр нь шинэчлэх боломжтой. Тухайн түлхүүрийг импортлох эсвэл аппликейшнүүдийг устгаснаар тэдгээрийн өгөгдлийг устгаж болно</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">Keystore экспорт хийхэд алдаа гарлаа</string>
     <string name="settings_system_show_password_field">Нууц үгийг харуулах</string>
     <string name="settings_system_hide_password_field">Нууц үгийг нуух</string>
-    <string name="settings_system_morphe_settings">Morphe тохиргоо</string>
+    <string name="settings_system_settings_backup">Тохиргооны нөөцлөлт</string>
     <string name="settings_system_import_manager_settings_description">Morphe тохиргоог нөөцлөх болон сэргээх</string>
     <string name="settings_system_export_manager_settings_title">Morphe тохиргоог экспортлох</string>
     <string name="settings_system_export_manager_settings_description">Таны сонгосон тохиргоог файлд хадгална</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">GitHub дээрх коммитуудыг нь хайх</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Дэмжигчид</string>
-    <string name="supporters_description">Open Collective-ийн дэмжигчид</string>
     <string name="supporters_become">Дэмжигч болох</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Ба бусад %s хүн</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">Цөөн харуулах</string>
     <string name="no_network_toast">Интернэт холболтгүй байна</string>
     <string name="download_waiting_for_network">Сүлжээг хүлээж байна</string>
-    <string name="update_available">Шинэчлэл бэлэн боллоо</string>
-    <string name="ready_to_install_update">Шинэчлэлийг суулгахад бэлэн</string>
     <string name="update_completed">Шинэчлэл суулгагдлаа</string>
     <string name="install_update_manager_failed">Шинэчлэл суулгаж чадсангүй</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

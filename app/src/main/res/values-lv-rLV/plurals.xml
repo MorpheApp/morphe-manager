@@ -6,6 +6,12 @@
         <item quantity="one">%s lietotājs</item>
         <item quantity="other">%s lietotāji</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="zero">%s atbalstītāji Open Collective</item>
+        <item quantity="one">%s atbalstītājs Open Collective</item>
+        <item quantity="other">%s atbalstītāji Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="zero">+%s commitu</item>
@@ -81,11 +87,6 @@
         <item quantity="zero">%s kopumi</item>
         <item quantity="one">%s kopums</item>
         <item quantity="other">%s kopumi</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="zero">%s pakaujas</item>
-        <item quantity="one">%s pakauja</item>
-        <item quantity="other">%s pakaujas</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="zero">Izpildīti %s patchi</item>
@@ -249,6 +250,12 @@
         <item quantity="zero">%s izmaiņas</item>
         <item quantity="one">%s izmaiņa</item>
         <item quantity="other">%s izmaiņas</item>
+    </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="zero">%1$s no %2$s lietotnēm</item>
+        <item quantity="one">%1$s no %2$s lietotnes</item>
+        <item quantity="other">%1$s no %2$s lietotnēm</item>
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">

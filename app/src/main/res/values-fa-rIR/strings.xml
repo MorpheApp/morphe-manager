@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">صادر کردن فایل پچ‌ها ناموفق بود</string>
     <string name="sources_management_failed_to_open_url">بازکردن نشانی اینترنتی ناموفق بود</string>
     <string name="sources_apps">برنامه‌ها</string>
-    <string name="sources_apps_description">برنامه‌های علامت‌گذاری شده از این منبع می‌آیند. برای حذف یا بازگرداندن یک برنامه روی آن ضربه بزنید و برای مشاهده پچ‌های آن، آن را بکشید. برنامه‌ای که منبعی نداشته باشد از صفحه اصلی حذف می‌شود، مگر اینکه آن را پچ کرده باشید</string>
+    <string name="sources_apps_description">برنامه‌های علامت‌گذاری شده از این منبع می‌آیند. برنامه‌ای که منبعی ندارد از صفحه اصلی حذف می‌شود، مگر اینکه آن را پچ کرده باشید</string>
     <string name="sources_apps_brought">ارائه‌شده توسط این منبع</string>
     <string name="sources_apps_left_out">کنار گذاشته‌شده از این منبع</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">یک تصویر انتخاب کنید</string>
     <string name="adaptive_icon_change_image">تغییر تصویر</string>
     <string name="image_load_failed">امکان بارگذاری این تصویر وجود نداشت</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">آیکون برنامه</string>
     <string name="adaptive_icon_gesture_hint">برای جابه‌جایی بکشید، برای تغییر اندازه پینچ کنید</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">پیش‌نمایش</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">استاندارد</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">از قسمت قابل مشاهدهٔ تصویر بریده می‌شود و مانند سایر آیکون‌های نوار وضعیت اندازه می‌شود، هر حاشیه‌ای که فایل داشته باشد. می‌توانید آن را با لغزندهٔ زیر پیش‌نمایش تنظیم کنید. اندروید آن را در یک رنگ نشان می‌دهد.</string>
     <string name="adaptive_icon_guide_monochrome_title">آیکون تم‌دار</string>
     <string name="adaptive_icon_guide_monochrome_body">از تصویر با همان موقعیت و اندازهٔ آیکون لانچر بریده می‌شود. در اندروید ۱۳ و بعد، لانچرهایی که آیکون‌های تم‌دار فعال دارند، آن را از کاغذدیواری رنگ می‌کنند.</string>
-    <string name="notification_icon_preview">اعلان</string>
     <!-- Header Creator -->
     <string name="header_creator_create">ساخت سربرگ سفارشی</string>
-    <string name="header_creator_light_theme">سربرگ پوستهٔ روشن</string>
-    <string name="header_creator_dark_theme">سربرگ پوستهٔ تیره</string>
     <string name="header_creator_success">سربرگ با موفقیت ساخته شد</string>
     <string name="header_creator_failed">ساخت سربرگ ناموفق بود</string>
     <string name="header_creator_guide">راهنمای ساخت سربرگ</string>
@@ -877,7 +872,6 @@
     <string name="automatic">خودکار</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">انیمیشن پس‌زمینه</string>
-    <string name="settings_appearance_background_description">انیمیشنی که پشت صفحه‌های برنامه پخش می‌شود</string>
     <string name="settings_appearance_background_circles">دایره‌ها</string>
     <string name="settings_appearance_background_rings">حلقه‌ها</string>
     <string name="settings_appearance_background_mesh">توری</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">اعلان پچ دوباره</string>
     <string name="settings_appearance_repatch_notice_description">نمایش بنر هنگامی که برنامه‌های پچ‌شده قابل به‌روزرسانی باشند</string>
     <string name="settings_appearance_swipes">سوییپ‌های کارت</string>
-    <string name="settings_appearance_swipes_description">انتخاب کنید که سوییپ کردن کارت برنامه در هر جهت چه کاری انجام دهد، سپس آن را روی این کارت امتحان کنید</string>
     <string name="settings_appearance_swipes_left">کشیدن به چپ</string>
     <string name="settings_appearance_swipes_right">کشیدن به راست</string>
     <string name="home_swipe_none">هیچ‌کدام</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">رنگ ویژهٔ هر برنامه یا منبع را اینجا استفاده می‌کند و برای هماهنگی، به‌طور خودکار سایه می‌دهد</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">آیکون برنامه</string>
-    <string name="settings_appearance_app_icon_selector_description">ظاهر Morphe در صفحه‌ی اصلی و کشوی برنامه‌ها</string>
     <string name="settings_appearance_app_icon_default">پیش‌فرض</string>
     <string name="settings_appearance_app_icon_light_2">آسمان</string>
     <string name="settings_appearance_app_icon_light_3">غروب</string>
@@ -1019,7 +1011,6 @@
 پچ‌ها تحت تأثیر قرار نمی‌گیرند: برای هر منبع در فهرست منابع پچ، پچ‌های پیش‌انتشار را فعال کنید"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">به‌روزرسانی‌های خودکار</string>
-    <string name="settings_auto_updates_description">آنچه Morphe هنگام باز شدن در مورد به‌روزرسانی‌ها انجام می‌دهد. کشیدن برای به‌روزرسانی همیشه بررسی می‌کند</string>
     <string name="settings_auto_updates_download">دانلود خودکار</string>
     <string name="settings_auto_updates_download_description">هنگام باز شدن Morphe به‌روزرسانی‌ها را بررسی کرده و به‌روزرسانی‌های پچ را در هر شبکه‌ای دانلود می‌کند</string>
     <string name="settings_auto_updates_wifi_only">دانلود فقط با Wi-Fi</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">کلید امضا</string>
     <string name="settings_system_signing_key_description">پشتیبان‌گیری یا بازیابی کلیدی که برنامه‌های پچ‌شده را امضا می‌کند</string>
-    <string name="settings_system_signing_key_dialog_description">هر برنامه‌ای که Morphe پچ می‌کند با این کلید امضا می‌شود. یک نسخه از آن را نگه دارید: بدون آن، برنامه‌های پچ‌شده را فقط پس از حذف نصب می‌توان به‌روزرسانی کرد</string>
     <string name="settings_system_signing_key_missing">Morphe با اولین پچ شما یک کلید امضا ایجاد می‌کند</string>
     <string name="settings_system_signing_key_created">ایجادشده در %s</string>
     <string name="settings_system_signing_key_fingerprint">اثر انگشت SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">پشتیبان‌گیری شد در %s</string>
-    <string name="settings_system_signing_key_not_copied">هنوز کپی در سوابق موجود نیست. کلید را اکسپورت کرده و فایل را در جای امنی نگه دارید</string>
+    <string name="settings_system_signing_key_not_copied">هنوز هیچ کپی در سوابق نیست. کلید را اکسپورت کرده و آن را در جای امن نگه دارید: بدون آن، برنامه‌های پچ‌شده را فقط پس از حذف نصب می‌توان به‌روزرسانی کرد</string>
     <string name="settings_system_signing_key_apps">امضا شده با این کلید</string>
     <string name="settings_system_signing_key_other_apps">امضا شده با کلیدی دیگر</string>
     <string name="settings_system_signing_key_other_apps_hint">این برنامه‌ها فقط با کلیدی که با آن امضا شده‌اند قابل به‌روزرسانی هستند. آن کلید را وارد کنید، یا ابتدا برنامه‌ها را حذف نصب کنید که باعث پاک شدن داده‌های آن‌ها می‌شود</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">خروجی‌گرفتن از مخزن کلید ناموفق بود</string>
     <string name="settings_system_show_password_field">نمایش گذرواژه</string>
     <string name="settings_system_hide_password_field">پنهان‌کردن گذرواژه</string>
-    <string name="settings_system_morphe_settings">تنظیمات Morphe</string>
+    <string name="settings_system_settings_backup">پشتیبان‌گیری از تنظیمات</string>
     <string name="settings_system_import_manager_settings_description">از تنظیمات Morphe پشتیبان می‌گیرد و آن‌ها را بازیابی می‌کند</string>
     <string name="settings_system_export_manager_settings_title">خروجی گرفتن از تنظیمات Morphe</string>
     <string name="settings_system_export_manager_settings_description">تنظیماتی را که انتخاب می‌کنید در یک فایل ذخیره می‌کند</string>
@@ -1501,7 +1491,6 @@ adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="contributor_commits_search">جستجوی کامیت‌های آن‌ها در گیت‌هاب</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">حامیان</string>
-    <string name="supporters_description">حامیان در Open Collective</string>
     <string name="supporters_become">حامی ما شوید</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">و %s نفر دیگر</string>
@@ -1694,8 +1683,6 @@ adb shell appops set %1$s MANAGE_EXTERNAL_STORAGE allow</string>
     <string name="changelog_show_less">نمایش کمتر</string>
     <string name="no_network_toast">اتصال اینترنتی در دسترس نیست</string>
     <string name="download_waiting_for_network">در انتظار شبکه</string>
-    <string name="update_available">به‌روزرسانی در دسترس است</string>
-    <string name="ready_to_install_update">به‌روزرسانی آمادهٔ نصب است</string>
     <string name="update_completed">به‌روزرسانی نصب شد</string>
     <string name="install_update_manager_failed">نصب به‌روزرسانی ناموفق بود</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

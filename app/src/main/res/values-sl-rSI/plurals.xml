@@ -7,6 +7,13 @@
         <item quantity="few">%s uporabniki</item>
         <item quantity="other">%s uporabnikov</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s podpornik na Open Collective</item>
+        <item quantity="two">%s podpornikov na Open Collective</item>
+        <item quantity="few">%s podpornikov na Open Collective</item>
+        <item quantity="other">%s podpornikov na Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s dodatek</item>
@@ -96,12 +103,6 @@
         <item quantity="two">%s nabora</item>
         <item quantity="few">%s nabori</item>
         <item quantity="other">%s naborov</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s paket</item>
-        <item quantity="two">%s Paketa</item>
-        <item quantity="few">%s paketi</item>
-        <item quantity="other">%s paketi</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Izveden %s popravek</item>
@@ -297,6 +298,13 @@
         <item quantity="two">%s spremembi</item>
         <item quantity="few">%s spremembe</item>
         <item quantity="other">%s sprememb</item>
+    </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s od %2$s aplikacij</item>
+        <item quantity="two">%1$s od %2$s aplikacij</item>
+        <item quantity="few">%1$s od %2$s aplikacij</item>
+        <item quantity="other">%1$s od %2$s aplikacij</item>
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">

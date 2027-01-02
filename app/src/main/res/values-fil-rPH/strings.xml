@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Nabigong i-export ang patches file</string>
     <string name="sources_management_failed_to_open_url">Nabigong buksan ang URL</string>
     <string name="sources_apps">Mga app</string>
-    <string name="sources_apps_description">Ang mga naka-check na app ay galing sa source na ito. I-tap ang app para alisin ito o ibalik, i-swipe ito para makita ang mga patch nito. Ang app na walang source ay aalis sa home screen, maliban kung ni-patch mo ito</string>
+    <string name="sources_apps_description">Ang mga naka-check na app ay galing sa source na ito. Ang app na walang source ay aalis sa home screen, maliban kung ni-patch mo ito</string>
     <string name="sources_apps_brought">Dala ng source na ito</string>
     <string name="sources_apps_left_out">Hindi kasama sa source na ito</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para s
     <string name="adaptive_icon_select_image">Piliin ang larawan</string>
     <string name="adaptive_icon_change_image">Baguhin ang larawan</string>
     <string name="image_load_failed">Hindi ma-load ang larawang ito</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Icon ng launcher</string>
     <string name="adaptive_icon_gesture_hint">I-drag upang ilipat, i-pinch upang baguhin ang laki</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Pasilip</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Karaniwan</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Hindi mai-i-install dito ang patched app. Pumili na lang ng APK na ginawa para s
     <string name="adaptive_icon_guide_notification_body">Pinutol mula sa nakikitang bahagi ng larawan at may sukat tulad ng ibang mga icon ng status bar, anuman ang margin ng file. Ayusin ito gamit ang slider sa ilalim ng preview. Ipinapakita ito ng Android sa iisang kulay.</string>
     <string name="adaptive_icon_guide_monochrome_title">May temang icon</string>
     <string name="adaptive_icon_guide_monochrome_body">Pinutol mula sa larawan na may kaparehong posisyon at sukat ng launcher icon. Sa Android 13 at mas bago, ang mga launcher na may naka-on na themed icon ay kinukulayan ito mula sa wallpaper.</string>
-    <string name="notification_icon_preview">Abiso</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Gumawa ng isang pasadyang header</string>
-    <string name="header_creator_light_theme">Header ng maliwanag na tema</string>
-    <string name="header_creator_dark_theme">Header ng madilim na tema</string>
     <string name="header_creator_success">Matagumpay na nilikha ang header</string>
     <string name="header_creator_failed">Nabigong maglikha ng header</string>
     <string name="header_creator_guide">Gabay sa paggawa ng header</string>
@@ -877,7 +872,6 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <string name="automatic">Awtomatiko</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Likurang animation</string>
-    <string name="settings_appearance_background_description">Ang animation na nagpe-play sa likod ng mga screen ng app</string>
     <string name="settings_appearance_background_circles">Mga bilog</string>
     <string name="settings_appearance_background_rings">Mga singsing</string>
     <string name="settings_appearance_background_mesh">Mata</string>
@@ -946,7 +940,6 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <string name="settings_appearance_repatch_notice">Paunawa sa muling pag-patch</string>
     <string name="settings_appearance_repatch_notice_description">Nagpapakita ng banner kapag maaaring i-update ang mga patched app</string>
     <string name="settings_appearance_swipes">Mga swipe ng card</string>
-    <string name="settings_appearance_swipes_description">Piliin kung ano ang gagawin ng pag-swipe ng app card sa bawat direksyon, pagkatapos ay subukan ito sa card na ito</string>
     <string name="settings_appearance_swipes_left">I-swipe pakaliwa</string>
     <string name="settings_appearance_swipes_right">I-swipe pakanan</string>
     <string name="home_swipe_none">Wala</string>
@@ -981,7 +974,6 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Gamitin dito ang sariling kulay ng bawat app o source, na awtomatikong binabago ang shade para bumagay</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Icon ng aplikasyon</string>
-    <string name="settings_appearance_app_icon_selector_description">Kung paano lumalabas ang Morphe sa iyong home screen at sa app drawer</string>
     <string name="settings_appearance_app_icon_default">Panimula</string>
     <string name="settings_appearance_app_icon_light_2">Langit</string>
     <string name="settings_appearance_app_icon_light_3">Paglubog ng araw</string>
@@ -1019,7 +1011,6 @@ Ang pag-uninstall ay permanenteng bubura sa lahat ng data ng app."</string>
 Hindi maaapektuhan ang mga patch: paganahin ang mga patch na pre-release para sa bawat pinagmulan ng patch sa listahan ng mga pinagmulan ng patch"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Awtomatikong mga update</string>
-    <string name="settings_auto_updates_description">Ang ginagawa ng Morphe tungkol sa mga update kapag bumubukas ito. Laging nagsusuri ang pull to refresh</string>
     <string name="settings_auto_updates_download">I-download nang awtomatiko</string>
     <string name="settings_auto_updates_download_description">Nagsusuri ng mga update kapag bumubukas ang Morphe at nag-da-download ng mga update sa patch sa anumang network</string>
     <string name="settings_auto_updates_wifi_only">I-download sa Wi-Fi lamang</string>
@@ -1279,13 +1270,12 @@ Mga Detalye: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Susi sa pagpirma</string>
     <string name="settings_system_signing_key_description">Nagba-backup o nagre-restore ng susi na pumipirma sa mga patched app</string>
-    <string name="settings_system_signing_key_dialog_description">Ang bawat app na ina-patch ng Morphe ay nilalagdaan gamit ang susi na ito. Magtago ng kopya: kung wala nito, ang mga na-patch na app ay maaari lamang i-update pagkatapos i-uninstall ang mga ito</string>
     <string name="settings_system_signing_key_missing">Gumagawa ang Morphe ng susi sa iyong unang pag-patch</string>
     <string name="settings_system_signing_key_created">Ginawa noong %s</string>
     <string name="settings_system_signing_key_fingerprint">Fingerprint ng SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Na-back up noong %s</string>
-    <string name="settings_system_signing_key_not_copied">Wala pang kopya sa record. I-export ang key at itago ang file sa ligtas na lugar</string>
+    <string name="settings_system_signing_key_not_copied">Wala pang kopya sa record. I-export ang key at panatilihin itong ligtas: kung wala ito, ang mga ni-patch na app ay maaari lamang i-update pagkatapos silang i-uninstall</string>
     <string name="settings_system_signing_key_apps">Nilagdaan gamit ang key na ito</string>
     <string name="settings_system_signing_key_other_apps">Nilagdaan gamit ang ibang key</string>
     <string name="settings_system_signing_key_other_apps_hint">Ang mga app na ito ay maaari lamang i-update gamit ang key na ginamit sa paglagda sa mga ito. I-import ang key na iyon, o i-uninstall muna ang mga app, na magbubura ng kanilang data</string>
@@ -1311,7 +1301,7 @@ Mga Detalye: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Nabigo ang pag-export ng keystore</string>
     <string name="settings_system_show_password_field">Ipakita ang password</string>
     <string name="settings_system_hide_password_field">Itago ang password</string>
-    <string name="settings_system_morphe_settings">Mga setting ng Morphe</string>
+    <string name="settings_system_settings_backup">Backup ng mga setting</string>
     <string name="settings_system_import_manager_settings_description">Nagba-backup at nagre-restore ng iyong mga setting ng Morphe</string>
     <string name="settings_system_export_manager_settings_title">I-export ang mga setting ng Morphe</string>
     <string name="settings_system_export_manager_settings_description">Ini-save ang mga setting na pinili mo sa isang file</string>
@@ -1499,7 +1489,6 @@ Mga Detalye: %2$s"</string>
     <string name="contributor_commits_search">Hanapin ang kanilang mga commit sa GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Mga Supporter</string>
-    <string name="supporters_description">Mga Backer sa Open Collective</string>
     <string name="supporters_become">Maging isang supporter</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">At %s pa</string>
@@ -1692,8 +1681,6 @@ Mga Detalye: %2$s"</string>
     <string name="changelog_show_less">Ipakita ang mas kaunti</string>
     <string name="no_network_toast">Walang magagamit na koneksyon sa internet</string>
     <string name="download_waiting_for_network">Naghihintay ng network</string>
-    <string name="update_available">Magagamit ang isang update</string>
-    <string name="ready_to_install_update">Handa nang mag-install ang update</string>
     <string name="update_completed">Na-install ang update</string>
     <string name="install_update_manager_failed">Nabigong ma-install ang update</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

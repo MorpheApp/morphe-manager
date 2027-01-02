@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">ไม่สามารถส่งออกไฟล์แพตช์ได้</string>
     <string name="sources_management_failed_to_open_url">ไม่สามารถเปิด URL ได้</string>
     <string name="sources_apps">แอป</string>
-    <string name="sources_apps_description">แอปที่ถูกเลือกมาจากแหล่งที่มานี้ แตะที่แอปเพื่อนำออกหรือนำกลับมา และปัดเพื่อดูแพตช์ของแอปนั้น แอปที่ไม่มีแหล่งที่มาจะถูกนำออกจากหน้าจอหลัก เว้นแต่คุณจะทำการแพตช์แอปนั้นไว้</string>
+    <string name="sources_apps_description">แอปที่ทำเครื่องหมายไว้มาจากแหล่งที่มานี้ แอปที่ไม่มีแหล่งที่มาจะถูกนำออกจากหน้าจอหลัก เว้นแต่คุณจะทำการแพตช์แอปนั้น</string>
     <string name="sources_apps_brought">นำมาโดยแหล่งข้อมูลนี้</string>
     <string name="sources_apps_left_out">ไม่รวมอยู่ในแหล่งข้อมูลนี้</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">เลือกภาพ</string>
     <string name="adaptive_icon_change_image">เปลี่ยนภาพ</string>
     <string name="image_load_failed">ไม่สามารถโหลดรูปภาพนี้ได้</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">ไอคอนตัวเรียกใช้</string>
     <string name="adaptive_icon_gesture_hint">ลากเพื่อย้าย บีบเพื่อปรับขนาด</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">ตัวอย่าง</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">มาตรฐาน</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">ตัดจากส่วนที่มองเห็นได้ของภาพ และปรับขนาดให้เหมือนไอคอนแถบสถานะอื่นๆ ไม่ว่าไฟล์จะมีระยะขอบเท่าใด ปรับได้ด้วยแถบเลื่อนใต้ตัวอย่าง Android จะแสดงเป็นสีเดียว</string>
     <string name="adaptive_icon_guide_monochrome_title">ไอคอนตามธีม</string>
     <string name="adaptive_icon_guide_monochrome_body">ตัดจากภาพโดยใช้ตำแหน่งและขนาดเดียวกันกับไอคอนของตัวเรียกใช้แอป บน Android 13 ขึ้นไป ตัวเรียกใช้แอปที่เปิดใช้ไอคอนตามธีมจะระบายสีจากวอลเปเปอร์</string>
-    <string name="notification_icon_preview">การแจ้งเตือน</string>
     <!-- Header Creator -->
     <string name="header_creator_create">สร้างเฮดเดอร์กำหนดเอง</string>
-    <string name="header_creator_light_theme">เฮดเดอร์ธีมสว่าง</string>
-    <string name="header_creator_dark_theme">เฮดเดอร์ธีมมืด</string>
     <string name="header_creator_success">สร้างเฮดเดอร์สำเร็จ</string>
     <string name="header_creator_failed">ไม่สามารถสร้างเฮดเดอร์ได้</string>
     <string name="header_creator_guide">คำแนะนำในการสร้างเฮดเดอร์</string>
@@ -877,7 +872,6 @@
     <string name="automatic">อัตโนมัติ</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ภาพเคลื่อนไหวพื้นหลัง</string>
-    <string name="settings_appearance_background_description">แอนิเมชันที่เล่นอยู่เบื้องหลังหน้าจอต่างๆ ของแอป</string>
     <string name="settings_appearance_background_circles">วงกลม</string>
     <string name="settings_appearance_background_rings">วงแหวน</string>
     <string name="settings_appearance_background_mesh">ตาข่าย</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">ประกาศการแพตช์ซ้ำ</string>
     <string name="settings_appearance_repatch_notice_description">แสดงแบนเนอร์เมื่อแอปที่แพตช์แล้วสามารถอัปเดตได้</string>
     <string name="settings_appearance_swipes">การปัดการ์ด</string>
-    <string name="settings_appearance_swipes_description">เลือกสิ่งที่ต้องการให้เกิดขึ้นเมื่อปัดการ์ดแอปในแต่ละทิศทาง จากนั้นลองใช้งานกับการ์ดนี้</string>
     <string name="settings_appearance_swipes_left">ปัดซ้าย</string>
     <string name="settings_appearance_swipes_right">ปัดขวา</string>
     <string name="home_swipe_none">ไม่มี</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">ใช้สีของแต่ละแอปหรือแหล่งที่มา โดยจะปรับเฉดสีให้เหมาะสมโดยอัตโนมัติ</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">ไอคอนแอป</string>
-    <string name="settings_appearance_app_icon_selector_description">หน้าตาของ Morphe บนหน้าจอหลักและในลิ้นชักแอป</string>
     <string name="settings_appearance_app_icon_default">ค่าเริ่มต้น</string>
     <string name="settings_appearance_app_icon_light_2">สีฟ้า</string>
     <string name="settings_appearance_app_icon_light_3">สีพระอาทิตย์ตก</string>
@@ -1019,7 +1011,6 @@
 แพตช์ไม่ได้รับผลกระทบ: เปิดใช้งานแพตช์ก่อนเผยแพร่สำหรับแต่ละแหล่งที่มาในรายการแหล่งที่มาของแพตช์"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">อัปเดตอัตโนมัติ</string>
-    <string name="settings_auto_updates_description">สิ่งที่ Morphe ทำเกี่ยวกับการอัปเดตเมื่อเปิดแอป การดึงเพื่อรีเฟรชจะทำการตรวจสอบเสมอ</string>
     <string name="settings_auto_updates_download">ดาวน์โหลดอัตโนมัติ</string>
     <string name="settings_auto_updates_download_description">ตรวจสอบการอัปเดตเมื่อเปิด Morphe และดาวน์โหลดอัปเดตแพตช์ผ่านเครือข่ายใดก็ได้</string>
     <string name="settings_auto_updates_wifi_only">ดาวน์โหลดผ่าน Wi-Fi เท่านั้น</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">คีย์เซ็นชื่อ</string>
     <string name="settings_system_signing_key_description">สำรองหรือเรียกคืนคีย์ที่ใช้เซ็นแอปที่แพตช์</string>
-    <string name="settings_system_signing_key_dialog_description">แอปทุกตัวที่ Morphe แพตช์จะเซ็นชื่อด้วยคีย์นี้ เก็บสำเนาไว้ เพราะหากไม่มีคีย์นี้ แอปที่แพตช์แล้วจะอัปเดตได้ก็ต่อเมื่อถอนการติดตั้งออกก่อนเท่านั้น</string>
     <string name="settings_system_signing_key_missing">Morphe จะสร้างคีย์ขึ้นมาเมื่อคุณแพตช์ครั้งแรก</string>
     <string name="settings_system_signing_key_created">สร้างเมื่อ %s</string>
     <string name="settings_system_signing_key_fingerprint">ลายนิ้วมือ SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">สำรองข้อมูลแล้วเมื่อ %s</string>
-    <string name="settings_system_signing_key_not_copied">ยังไม่มีบันทึกการคัดลอก ให้ส่งออกคีย์และเก็บไฟล์ไว้ในที่ที่ปลอดภัย</string>
+    <string name="settings_system_signing_key_not_copied">ยังไม่มีสำเนาในบันทึก ให้ส่งออกคีย์และเก็บรักษาไว้ให้ปลอดภัย หากไม่มีคีย์นี้ แอปที่แพตช์แล้วจะอัปเดตได้หลังจากถอนการติดตั้งเท่านั้น</string>
     <string name="settings_system_signing_key_apps">ลงชื่อด้วยคีย์นี้</string>
     <string name="settings_system_signing_key_other_apps">ลงชื่อด้วยคีย์อื่น</string>
     <string name="settings_system_signing_key_other_apps_hint">แอปเหล่านี้สามารถอัปเดตได้ด้วยคีย์ที่ใช้ลงชื่อเท่านั้น ให้นำเข้าคีย์นั้น หรือถอนการติดตั้งแอปก่อน ซึ่งจะทำให้ข้อมูลของแอปถูกลบออก</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">ไม่สามารถส่งออกคีย์สโตร์ได้</string>
     <string name="settings_system_show_password_field">แสดงรหัสผ่าน</string>
     <string name="settings_system_hide_password_field">ซ่อนรหัสผ่าน</string>
-    <string name="settings_system_morphe_settings">การตั้งค่า Morphe</string>
+    <string name="settings_system_settings_backup">สำรองข้อมูลการตั้งค่า</string>
     <string name="settings_system_import_manager_settings_description">สำรองและกู้คืนการตั้งค่า Morphe ของคุณ</string>
     <string name="settings_system_export_manager_settings_title">ส่งออกการตั้งค่า Morphe</string>
     <string name="settings_system_export_manager_settings_description">บันทึกการตั้งค่าที่คุณเลือกไปยังไฟล์</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">ค้นหาการ commit ของพวกเขาบน GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">ผู้ให้การสนับสนุน</string>
-    <string name="supporters_description">ผู้สนับสนุนบน Open Collective</string>
     <string name="supporters_become">ร่วมเป็นผู้สนับสนุน</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">และอีก %s คน</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">แสดงน้อยลง</string>
     <string name="no_network_toast">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="download_waiting_for_network">กำลังรอเครือข่าย</string>
-    <string name="update_available">มีอัปเดตพร้อมใช้งาน</string>
-    <string name="ready_to_install_update">พร้อมติดตั้งอัปเดต</string>
     <string name="update_completed">ติดตั้งอัปเดตแล้ว</string>
     <string name="install_update_manager_failed">ไม่สามารถติดตั้งอัปเดตได้</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

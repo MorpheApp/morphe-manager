@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">ສົ່ງອອກໄຟລ໌ patches ບໍ່ສຳເລັດ</string>
     <string name="sources_management_failed_to_open_url">ເປີດ URL ລົ້ມເຫຼວ</string>
     <string name="sources_apps">ແອັບ</string>
-    <string name="sources_apps_description">ແອັບທີ່ຖືກໝາຍແມ່ນມາຈາກແຫຼ່ງນີ້. ແຕະແອັບເພື່ອເອົາມັນອອກ ຫຼື ນຳມັນກັບຄືນມາ, ປັດມັນເພື່ອເບິ່ງການປັບປຸງຂອງມັນ. ແອັບທີ່ບໍ່ມີແຫຼ່ງທີ່ມາຈະອອກຈາກໜ້າຈໍຫຼັກ, ຍົກເວັ້ນວ່າທ່ານໄດ້ປັບປຸງມັນ</string>
+    <string name="sources_apps_description">ແອັບທີ່ຖືກໝາຍແມ່ນມາຈາກແຫຼ່ງນີ້. ແອັບທີ່ບໍ່ມີແຫຼ່ງທີ່ມາມັນຈະຫາຍໄປຈາກໜ້າຈໍຫຼັກ, ນອກຈາກວ່າທ່ານຈະ patch ມັນ</string>
     <string name="sources_apps_brought">ນຳເຂົ້າມາໂດຍແຫຼ່ງຂໍ້ມູນນີ້</string>
     <string name="sources_apps_left_out">ຖືກຍົກເວັ້ນອອກຈາກແຫຼ່ງຂໍ້ມູນນີ້</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">ເລືອກຮູບພາບ</string>
     <string name="adaptive_icon_change_image">ປ່ຽນຮູບພາບ</string>
     <string name="image_load_failed">ບໍ່ສາມາດໂຫຼດຮູບພາບນີ້ໄດ້</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">ໄອຄອນ Launcher</string>
     <string name="adaptive_icon_gesture_hint">ລາກເພື່ອຍ້າຍ, ບີບເພື່ອປ່ຽນຂະໜາດ</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">ຕົວຢ່າງ</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">ມາດຕະຖານ</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">ຕັດຈາກສ່ວນທີ່ເຫັນຂອງຮູບພາບ ແລະ ປັບຂະໜາດໃຫ້ຄືກັບໄອຄອນແຖບສະຖານະອື່ນໆ, ບໍ່ວ່າໄຟລ໌ຈະມີຂອບເຂດເທົ່າໃດກໍຕາມ. ປັບມັນດ້ວຍແຖບເລື່ອນພາຍໃຕ້ການເບິ່ງຕົວຢ່າງ. Android ຈະສະແດງມັນເປັນສີດຽວ.</string>
     <string name="adaptive_icon_guide_monochrome_title">ໄອຄອນຕາມຮູບແບບ</string>
     <string name="adaptive_icon_guide_monochrome_body">ຕັດຈາກຮູບພາບທີ່ມີຕຳແໜ່ງ ແລະ ຂະໜາດດຽວກັນກັບໄອຄອນ Launcher. ໃນ Android 13 ແລະ ເວີຊັນທີ່ໃໝ່ກວ່າ, Launcher ທີ່ເປີດໃຊ້ໄອຄອນຕາມຮູບແບບ ຈະປ່ຽນສີຂອງມັນຕາມວໍລເປເປີ.</string>
-    <string name="notification_icon_preview">ການແຈ້ງເຕືອນ</string>
     <!-- Header Creator -->
     <string name="header_creator_create">ສ້າງສ່ວນຫົວທີ່ກຳນົດເອງ</string>
-    <string name="header_creator_light_theme">ສ່ວນຫົວຊຸດຮູບແບບສະຫວ່າງ</string>
-    <string name="header_creator_dark_theme">ສ່ວນຫົວຊຸດຮູບແບບມືດ</string>
     <string name="header_creator_success">ສ້າງສ່ວນຫົວສຳເລັດ</string>
     <string name="header_creator_failed">ສ້າງສ່ວນຫົວລົ້ມເຫຼວ</string>
     <string name="header_creator_guide">ຄູ່ມືການສ້າງສ່ວນຫົວ</string>
@@ -877,7 +872,6 @@
     <string name="automatic">ອັດຕະໂນມັດ</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ພາບເຄື່ອນໄຫວພື້ນຫຼັງ</string>
-    <string name="settings_appearance_background_description">ແອນິເມຊັນທີ່ຫຼິ້ນຢູ່ເບື້ອງຫຼັງຂອງໜ້າຈໍແອັບ</string>
     <string name="settings_appearance_background_circles">ວົງກົມ</string>
     <string name="settings_appearance_background_rings">ວົງແຫວນ</string>
     <string name="settings_appearance_background_mesh">ຕາຂ່າຍ</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">ແຈ້ງເຕືອນການແພັດຊ໌ຄືນ</string>
     <string name="settings_appearance_repatch_notice_description">ສະແດງແບນເນີເມື່ອແອັບທີ່ຖືກແພັດສາມາດອັບເດດໄດ້</string>
     <string name="settings_appearance_swipes">ການປັດບັດ</string>
-    <string name="settings_appearance_swipes_description">ເລືອກວ່າການປັດບັດແອັບຈະໃຫ້ເຮັດຫຍັງໃນແຕ່ລະທິດທາງ, ຈາກນັ້ນລອງໃຊ້ກັບບັດນີ້</string>
     <string name="settings_appearance_swipes_left">ປັດໄປທາງຊ້າຍ</string>
     <string name="settings_appearance_swipes_right">ປັດໄປທາງຂວາ</string>
     <string name="home_swipe_none">ບໍ່ມີ</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">ໃຊ້ສີຂອງແຕ່ລະແອັບ ຫຼື ແຫຼ່ງທີ່ມາຢູ່ທີ່ນີ້, ໂດຍຈະປັບສີໃຫ້ເໝາະສົມໂດຍອັດຕະໂນມັດ</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">ໄອຄອນແອັບ</string>
-    <string name="settings_appearance_app_icon_selector_description">ຮູບລັກສະນະຂອງ Morphe ຢູ່ໜ້າຈໍຫຼັກ ແລະ ໃນລີ້ນແອັບຂອງທ່ານ</string>
     <string name="settings_appearance_app_icon_default">ຄ່າເລີ່ມຕົ້ນ</string>
     <string name="settings_appearance_app_icon_light_2">ທ້ອງຟ້າ</string>
     <string name="settings_appearance_app_icon_light_3">ຕາເວັນຕົກ</string>
@@ -1019,7 +1011,6 @@
 Patch ຈະບໍ່ໄດ້ຮັບຜົນກະທົບ: ໃຫ້ເປີດໃຊ້ pre-release patches ສຳລັບແຕ່ລະແຫຼ່ງຂໍ້ມູນໃນລາຍຊື່ແຫຼ່ງຂໍ້ມູນ patch"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">ອັບເດດອັດຕະໂນມັດ</string>
-    <string name="settings_auto_updates_description">ສິ່ງທີ່ Morphe ເຮັດກ່ຽວກັບການອັບເດດເມື່ອເປີດແອັບ. ການດຶງລົງເພື່ອຣີເຟຣຊຈະກວດສອບສະເໝີ</string>
     <string name="settings_auto_updates_download">ດາວໂຫລດອັດຕະໂນມັດ</string>
     <string name="settings_auto_updates_download_description">ກວດສອບການອັບເດດເມື່ອເປີດ Morphe ແລະ ດາວໂຫລດການອັບເດດ patch ຜ່ານທຸກເຄືອຂ່າຍ</string>
     <string name="settings_auto_updates_wifi_only">ດາວໂຫລດຜ່ານ Wi-Fi ເທົ່ານັ້ນ</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">ຄີລາຍເຊັນ</string>
     <string name="settings_system_signing_key_description">ສຳຮອງ ຫຼື ຟື້ນຟູຄີທີ່ໃຊ້ເຊັນແອັບທີ່ຖືກ patched</string>
-    <string name="settings_system_signing_key_dialog_description">ທຸກແອັບທີ່ Morphe patch ແມ່ນຖືກລົງລາຍເຊັນດ້ວຍຄີນີ້. ກະລຸນາເກັບສຳເນົາໄວ້: ຖ້າບໍ່ມີມັນ, ແອັບທີ່ຖືກ patch ຈະສາມາດອັບເດດໄດ້ຫຼັງຈາກຖອນການຕິດຕັ້ງເທົ່ານັ້ນ</string>
     <string name="settings_system_signing_key_missing">Morphe ຈະສ້າງຄີນີ້ຂຶ້ນໃນການ patch ຄັ້ງທຳອິດຂອງທ່ານ</string>
     <string name="settings_system_signing_key_created">ສ້າງເມື່ອ %s</string>
     <string name="settings_system_signing_key_fingerprint">ລາຍເຊັນນິ້ວມື SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">ສຳຮອງຂໍ້ມູນແລ້ວ %s</string>
-    <string name="settings_system_signing_key_not_copied">ຍັງບໍ່ມີຂໍ້ມູນການຄັດລອກໃນບັນທຶກ. ໃຫ້ສົ່ງອອກຄີ ແລະ ເກັບຮັກສາໄຟລ໌ໄວ້ໃນບ່ອນທີ່ປອດໄພ</string>
+    <string name="settings_system_signing_key_not_copied">ຍັງບໍ່ມີສຳເນົາໃນບັນທຶກ. ໃຫ້ສົ່ງອອກ key ແລະ ເກັບຮັກສາມັນໄວ້ໃຫ້ປອດໄພ: ຖ້າບໍ່ມີມັນ, ແອັບທີ່ຖືກ patch ຈະສາມາດອັບເດດໄດ້ຫຼັງຈາກຖອນການຕິດຕັ້ງເທົ່ານັ້ນ</string>
     <string name="settings_system_signing_key_apps">ລົງນາມດ້ວຍຄີນີ້</string>
     <string name="settings_system_signing_key_other_apps">ລົງນາມດ້ວຍຄີອື່ນ</string>
     <string name="settings_system_signing_key_other_apps_hint">ແອັບເຫຼົ່ານີ້ສາມາດອັບເດດໄດ້ດ້ວຍຄີທີ່ພວກມັນຖືກລົງນາມໄວ້ເທົ່ານັ້ນ. ໃຫ້ນຳເຂົ້າຄີນັ້ນ, ຫຼື ຖອນການຕິດຕັ້ງແອັບກ່ອນ, ເຊິ່ງຈະລຶບຂໍ້ມູນຂອງພວກມັນອອກ</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">ສົ່ງອອກ keystore ລົ້ມເຫຼວ</string>
     <string name="settings_system_show_password_field">ສະແດງລະຫັດຜ່ານ</string>
     <string name="settings_system_hide_password_field">ເຊື່ອງລະຫັດຜ່ານ</string>
-    <string name="settings_system_morphe_settings">ການຕັ້ງຄ່າ Morphe</string>
+    <string name="settings_system_settings_backup">ສຳຮອງຂໍ້ມູນການຕັ້ງຄ່າ</string>
     <string name="settings_system_import_manager_settings_description">ສຳຮອງ ແລະກູ້ຄືນການຕັ້ງຄ່າ Morphe ຂອງທ່ານ</string>
     <string name="settings_system_export_manager_settings_title">ສົ່ງອອກການຕັ້ງຄ່າ Morphe</string>
     <string name="settings_system_export_manager_settings_description">ບັນທຶກການຕັ້ງຄ່າທີ່ທ່ານເລືອກລົງໃນໄຟລ໌</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">ຄົ້ນຫາການຄອມມິດຂອງພວກເຂົາໃນ GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">ຜູ້ສະໜັບສະໜູນ</string>
-    <string name="supporters_description">ຜູ້ສະໜັບສະໜູນໃນ Open Collective</string>
     <string name="supporters_become">ກາຍເປັນຜູ້ສະໜັບສະໜູນ</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">ແລະ ອີກ %s ຄົນ</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">ສະແດງໜ້ອຍລົງ</string>
     <string name="no_network_toast">ບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ</string>
     <string name="download_waiting_for_network">ກຳລັງລໍຖ້າເຄືອຂ່າຍ</string>
-    <string name="update_available">ມີອັບເດດພ້ອມໃຊ້</string>
-    <string name="ready_to_install_update">ພ້ອມຕິດຕັ້ງອັບເດດ</string>
     <string name="update_completed">ຕິດຕັ້ງອັບເດດແລ້ວ</string>
     <string name="install_update_manager_failed">ຕິດຕັ້ງອັບເດດລົ້ມເຫຼວ</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Kon nie regstellingslêer uitvoer nie</string>
     <string name="sources_management_failed_to_open_url">Mislukking om URL oop te maak</string>
     <string name="sources_apps">Toepassings</string>
-    <string name="sources_apps_description">Afgemerkte apps kom van hierdie bron. Tik op \'n app om dit uit te laat of terug te bring, vee dit om sy patches te sien. \'n App verdwyn van die tuisskerm sodra geen bron dit bring nie, tensy jy dit gepatch het</string>
+    <string name="sources_apps_description">Gemerkeerde apps kom uit hierdie bron. \'n App sonder \'n bron verlaat die tuisskerm, tensy jy dit gepleister het</string>
     <string name="sources_apps_brought">Deur hierdie bron gebring</string>
     <string name="sources_apps_left_out">Uitgelaat uit hierdie bron</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Die gepatchte toepassing sal nie hier geïnstalleer word nie. Kies eerder 'n APK
     <string name="adaptive_icon_select_image">Kies beeld</string>
     <string name="adaptive_icon_change_image">Verander beeld</string>
     <string name="image_load_failed">Kon nie hierdie beeld laai nie</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Lanseerderikoon</string>
     <string name="adaptive_icon_gesture_hint">Sleep om te skuif, knyp om die grootte te verander</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Voorskou</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standaard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Die gepatchte toepassing sal nie hier geïnstalleer word nie. Kies eerder 'n APK
     <string name="adaptive_icon_guide_notification_body">Dit word uit die sigbare deel van die beeld gesny en geskaal soos ander statusbalk-ikone, ongeag die marge wat die lêer het. Stel dit aan met die skuifbalk onder die voorskou. Android wys dit in ’n enkele kleur.</string>
     <string name="adaptive_icon_guide_monochrome_title">Tema-ikoon</string>
     <string name="adaptive_icon_guide_monochrome_body">Dit word uit die beeld gesny met dieselfde posisie en grootte as die lanseerder-ikoon. Op Android 13 en later kleur lanseerders met geaktiveerde tema-ikone dit uit die muurpapier.</string>
-    <string name="notification_icon_preview">Kennisgewingikoon</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Skep pasgemaakte kop</string>
-    <string name="header_creator_light_theme">Ligtema kop</string>
-    <string name="header_creator_dark_theme">Donker tema kop</string>
     <string name="header_creator_success">Kop suksesvol geskep</string>
     <string name="header_creator_failed">Kon nie kop skep nie</string>
     <string name="header_creator_guide">Kopskeppingsgids</string>
@@ -877,7 +872,6 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <string name="automatic">Outomaties</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Agtergrondanimasie</string>
-    <string name="settings_appearance_background_description">Die animasie wat agter die skerms van die toepassing speel</string>
     <string name="settings_appearance_background_circles">Sirkels</string>
     <string name="settings_appearance_background_rings">Ringe</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
@@ -946,7 +940,6 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <string name="settings_appearance_repatch_notice">Herpleister-kennisgewing</string>
     <string name="settings_appearance_repatch_notice_description">Wys \'n banier wanneer gepatchte apps opgedateer kan word</string>
     <string name="settings_appearance_swipes">Kaart-veegbewegings</string>
-    <string name="settings_appearance_swipes_description">Kies wat die veeg van \'n toepassingskaart in elke rigting doen, en probeer dit dan op hierdie kaart</string>
     <string name="settings_appearance_swipes_left">Vee links</string>
     <string name="settings_appearance_swipes_right">Vee regs</string>
     <string name="home_swipe_none">Geen</string>
@@ -981,7 +974,6 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Gebruik elke toepassing of bron se eie kleur hier, outomaties geskadu om te pas</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">App ikoon</string>
-    <string name="settings_appearance_app_icon_selector_description">Hoe Morphe op jou tuisskerm en in die toepassingslaai lyk</string>
     <string name="settings_appearance_app_icon_default">Standaard</string>
     <string name="settings_appearance_app_icon_light_2">Lug</string>
     <string name="settings_appearance_app_icon_light_3">Sonsondergang</string>
@@ -1019,7 +1011,6 @@ Deïnstallering sal alle toepassingsdata permanent uitwis."</string>
 Patches word nie beïnvloed nie: aktiveer voorafvrystelling-patches vir elke bron in die patch-bronnelys"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Outomatiese opdaterings</string>
-    <string name="settings_auto_updates_description">Wat Morphe doen oor opdaterings wanneer dit oopmaak. \'n Trek-om-te-verfris kontroleer altyd</string>
     <string name="settings_auto_updates_download">Laai outomaties af</string>
     <string name="settings_auto_updates_download_description">Kontroleer vir opdaterings wanneer Morphe oopmaak en laai patch-opdaterings op enige netwerk af</string>
     <string name="settings_auto_updates_wifi_only">Laai slegs op Wi-Fi af</string>
@@ -1279,13 +1270,12 @@ Besonderhede: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Ondertekeningsleutel</string>
     <string name="settings_system_signing_key_description">Rugsteun of herstel die sleutel wat gepatchte apps onderteken</string>
-    <string name="settings_system_signing_key_dialog_description">Elke app wat deur Morphe gepleister word, word met hierdie sleutel onderteken. Hou \'n kopie: sonder dit kan gepleisterde apps slegs opgedateer word nadat hulle verwyder is</string>
     <string name="settings_system_signing_key_missing">Morphe skep een met jou eerste pleistering</string>
     <string name="settings_system_signing_key_created">Geskep %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256-vingerafdruk</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Rugsteun gemaak op %s</string>
-    <string name="settings_system_signing_key_not_copied">Geen kopie op rekord nog nie. Voer die sleutel uit en bewaar die lêer op \'n veilige plek</string>
+    <string name="settings_system_signing_key_not_copied">Geen kopie op rekord nog nie. Eksporteer die sleutel en hou dit veilig: sonder dit kan gepleisterde apps slegs opgedateer word nadat hulle verwyder is</string>
     <string name="settings_system_signing_key_apps">Geteken met hierdie sleutel</string>
     <string name="settings_system_signing_key_other_apps">Geteken met \'n ander sleutel</string>
     <string name="settings_system_signing_key_other_apps_hint">Hierdie toepassings kan slegs opgedateer word met die sleutel waarmee hulle geteken is. Importeer daardie sleutel, of deïnstalleer eers die toepassings, wat hul data uitvee</string>
@@ -1311,7 +1301,7 @@ Besonderhede: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Kon keystore nie uitvoer nie</string>
     <string name="settings_system_show_password_field">Wys wagwoord</string>
     <string name="settings_system_hide_password_field">Verberg wagwoord</string>
-    <string name="settings_system_morphe_settings">Morphe-instellings</string>
+    <string name="settings_system_settings_backup">Instellings-rugsteun</string>
     <string name="settings_system_import_manager_settings_description">Maak \'n rugsteun van en herstel jou Morphe-instellings</string>
     <string name="settings_system_export_manager_settings_title">Voer Morphe-instellings uit</string>
     <string name="settings_system_export_manager_settings_description">Stoor die instellings wat jy kies in \'n lêer</string>
@@ -1499,7 +1489,6 @@ Besonderhede: %2$s"</string>
     <string name="contributor_commits_search">Soek hul commits op GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Ondersteuners</string>
-    <string name="supporters_description">Ondersteuners op Open Collective</string>
     <string name="supporters_become">Word \'n ondersteuner</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">En nog %s</string>
@@ -1692,8 +1681,6 @@ Besonderhede: %2$s"</string>
     <string name="changelog_show_less">Wys minder</string>
     <string name="no_network_toast">Geen internet verbinding beskikbaar nie</string>
     <string name="download_waiting_for_network">Wag vir netwerk</string>
-    <string name="update_available">\'n Opdatering is beskikbaar</string>
-    <string name="ready_to_install_update">Klaar om opdatering te installeer</string>
     <string name="update_completed">Opdatering geïnstalleer</string>
     <string name="install_update_manager_failed">Kon nie opdatering installeer nie</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

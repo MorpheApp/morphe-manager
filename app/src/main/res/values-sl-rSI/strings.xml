@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Izvoz datoteke s popravki ni uspel</string>
     <string name="sources_management_failed_to_open_url">URL-ja ni bilo mogoče odpreti</string>
     <string name="sources_apps">Aplikacije</string>
-    <string name="sources_apps_description">Aplikacije, označene kot aktivne, prihajajo iz tega vira. Pritisnite aplikacijo, da jo izključite ali ponovno vključite, ali pa jo potegnite, da vidite njene popravke. Aplikacija izgine z domačega zaslona, ko je noben vir ne prinaša več, razen če je bila popravljena</string>
+    <string name="sources_apps_description">Označene aplikacije prihajajo iz tega vira. Aplikacija brez vira zapusti domači zaslon, razen če ste jo popravili</string>
     <string name="sources_apps_brought">Prinaša vir</string>
     <string name="sources_apps_left_out">Izpuščeno iz tega vira</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="adaptive_icon_select_image">Izberite sliko</string>
     <string name="adaptive_icon_change_image">Spremenite sliko</string>
     <string name="image_load_failed">Te slike ni bilo mogoče naložiti</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Ikona zaganjalnika</string>
     <string name="adaptive_icon_gesture_hint">Povlecite za premik, stisnite za spreminjanje velikosti</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Predogled</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standardna</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Popravljena aplikacija se tukaj ne bo namestila. Namesto tega izberite APK, zgra
     <string name="adaptive_icon_guide_notification_body">Izrezana je iz vidnega dela slike in je enako velika kot druge ikone v statusni vrstici, ne glede na rob, ki ga ima datoteka. Prilagodite jo z drsnikom pod predogledom. Android jo prikazuje v eni sami barvi.</string>
     <string name="adaptive_icon_guide_monochrome_title">Tematska ikona</string>
     <string name="adaptive_icon_guide_monochrome_body">Izrezana je iz slike z enako lego in velikostjo kot ikona zaganjalnika. V sistemu Android 13 in novejših jo zaganjalniki, ki imajo omogočene tematske ikone, pobarvajo z barvo iz ozadja.</string>
-    <string name="notification_icon_preview">Obvestilo</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Ustvari prilagojeno glavo</string>
-    <string name="header_creator_light_theme">Glava svetle teme</string>
-    <string name="header_creator_dark_theme">Glava temne teme</string>
     <string name="header_creator_success">Glava uspešno ustvarjena</string>
     <string name="header_creator_failed">Pri ustvarjanju glave je prišlo do napake</string>
     <string name="header_creator_guide">Navodila za ustvarjanje glave</string>
@@ -877,7 +872,6 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <string name="automatic">Avtomatsko</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animacija ozadja</string>
-    <string name="settings_appearance_background_description">Animacija, ki se predvaja v ozadju zaslonov aplikacije</string>
     <string name="settings_appearance_background_circles">Krogi</string>
     <string name="settings_appearance_background_rings">Obroči</string>
     <string name="settings_appearance_background_mesh">Mrežni vzorec</string>
@@ -946,7 +940,6 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <string name="settings_appearance_repatch_notice">Obvestilo o ponovnem popravljanju</string>
     <string name="settings_appearance_repatch_notice_description">Prikaže pasico, ko je mogoče posodobiti popravljene aplikacije</string>
     <string name="settings_appearance_swipes">Povlekanje kartic</string>
-    <string name="settings_appearance_swipes_description">Izberite, kaj povlekanje kartice aplikacije naredi v vsako smer, nato to preizkusite na tej kartici</string>
     <string name="settings_appearance_swipes_left">Povleci vlevo</string>
     <string name="settings_appearance_swipes_right">Povleci desno</string>
     <string name="home_swipe_none">Brez</string>
@@ -981,7 +974,6 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Tukaj uporabite lastno barvo vsake aplikacije ali vira, ki se samodejno prilagodi</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Ikona aplikacije</string>
-    <string name="settings_appearance_app_icon_selector_description">Kako je Morphe videti na domačem zaslonu in v predalu aplikacij</string>
     <string name="settings_appearance_app_icon_default">Privzeta</string>
     <string name="settings_appearance_app_icon_light_2">Nebo</string>
     <string name="settings_appearance_app_icon_light_3">Sončni zahod</string>
@@ -1019,7 +1011,6 @@ Odstranitev bo trajno izbrisala vse podatke aplikacije."</string>
 Ta nastavitev ne vpliva na popravke: omogočite predizdajne popravke za vsak vir v seznamu virov popravkov."</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Samodejne posodobitve</string>
-    <string name="settings_auto_updates_description">Kaj Morphe stori glede posodobitev ob odprtju. Povlekaj za osvežitev vedno preveri</string>
     <string name="settings_auto_updates_download">Samodejno prenesi</string>
     <string name="settings_auto_updates_download_description">Preveri posodobitve ob odprtju aplikacije Morphe in prenese posodobitve popravkov prek katere koli omrežja</string>
     <string name="settings_auto_updates_wifi_only">Prenosi samo prek Wi-Fi</string>
@@ -1279,13 +1270,12 @@ Podrobnosti: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Podpisni ključ</string>
     <string name="settings_system_signing_key_description">Varnostno kopira ali obnovi ključ, ki podpiše popravljene aplikacije</string>
-    <string name="settings_system_signing_key_dialog_description">Vsaka aplikacija, ki jo Morphe popravi, je podpisana s tem ključem. Shranite kopijo: brez nje lahko popravljene aplikacije posodobite šele po njihovi odstranitvi.</string>
     <string name="settings_system_signing_key_missing">Morphe ga ustvari ob vašem prvem popravljanju.</string>
     <string name="settings_system_signing_key_created">Ustvarjen %s</string>
     <string name="settings_system_signing_key_fingerprint">Prstni odtis SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Rezervno kopiranje %s</string>
-    <string name="settings_system_signing_key_not_copied">Kopije še ni v evidencah. Izvozi ključ in datoteko shrani na varno mesto</string>
+    <string name="settings_system_signing_key_not_copied">Kopije še ni na evidencah. Izvozi ključ in ga shrani na varno: brez njega lahko popravljene aplikacije posodobite šele po njihovi odstranitvi</string>
     <string name="settings_system_signing_key_apps">Podpisano s tem ključem</string>
     <string name="settings_system_signing_key_other_apps">Podpisano z drugim ključem</string>
     <string name="settings_system_signing_key_other_apps_hint">Te aplikacije je mogoče posodobiti le s ključem, s katerim so podpisane. Uvozite ta ključ ali najprej odstranite aplikacije, kar izbriše njihove podatke</string>
@@ -1311,7 +1301,7 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Izvoz shrambe ključev je spodletel</string>
     <string name="settings_system_show_password_field">Pokaži geslo</string>
     <string name="settings_system_hide_password_field">Skrij geslo</string>
-    <string name="settings_system_morphe_settings">Nastavitve Morphe</string>
+    <string name="settings_system_settings_backup">Rezervna kopija nastavitev</string>
     <string name="settings_system_import_manager_settings_description">Varnostno kopira in obnovi nastavitve Morphe</string>
     <string name="settings_system_export_manager_settings_title">Izvozi nastavitve Morphe</string>
     <string name="settings_system_export_manager_settings_description">Izbrane nastavitve shrani v datoteko</string>
@@ -1499,7 +1489,6 @@ Podrobnosti: %2$s"</string>
     <string name="contributor_commits_search">Išči njihove commit-e na GitHubu</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Podporniki</string>
-    <string name="supporters_description">Podporniki na Open Collective</string>
     <string name="supporters_become">Postani podpornik</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">In še %s</string>
@@ -1692,8 +1681,6 @@ Podrobnosti: %2$s"</string>
     <string name="changelog_show_less">Prikaži manj</string>
     <string name="no_network_toast">Internetna povezava ni na voljo</string>
     <string name="download_waiting_for_network">Čakanje na omrežje</string>
-    <string name="update_available">Na voljo je posodobitev</string>
-    <string name="ready_to_install_update">Pripravljen na namestitev posodobitve</string>
     <string name="update_completed">Posodobitev je bila uspešno nameščena</string>
     <string name="install_update_manager_failed">Posodobitev ni uspela</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

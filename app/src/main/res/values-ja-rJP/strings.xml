@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">パッチファイルのエクスポートに失敗しました</string>
     <string name="sources_management_failed_to_open_url">URL を開けませんでした</string>
     <string name="sources_apps">アプリ</string>
-    <string name="sources_apps_description">チェックマーク付きのアプリはこのソースから提供されています。アプリをタップすると、ホーム画面で非表示にしたり、再表示したりできます。スワイプするとパッチを確認できます。ソースが指定されていないアプリは、パッチを適用していない限りホーム画面から非表示になります</string>
+    <string name="sources_apps_description">チェックを入れたアプリはこのソースから取得されます。ソースのないアプリは、パッチを適用しない限りホーム画面から消えます</string>
     <string name="sources_apps_brought">このソースから提供されています</string>
     <string name="sources_apps_left_out">このソースから除外されています</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ APK ファイルの取得元を選択してください"</string>
     <string name="adaptive_icon_select_image">画像を選択</string>
     <string name="adaptive_icon_change_image">画像を変更</string>
     <string name="image_load_failed">この画像を読み込めませんでした</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">ランチャーアイコン</string>
     <string name="adaptive_icon_gesture_hint">ドラッグで移動、ピンチでサイズ変更</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">プレビュー</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">標準</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ APK ファイルの取得元を選択してください"</string>
     <string name="adaptive_icon_guide_notification_body">画像の表示範囲から切り抜きます。画像ファイルの余白に関係なく、ステータスバーの他のアイコンと同じ大きさに調整されます。プレビューの下にあるスライダーでサイズを調整してください。Android では単色で表示されます</string>
     <string name="adaptive_icon_guide_monochrome_title">テーマアイコン</string>
     <string name="adaptive_icon_guide_monochrome_body">ランチャーアイコンと同じ位置・サイズで画像を切り抜きます。Android 13 以降では、テーマアイコンが有効になっているランチャーでは、壁紙に合わせて色が変化します</string>
-    <string name="notification_icon_preview">通知</string>
     <!-- Header Creator -->
     <string name="header_creator_create">カスタム ヘッダーを作成</string>
-    <string name="header_creator_light_theme">ライトテーマのヘッダー</string>
-    <string name="header_creator_dark_theme">ダークテーマのヘッダー</string>
     <string name="header_creator_success">ヘッダーの作成に成功しました</string>
     <string name="header_creator_failed">ヘッダーの作成に失敗しました</string>
     <string name="header_creator_guide">ヘッダー作成ガイド</string>
@@ -878,7 +873,6 @@ APK ファイルの取得元を選択してください"</string>
     <string name="automatic">自動</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">背景アニメーション</string>
-    <string name="settings_appearance_background_description">アプリの画面の背景で再生されます</string>
     <string name="settings_appearance_background_circles">円</string>
     <string name="settings_appearance_background_rings">リング</string>
     <string name="settings_appearance_background_mesh">メッシュ</string>
@@ -947,7 +941,6 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_appearance_repatch_notice">再パッチ通知</string>
     <string name="settings_appearance_repatch_notice_description">パッチ済みのアプリを更新できる場合にバナーを表示します</string>
     <string name="settings_appearance_swipes">カードのスワイプ</string>
-    <string name="settings_appearance_swipes_description">アプリカードをスワイプした際の動作を方向ごとに設定し、このカードで試してみてください</string>
     <string name="settings_appearance_swipes_left">左にスワイプ</string>
     <string name="settings_appearance_swipes_right">右にスワイプ</string>
     <string name="home_swipe_none">なし</string>
@@ -982,7 +975,6 @@ APK ファイルの取得元を選択してください"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">各アプリまたはソース固有の色を使用し、自動でなじむように色調を調整します</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">アプリアイコン</string>
-    <string name="settings_appearance_app_icon_selector_description">ホーム画面やアプリドロワーでの Morphe の見た目です</string>
     <string name="settings_appearance_app_icon_default">デフォルト</string>
     <string name="settings_appearance_app_icon_light_2">スカイ</string>
     <string name="settings_appearance_app_icon_light_3">サンセット</string>
@@ -1020,7 +1012,6 @@ APK ファイルの取得元を選択してください"</string>
 パッチには影響しません。プレリリース版のパッチを有効にするには、パッチソースの一覧から各自有効にしてください"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">自動更新</string>
-    <string name="settings_auto_updates_description">Morphe 起動時の更新に関する設定です。引っ張ってから離して更新すると、常にチェックが行われます</string>
     <string name="settings_auto_updates_download">自動的にダウンロード</string>
     <string name="settings_auto_updates_download_description">Morphe 起動時に更新を確認し、ネットワークの種類に関わらずパッチをダウンロードします</string>
     <string name="settings_auto_updates_wifi_only">Wi-Fi 接続時のみダウンロード</string>
@@ -1280,13 +1271,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">署名キー</string>
     <string name="settings_system_signing_key_description">パッチ適用済みアプリの署名に使うキーをバックアップ・復元します</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe でパッチを適用したアプリは、すべてこのキーで署名されます。キーを失うと、アプリを更新する際に一度アンインストールする必要があるため、必ずバックアップを保管してください</string>
     <string name="settings_system_signing_key_missing">最初のパッチ適用時に Morphe が作成します</string>
     <string name="settings_system_signing_key_created">作成日: %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 フィンガープリント</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">%sにバックアップ済み</string>
-    <string name="settings_system_signing_key_not_copied">まだ記録されたコピーがありません。キーをエクスポートし、ファイルを安全な場所に保管してください</string>
+    <string name="settings_system_signing_key_not_copied">まだコピーが記録されていません。キーをエクスポートして安全に保管してください。キーがないと、パッチを適用したアプリを更新する際に一度アンインストールする必要があります</string>
     <string name="settings_system_signing_key_apps">このキーで署名済み</string>
     <string name="settings_system_signing_key_other_apps">別のキーで署名済み</string>
     <string name="settings_system_signing_key_other_apps_hint">これらのアプリは、署名に使用されたキーでのみ更新できます。そのキーをインポートするか、先にアプリをアンインストールしてください。その際、アプリのデータは消去されます</string>
@@ -1312,7 +1302,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">キーストアのエクスポートに失敗しました</string>
     <string name="settings_system_show_password_field">パスワードを表示</string>
     <string name="settings_system_hide_password_field">パスワードを非表示</string>
-    <string name="settings_system_morphe_settings">Morphe の設定</string>
+    <string name="settings_system_settings_backup">設定のバックアップ</string>
     <string name="settings_system_import_manager_settings_description">Morphe の設定をバックアップ・復元します</string>
     <string name="settings_system_export_manager_settings_title">Morphe の設定をエクスポート</string>
     <string name="settings_system_export_manager_settings_description">選択した設定をファイルに保存します</string>
@@ -1500,7 +1490,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">GitHubでコミットを検索</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">サポーター</string>
-    <string name="supporters_description">Open Collective の支援者</string>
     <string name="supporters_become">サポーターになる</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">他 %s 件</string>
@@ -1693,8 +1682,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">表示を減らす</string>
     <string name="no_network_toast">インターネットに接続されていません</string>
     <string name="download_waiting_for_network">ネットワーク待機中</string>
-    <string name="update_available">アップデートが利用可能です</string>
-    <string name="ready_to_install_update">アップデートをインストールする準備ができました</string>
     <string name="update_completed">アップデートがインストールされました</string>
     <string name="install_update_manager_failed">アップデートのインストールに失敗しました</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
