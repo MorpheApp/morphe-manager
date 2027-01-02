@@ -12,7 +12,6 @@ import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.domain.manager.HomeAppSortMode
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.screen.shared.ActionTone
-import app.morphe.manager.ui.screen.shared.CategoryActionBar
 import app.morphe.manager.ui.screen.shared.ListOptionSection
 import app.morphe.manager.ui.screen.shared.ListReorder
 import app.morphe.manager.ui.screen.shared.SelectionAction
@@ -44,7 +43,7 @@ internal fun HomeAppsSectionState.listReorder(apps: HomeAppListUi, appActions: H
     }
     if (!isReorderMode) return null
 
-    val sourceUid = reorderScopeGroup?.sourceUid
+    val sourceUid = reorderScopeGroup?.source?.uid
     val cancel = { exitReorder(apps.visible.map { it.id }) }
     return ListReorder(
         onDone = {
@@ -129,41 +128,26 @@ internal fun HomeSelectionBar(state: HomeAppsSectionState, apps: HomeAppListUi, 
     )
 }
 
-/** The actions of the group whose header was long-pressed, a category or a source. */
-@Composable
-internal fun HomeGroupBar(state: HomeAppsSectionState, apps: HomeAppListUi, onReorder: () -> Unit) {
-    val category = apps.categoryState.categories.find { it.id == state.activeCategoryId }
-    val source = apps.sourceGroups.find { it.uid == state.activeSourceUid }
-    CategoryActionBar(
-        activeCategoryTitle = category?.name ?: source?.name,
-        visible = state.isCategoryBarVisible,
-        onRename = {
-            state.categoryDialogs.renaming = category
-            state.closeCategoryBar()
-        },
-        onDelete = {
-            state.categoryDialogs.deleting = category
-            state.closeCategoryBar()
-        },
-        onEnterReorder = onReorder,
-        onClose = state::closeCategoryBar,
-        showEditActions = state.activeSourceUid == null
-    )
-}
-
-/** How the home list is sorted, filtered and grouped, as its options panel offers it. */
+/** How the home list is sorted, filtered and grouped, as the menu in the header offers it. */
 @Composable
 internal fun homeListOptions(apps: HomeAppListUi, appActions: HomeAppActions): List<ListOptionSection<*>> = listOf(
     listOptionSection(
-        R.string.sort, MaterialSymbols.Rounded.Sort.autoMirrored, apps.sortMode, HomeAppSortMode.RECOMMENDED,
-        appActions.onSortModeChange
+        titleRes = R.string.sort,
+        current = apps.sortMode,
+        default = HomeAppSortMode.RECOMMENDED,
+        onSelect = appActions.onSortModeChange
     ),
     listOptionSection(
-        R.string.filter, MaterialSymbols.Rounded.Filter_list, apps.filterMode, HomeAppFilterMode.ALL,
-        appActions.onFilterModeChange
+        titleRes = R.string.filter,
+        current = apps.filterMode,
+        default = HomeAppFilterMode.ALL,
+        narrows = apps.filterMode.isActive,
+        onSelect = appActions.onFilterModeChange
     ),
     listOptionSection(
-        R.string.group, MaterialSymbols.Rounded.Category, apps.categoryViewMode, HomeAppCategoryViewMode.ALL_APPS,
-        appActions.onCategoryViewModeChange
+        titleRes = R.string.group,
+        current = apps.categoryViewMode,
+        default = HomeAppCategoryViewMode.ALL_APPS,
+        onSelect = appActions.onCategoryViewModeChange
     )
 )

@@ -15,11 +15,11 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.zIndex
-import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.screen.shared.DragHandle
 import app.morphe.manager.ui.screen.shared.boundsOnScreen
+import app.morphe.manager.ui.screen.shared.groupActions
 import app.morphe.manager.ui.screen.shared.moved
 import app.morphe.manager.ui.screen.shared.risesOverPanel
 import sh.calvin.reorderable.ReorderableItem
@@ -93,34 +93,30 @@ internal fun LazyListScope.groupedAppCards(
     showGestureHint: Boolean,
     appActions: HomeAppActions,
     categoryReorderableState: ReorderableLazyListState,
+    onReorderGroups: () -> Unit,
     haptic: HapticFeedback,
-    messages: UserMessages,
-    categoryActionsUnavailableMessage: String,
 ) {
     val selectedPackages = state.selectedPackages
     groups.forEach { group ->
         item(key = group.key, contentType = HEADER_CONTENT_TYPE) {
-            // Long-press is gated while any other footer mode is already using the slot
-            val isFooterBusy = state.isMultiSelectMode || state.isReordering
-            val headerLongPress: (() -> Unit)? = when {
-                isFooterBusy -> null
-                group.editable -> { -> state.activeCategoryId = group.id }
-                group.sourceUid != null -> { -> state.activeSourceUid = group.sourceUid }
-                else -> { -> messages.show(categoryActionsUnavailableMessage) }
+            val headerActions = when {
+                // The header of the page is given over to these, and so to one thing at a time
+                state.isEditing -> null
+                group.id == null -> emptyList()
+                else -> groupActions(group.category, state.categoryDialogs, onReorder = onReorderGroups)
             }
             val headerContent: @Composable ((@Composable () -> Unit)?) -> Unit = { dragHandle ->
                 HomeCategoryHeader(
                     group = group,
                     onToggle = {
-                        val sourceUid = group.sourceUid
-                        if (sourceUid != null) {
-                            appActions.onToggleSourceGroupCollapsed(sourceUid)
+                        if (group.source != null) {
+                            appActions.onToggleSourceGroupCollapsed(group.source.uid)
                         } else {
                             // null id = uncategorized bucket
                             appActions.categories.toggleCollapsed(group.id)
                         }
                     },
-                    onLongPress = headerLongPress,
+                    actions = headerActions,
                     modifier = Modifier.animatedAppRow(this, state),
                     dragHandle = dragHandle
                 )
@@ -167,11 +163,8 @@ internal fun LazyListScope.groupedAppCards(
                     isSelected = selectedPackages.contains(item.id),
                     isMultiSelectMode = state.isMultiSelectMode,
                     onLongPress = {
-                        // Skip so the category bar doesn't overlap with app multi-select
-                        if (!state.isCategoryBarVisible) {
-                            state.isMultiSelectMode = true
-                            state.toggleInGroup(item.id, group.key)
-                        }
+                        state.isMultiSelectMode = true
+                        state.toggleInGroup(item.id, group.key)
                     },
                     modifier = Modifier
                         .animatedAppRow(this, state)

@@ -42,8 +42,7 @@ import com.composables.icons.materialsymbols.rounded.*
 private val PanelBackSlide = 96.dp
 
 /**
- * Slide-up surface docked over the bottom of a list, such as the options the list is arranged by or
- * the form sources are added from. It sits on the bottom edge of the screen like a sheet, its content
+ * Slide-up surface docked over the bottom of a list, such as the form sources are added from. It sits on the bottom edge of the screen like a sheet, its content
  * clear of the navigation bar and of the keyboard. Unlike a sheet it leaves the list above it live.
  *
  * Meant for the home screen's footer dock and the bottom bar of a [PageScaffold], so the surface,
@@ -259,8 +258,6 @@ fun PanelRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
-    iconTint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-    titleColor: Color = MaterialTheme.colorScheme.onSurface,
     enabled: Boolean = true,
     onLongClick: (() -> Unit)? = null,
     onLongClickLabel: String? = null,
@@ -295,7 +292,7 @@ fun PanelRow(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = iconTint.copy(alpha = iconTint.alpha * alpha),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = alpha),
                 modifier = Modifier.size(Defaults.IconSize)
             )
         }
@@ -306,7 +303,7 @@ fun PanelRow(
                     text = title,
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
-                    color = titleColor.copy(alpha = titleColor.alpha * alpha),
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = alpha),
                     maxLines = 1,
                     modifier = Modifier.marquee()
                 )

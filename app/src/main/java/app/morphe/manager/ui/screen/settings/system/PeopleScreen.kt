@@ -199,7 +199,7 @@ fun PeopleScreen(
         .orEmpty()
     var pickedPeriod by rememberSaveable { mutableStateOf(ContributorPeriod.ALL_TIME) }
     val period = pickedPeriod.takeIf { it in periods } ?: ContributorPeriod.ALL_TIME
-    val periodOptions = periods.map { SortModeOption(it, stringResource(it.label)) }
+    val periodOptions = periods.map { ListOption(it, stringResource(it.label)) }
     val persons = when (list) {
         PeopleList.CONTRIBUTORS -> people?.let(period.contributors)
         PeopleList.SUPPORTERS -> people?.supporters
@@ -263,13 +263,17 @@ fun PeopleScreen(
                 onBack = onBack,
                 actions = if (periodOptions.size > 1) {
                     {
-                        SortModeAction(
-                            icon = MaterialSymbols.Rounded.Date_range,
-                            contentDescription = stringResource(R.string.filter),
-                            current = period,
-                            default = ContributorPeriod.ALL_TIME,
-                            options = periodOptions,
-                            onSelect = { pickedPeriod = it }
+                        ListOptionsAction(
+                            sections = listOf(
+                                ListOptionSection(
+                                    titleRes = R.string.filter,
+                                    current = period,
+                                    options = periodOptions,
+                                    narrows = period != ContributorPeriod.ALL_TIME,
+                                    onSelect = { pickedPeriod = it }
+                                )
+                            ),
+                            icon = MaterialSymbols.Rounded.Date_range
                         )
                     }
                 } else null

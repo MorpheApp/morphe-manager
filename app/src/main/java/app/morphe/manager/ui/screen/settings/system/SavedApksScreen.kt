@@ -209,13 +209,15 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
                     )
                 } else null
             ) {
-                SortModeAction(
-                    icon = MaterialSymbols.Rounded.Sort.autoMirrored,
-                    contentDescription = stringResource(R.string.sort),
-                    current = sortMode,
-                    default = viewModel.sortMode.default,
-                    options = sortModeOptions(viewModel.sortMode.default),
-                    onSelect = viewModel::sortBy,
+                ListOptionsAction(
+                    sections = listOf(
+                        listOptionSection(
+                            titleRes = R.string.sort,
+                            current = sortMode,
+                            default = viewModel.sortMode.default,
+                            onSelect = viewModel::sortBy
+                        )
+                    ),
                     enabled = isSearchable
                 )
                 TitleAction(

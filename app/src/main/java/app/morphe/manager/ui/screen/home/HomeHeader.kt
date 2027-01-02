@@ -36,7 +36,8 @@ import app.morphe.manager.ui.screen.shared.Animations
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.HeaderBar
 import app.morphe.manager.ui.screen.shared.HeaderTakeover
-import app.morphe.manager.ui.screen.shared.ListOptionsButton
+import app.morphe.manager.ui.screen.shared.ListOptionSection
+import app.morphe.manager.ui.screen.shared.ListOptionsAction
 import app.morphe.manager.ui.screen.shared.LocalAccent
 import app.morphe.manager.ui.screen.shared.MorpheWordmark
 import app.morphe.manager.ui.screen.shared.PageSubtitle
@@ -57,20 +58,16 @@ import com.composables.icons.materialsymbols.rounded.*
  * while there are any, refresh the list on a TV, open its order and filter, patch an app the list
  * does not hold from its APK and search the list.
  *
+ * @param listOptions How the list is sorted, filtered and grouped.
  * @param wordmarkDecoration What the wordmark wears, see [MorpheWordmark].
- * @param editing Whether the actions of a group are open, which holds off the refresh and the list's options.
- * @param sortOpen Whether the list's options are docked under the list, which the button then closes.
  * @param takeover What the header is given over to for now, a selection in the list or its reorder.
  */
 @Composable
 internal fun HomeHeader(
-    apps: HomeAppListUi,
     search: SearchFieldState,
     alerts: HomeAlerts,
-    editing: Boolean,
-    sortOpen: Boolean,
+    listOptions: List<ListOptionSection<*>>,
     onRefresh: () -> Unit,
-    onSortClick: () -> Unit,
     onPatchFileClick: () -> Unit,
     wordmarkDecoration: WordmarkDecoration? = null,
     takeover: HeaderTakeover? = null,
@@ -143,15 +140,9 @@ internal fun HomeHeader(
                 }
             }
 
-            RefreshAction(onRefresh = onRefresh, enabled = !editing)
+            RefreshAction(onRefresh = onRefresh)
 
-            ListOptionsButton(
-                sortRes = apps.sortMode.labelRes,
-                filterRes = apps.filterMode.labelRes.takeIf { apps.filterMode.isActive },
-                open = sortOpen,
-                onClick = onSortClick,
-                enabled = !editing
-            )
+            ListOptionsAction(listOptions)
 
             TitleAction(
                 icon = MaterialSymbols.Rounded.File_open,

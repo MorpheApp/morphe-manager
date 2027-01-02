@@ -53,11 +53,11 @@ private val SourceShimmerRows = (0 until 4).toList()
 
 /**
  * The sources page of the main screen: every patch source as a card folding out its details and
- * actions, searched from the page's header, sorted, filtered and grouped from a panel docked under
- * the list, and long-pressed into a selection acted on at once or dragged into order.
+ * actions, searched, sorted, filtered and grouped from the page's header, and long-pressed into a
+ * selection acted on at once or dragged into order.
  *
  * @param bottomBarHeight Height of the navigation floating over the page, which the list ends clear of.
- * @param state The panels docked under the list, held by the screen, whose navigation gives way to them.
+ * @param state What the page is taken up with, held by the screen, whose navigation gives way to it.
  * @param onboardingState Set while the tour runs, which points into the first source.
  * @param alertsHeight How far down the alerts reach under the header, which the list starts below.
  * @param onHeaderHeightChange Told the header's height, for the alerts floating over the page below it.
@@ -200,10 +200,7 @@ private fun SourcesPageContent(
     val sourceFilter = if (state.isShowingIssues && list.hasIssues) SourceFilterMode.ISSUES else pickedFilter
     // Not while loading, when the sources are only not there yet
     LaunchedEffect(isSearchable, isLoadingSources) {
-        if (!isLoadingSources && !isSearchable) {
-            state.isListOptionsOpen = false
-            pickedFilter = SourceFilterMode.ALL
-        }
+        if (!isLoadingSources && !isSearchable) pickedFilter = SourceFilterMode.ALL
     }
     // Expanded state lifted out of LazyColumn so it survives scroll-off-screen recomposition, and
     // saved for the way back from what a card opens
@@ -320,25 +317,19 @@ private fun SourcesPageContent(
     val searchLabel = stringResource(R.string.sources_search)
     val manualSortHint = stringResource(R.string.sources_sort_manual_hint)
     val groupHint = stringResource(R.string.sources_group_categories_hint)
-    val categoryActionsUnavailable = stringResource(R.string.home_category_actions_unavailable)
 
-    // What the options panel offers
     val listOptions = listOf(
-        listOptionSection(
-            R.string.sort, MaterialSymbols.Rounded.Sort.autoMirrored, sourceSortMode, SourceBundleSortMode.MANUAL
-        ) { mode ->
+        listOptionSection(R.string.sort, sourceSortMode, default = SourceBundleSortMode.MANUAL) { mode ->
             if (mode == SourceBundleSortMode.MANUAL) messages.show(manualSortHint)
             onSortModeChange(mode)
         },
         listOptionSection(
-            R.string.filter, MaterialSymbols.Rounded.Filter_list, sourceFilter, SourceFilterMode.ALL
+            R.string.filter, sourceFilter, default = SourceFilterMode.ALL, narrows = sourceFilter.isActive
         ) {
             state.stopShowingIssues()
             pickedFilter = it
         },
-        listOptionSection(
-            R.string.group, MaterialSymbols.Rounded.Category, list.grouping, SourceGrouping.NONE
-        ) { grouping ->
+        listOptionSection(R.string.group, list.grouping, default = SourceGrouping.NONE) { grouping ->
             // Nothing on the page offers a first category until a source is selected
             if (grouping == SourceGrouping.CATEGORIES && list.categoryState.categories.isEmpty()) {
                 messages.show(groupHint)
@@ -380,7 +371,6 @@ private fun SourcesPageContent(
             canReorder = !isGrouped || selectedCategory != null
         )
     } else null
-    val activeCategory = state.activeCategory
 
     // Every source an update reaches, the same as selecting them all and updating
     val refresh = { onUpdate(sources.filter { it is RemotePatchBundle && it.uid !in blockedSources }) }
@@ -401,12 +391,7 @@ private fun SourcesPageContent(
             ) {
                 RefreshAction(onRefresh = refresh, enabled = canRefresh)
                 AnimatedVisibility(visible = isSearchable) {
-                    ListOptionsButton(
-                        sortRes = sourceSortMode.labelRes,
-                        filterRes = sourceFilter.labelRes.takeIf { sourceFilter.isActive },
-                        open = state.isListOptionsOpen,
-                        onClick = state::toggleListOptions
-                    )
+                    ListOptionsAction(listOptions)
                 }
                 TitleAction(
                     icon = MaterialSymbols.RoundedFilled.Add,
@@ -436,38 +421,6 @@ private fun SourcesPageContent(
                 }
             }
             state.isAddingSource -> addSourcePanel
-            state.isListOptionsOpen -> {
-                {
-                    ListOptionsPanel(
-                        visible = true,
-                        sections = listOptions,
-                        onClose = { state.isListOptionsOpen = false },
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
-            activeCategory != null -> {
-                {
-                    CategoryActionBar(
-                        activeCategoryTitle = activeCategory.name,
-                        visible = true,
-                        onRename = {
-                            state.categoryDialogs.renaming = activeCategory
-                            state.closeCategory()
-                        },
-                        onDelete = {
-                            state.categoryDialogs.deleting = activeCategory
-                            state.closeCategory()
-                        },
-                        onEnterReorder = {
-                            search.collapse()
-                            state.startCategoryReorder(list.categoryState.categories.map { it.id })
-                        },
-                        onClose = state::closeCategory,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-                }
-            }
             else -> null
         },
         bottomInsets = WindowInsets(bottom = bottomBarHeight),
@@ -529,12 +482,15 @@ private fun SourcesPageContent(
                                         group = row.group,
                                         hasIssues = row.group.items.any { list.matches(it, SourceFilterMode.ISSUES) },
                                         onToggle = { categories.toggleCollapsed(category?.id) }
-                                            .takeUnless { isExpandingAll },
-                                        onLongPress = {
-                                            if (category != null) state.openCategory(category)
-                                            else messages.show(categoryActionsUnavailable)
+                                            .takeUnless { isExpandingAll || state.isReordering },
+                                        actions = when {
+                                            state.isSelecting || state.isReordering -> null
+                                            category == null -> emptyList()
+                                            else -> groupActions(category, state.categoryDialogs, onReorder = {
+                                                search.collapse()
+                                                state.startCategoryReorder(list.categoryState.categories.map { it.id })
+                                            })
                                         },
-                                        isSelecting = state.isSelecting,
                                         dragHandle = if (state.isReordering) {
                                             {
                                                 DragHandle(
@@ -757,27 +713,24 @@ private fun SourcesPageContent(
 }
 
 /**
- * The header of a category, or of the uncategorized sources.
+ * The header of a category, or of the uncategorized sources, see [CategoryHeader].
  *
  * @param hasIssues Whether a source in it needs attention, which a collapsed category still tells.
- * @param onToggle Folds or unfolds it, or null while every category is kept open.
- * @param dragHandle Set while the categories are being reordered, which nothing else is offered in.
  */
 @Composable
 private fun SourceCategoryHeader(
     group: CategoryGroup<PatchBundleSource>,
     hasIssues: Boolean,
     onToggle: (() -> Unit)?,
-    onLongPress: () -> Unit,
-    isSelecting: Boolean,
+    actions: List<SelectionAction>?,
     dragHandle: (@Composable () -> Unit)?
 ) {
     CategoryHeader(
         title = group.category?.name ?: stringResource(R.string.home_category_uncategorized),
         count = pluralStringResource(R.plurals.source_count, group.items.size, group.items.size.toString()),
         collapsed = group.collapsed,
-        onToggle = onToggle.takeIf { dragHandle == null },
-        onLongPress = onLongPress.takeIf { dragHandle == null && !isSelecting },
+        onToggle = onToggle,
+        actions = actions,
         folderTint = if (hasIssues) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
         dragHandle = dragHandle
     )

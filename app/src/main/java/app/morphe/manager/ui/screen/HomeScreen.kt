@@ -279,8 +279,8 @@ fun HomeScreen(
         // By whatever the page on screen docks over its lower edge
         navigationCovered = {
             when (MainPage.entries[pagerState.currentPage]) {
-                MainPage.APPS -> sectionState.isFooterBarVisible
-                MainPage.SOURCES -> sourcesPageState.isFooterBarVisible
+                MainPage.APPS -> sectionState.isEditing
+                MainPage.SOURCES -> sourcesPageState.isEditing
                 MainPage.SETTINGS -> false
             }
         },

@@ -18,13 +18,13 @@ import app.morphe.manager.ui.screen.shared.reconciledWith
 import app.morphe.manager.ui.screen.shared.rememberSelectionState
 
 /**
- * Everything the apps section keeps for itself: what is selected, which reorder or category
- * context is open, and which dialog is showing.
+ * Everything the apps section keeps for itself: what is selected, which reorder is under way, and
+ * which dialog is showing.
  *
  * Held in one object rather than as two dozen loose `remember`s so the list builders and the
  * action bar can take a single parameter instead of threading each flag through their own. The
  * modes are mutually exclusive by construction - entering one leaves the others - which is what
- * the header and the footer slot expect, since each goes to one of them at a time.
+ * the header expects, since it goes to one of them at a time.
  */
 @Stable
 internal class HomeAppsSectionState(
@@ -64,14 +64,6 @@ internal class HomeAppsSectionState(
     var groupOrder by mutableStateOf<List<String>?>(null)
         private set
 
-    // Category context bar. Kept as two flags so the app multi-select and the category bar stay
-    // mutually exclusive at the footer slot
-    var activeCategoryId by mutableStateOf<String?>(null)
-    var activeSourceUid by mutableStateOf<Int?>(null)
-
-    /** The options the list is sorted, filtered and grouped by, docked under it while open. */
-    var isListOptionsOpen by mutableStateOf(false)
-
     // Loading. hasEverLoaded latches so the shimmer never comes back on resume
     var hasEverLoaded by mutableStateOf(hasContent)
     var isLoading by mutableStateOf(!hasContent)
@@ -82,13 +74,9 @@ internal class HomeAppsSectionState(
     var pendingDeleteItems by mutableStateOf<List<HomeAppItem>?>(null)
     var pendingHideItem by mutableStateOf<HomeAppItem?>(null)
 
-    /** True while the page's lower edge is taken or has to stay clear, which the navigation gives way to. */
-    val isFooterBarVisible: Boolean
-        get() = isEditing || isListOptionsOpen
-
-    /** True while a selection or a reorder is under way, which the list options give way to. */
+    /** True while a selection or a reorder is under way, which the navigation gives way to. */
     val isEditing: Boolean
-        get() = isMultiSelectMode || isReordering || isCategoryBarVisible
+        get() = isMultiSelectMode || isReordering
 
     /** True while cards or group headers are being dragged into a new order. */
     val isReordering: Boolean
@@ -96,9 +84,6 @@ internal class HomeAppsSectionState(
 
     val isGroupReorderMode: Boolean
         get() = groupOrder != null
-
-    val isCategoryBarVisible: Boolean
-        get() = activeCategoryId != null || activeSourceUid != null
 
     /** The cards being dragged, by id, in the order they are in so far. */
     val reorderedIds: List<String>
@@ -136,7 +121,7 @@ internal class HomeAppsSectionState(
         val picked = selectedPackages.keys.toSet()
         reorderScopeGroup = group
         reorderScope = group?.items?.mapTo(HashSet()) { it.id }
-        sourceOrder = group?.takeIf { it.sourceUid != null }?.items?.map { it.id }
+        sourceOrder = group?.takeIf { it.source != null }?.items?.map { it.id }
         reorderFocusPackages = picked
         // A lone card is not a group, so keeping it highlighted only dims everything else for nothing
         if (picked.size == 1) selectedPackages.clear()
@@ -178,9 +163,8 @@ internal class HomeAppsSectionState(
         if (landed > 0) editedOrder = others.take(landed) + followers + others.drop(landed)
     }
 
-    /** Leaves the actions of a group for dragging all of them, by id and now in [order], into a new one. */
+    /** Starts dragging the groups, by id and now in [order], into a new one. */
     fun startGroupReorder(order: List<String>) {
-        closeCategoryBar()
         groupOrder = order
     }
 
@@ -191,11 +175,6 @@ internal class HomeAppsSectionState(
     /** Moves the group [id] to where the group [target] stands. */
     fun moveGroup(id: String, target: String) {
         groupOrder = groupOrder?.let { it.moved(it.indexOf(id), it.indexOf(target)) }
-    }
-
-    fun closeCategoryBar() {
-        activeCategoryId = null
-        activeSourceUid = null
     }
 
     /** Toggles a card in a grouped view, remembering the group it was picked in. */

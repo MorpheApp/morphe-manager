@@ -74,7 +74,7 @@ fun AppPullToRefreshBox(
  * way to make it. Shows nothing on other devices.
  */
 @Composable
-fun RefreshAction(onRefresh: () -> Unit, enabled: Boolean) {
+fun RefreshAction(onRefresh: () -> Unit, enabled: Boolean = true) {
     if (!rememberIsAndroidTv()) return
     TitleAction(
         icon = MaterialSymbols.Rounded.Refresh,

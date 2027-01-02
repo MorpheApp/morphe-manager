@@ -38,7 +38,6 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.manager.CategoryState
 import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.domain.manager.HomeAppSortMode
-import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.model.LeftOutApp
@@ -50,7 +49,6 @@ import app.morphe.manager.util.KnownApps
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlinx.coroutines.flow.first
-import org.koin.compose.koinInject
 
 /** Visible and hidden app lists with their loading state. */
 @Immutable
@@ -128,12 +126,11 @@ class HomeChromeActions(
 
 /**
  * The apps page of the main screen: the list of apps under the page's header, opened by the
- * greeting. A selection and a reorder each take the header over, and a selection docks what can be
- * done with it over the lower edge.
+ * greeting. A selection and a reorder each take the header over, and what can be done with a selection
+ * is on a bar over the lower edge.
  *
  * @param wordmarkDecoration What the wordmark in the header wears, see [HomeHeader].
- * @param state The list's selection and reorder, held by the screen, whose navigation gives way to
- *   the docked bars.
+ * @param state The list's selection and reorder, held by the screen, whose navigation gives way to them.
  * @param bottomBarHeight Height of the navigation floating over the page, which the list ends clear of.
  * @param alerts The alerts of the main screen, those swiped aside brought back from the header.
  * @param alertsHeight How far down those alerts reach under the header, which the list starts below.
@@ -158,11 +155,6 @@ internal fun SectionsLayout(
     val windowSize = rememberWindowSize()
     val search = rememberSearchFieldState()
     val rows = rememberHomeAppRows(apps, state, search.query)
-    // The options share the footer slot, so they make way for a selection or a reorder started
-    // under them
-    LaunchedEffect(state.isEditing) {
-        if (state.isEditing) state.isListOptionsOpen = false
-    }
 
     // Opens the list rather than sitting over it, so it scrolls away with the cards
     val greeting: (@Composable () -> Unit)? = greetingMessage?.takeIf { it.isNotEmpty() }?.let { message ->
@@ -185,46 +177,19 @@ internal fun SectionsLayout(
     PageScaffold(
         header = {
             HomeHeader(
-                apps = apps,
                 search = search,
                 alerts = alerts,
-                editing = state.isCategoryBarVisible,
-                sortOpen = state.isListOptionsOpen,
+                listOptions = homeListOptions(apps, appActions),
                 onRefresh = chromeActions.onRefresh,
-                onSortClick = { state.isListOptionsOpen = !state.isListOptionsOpen },
                 onPatchFileClick = chromeActions.onOtherAppsClick,
                 wordmarkDecoration = wordmarkDecoration,
                 takeover = state.listReorder(apps, appActions) ?: selection,
                 tour = onboardingState
             )
         },
-        bottomBar = when {
-            state.isMultiSelectMode -> {
-                { HomeSelectionBar(state, apps, appActions) }
-            }
-            state.isCategoryBarVisible -> {
-                {
-                    HomeGroupBar(
-                        state = state,
-                        apps = apps,
-                        onReorder = {
-                            search.collapse()
-                            state.startGroupReorder(apps.groupIds)
-                        }
-                    )
-                }
-            }
-            state.isListOptionsOpen -> {
-                {
-                    ListOptionsPanel(
-                        visible = state.isListOptionsOpen,
-                        sections = homeListOptions(apps, appActions),
-                        onClose = { state.isListOptionsOpen = false }
-                    )
-                }
-            }
-            else -> null
-        },
+        bottomBar = if (state.isMultiSelectMode) {
+            { HomeSelectionBar(state, apps, appActions) }
+        } else null,
         bottomInsets = WindowInsets(bottom = bottomBarHeight),
         underHeader = alertsFocus,
         onHeaderHeightChange = onHeaderHeightChange
@@ -315,17 +280,8 @@ internal fun MainAppsSection(
     // Room above the first row, for the page's header the list scrolls on under
     val topPadding = insets.top + Defaults.SpaceMedium
 
-    // Retire stale header action state when switching grouping modes.
-    LaunchedEffect(appGrouping) {
-        state.closeCategoryBar()
-        state.exitGroupReorder()
-    }
-    // A group gone from under its actions takes them along
-    LaunchedEffect(apps.groupIds) {
-        val isListed = apps.categoryState.categories.any { it.id == state.activeCategoryId } ||
-                apps.sourceGroups.any { it.uid == state.activeSourceUid }
-        if (!isListed) state.closeCategoryBar()
-    }
+    // The groups of one grouping have no place in the order of another
+    LaunchedEffect(appGrouping) { state.exitGroupReorder() }
     // Sync selection and local order with current item list
     LaunchedEffect(homeAppItems) { state.syncApps(homeAppItems.map { it.id }) }
 
@@ -355,10 +311,6 @@ internal fun MainAppsSection(
                 ?: AppCardColorDefaults.defaultGradientColors
         }
     }
-
-    // Resolved outside the LazyColumn DSL scope since @Composable calls aren't allowed there
-    val messages = koinInject<UserMessages>()
-    val categoryActionsUnavailableMessage = stringResource(R.string.home_category_actions_unavailable)
 
     HomeAppsSectionDialogs(
         state = state,
@@ -568,9 +520,11 @@ internal fun MainAppsSection(
                                             showGestureHint = apps.showGestureHint,
                                             appActions = appActions,
                                             categoryReorderableState = categoryReorderableState,
-                                            haptic = haptic,
-                                            messages = messages,
-                                            categoryActionsUnavailableMessage = categoryActionsUnavailableMessage
+                                            onReorderGroups = {
+                                                search.collapse()
+                                                state.startGroupReorder(apps.groupIds)
+                                            },
+                                            haptic = haptic
                                         )
                                     } else {
                                         flatAppCards(

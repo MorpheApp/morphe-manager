@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import app.morphe.manager.domain.bundles.PatchBundleSource
-import app.morphe.manager.domain.manager.Category
 import app.morphe.manager.ui.model.CategoryGroup
 import app.morphe.manager.ui.screen.shared.CategoryDialogsState
 import app.morphe.manager.ui.screen.shared.SelectionState
@@ -28,10 +27,9 @@ sealed interface SourceReorder {
 }
 
 /**
- * What the sources page docks over its lower edge: the panel sources are added from, the options
- * the list is arranged by, a selection of sources and the reorder it leads to, or the same for a
- * category of them. Held by the screen, whose navigation gives way to whichever is up. Only one
- * ever is, as entering one leaves the others.
+ * What the sources page is taken up with: the panel sources are added from, a selection of sources, or
+ * a reorder of them or of their categories. Held by the screen, whose navigation gives way to whichever
+ * is up. Only one ever is, as entering one leaves the others.
  */
 @Stable
 class SourcesPageState internal constructor(
@@ -45,16 +43,10 @@ class SourcesPageState internal constructor(
     var isAddingSource by addingSource
         private set
 
-    var isListOptionsOpen by mutableStateOf(false)
-
     val isSelecting: Boolean
         get() = selection.isActive
 
     var reorder by mutableStateOf<SourceReorder?>(null)
-        private set
-
-    /** The category whose actions are open. */
-    var activeCategory by mutableStateOf<Category?>(null)
         private set
 
     val categoryDialogs = CategoryDialogsState()
@@ -70,15 +62,13 @@ class SourcesPageState internal constructor(
     var isShowingIssues by showingIssues
         private set
 
-    /** True while a panel owns the page's lower edge, which the navigation then gives way to. */
-    val isFooterBarVisible: Boolean
-        get() = isAddingSource || isListOptionsOpen || isSelecting || activeCategory != null || isReordering
+    /** True while any of these is up, which the navigation gives way to. */
+    val isEditing: Boolean
+        get() = isAddingSource || isSelecting || isReordering
 
-    /** Opens the panel sources are added from, which the options and a selection give way to. */
+    /** Opens the panel sources are added from, which a selection gives way to. */
     fun openAddSource() {
         selection.end()
-        closeCategory()
-        isListOptionsOpen = false
         isAddingSource = true
     }
 
@@ -86,33 +76,10 @@ class SourcesPageState internal constructor(
         isAddingSource = false
     }
 
-    /** Opens or closes the options the list is arranged by, which a selection gives way to. */
-    fun toggleListOptions() {
-        if (!isListOptionsOpen) {
-            selection.end()
-            closeCategory()
-            isAddingSource = false
-        }
-        isListOptionsOpen = !isListOptionsOpen
-    }
-
     /** Starts a selection on the source [uid] was long-pressed on. */
     fun startSelection(uid: Int) {
         isAddingSource = false
-        isListOptionsOpen = false
-        closeCategory()
         selection.pick(uid)
-    }
-
-    /** Opens the actions of the [category] long-pressed. */
-    fun openCategory(category: Category) {
-        isAddingSource = false
-        isListOptionsOpen = false
-        activeCategory = category
-    }
-
-    fun closeCategory() {
-        activeCategory = null
     }
 
     /**
@@ -124,9 +91,9 @@ class SourcesPageState internal constructor(
         reorder = SourceReorder.Sources(category)
     }
 
-    /** Leaves the actions of a category for dragging all of them, now in [order], into a new one. */
+    /** Starts dragging the categories, by id and now in [order], into a new one. */
     fun startCategoryReorder(order: List<String>) {
-        closeCategory()
+        isAddingSource = false
         reorder = SourceReorder.Categories(order)
     }
 
@@ -136,7 +103,6 @@ class SourcesPageState internal constructor(
 
     fun showIssues() {
         selection.end()
-        closeCategory()
         exitReorder()
         isShowingIssues = true
     }

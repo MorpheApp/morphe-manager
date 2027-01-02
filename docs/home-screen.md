@@ -61,8 +61,9 @@ apps**, and **Search apps**. Long lists get a floating button to jump back to th
 
 ## Searching and sorting
 
-**Search apps** opens a field that filters the list by app name. **Sort** opens the **Sort and
-filter** panel, with three rows: **Sort**, **Filter**, and **Group**. **Sort** offers:
+**Search apps** opens a field that filters the list by app name. **Sort** opens a menu with the
+orders of the list, and with **Filter** and **Group** under them, each leading to options of its
+own. The orders are:
 
 | Order | What it does |
 | --- | --- |
@@ -75,12 +76,12 @@ filter** panel, with three rows: **Sort**, **Filter**, and **Group**. **Sort** o
 **Filter** narrows the list to apps you have patched, apps you have not, apps currently
 installed, apps installed but not patched, apps no longer on the device, or **Clones**, the
 builds that carry a package name of their own and sit next to the original app. Filtering is
-temporary and leaves your order untouched, and the sort button stays highlighted while one is
-active. **Reset** in the panel header puts everything back to the defaults.
+temporary and leaves your order untouched. The sort button carries a dot while a filter is on, and
+**All** turns it off.
 
 ## Grouping
 
-**Group** in the same panel splits the list, with:
+**Group** in the same menu splits the list, with:
 
 - **None** - one flat list.
 - **Sources** - apps grouped by the patch source that provides them, handy when you run more

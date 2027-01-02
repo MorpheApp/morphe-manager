@@ -26,6 +26,40 @@ class CategoryDialogsState internal constructor() {
 }
 
 /**
+ * What can be done with a group of a list from its [CategoryHeader]. Its place is the user's to
+ * change in any grouping, and its name or whether it is there only for a [category] of theirs.
+ *
+ * @param onReorder Goes on to drag the groups into order, see [ListReorder].
+ */
+@Composable
+internal fun groupActions(
+    category: Category?,
+    dialogs: CategoryDialogsState,
+    onReorder: () -> Unit
+): List<SelectionAction> {
+    val reorder = SelectionAction(
+        icon = MaterialSymbols.Rounded.Reorder,
+        label = stringResource(R.string.reorder_list),
+        onClick = onReorder
+    )
+    if (category == null) return listOf(reorder)
+    return listOf(
+        SelectionAction(
+            icon = MaterialSymbols.Rounded.Edit,
+            label = stringResource(R.string.rename),
+            onClick = { dialogs.renaming = category }
+        ),
+        reorder,
+        SelectionAction(
+            icon = MaterialSymbols.Rounded.Delete,
+            label = stringResource(R.string.delete),
+            onClick = { dialogs.deleting = category },
+            tone = ActionTone.Destructive
+        )
+    )
+}
+
+/**
  * Asks what is needed to rename, delete or fill the categories of a list, each carried out by
  * [actions]. Where the selection goes is picked on a page of its own, see [MoveToCategoryScreen].
  *

@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.mutableStateOf
 import app.morphe.manager.ui.model.homeAppItem
 import app.morphe.manager.ui.screen.shared.SelectionState
+import app.morphe.manager.ui.viewmodel.HomeAppSourceGroup
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -25,14 +26,12 @@ class HomeAppsSectionStateTest {
         pickedGroup = mutableStateOf(null)
     )
 
-    private fun group(vararg ids: String, sourceUid: Int? = null) = HomeCategoryGroup(
-        id = "group",
-        sourceUid = sourceUid,
+    private fun group(vararg ids: String, source: HomeAppSourceGroup? = null) = HomeCategoryGroup(
         title = "Group",
         items = ids.map { homeAppItem(it, it) },
         collapsed = false,
         collapsible = false,
-        editable = sourceUid == null
+        source = source
     )
 
     private fun pick(vararg ids: String) = ids.forEach(state.selectedPackages::pick)
@@ -51,7 +50,8 @@ class HomeAppsSectionStateTest {
     @Test
     fun `the cards of a source are in an order of its own`() {
         pick("b")
-        state.startReorder(group("d", "b", sourceUid = 7), leadingItemCount = 0)
+        val source = HomeAppSourceGroup(7, "Source", setOf("d", "b"), emptyList(), collapsed = false, null, null)
+        state.startReorder(group("d", "b", source = source), leadingItemCount = 0)
         state.moveCard(from = 0, to = 1)
 
         assertEquals(listOf("b", "d"), state.reorderedIds)
