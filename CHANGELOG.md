@@ -1,3 +1,16 @@
+## [2.15.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0...v2.15.0-dev.1) (2027-01-02)
+
+### Features
+
+* Add patch sources on a page of their own ([ed786fd](https://github.com/MorpheApp/morphe-manager/commit/ed786fd52d969bc5e81a3de0d28c18c6ec2a4db6))
+* Move the selection to the header and a labeled bar ([308f4e5](https://github.com/MorpheApp/morphe-manager/commit/308f4e5acbf36c789f4452e279d0b3d681aa9b7d))
+* Sort, filter and group from one menu in the header ([a7ca9e4](https://github.com/MorpheApp/morphe-manager/commit/a7ca9e4f65565a60952e58410d06034526ea1d24))
+
+### Bug Fixes
+
+* Stop waiting for a manager update that is already installed ([7464ae7](https://github.com/MorpheApp/morphe-manager/commit/7464ae722d8ad1146f8baecfeb455d9f209247dc))
+* Take the file picked for a local source after a restart ([bf6875a](https://github.com/MorpheApp/morphe-manager/commit/bf6875aa2de8c065532790dafea0884e23ca9e3b))
+
 ## [2.14.0](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0...v2.14.0) (2027-01-02)
 
 ### Features
