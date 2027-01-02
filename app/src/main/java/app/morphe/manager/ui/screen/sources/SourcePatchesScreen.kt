@@ -117,6 +117,9 @@ fun SourcePatchesScreen(
     val isFiltering = search.isFiltering || selected != null
     val saveStateKey = "source_$uid"
 
+    // Ahead of the header, whose search is then asked first as the handler registered last
+    BackHandler(enabled = selected != null) { selectedKey = null }
+
     PageScaffold(
         header = {
             PageHeader(
@@ -161,11 +164,6 @@ fun SourcePatchesScreen(
         } else null,
         hideFooterWhileTyping = true
     ) {
-        // Back closes the search, then the filter, before the page itself. The last handler
-        // registered is the first one asked, so they go in reverse
-        BackHandler(enabled = selected != null) { selectedKey = null }
-        SearchFieldBackHandler(search)
-
         PageBody(loading = patches == null) {
             PageLazyList(
                 query = search.query,

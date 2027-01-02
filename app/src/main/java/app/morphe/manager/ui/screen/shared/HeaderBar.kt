@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -51,6 +52,7 @@ import kotlin.math.roundToInt
  *
  * Opening the search draws the toggle out into the field along the same line, covering the title
  * and pushing everything ahead of it off the screen, so only the toggle stays to close it again.
+ * Back closes it too, before it does anything else on the page.
  *
  * @param searchLabel What the field searches, as its placeholder and the toggle's description.
  * @param searchEnabled Whether there is anything to search yet. The toggle stays in place while
@@ -68,6 +70,7 @@ fun HeaderBar(
 ) {
     val label = searchLabel ?: stringResource(R.string.search)
     val open = search?.visible == true
+    if (search != null) BackHandler(enabled = open, onBack = search::collapse)
     // A field restored open, such as on coming back to the page, stands open rather than opening again,
     // and leaves the keyboard down until it is closed and opened anew. Not told from the morph, which
     // is already over by the time the field composes when the system turns animations off

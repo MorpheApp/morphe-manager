@@ -151,8 +151,6 @@ internal fun SectionsLayout(
 ) {
     val windowSize = rememberWindowSize()
     val search = rememberSearchFieldState()
-    // Registered before the footer bars' own back handling, so an open bar takes priority
-    SearchFieldBackHandler(search)
     val footerBar = remember { HomeFooterBarHost() }
     // The options share the footer slot, so they make way for a selection or a reorder started
     // under them

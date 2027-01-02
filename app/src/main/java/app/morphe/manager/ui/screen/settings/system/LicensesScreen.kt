@@ -94,8 +94,6 @@ fun LicensesScreen(onOpen: (library: String) -> Unit, onBack: () -> Unit) {
     }
     val libraryCount = index?.libraries?.size ?: 0
     val search = rememberSearchFieldState()
-    // Registered inside the page so it outranks the way back out of it
-    SearchFieldBackHandler(search)
     val shown = remember(index, search.query) {
         val loaded = index ?: return@remember emptyList()
         val query = search.query

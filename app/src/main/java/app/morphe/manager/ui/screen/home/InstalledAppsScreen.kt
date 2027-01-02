@@ -83,8 +83,6 @@ fun InstalledAppsScreen(
             }
         }
     ) {
-        SearchFieldBackHandler(search)
-
         PageLazyList(
             query = search.query,
             order = appFilter,

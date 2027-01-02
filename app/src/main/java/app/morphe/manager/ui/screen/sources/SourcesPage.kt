@@ -317,8 +317,6 @@ private fun SourcesPageContent(
         failureMessage = R.string.sources_management_export_patches_failed
     )
 
-    // Registered inside the page so it outranks the main screen's own back handling
-    SearchFieldBackHandler(search)
     val searchLabel = stringResource(R.string.sources_search)
     val manualSortHint = stringResource(R.string.sources_sort_manual_hint)
     val groupHint = stringResource(R.string.sources_group_categories_hint)

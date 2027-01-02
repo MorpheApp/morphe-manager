@@ -318,7 +318,6 @@ fun FilePickerScreen(
 
     // Back goes up through the folders first, while the arrow in the header leaves the picker
     BackHandler(enabled = currentDir != null) { navigateBack() }
-    SearchFieldBackHandler(search)
 
     PageScaffold(
         header = {

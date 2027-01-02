@@ -250,8 +250,6 @@ fun SavedApksScreen(type: SavedApkType, onBack: () -> Unit) {
             }
         } else null
     ) {
-        SearchFieldBackHandler(search)
-
         PageLazyList(
             query = search.query,
             order = sortMode,

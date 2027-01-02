@@ -250,8 +250,6 @@ private fun PatchSelectionsContent(
     // Hoisted out of the list so the title action can drive it
     val search = rememberSearchFieldState(searchable = isSearchable)
     val canResetAll = !selectedPackages.isActive && selections.isNotEmpty()
-    // Registered inside the page so it outranks the way back out of it
-    SearchFieldBackHandler(search)
 
     PageScaffold(
         header = {

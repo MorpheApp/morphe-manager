@@ -356,7 +356,6 @@ fun PatchChoiceScreen(
         } else null,
         hideFooterWhileTyping = true
     ) {
-        SearchFieldBackHandler(search)
         // Back unwinds the filter before the page itself, the way the search field does
         BackHandler(enabled = isSelectedOnly) { selectedOnly = null }
 
