@@ -197,7 +197,7 @@
     <string name="sources_management_export_patches_failed">Failed to export patches file</string>
     <string name="sources_management_failed_to_open_url">Failed to open URL</string>
     <string name="sources_apps">Apps</string>
-    <string name="sources_apps_description">Ticked apps come from this source. Tap an app to leave it out or bring it back, swipe it to see its patches. An app no source brings leaves the home screen, unless you patched it</string>
+    <string name="sources_apps_description">Ticked apps come from this source. An app no source brings leaves the home screen, unless you patched it</string>
     <string name="sources_apps_brought">Brought by this source</string>
     <string name="sources_apps_left_out">Left out of this source</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -928,7 +928,6 @@ Uninstalling will permanently erase all app data"</string>
 
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Background animation</string>
-    <string name="settings_appearance_background_description">The animation that plays behind the app\'s screens</string>
     <string name="settings_appearance_background_circles">Circles</string>
     <string name="settings_appearance_background_rings">Rings</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
@@ -1003,7 +1002,6 @@ Uninstalling will permanently erase all app data"</string>
     <string name="settings_appearance_repatch_notice">Re-patch notice</string>
     <string name="settings_appearance_repatch_notice_description">Shows a banner when patched apps can be updated</string>
     <string name="settings_appearance_swipes">Card swipes</string>
-    <string name="settings_appearance_swipes_description">Pick what swiping an app card does each way, then try it on this card</string>
     <string name="settings_appearance_swipes_left">Swipe left</string>
     <string name="settings_appearance_swipes_right">Swipe right</string>
     <string name="home_swipe_none">None</string>
@@ -1039,7 +1037,6 @@ Uninstalling will permanently erase all app data"</string>
 
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">App icon</string>
-    <string name="settings_appearance_app_icon_selector_description">How Morphe looks on your home screen and in the app drawer</string>
     <string name="settings_appearance_app_icon_default">Default</string>
     <string name="settings_appearance_app_icon_light_2">Sky</string>
     <string name="settings_appearance_app_icon_light_3">Sunset</string>
@@ -1079,7 +1076,6 @@ Uninstalling will permanently erase all app data"</string>
 Patches are not affected: enable pre-release patches for each source in the patch sources list"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automatic updates</string>
-    <string name="settings_auto_updates_description">What Morphe does about updates when it opens. A pull to refresh always checks</string>
     <string name="settings_auto_updates_download">Download automatically</string>
     <string name="settings_auto_updates_download_description">Checks for updates when Morphe opens and downloads patch updates on any network</string>
     <string name="settings_auto_updates_wifi_only">Download on Wi-Fi only</string>
@@ -1350,13 +1346,12 @@ Details: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Signing key</string>
     <string name="settings_system_signing_key_description">Backs up or restores the key that signs patched apps</string>
-    <string name="settings_system_signing_key_dialog_description">Every app Morphe patches is signed with this key. Keep a copy: without it, patched apps can only be updated after uninstalling them</string>
     <string name="settings_system_signing_key_missing">Morphe creates one with your first patch</string>
     <string name="settings_system_signing_key_created">Created %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 fingerprint</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Backed up %s</string>
-    <string name="settings_system_signing_key_not_copied">No copy on record yet. Export the key and keep the file somewhere safe</string>
+    <string name="settings_system_signing_key_not_copied">No copy on record yet. Export the key and keep it safe: without it, patched apps can only be updated after uninstalling them</string>
     <string name="settings_system_signing_key_apps">Signed with this key</string>
     <string name="settings_system_signing_key_other_apps">Signed with another key</string>
     <string name="settings_system_signing_key_other_apps_hint">These apps can only be updated with the key they are signed with. Import that key, or uninstall the apps first, which erases their data</string>

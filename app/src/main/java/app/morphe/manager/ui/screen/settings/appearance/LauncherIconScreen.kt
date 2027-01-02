@@ -16,37 +16,25 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.Orientation
-import androidx.compose.foundation.gestures.draggable
-import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.pager.HorizontalPager
-import androidx.compose.foundation.pager.PageSize
-import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -55,11 +43,12 @@ import app.morphe.manager.domain.manager.AppIcon
 import app.morphe.manager.domain.manager.IconBackground
 import app.morphe.manager.domain.manager.IconMark
 import app.morphe.manager.domain.manager.of
+import app.morphe.manager.domain.manager.on
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.ThemeSettingsViewModel
-import kotlinx.coroutines.launch
+import com.composables.icons.materialsymbols.MaterialSymbols
+import com.composables.icons.materialsymbols.rounded.Check
 import org.koin.androidx.compose.koinViewModel
-import kotlin.math.abs
 
 /** Settings row showing the launcher icon in use, opening [LauncherIconScreen]. */
 @Composable
@@ -100,10 +89,10 @@ fun LauncherIconScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = k
         )
     }
 
-    SubpageScaffold(
+    PreviewScaffold(
         title = stringResource(R.string.settings_appearance_app_icon_selector_title),
         onBack = onBack,
-        contentAlignment = Alignment.CenterVertically,
+        preview = { IconPreviewCard(pending) },
         footer = {
             AppButton(
                 text = stringResource(R.string.apply),
@@ -113,14 +102,27 @@ fun LauncherIconScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = k
             )
         }
     ) {
-        PageDescription(stringResource(R.string.settings_appearance_app_icon_selector_description))
-        IconBuilder(pending = pending, onPick = { pending = it })
+        // Above the grid, as the background picked there decides which logos are offered
+        SettingsSection(title = stringResource(R.string.settings_appearance_app_icon_mark)) {
+            IconMarks(pending = pending, onPick = { pending = it })
+        }
+        SettingsSection(title = stringResource(R.string.settings_appearance_app_icon_background)) {
+            OptionGrid(items = IconBackground.entries, columns = BACKGROUND_COLUMNS) { background, itemModifier ->
+                val icon = pending.on(background)
+                IconSwatch(
+                    icon = icon,
+                    selected = background == pending.background,
+                    onClick = { pending = icon },
+                    modifier = itemModifier
+                )
+            }
+        }
     }
 }
 
 /** A launcher icon drawn at [size] in the shape the launcher gives it. */
 @Composable
-private fun AppIconPreview(icon: AppIcon, size: Dp) {
+private fun AppIconPreview(icon: AppIcon, size: Dp, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val iconPainter = rememberDrawablePainter(
         drawable = remember(icon) { ContextCompat.getDrawable(context, icon.launcherIconResId) }
@@ -128,155 +130,102 @@ private fun AppIconPreview(icon: AppIcon, size: Dp) {
     Image(
         painter = iconPainter,
         contentDescription = null,
-        modifier = Modifier
+        modifier = modifier
             .size(size)
             .clip(AppIconShape)
     )
 }
 
+/** Backgrounds to a row, which lays all of them out as a square. */
+private const val BACKGROUND_COLUMNS = 4
+
+/** The icon being built, large enough to tell its details, beside the name it goes by in the settings. */
 @Composable
-private fun PickerLabel(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.onSurface
-    )
+private fun IconPreviewCard(icon: AppIcon) {
+    SurfaceCard(showBorder = true, cornerRadius = Defaults.CornerLargeIncreased) {
+        Row(
+            modifier = Modifier.padding(Defaults.SpaceLarge),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
+        ) {
+            LayeredIconPreview(background = icon.background, mark = icon.mark, size = 88.dp)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.app_name),
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                CrossfadeText(
+                    text = appIconName(icon),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    transitionSpec = Animations.fadeCrossfade(200),
+                    label = "icon_name"
+                )
+            }
+        }
+    }
+}
+
+/** One background, drawn as the [icon] it makes with its name below, as a launcher shows an app. */
+@Composable
+private fun IconSwatch(
+    icon: AppIcon,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier = modifier
+            .shapedSelectable(SelectionTileShape, selected = selected, role = Role.RadioButton, onClick = onClick)
+            .padding(vertical = Defaults.SpaceExtraSmall),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
+    ) {
+        MarkedIcon(
+            mark = MaterialSymbols.Rounded.Check.takeIf { selected },
+            markColor = colors.primary,
+            iconSize = 60.dp
+        ) {
+            AppIconPreview(icon = icon, size = 60.dp, modifier = Modifier.iconEdge())
+        }
+        Text(
+            text = stringResource(icon.background.displayNameResId),
+            style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+            color = if (selected) colors.onSurface else colors.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+    }
 }
 
 /**
- * Builds a launcher icon: a large preview on top, a carousel of backgrounds below it that a swipe
- * on either one turns, and the logos under that. A logo that does not read on the background is
- * off, and turning to such a background switches to the logo it comes with.
+ * The logos to put on the background picked. One that does not read on it has no icon and stays
+ * off, still showing what it would look like there.
  */
 @Composable
-private fun IconBuilder(
-    pending: AppIcon,
-    onPick: (AppIcon) -> Unit
-) {
-    val backgrounds = IconBackground.entries
-    val scope = rememberCoroutineScope()
-    val pagerState = rememberPagerState(initialPage = pending.background.ordinal) { backgrounds.size }
-    val currentPending by rememberUpdatedState(pending)
-
-    // The carousel is the source of the background, so a swipe on it or on the preview, or a tap
-    // on a swatch, all land here
-    LaunchedEffect(pagerState) {
-        snapshotFlow { pagerState.currentPage }.collect { page ->
-            val background = backgrounds[page]
-            if (background == currentPending.background) return@collect
-            val icon = AppIcon.of(background, currentPending.mark)
-                ?: AppIcon.of(background, background.baseMark)
-                ?: return@collect
-            onPick(icon)
-        }
-    }
-
-    fun turnBy(step: Int) {
-        val target = (pagerState.currentPage + step).coerceIn(0, backgrounds.lastIndex)
-        scope.launch { pagerState.animateScrollToPage(target) }
-    }
-
-    var drag by remember { mutableFloatStateOf(0f) }
-    val turnDistance = with(LocalDensity.current) { 48.dp.toPx() }
-
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
-    ) {
-        LayeredIconPreview(
-            background = pending.background,
-            mark = pending.mark,
-            size = 132.dp,
-            modifier = Modifier.draggable(
-                state = rememberDraggableState { drag += it },
-                orientation = Orientation.Horizontal,
-                onDragStarted = { drag = 0f },
-                onDragStopped = { if (abs(drag) > turnDistance) turnBy(if (drag < 0f) 1 else -1) }
+private fun IconMarks(pending: AppIcon, onPick: (AppIcon) -> Unit) {
+    OptionGroup(items = IconMark.entries) { mark, shape, interactionSource, itemModifier ->
+        val icon = AppIcon.of(pending.background, mark)
+        SelectionTile(
+            selected = pending.mark == mark,
+            onClick = { icon?.let(onPick) },
+            label = stringResource(mark.displayNameResId),
+            minHeight = 96.dp,
+            modifier = itemModifier,
+            enabled = icon != null,
+            shape = shape,
+            interactionSource = interactionSource
+        ) {
+            LayeredIconPreview(
+                background = pending.background,
+                mark = mark,
+                size = 48.dp,
+                modifier = Modifier.alpha(if (icon != null) 1f else 0.35f)
             )
-        )
-
-        CrossfadeText(
-            text = appIconName(pending),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.onSurface,
-            transitionSpec = Animations.fadeCrossfade(200),
-            label = "icon_name"
-        )
-
-        PickerLabel(stringResource(R.string.settings_appearance_app_icon_background))
-        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-            val swatch = 56.dp
-            HorizontalPager(
-                state = pagerState,
-                pageSize = PageSize.Fixed(swatch + 16.dp),
-                // Keeps the current swatch in the middle, with its neighbors peeking in at the sides
-                contentPadding = PaddingValues(horizontal = (maxWidth - swatch - 16.dp) / 2),
-                modifier = Modifier.fillMaxWidth()
-            ) { page ->
-                val background = backgrounds[page]
-                val distance = abs(pagerState.getOffsetDistanceInPages(page)).coerceAtMost(2f)
-                // Shown with the logo picked so far, or with its own where that one does not read
-                val mark = if (AppIcon.of(background, pending.mark) != null) {
-                    pending.mark
-                } else {
-                    background.baseMark
-                }
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .graphicsLayer {
-                            val scale = 1f - 0.18f * distance
-                            scaleX = scale
-                            scaleY = scale
-                            alpha = 1f - 0.25f * distance
-                        },
-                    contentAlignment = Alignment.Center
-                ) {
-                    LayeredIconPreview(
-                        background = background,
-                        mark = mark,
-                        size = swatch,
-                        // Picking one slides it to the middle, so only the focus ring a remote goes by is drawn
-                        modifier = Modifier.clickable(
-                            interactionSource = null,
-                            indication = shapedIndication(AppIconShape, press = false),
-                            onClickLabel = stringResource(background.displayNameResId)
-                        ) { scope.launch { pagerState.animateScrollToPage(page) } }
-                    )
-                }
-            }
-        }
-
-        val markSize = when (rememberWindowSize().widthSizeClass) {
-            WindowWidthSizeClass.Compact -> 48.dp
-            WindowWidthSizeClass.Medium -> 52.dp
-            WindowWidthSizeClass.Expanded -> 56.dp
-        }
-        PickerLabel(stringResource(R.string.settings_appearance_app_icon_mark))
-        OptionGroup(items = IconMark.entries) { mark, shape, interactionSource, itemModifier ->
-            // A logo that does not read on the background has no icon, and stays off, still showing
-            // what it would look like there
-            val icon = AppIcon.of(pending.background, mark)
-            SelectionTile(
-                selected = pending.mark == mark,
-                onClick = { icon?.let(onPick) },
-                label = stringResource(mark.displayNameResId),
-                // Increase height in landscape for better text display
-                minHeight = if (isLandscape()) 108.dp else 96.dp,
-                modifier = itemModifier,
-                enabled = icon != null,
-                shape = shape,
-                interactionSource = interactionSource
-            ) {
-                LayeredIconPreview(
-                    background = pending.background,
-                    mark = mark,
-                    size = markSize,
-                    modifier = Modifier.alpha(if (icon != null) 1f else 0.35f)
-                )
-            }
         }
     }
 }
@@ -296,7 +245,8 @@ private fun LayeredIconPreview(
     Box(
         modifier = modifier
             .size(size)
-            .clip(AppIconShape),
+            .clip(AppIconShape)
+            .iconEdge(),
         contentAlignment = Alignment.Center
     ) {
         Crossfade(targetState = background, animationSpec = tween(350), label = "icon_background") { background ->
@@ -314,6 +264,11 @@ private fun LayeredIconPreview(
         }
     }
 }
+
+/** Keeps a light icon apart from a light page, as the wallpaper does on the home screen. */
+@Composable
+private fun Modifier.iconEdge(): Modifier =
+    cardBorder(CardBorder.of(MaterialTheme.colorScheme.outlineVariant), AppIconShape)
 
 /**
  * One layer of an adaptive icon. A layer is 108 dp across with the icon in its middle 72, so it is

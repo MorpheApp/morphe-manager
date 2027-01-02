@@ -17,6 +17,7 @@ import app.morphe.manager.ui.screen.home.AppCardLine
 import app.morphe.manager.ui.screen.home.AppCardUpdateButton
 import app.morphe.manager.ui.screen.home.AppStateIcons
 import app.morphe.manager.ui.screen.shared.rememberAppMetadata
+import app.morphe.manager.ui.theme.AppCardColorDefaults
 import app.morphe.manager.ui.theme.gradientColors
 import app.morphe.manager.util.KnownApps
 
@@ -45,7 +46,10 @@ internal fun rememberPreviewApp(): BundleAppMetadata? {
  * @param appColors The colors its bundle declares, which the card's color mode builds on.
  */
 @Composable
-internal fun PreviewAppCard(app: BundleAppMetadata?, appColors: List<Color>) {
+internal fun PreviewAppCard(
+    app: BundleAppMetadata?,
+    appColors: List<Color> = app?.gradientColors ?: AppCardColorDefaults.defaultGradientColors
+) {
     val displayName = app?.displayName ?: stringResource(R.string.app_name)
     AppCardLayout(
         gradientColors = appColors,

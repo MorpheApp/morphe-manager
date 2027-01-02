@@ -88,7 +88,6 @@ fun AutoUpdatesSettings(settingsViewModel: SettingsViewModel = koinViewModel()) 
     val autoUpdates by settingsViewModel.prefs.autoUpdates.getAsState()
 
     SettingsColumn {
-        PageDescription(stringResource(R.string.settings_auto_updates_description))
         ModeChoice(
             modes = AutoUpdates.entries,
             selected = autoUpdates,

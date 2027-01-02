@@ -36,10 +36,7 @@ fun Configuration.applyUiScale(baseDensityDpi: Int, scale: Float) {
     if (scaledDensityDpi != baseDensityDpi) densityDpi = scaledDensityDpi
 }
 
-/**
- * Scales this density by [scale], for drawing a sample of the interface at a scale the app has
- * not been switched to yet.
- */
+/** Scales this density by [scale], for drawing a sample of the interface at a scale of its own. */
 fun Density.scaledBy(scale: Float): Density = ScaledDensity(this, scale)
 
 /**

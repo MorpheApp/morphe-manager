@@ -196,7 +196,7 @@ internal fun SubpageItem(
     subpage: SettingsSubpage,
     onOpen: (Screen) -> Unit,
     modifier: Modifier = Modifier,
-    subtitle: String = stringResource(subpage.summaryRes)
+    subtitle: String? = subpage.summaryRes?.let { stringResource(it) }
 ) {
     SettingsItem(
         onClick = { onOpen(Screen.Settings(subpage)) },

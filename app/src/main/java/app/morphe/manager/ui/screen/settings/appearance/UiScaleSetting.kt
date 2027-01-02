@@ -107,10 +107,7 @@ private fun UiScalePreview(relativeScale: Float, modifier: Modifier = Modifier) 
             LocalSettingsSearch provides null
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
-                PreviewAppCard(
-                    app = app,
-                    appColors = app?.gradientColors ?: AppCardColorDefaults.defaultGradientColors
-                )
+                PreviewAppCard(app)
                 SettingsSwitchItem(
                     checked = true,
                     onToggle = {},

@@ -35,8 +35,8 @@ import com.composables.icons.materialsymbols.rounded.Arrow_back
  * opened from another and before its own [actions] and the toggle of its [search], see [HeaderBar].
  *
  * @param title Null until what the page is about is read, see [PendingPage].
- * @param subtitle A fact in a few words. What takes a sentence goes ahead of the content, see
- *   [PageDescription].
+ * @param subtitle A fact in a few words. What takes a sentence goes into the content, as a
+ *   [Footnote] or a [PageDescription].
  * @param subtitleLoading Shows a shimmer in place of the [subtitle] once what it sums up is slow to load.
  * @param searchLabel What the field searches, as its label and the toggle's description.
  * @param searchEnabled Whether there is anything to search yet. The toggle stays in place while

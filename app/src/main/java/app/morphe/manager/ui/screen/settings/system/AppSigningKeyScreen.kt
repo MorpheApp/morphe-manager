@@ -12,7 +12,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -68,7 +67,7 @@ fun AppSigningKeyScreen(
         title = stringResource(R.string.settings_system_signing_key),
         onBack = onBack,
         // Without a key there is nothing to go through, only that the first patch brings one
-        contentAlignment = if (key == null && otherApps.isEmpty()) Alignment.CenterVertically else Alignment.Top,
+        centered = key == null && otherApps.isEmpty(),
         loading = state == null,
         footer = state?.let {
             {
@@ -80,7 +79,6 @@ fun AppSigningKeyScreen(
             }
         }
     ) {
-        PageDescription(stringResource(R.string.settings_system_signing_key_dialog_description))
         if (key != null) {
             SigningKeyFacts(key)
             FoldingCrossfade(value = key) { CopyFooter(it.copiedAt) }

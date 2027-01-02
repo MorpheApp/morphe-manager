@@ -61,13 +61,6 @@ fun AppPatchSourcesScreen(
     ) {
         PageBody(loading = state == null) {
             PageLazyList(verticalArrangement = Arrangement.spacedBy(SegmentGap)) {
-                item(key = "description") {
-                    PageDescription(
-                        text = stringResource(R.string.home_app_patch_sources_description),
-                        modifier = Modifier.endsBlock()
-                    )
-                }
-
                 itemsIndexed(items = rows, key = { _, row -> row.source.uid }) { index, row ->
                     AppSourceRow(
                         row = row,
@@ -76,6 +69,10 @@ fun AppPatchSourcesScreen(
                         onToggle = { viewModel.toggle(row) },
                         modifier = Modifier.animatedListItem(this)
                     )
+                }
+
+                item(key = "footer") {
+                    Footnote(stringResource(R.string.home_app_patch_sources_description))
                 }
             }
         }

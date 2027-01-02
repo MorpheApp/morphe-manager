@@ -87,8 +87,7 @@ fun AboutScreen(
 
     SubpageScaffold(
         title = stringResource(R.string.settings_system_about),
-        onBack = onBack,
-        contentAlignment = Alignment.CenterVertically
+        onBack = onBack
     ) {
         AboutHeader()
 

@@ -13,7 +13,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -233,7 +232,7 @@ private fun AppOptionsScaffold(
         accentColor = rememberAppColor(packageName),
         alwaysShowBand = true,
         onBack = onBack,
-        contentAlignment = if (hasOptions) Alignment.Top else Alignment.CenterVertically,
+        centered = !hasOptions,
         loading = loading,
         footer = {
             AppButton(
