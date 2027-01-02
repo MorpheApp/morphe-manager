@@ -1,3 +1,20 @@
+## [2.14.0-dev.10](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.9...v2.14.0-dev.10) (2027-01-02)
+
+### Features
+
+* Clearer page headers and simpler signing key and updates pages ([abdab46](https://github.com/MorpheApp/morphe-manager/commit/abdab4647419361eca254ee60f7830a763ba1ab2))
+* Group appearance settings on pages with a live preview ([d8ae7b2](https://github.com/MorpheApp/morphe-manager/commit/d8ae7b28e7f67a746464b46b0a2dbb864bcd6d7a))
+* Keep the editor and result in sight in icon and header creators ([ab5aa9d](https://github.com/MorpheApp/morphe-manager/commit/ab5aa9d6bf5f51fbdcf06b0d9f929186986ca63e))
+* Live previews on the background, card swipes and app icon pages ([fba46be](https://github.com/MorpheApp/morphe-manager/commit/fba46be59da51c9820ae99863452316c80a393e6))
+* Open the signing key page from settings export and import ([28c0295](https://github.com/MorpheApp/morphe-manager/commit/28c0295c27a8964a884d678bacef16b3a73fc167))
+
+### Bug Fixes
+
+* Do not take a self-updated patch manager for a patched app ([e4a78ee](https://github.com/MorpheApp/morphe-manager/commit/e4a78ee7bbd26defc1e5e0426c63cf23e500204b))
+* Keep a mounted app when the framework restarts before the next boot ([#1760](https://github.com/MorpheApp/morphe-manager/issues/1760)) ([bad648f](https://github.com/MorpheApp/morphe-manager/commit/bad648fa9ace585b1eabe9b5f121b6942b88f341))
+* Let a remote step over previews and move the settings sliders ([d89602f](https://github.com/MorpheApp/morphe-manager/commit/d89602f38af99a5795d3402e65eba4b7978dcf86))
+* Open pages complete, without late animations or header icons ([f702b91](https://github.com/MorpheApp/morphe-manager/commit/f702b910092092122bbc6739c93c9a32259a314d))
+
 ## [2.14.0-dev.9](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.8...v2.14.0-dev.9) (2027-01-01)
 
 ### Features
