@@ -88,6 +88,10 @@ class UpdateViewModel(
     var isCheckingForUpdate by mutableStateOf(true)
         private set
 
+    // Whether the last check could not be made, which says nothing about the release it was for
+    var hasCheckFailed by mutableStateOf(false)
+        private set
+
     // Releases the changelog opens with, newest first: those an available update brings,
     // then the installed version with the rest of its pre-release cycle. Null until loaded
     var changelogEntries: List<ChangelogEntry>? by mutableStateOf(null)
@@ -121,6 +125,7 @@ class UpdateViewModel(
     init {
         viewModelScope.launch {
             managerUpdateRepository.lastCheck.collect { check ->
+                hasCheckFailed = check == AppUpdateCheck.Failed
                 when (check) {
                     is AppUpdateCheck.Available -> onRelease(check.asset)
                     AppUpdateCheck.UpToDate -> onRelease(null)
@@ -170,8 +175,8 @@ class UpdateViewModel(
     }
 
     /**
-     * Re-runs the update check. Offered when the check resolved nothing, which happens while
-     * a release is announced but its APK is still uploading.
+     * Re-runs the update check. Offered when the check resolved nothing, which happens when it
+     * failed or while a release is announced but its APK is still uploading.
      */
     fun retryUpdateCheck() {
         if (isCheckingForUpdate) return

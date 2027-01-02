@@ -9,6 +9,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import androidx.core.app.NotificationCompat
+import app.morphe.manager.BuildConfig
 import app.morphe.manager.MainActivity
 import app.morphe.manager.R
 import app.morphe.manager.domain.repository.PatchBundleRepository
@@ -82,6 +83,12 @@ class UpdateNotifications(private val context: Context) {
             ).build()
         )
     }
+
+    /** Takes down the manager update notification. Android leaves one up when its action is tapped. */
+    fun cancelManagerUpdate() = notificationManager.cancel(NOTIFICATION_ID_MANAGER_UPDATE)
+
+    /** Takes down the patches update notification, see [cancelManagerUpdate]. */
+    fun cancelBundleUpdate() = notificationManager.cancel(NOTIFICATION_ID_BUNDLE_UPDATE)
 
     /**
      * Post that [installedVersion] replaced the mounted [patchedVersion] of [packageName], as found
@@ -158,6 +165,7 @@ class UpdateNotifications(private val context: Context) {
     private fun buildManagerChangelogIntent() =
         NotificationIntents.activity(context, NotificationIntents.REQUEST_CODE_MANAGER_CHANGELOG) {
             action = MainActivity.ACTION_SHOW_MANAGER_CHANGELOG
+            putExtra(MainActivity.EXTRA_UPDATE_FROM_VERSION, BuildConfig.VERSION_NAME)
         }
 
     /**

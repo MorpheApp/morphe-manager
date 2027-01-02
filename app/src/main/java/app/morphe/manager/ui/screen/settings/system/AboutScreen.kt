@@ -93,7 +93,7 @@ fun AboutScreen(
 
         VersionCard(
             updateCheck = updateCheck,
-            onUpdateClick = { onOpen(Screen.ManagerChangelog(expectsUpdate = true)) },
+            onUpdateClick = { onOpen(Screen.ManagerChangelog.forUpdate()) },
             onPillsFound = { showPillDialog = true }
         )
 

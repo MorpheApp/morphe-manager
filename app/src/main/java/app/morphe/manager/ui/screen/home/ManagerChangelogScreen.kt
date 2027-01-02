@@ -52,9 +52,9 @@ private fun updateContentOf(updateViewModel: UpdateViewModel): UpdateContent = w
  * the history below. An update runs in the footer's button, and what ended one
  * takes the place of the list.
  *
- * @param expectsUpdate Whether the screen was opened for an update, from the banner or its
- *   notification. It then keeps to the update even when the check comes back empty, saying the
- *   release is not ready yet and offering to check again.
+ * @param expectsUpdate Whether the screen was opened for an update that is not installed yet, from
+ *   the banner or its notification. It then keeps to the update even when the check comes back
+ *   empty, saying the check failed or the release is not ready yet and offering to check again.
  */
 @Composable
 fun ManagerChangelogScreen(
@@ -194,9 +194,12 @@ private fun UpdateHead(
         }
 
         if (isUpdateUnavailable) {
+            val hasCheckFailed = updateViewModel.hasCheckFailed
             Notice(
-                icon = MaterialSymbols.Rounded.Hourglass_empty,
-                text = stringResource(R.string.manager_update_not_ready),
+                icon = if (hasCheckFailed) MaterialSymbols.Rounded.Cloud_off else MaterialSymbols.Rounded.Hourglass_empty,
+                text = stringResource(
+                    if (hasCheckFailed) R.string.manager_update_check_failed else R.string.manager_update_not_ready
+                ),
                 tone = SemanticTone.Warning
             )
         } else if (newReleases.isNotEmpty()) {

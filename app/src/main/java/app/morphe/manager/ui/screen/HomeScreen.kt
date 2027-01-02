@@ -223,7 +223,7 @@ fun HomeScreen(
             // By the version found, so a newer release brings a swiped one back
             alert = AlertState.about(
                 listOfNotNull(homeViewModel.updatedManagerVersion?.takeIf(String::isNotEmpty))
-            ) { onOpen(Screen.ManagerChangelog(expectsUpdate = true)) },
+            ) { onOpen(Screen.ManagerChangelog.forUpdate()) },
             stage = updateViewModel.state,
             failed = updateViewModel.failure != null,
             download = updateViewModel::download,

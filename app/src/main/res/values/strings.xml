@@ -1786,6 +1786,7 @@ Details: %2$s"</string>
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
     <string name="manager_update_progress_size">%1$s / %2$s MB</string>
     <string name="manager_update_not_ready">This release is still being published. Try again in a few minutes</string>
+    <string name="manager_update_check_failed">Couldn\'t check for the update. Check your internet connection and try again</string>
     <string name="update_download_missing">The downloaded update is no longer available. Download it again</string>
     <string name="failed_to_check_updates">Failed to check for updates: %s</string>
     <string name="failed_to_download_update">Failed to download update: %s</string>

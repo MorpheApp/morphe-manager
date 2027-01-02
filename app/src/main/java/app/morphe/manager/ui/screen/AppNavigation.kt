@@ -402,7 +402,7 @@ private fun EntryProviderScope<Screen>.runOutcomeScreens(navigator: Navigator) {
             uid = screen.uid,
             sourceName = screen.sourceName,
             patcherVersion = screen.patcherVersion,
-            onUpdate = { navigator.replace(Screen.ManagerChangelog(expectsUpdate = true)) { it == screen } },
+            onUpdate = { navigator.replace(Screen.ManagerChangelog.forUpdate()) { it == screen } },
             onBack = { navigator.close(screen) }
         )
     }

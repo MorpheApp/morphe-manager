@@ -57,7 +57,9 @@ class ManagerUpdateRepository(
     // The channel of the latest request, the only one whose answer is still worth publishing
     private var requestedPrereleases: Boolean? = null
 
-    private class Resolved(val prereleases: Boolean, val at: Long, val update: ReleaseAsset?)
+    private class Resolved(val prereleases: Boolean, val at: Long, val check: AppUpdateCheck) {
+        val update: ReleaseAsset? get() = (check as? AppUpdateCheck.Available)?.asset
+    }
 
     @Volatile
     private var resolved: Resolved? = null
@@ -80,14 +82,15 @@ class ManagerUpdateRepository(
      * Resolves the update without repeating a check that just ran. Opening the manager asks for it
      * from more than one place at once - the home screen and the notification the app was launched
      * from - and every check is a round trip announcing the same release. Callers that arrive while
-     * one is in flight await it; those arriving right after it resolved reuse its result. Both
-     * hold only within one channel, so switching it always reaches the network.
+     * one is in flight await it; those arriving right after it resolved reuse its result, unless it failed,
+     * as a retry is then worth a request. Both hold only within one channel, so switching it always
+     * reaches the network.
      */
     private suspend fun awaitFetch(prereleases: Boolean): ReleaseAsset? {
         val pending = refreshMutex.withLock {
             requestedPrereleases = prereleases
             val last = resolved
-            if (last != null && last.prereleases == prereleases &&
+            if (last != null && last.prereleases == prereleases && last.check != AppUpdateCheck.Failed &&
                 System.currentTimeMillis() - last.at < RESULT_REUSE_WINDOW_MILLIS
             ) {
                 return last.update
@@ -107,15 +110,15 @@ class ManagerUpdateRepository(
 
     private suspend fun fetch(prereleases: Boolean): ReleaseAsset? {
         val check = releaseAPI.checkAppUpdate(prereleases)
-        val update = (check as? AppUpdateCheck.Available)?.asset
+        val result = Resolved(prereleases, System.currentTimeMillis(), check)
         refreshMutex.withLock {
             // A slower check for the previous channel must not overwrite the current one's answer
             if (prereleases == requestedPrereleases) {
-                resolved = Resolved(prereleases, System.currentTimeMillis(), update)
+                resolved = result
                 lastCheck.value = check
             }
         }
-        return update
+        return result.update
     }
 
     /**
