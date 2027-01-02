@@ -602,11 +602,17 @@ private fun EntryProviderScope<Screen>.settingsScreens(
     }
 
     entry<Screen.SettingsExport> { screen ->
-        SettingsExportScreen(onBack = { navigator.close(screen) })
+        SettingsExportScreen(
+            onOpenSigningKey = { navigator.open(Screen.AppSigningKey) },
+            onBack = { navigator.close(screen) }
+        )
     }
 
     entry<Screen.SettingsImport> { screen ->
-        SettingsImportScreen(onBack = { navigator.close(screen) })
+        SettingsImportScreen(
+            onOpenSigningKey = { navigator.open(Screen.AppSigningKey) },
+            onBack = { navigator.close(screen) }
+        )
     }
 
     entry<Screen.AccessTokens> { screen ->

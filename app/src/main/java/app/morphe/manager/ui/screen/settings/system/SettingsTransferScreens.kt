@@ -24,9 +24,17 @@ import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.Key
 import org.koin.androidx.compose.koinViewModel
 
-/** Page saving the parts of the settings picked on it to a file, which closes once they are. */
+/**
+ * Page saving the parts of the settings picked on it to a file, which closes once they are.
+ *
+ * @param onOpenSigningKey Opens the page of the one thing the file leaves out.
+ */
 @Composable
-fun SettingsExportScreen(onBack: () -> Unit, viewModel: ImportExportViewModel = koinViewModel()) {
+fun SettingsExportScreen(
+    onOpenSigningKey: () -> Unit,
+    onBack: () -> Unit,
+    viewModel: ImportExportViewModel = koinViewModel()
+) {
     val save = rememberDocumentSaver(JSON_MIMETYPE) { uri ->
         viewModel.exportManagerSettings(uri, onExported = onBack)
     }
@@ -35,13 +43,22 @@ fun SettingsExportScreen(onBack: () -> Unit, viewModel: ImportExportViewModel = 
         title = stringResource(R.string.settings_system_export_manager_settings_title),
         viewModel = viewModel,
         onExport = { save("morphe_manager_settings.json") },
+        onOpenSigningKey = onOpenSigningKey,
         onBack = onBack
     )
 }
 
-/** Page bringing the parts of the settings picked on it back from a file, which closes once they are. */
+/**
+ * Page bringing the parts of the settings picked on it back from a file, which closes once they are.
+ *
+ * @param onOpenSigningKey See [SettingsExportScreen].
+ */
 @Composable
-fun SettingsImportScreen(onBack: () -> Unit, viewModel: ImportExportViewModel = koinViewModel()) {
+fun SettingsImportScreen(
+    onOpenSigningKey: () -> Unit,
+    onBack: () -> Unit,
+    viewModel: ImportExportViewModel = koinViewModel()
+) {
     // Replace and Merge only differ for sources and patch selections, so the mode is asked only
     // when one of them is taken
     var pendingUri by rememberSaveable { mutableStateOf<Uri?>(null) }
@@ -63,6 +80,7 @@ fun SettingsImportScreen(onBack: () -> Unit, viewModel: ImportExportViewModel = 
         title = stringResource(R.string.settings_system_import_manager_settings_mode_title),
         viewModel = viewModel,
         onImport = pickFile,
+        onOpenSigningKey = onOpenSigningKey,
         onBack = onBack
     )
 
@@ -84,6 +102,7 @@ fun SettingsImportScreen(onBack: () -> Unit, viewModel: ImportExportViewModel = 
 private fun SettingsTransferPage(
     title: String,
     viewModel: ImportExportViewModel,
+    onOpenSigningKey: () -> Unit,
     onBack: () -> Unit,
     onImport: (() -> Unit)? = null,
     onExport: (() -> Unit)? = null
@@ -95,12 +114,6 @@ private fun SettingsTransferPage(
         onBack = onBack,
         footer = { ImportExportFooter(onImport, onExport, enabled = selected.isNotEmpty()) }
     ) {
-        // The parts below say what the file holds, so this says the one thing no settings backup
-        // carries: moving to a new phone with only this file would otherwise look like a complete one
-        Notice(
-            text = stringResource(R.string.settings_system_backup_signing_key_note),
-            icon = MaterialSymbols.Rounded.Key
-        )
         SettingsGroup {
             SettingsSection.entries.forEach { section ->
                 val isSelected = section in selected
@@ -113,6 +126,16 @@ private fun SettingsTransferPage(
                     leadingContent = { SelectionCheckIndicator(ToggleableState(isSelected)) }
                 )
             }
+        }
+        // No settings backup carries the key, and a move to a new phone with only this file would
+        // otherwise look like a complete one
+        SettingsGroup {
+            SettingsItem(
+                title = stringResource(R.string.settings_system_signing_key),
+                subtitle = stringResource(R.string.settings_system_backup_signing_key_note),
+                icon = MaterialSymbols.Rounded.Key,
+                onClick = onOpenSigningKey
+            )
         }
     }
 }

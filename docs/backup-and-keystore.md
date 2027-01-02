@@ -111,7 +111,8 @@ When **Sources** or **Patch selections** is ticked, Morphe asks how to apply the
 Unticked sections are left untouched in either mode.
 
 The keystore is not part of that file. It is exported on its own, as above, so a settings
-backup carries neither the signing key nor its credentials.
+backup carries neither the signing key nor its credentials. The **Signing key** row under the
+checkboxes opens its page.
 
 > [!NOTE]
 > Access tokens are only included if you turned on **Include in settings export** on the
