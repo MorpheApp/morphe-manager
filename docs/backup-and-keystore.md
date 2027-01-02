@@ -26,8 +26,7 @@ copy, every app you patched before becomes un-updatable in place.
 ## Exporting the keystore
 
 Open **Settings → Signing key**, in the **Backup** section. The page shows the key Morphe
-signs with: its alias, the date it was created, and its SHA-256 fingerprint. The badge beside
-the alias is tinted from that fingerprint, so two different keys look different at a glance.
+signs with: its alias, the date it was created, and its SHA-256 fingerprint, which a tap copies.
 Tap **Export** and Morphe writes a `Morphe.p12` file wherever you choose.
 
 <p align="center">
