@@ -9,9 +9,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 
 /** Height of a window that holds a pinned preview and still leaves the options most of its room. */
@@ -53,4 +56,18 @@ fun PreviewScaffold(
     ) {
         if (split) PageScrollColumn { preview() } else optionsPane()
     }
+}
+
+/** Frame around a preview showing a part of the app, cut off at its edges. */
+@Composable
+fun PreviewStage(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
+    val shape = RoundedCornerShape(Defaults.CornerExtraLarge)
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .cardBorder(CardBorder.neutral, shape)
+            .padding(Defaults.SpaceMedium),
+        content = content
+    )
 }

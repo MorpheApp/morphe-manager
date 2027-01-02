@@ -12,6 +12,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -69,50 +70,74 @@ fun <T> OptionGroup(
 }
 
 /**
- * An icon over a label, for a choice among a few: the appearance settings lay their themes,
- * backgrounds and modes out in these, and the color picker its modes.
+ * One choice of an [IconOptionGroup].
  *
- * @param compact Shorter, with a smaller icon, for a row of choices that sits inline on the tab
- *        rather than in a picker of its own.
+ * @param description What picking it does, or what it is set to, where that takes more than its [label].
+ */
+@Immutable
+data class IconOption<T>(val value: T, val icon: ImageVector, val label: String, val description: String? = null)
+
+/** An [OptionGroup] of named choices, each tile an icon over its label. */
+@Composable
+fun <T> IconOptionGroup(
+    options: List<IconOption<T>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    OptionGroup(items = options, modifier = modifier) { option, shape, interactionSource, itemModifier ->
+        val isSelected = option.value == selected
+        SelectionTile(
+            selected = isSelected,
+            onClick = { onSelect(option.value) },
+            label = option.label,
+            minHeight = if (isLandscape()) 72.dp else 64.dp,
+            modifier = itemModifier,
+            shape = shape,
+            interactionSource = interactionSource
+        ) {
+            Icon(
+                imageVector = option.icon,
+                contentDescription = null,
+                // Selected tiles carry what the tile resolved against its own fill, the rest keep
+                // the accent they are drawn in
+                tint = if (isSelected) LocalContentColor.current else MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(22.dp)
+            )
+        }
+    }
+}
+
+/**
+ * An [IconOptionGroup] for a few things set up one at a time, each tile wide enough to tell what its
+ * own is set to. The [selected] one is what the controls below it are for.
  */
 @Composable
-fun ModernIconOptionCard(
-    selected: Boolean,
-    onClick: () -> Unit,
-    icon: ImageVector,
-    label: String,
-    modifier: Modifier = Modifier,
-    compact: Boolean = false,
-    shape: CornerBasedShape = SelectionTileShape,
-    interactionSource: MutableInteractionSource? = null
+fun <T> DescribedOptionGroup(
+    options: List<IconOption<T>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    val windowSize = rememberWindowSize()
-    val iconSize = when {
-        compact -> 22.dp
-        windowSize.widthSizeClass == WindowWidthSizeClass.Compact -> 32.dp
-        windowSize.widthSizeClass == WindowWidthSizeClass.Medium -> 36.dp
-        else -> 40.dp
-    }
-
-    SelectionTile(
-        selected = selected,
-        onClick = onClick,
-        label = label,
-        minHeight = when {
-            compact -> if (isLandscape()) 72.dp else 64.dp
-            else -> if (isLandscape()) 92.dp else 80.dp
-        },
-        modifier = modifier,
-        shape = shape,
-        interactionSource = interactionSource
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            // Selected tiles carry what the tile resolved against its own fill, the rest keep
-            // the accent they are drawn in
-            tint = if (selected) LocalContentColor.current else MaterialTheme.colorScheme.primary,
-            modifier = Modifier.size(iconSize)
-        )
+    OptionGroup(items = options, modifier = modifier) { option, shape, interactionSource, itemModifier ->
+        SelectionTile(
+            selected = option.value == selected,
+            onClick = { onSelect(option.value) },
+            minHeight = 60.dp,
+            modifier = itemModifier,
+            shape = shape,
+            interactionSource = interactionSource
+        ) {
+            IconTextRow(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceSmall),
+                leadingContent = { ThemedIcon(icon = option.icon) },
+                title = option.label,
+                description = option.description,
+                titleColor = LocalContentColor.current,
+                descriptionColor = LocalContentColor.current
+            )
+        }
     }
 }

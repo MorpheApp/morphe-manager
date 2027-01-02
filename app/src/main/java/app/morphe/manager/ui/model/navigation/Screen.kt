@@ -117,6 +117,10 @@ sealed interface Screen : NavKey {
     @Serializable
     data object CardSwipes : Screen
 
+    /** The scale the interface is drawn at. */
+    @Serializable
+    data object UiScale : Screen
+
     /** The launcher icon, built from a background and a logo. */
     @Serializable
     data object LauncherIcon : Screen

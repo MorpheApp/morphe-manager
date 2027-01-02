@@ -358,18 +358,11 @@ private fun UpdateIntervalSetting(
                 leadingContent = { ThemedIcon(icon = MaterialSymbols.Rounded.Schedule) },
                 title = title
             )
-            OptionGroup(items = ScheduleInterval.entries) { interval, shape, source, itemModifier ->
-                ModernIconOptionCard(
-                    selected = interval == selected,
-                    onClick = { onSelect(interval) },
-                    icon = interval.icon,
-                    label = stringResource(interval.labelResId),
-                    modifier = itemModifier,
-                    compact = true,
-                    shape = shape,
-                    interactionSource = source
-                )
-            }
+            IconOptionGroup(
+                options = ScheduleInterval.entries.map { IconOption(it, it.icon, stringResource(it.labelResId)) },
+                selected = selected,
+                onSelect = onSelect
+            )
         }
     }
 }

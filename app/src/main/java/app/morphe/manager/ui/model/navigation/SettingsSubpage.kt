@@ -30,6 +30,14 @@ enum class SettingsSubpage(
         R.string.appearance,
         R.string.settings_section_appearance_summary
     ),
+    THEME(
+        R.string.settings_appearance_theme,
+        summaryRes = null
+    ),
+    EFFECTS(
+        R.string.settings_appearance_effects,
+        summaryRes = null
+    ),
     NOTIFICATIONS(
         R.string.settings_system_notifications,
         R.string.settings_system_notifications_description

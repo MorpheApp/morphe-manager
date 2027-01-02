@@ -10,7 +10,6 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -19,6 +18,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -35,42 +35,35 @@ import app.morphe.manager.ui.theme.toHexString
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
-private val MODE_OPTIONS = listOf(
-    AppCardColorMode.DEFAULT to MaterialSymbols.Rounded.Apps,
-    AppCardColorMode.ACCENT to MaterialSymbols.Rounded.Palette,
-    AppCardColorMode.GRADIENT to MaterialSymbols.Rounded.Gradient,
-    AppCardColorMode.SOLID to MaterialSymbols.Rounded.Circle
-)
-
 /** Tap target around each color stop, which also sets where the track between them ends. */
 private val StopTargetSize = 48.dp
 
 /**
- * The colors home app cards wear, drawn without a card of its own: a home card wearing them, the
- * mode as a row of tiles, and for a custom mode its color stops along the track they run over.
- * Every pick is saved at once, and the card follows it through the theme like the home screen does.
+ * The colors app and source cards wear: the mode, and for a custom one its color stops along the
+ * track they run over. Every pick is saved at once, and the cards follow it through the theme.
+ *
+ * @param rows See [OptionSection].
  */
 @Composable
-fun AppCardColorSelector(
+internal fun CardColorsSection(
     mode: AppCardColorMode,
     values: AppCardColorValues,
     onModeSelected: (AppCardColorMode) -> Unit,
-    onColorSelected: (AppCardColorStop, String) -> Unit
+    onColorSelected: (AppCardColorStop, String) -> Unit,
+    rows: @Composable () -> Unit
 ) {
     var editingStop by remember { mutableStateOf<AppCardColorStop?>(null) }
 
-    // Bundle-bound stops have no single color of their own, so they resolve against the colors
-    // of the app the preview card stands for
-    val previewApp = rememberPreviewApp()
-    val previewAppColors = previewApp?.gradientColors ?: AppCardColorDefaults.defaultGradientColors
-    val previewBundleColor = previewAppColors[0]
+    // Bundle-bound stops have no single color of their own, so they resolve against the color of
+    // the app the preview card stands for
+    val bundleColor = (rememberPreviewApp()?.gradientColors ?: AppCardColorDefaults.defaultGradientColors).first()
     val gradientColors = AppCardColorDefaults.gradientColors(
         startHex = values.startHex,
         middleHex = values.middleHex,
         endHex = values.endHex,
-        bundleColor = previewBundleColor
+        bundleColor = bundleColor
     )
-    val solidColor = AppCardColorDefaults.solidColors(values.solidHex, previewBundleColor)[0]
+    val solidColor = AppCardColorDefaults.solidColors(values.solidHex, bundleColor)[0]
     val colorOf = { stop: AppCardColorStop ->
         when (stop) {
             AppCardColorStop.START -> gradientColors[0]
@@ -80,45 +73,25 @@ fun AppCardColorSelector(
         }
     }
 
-    FoldingColumn(spacing = Defaults.SpaceMedium, modifier = Modifier.padding(Defaults.SpaceLarge)) {
-        Text(
-            text = stringResource(R.string.settings_appearance_app_card_colors),
-            style = MaterialTheme.typography.titleSmall,
-            color = MaterialTheme.colorScheme.onSurface
-        )
-
-        DisplayOnly {
-            PreviewAppCard(app = previewApp, appColors = previewAppColors)
-        }
-
-        OptionGroup(items = MODE_OPTIONS) { [optionMode, icon], shape, source, itemModifier ->
-            ModernIconOptionCard(
-                selected = optionMode == mode,
-                onClick = { onModeSelected(optionMode) },
-                icon = icon,
-                label = stringResource(optionMode.labelResId),
-                modifier = itemModifier,
-                compact = true,
-                shape = shape,
-                interactionSource = source
-            )
-        }
-
-        Text(
-            text = stringResource(mode.descriptionResId),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-
-        FoldingCrossfade(value = mode.stops.takeIf { it.isNotEmpty() }) { stops ->
-            ColorStopTrack(
-                stops = stops,
-                values = values,
-                colorOf = colorOf,
-                onStopClick = { editingStop = it }
-            )
-        }
-    }
+    OptionSection(
+        title = stringResource(R.string.settings_appearance_app_card_colors),
+        options = AppCardColorMode.entries.map {
+            IconOption(it, it.icon, stringResource(it.labelResId), stringResource(it.descriptionResId))
+        },
+        selected = mode,
+        onSelect = onModeSelected,
+        details = {
+            FoldingCrossfade(value = mode.stops.takeIf { it.isNotEmpty() }) { stops ->
+                ColorStopTrack(
+                    stops = stops,
+                    values = values,
+                    colorOf = colorOf,
+                    onStopClick = { editingStop = it }
+                )
+            }
+        },
+        rows = rows
+    )
 
     editingStop?.let { stop ->
         ColorPickerDialog(
@@ -140,6 +113,14 @@ fun AppCardColorSelector(
         )
     }
 }
+
+private val AppCardColorMode.icon: ImageVector
+    get() = when (this) {
+        AppCardColorMode.DEFAULT -> MaterialSymbols.Rounded.Apps
+        AppCardColorMode.ACCENT -> MaterialSymbols.Rounded.Palette
+        AppCardColorMode.GRADIENT -> MaterialSymbols.Rounded.Gradient
+        AppCardColorMode.SOLID -> MaterialSymbols.Rounded.Circle
+    }
 
 /** The stops a [AppCardColorMode] lets the user pick, in the order the card runs through them. */
 private val AppCardColorMode.stops: List<AppCardColorStop>

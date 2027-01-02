@@ -92,7 +92,7 @@ fun LauncherIconScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = k
     PreviewScaffold(
         title = stringResource(R.string.settings_appearance_app_icon_selector_title),
         onBack = onBack,
-        preview = { IconPreviewCard(pending) },
+        preview = { LauncherIconPreview(pending) },
         footer = {
             AppButton(
                 text = stringResource(R.string.apply),
@@ -141,10 +141,9 @@ private const val BACKGROUND_COLUMNS = 4
 
 /** The icon being built, large enough to tell its details, beside the name it goes by in the settings. */
 @Composable
-private fun IconPreviewCard(icon: AppIcon) {
-    SurfaceCard(showBorder = true, cornerRadius = Defaults.CornerLargeIncreased) {
+private fun LauncherIconPreview(icon: AppIcon) {
+    PreviewStage {
         Row(
-            modifier = Modifier.padding(Defaults.SpaceLarge),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
         ) {

@@ -206,19 +206,14 @@ fun ColorPickerDialog(
         // A custom color or the one the toggle follows, picked the way the settings pick a mode
         val modes: @Composable () -> Unit = {
             if (toggle != null) {
-                val customLabel = stringResource(R.string.custom_color)
-                OptionGroup(items = listOf(false, true)) { follows, shape, source, itemModifier ->
-                    ModernIconOptionCard(
-                        selected = useToggle == follows,
-                        onClick = { useToggle = follows },
-                        icon = if (follows) MaterialSymbols.Rounded.Apps else MaterialSymbols.Rounded.Colorize,
-                        label = if (follows) toggle.label else customLabel,
-                        modifier = itemModifier,
-                        compact = true,
-                        shape = shape,
-                        interactionSource = source
-                    )
-                }
+                IconOptionGroup(
+                    options = listOf(
+                        IconOption(false, MaterialSymbols.Rounded.Colorize, stringResource(R.string.custom_color)),
+                        IconOption(true, MaterialSymbols.Rounded.Apps, toggle.label)
+                    ),
+                    selected = useToggle,
+                    onSelect = { useToggle = it }
+                )
             }
         }
 

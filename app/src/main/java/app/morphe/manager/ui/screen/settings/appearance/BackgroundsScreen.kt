@@ -125,19 +125,11 @@ fun BackgroundsScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = ko
             }
 
             FoldingVisibility(visible = selectedBackground == BackgroundType.RANDOM) {
-                // Vertical tiles so the interval labels never truncate
-                OptionGroup(items = RandomInterval.entries) { interval, shape, interactionSource, itemModifier ->
-                    ModernIconOptionCard(
-                        selected = selectedInterval == interval,
-                        onClick = { viewModel.setRandomInterval(interval) },
-                        icon = intervalIcon(interval),
-                        label = stringResource(interval.labelResId),
-                        modifier = itemModifier,
-                        compact = true,
-                        shape = shape,
-                        interactionSource = interactionSource
-                    )
-                }
+                IconOptionGroup(
+                    options = RandomInterval.entries.map { IconOption(it, intervalIcon(it), stringResource(it.labelResId)) },
+                    selected = selectedInterval,
+                    onSelect = viewModel::setRandomInterval
+                )
             }
 
             SettingsGroup {

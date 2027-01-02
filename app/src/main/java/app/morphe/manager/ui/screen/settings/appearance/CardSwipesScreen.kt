@@ -8,15 +8,11 @@ package app.morphe.manager.ui.screen.settings.appearance
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.ui.screen.home.icon
@@ -74,13 +70,15 @@ fun CardSwipesScreen(onBack: () -> Unit, viewModel: ThemeSettingsViewModel = koi
         onBack = onBack,
         preview = {
             Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)) {
-                SwipeableCardContainer(
-                    start = towardStart.side(previewPackage) { editsStart = true },
-                    end = towardEnd.side(previewPackage) { editsStart = false },
-                    offsetX = offsetX
-                ) {
-                    DisplayOnly {
-                        PreviewAppCard(previewApp)
+                PreviewStage {
+                    SwipeableCardContainer(
+                        start = towardStart.side(previewPackage) { editsStart = true },
+                        end = towardEnd.side(previewPackage) { editsStart = false },
+                        offsetX = offsetX
+                    ) {
+                        DisplayOnly {
+                            PreviewAppCard(previewApp)
+                        }
                     }
                 }
                 SwipeDirections(
@@ -122,31 +120,22 @@ private fun SwipeDirections(
 ) {
     // The group is mirrored in RTL along with the directions, so each stands on the side it is swiped to
     val rtl = isRtl()
-    OptionGroup(items = listOf(true, false)) { start, shape, source, itemModifier ->
-        val action = if (start) towardStart else towardEnd
-        SelectionTile(
-            selected = editsStart == start,
-            onClick = { onEdit(start) },
-            minHeight = 60.dp,
-            modifier = itemModifier,
-            shape = shape,
-            interactionSource = source
-        ) {
-            IconTextRow(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceSmall),
-                leadingContent = { ThemedIcon(icon = action.icon) },
-                title = stringResource(
+    DescribedOptionGroup(
+        options = listOf(true, false).map { start ->
+            val action = if (start) towardStart else towardEnd
+            IconOption(
+                value = start,
+                icon = action.icon,
+                label = stringResource(
                     if (start != rtl) R.string.settings_appearance_swipes_left
                     else R.string.settings_appearance_swipes_right
                 ),
-                description = stringResource(action.labelRes),
-                titleColor = LocalContentColor.current,
-                descriptionColor = LocalContentColor.current
+                description = stringResource(action.labelRes)
             )
-        }
-    }
+        },
+        selected = editsStart,
+        onSelect = onEdit
+    )
 }
 
 /** Whether a swipe for the action slides the card, rather than leaving it in place. */

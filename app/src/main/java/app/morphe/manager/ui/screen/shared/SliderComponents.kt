@@ -277,36 +277,36 @@ fun SliderScaleLabel(text: String) {
     )
 }
 
-/**
- * A setting picked on a slider, drawn without a card of its own: its [title] and the picked [value]
- * over the [slider], then any [footer] the setting needs.
- *
- * The footer is laid out without gaps of its own, so what it folds away leaves none behind;
- * each part of it brings its own top padding.
- */
+/** A setting picked on a slider, standing on its own: its [title] and the picked [value] over the track. */
 @Composable
-fun TitledSlider(
+fun SettingsSliderItem(
     title: String,
     value: String,
-    slider: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
-    footer: @Composable ColumnScope.() -> Unit = {}
+    state: SliderState,
+    onValueChange: (Float) -> Unit,
+    onValueChangeFinished: (() -> Unit)? = null
 ) {
-    Column(modifier = modifier.fillMaxWidth()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
-            )
-            Text(
-                text = value,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+    SettingsItemCard(onClick = null, showBorder = true) {
+        Column(modifier = Modifier.fillMaxWidth().padding(Defaults.SpaceLarge)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.weight(1f)
+                )
+                Text(
+                    text = value,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Slider(
+                state = state,
+                onValueChange = onValueChange,
+                onValueChangeFinished = onValueChangeFinished,
+                modifier = Modifier.fillMaxWidth()
             )
         }
-        slider()
-        footer()
     }
 }

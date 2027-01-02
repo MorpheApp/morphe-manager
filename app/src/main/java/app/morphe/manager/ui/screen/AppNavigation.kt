@@ -40,6 +40,7 @@ import app.morphe.manager.ui.screen.settings.appearance.BackgroundsScreen
 import app.morphe.manager.ui.screen.settings.appearance.CardSwipesScreen
 import app.morphe.manager.ui.screen.settings.appearance.LauncherIconScreen
 import app.morphe.manager.ui.screen.settings.appearance.TranslationLanguageScreen
+import app.morphe.manager.ui.screen.settings.appearance.UiScaleScreen
 import app.morphe.manager.ui.screen.settings.system.AboutScreen
 import app.morphe.manager.ui.screen.settings.system.AppSigningKeyScreen
 import app.morphe.manager.ui.screen.settings.system.InstallerChoiceScreen
@@ -579,6 +580,10 @@ private fun EntryProviderScope<Screen>.settingsScreens(
 
     entry<Screen.CardSwipes> { screen ->
         CardSwipesScreen(onBack = { navigator.close(screen) })
+    }
+
+    entry<Screen.UiScale> { screen ->
+        UiScaleScreen(onBack = { navigator.close(screen) })
     }
 
     entry<Screen.LauncherIcon> { screen ->

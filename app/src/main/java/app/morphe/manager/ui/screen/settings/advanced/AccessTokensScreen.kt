@@ -111,18 +111,11 @@ fun AccessTokensScreen(onBack: () -> Unit, viewModel: AccessTokensViewModel = ko
             }
         }
     ) {
-        OptionGroup(items = TokenHost.entries) { host, shape, interactionSource, itemModifier ->
-            ModernIconOptionCard(
-                selected = host == shownHost,
-                onClick = { viewModel.shownHost = host },
-                icon = host.codeHost.icon,
-                label = host.codeHost.label,
-                modifier = itemModifier,
-                compact = true,
-                shape = shape,
-                interactionSource = interactionSource
-            )
-        }
+        IconOptionGroup(
+            options = TokenHost.entries.map { IconOption(it, it.codeHost.icon, it.codeHost.label) },
+            selected = shownHost,
+            onSelect = { viewModel.shownHost = it }
+        )
 
         SettingsSection(title = shownHost.tokenName, icon = MaterialSymbols.Rounded.Key) {
             Column {
