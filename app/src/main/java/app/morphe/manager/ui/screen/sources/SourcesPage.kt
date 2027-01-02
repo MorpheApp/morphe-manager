@@ -73,13 +73,15 @@ fun SourcesPage(
     onHeaderHeightChange: (Dp) -> Unit = {},
     onOpen: (Screen) -> Unit = {}
 ) {
+    // The local source a file is being picked for, saved as the picker may outlive the app
+    var awaitingFileUid by rememberSaveable { mutableStateOf<Int?>(null) }
     // Replacing the file of a local source keeps its uid, so the patch selection and options
     // stay attached instead of being stranded on a freshly added second source
     val openLocalBundleUpdatePicker = rememberAdaptiveFilePicker(
         mimeTypes = MPP_FILE_MIME_TYPES,
         onResult = { uri ->
-            val uid = homeViewModel.sources.localBundleUpdateUid
-            homeViewModel.sources.localBundleUpdateUid = null
+            val uid = awaitingFileUid
+            awaitingFileUid = null
             if (uri != null && uid != null) homeViewModel.sources.updateLocalSource(uid, uri)
         }
     )
@@ -102,7 +104,7 @@ fun SourcesPage(
             // which can only be picked for one at a time
             val local = bundles.singleOrNull()?.takeUnless { it is RemotePatchBundle }
             if (local != null) {
-                homeViewModel.sources.localBundleUpdateUid = local.uid
+                awaitingFileUid = local.uid
                 openLocalBundleUpdatePicker()
             } else {
                 homeViewModel.sources.updateSources(bundles.filterIsInstance<RemotePatchBundle>())

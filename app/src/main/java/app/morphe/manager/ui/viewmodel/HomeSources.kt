@@ -10,8 +10,6 @@ import android.content.ContentResolver
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.RemotePatchBundle
@@ -77,9 +75,6 @@ class HomeSources(
      */
     fun addSources(urls: List<String>, files: List<PickedBundle>, options: NewSourceOptions) =
         add(urls, files.mapNotNull { importOf(it.uri, it.check) }, options)
-
-    /** Local source waiting for a replacement file, so the picker result knows what it updates. */
-    var localBundleUpdateUid by mutableStateOf<Int?>(null)
 
     /** Downloads the patch updates a check left to the user, as the user asked for them. */
     fun downloadPendingUpdates() {
