@@ -33,14 +33,14 @@ enum class HeaderTheme(
 ) {
     Light(
         image = HeaderImage.Theme.LIGHT,
-        titleResId = R.string.header_creator_light_theme,
+        titleResId = R.string.settings_appearance_light,
         bar = Color.White,
         content = Color(0xFF0F0F0F),
         field = Color(0xFFF2F2F2)
     ),
     Dark(
         image = HeaderImage.Theme.DARK,
-        titleResId = R.string.header_creator_dark_theme,
+        titleResId = R.string.settings_appearance_dark,
         bar = Color(0xFF0F0F0F),
         content = Color.White,
         field = Color(0xFF272727)

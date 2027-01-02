@@ -15,6 +15,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -55,6 +56,12 @@ fun HeaderCreatorScreen(
     onBack: () -> Unit,
     viewModel: HeaderCreatorViewModel = koinViewModel { parametersOf(packageName) }
 ) {
+    val layout = viewModel.layout
+    var editedTheme by rememberSaveable { mutableStateOf(layout.themes.first()) }
+    val variant = viewModel.variants.first { it.theme == editedTheme }
+    val picture = variant.picture
+    val openPicker = rememberPickedImagePicker(variant::pick)
+
     // Folder picker for saving
     val openFolderPicker = rememberFolderPickerWithPermission { folder -> viewModel.create(folder, onCreated) }
 
@@ -72,68 +79,63 @@ fun HeaderCreatorScreen(
         createEnabled = viewModel.variants.all { it.picture != null },
         isCreating = viewModel.isCreating,
         onCreate = openFolderPicker,
-        onBack = onBack
+        onBack = onBack,
+        stage = {
+            Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)) {
+                HeaderEditor(
+                    layout = layout,
+                    theme = editedTheme,
+                    picture = picture,
+                    transform = variant.transform,
+                    onTransformChange = { variant.transform = it },
+                    onSelectImage = openPicker
+                )
+                AppBarPreview(layout, editedTheme, picture, variant.transform)
+                if (viewModel.variants.size > 1) {
+                    HeaderThemes(viewModel.variants, edited = editedTheme, onEdit = { editedTheme = it })
+                }
+            }
+        }
     ) {
-        viewModel.variants.forEach { variant -> HeaderVariantCard(viewModel.layout, variant) }
+        if (picture == null) {
+            Footnote(text = stringResource(R.string.adaptive_icon_guide_png_title))
+        } else {
+            PictureControls(
+                transform = variant.transform,
+                resetTo = ImageTransform(),
+                scaleRange = HeaderScaleRange,
+                onTransformChange = { variant.transform = it },
+                onChangeImage = openPicker
+            )
+        }
     }
 }
 
-/** Card of one theme's header: its editor, the app bar it lands in, and its size controls. */
+/** The themes the app takes a header for, each telling whether it has a picture yet. */
 @Composable
-private fun HeaderVariantCard(layout: HeaderLayout, variant: HeaderVariant) {
-    val openPicker = rememberPickedImagePicker(variant::pick)
-
-    CreatorCard(title = stringResource(variant.theme.titleResId)) {
-        HeaderEditor(
-            layout = layout,
-            theme = variant.theme,
-            picture = variant.picture,
-            transform = variant.transform,
-            onTransformChange = { variant.transform = it },
-            onSelectImage = openPicker
-        )
-
-        if (variant.picture != null) {
-            Text(
-                text = stringResource(R.string.adaptive_icon_gesture_hint),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
-            )
-        }
-
-        Text(
-            text = stringResource(R.string.adaptive_icon_preview),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-        AppBarPreview(layout, variant.theme, variant.picture, variant.transform)
-
-        if (variant.picture != null) {
-            ScaleSliderRow(
-                value = variant.transform.scale,
-                onValueChange = { variant.transform = variant.transform.copy(scale = it) },
-                valueRange = HeaderScaleRange
-            ) {
-                SliderResetAction(
-                    visible = variant.transform != ImageTransform(),
-                    contentDescription = stringResource(R.string.adaptive_icon_reset_transform),
-                    onReset = { variant.transform = ImageTransform() }
+private fun HeaderThemes(variants: List<HeaderVariant>, edited: HeaderTheme, onEdit: (HeaderTheme) -> Unit) {
+    DescribedOptionGroup(
+        options = variants.map { variant ->
+            IconOption(
+                value = variant.theme,
+                icon = when (variant.theme) {
+                    HeaderTheme.Light -> MaterialSymbols.Rounded.Light_mode
+                    HeaderTheme.Dark -> MaterialSymbols.Rounded.Dark_mode
+                },
+                label = stringResource(variant.theme.titleResId),
+                description = stringResource(
+                    if (variant.picture == null) R.string.adaptive_icon_select_image
+                    else R.string.ready
                 )
-            }
-
-            AppOutlinedButton(
-                text = stringResource(R.string.adaptive_icon_change_image),
-                onClick = openPicker,
-                icon = MaterialSymbols.Rounded.Image,
-                modifier = Modifier.fillMaxWidth()
             )
-        }
-    }
+        },
+        selected = edited,
+        onSelect = onEdit
+    )
 }
 
 /**
- * The header slot enlarged to the card's width, over the app bar's color. The stock logo's place is
+ * The header slot enlarged to the page's width, over the app bar's color. The stock logo's place is
  * outlined, and guides show while the picture is moved. Without a picture, a tap picks one.
  */
 @Composable

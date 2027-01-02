@@ -6,12 +6,12 @@
 package app.morphe.manager.ui.screen.shared
 
 import android.app.WallpaperManager
+import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.Build
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -38,7 +38,6 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
@@ -63,8 +62,6 @@ import app.morphe.manager.ui.viewmodel.IconCreatorViewModel
 import app.morphe.manager.util.*
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -77,8 +74,10 @@ private object AdaptiveIconConfig {
     // the notification canvas and spans this share of the themed layer
     const val FALLBACK_THEMED_LOGO_FRACTION = 0.44f
 
-    // Leaves room around the editor to scroll the page without dragging the picture
-    val EDITOR_MAX_WIDTH = 260.dp
+    // Share of the row the editor takes beside the preview, up to a size that leaves the
+    // controls below most of the window
+    const val EDITOR_FRACTION = 0.62f
+    val EDITOR_MAX_SIZE = 240.dp
     val LAUNCHER_ICON_SIZE = 56.dp
     val SCRIM = Color.Black.copy(alpha = 0.55f)
 }
@@ -110,7 +109,6 @@ fun IconCreatorScreen(
     var showColorPicker by rememberSaveable { mutableStateOf(false) }
 
     val openForegroundPicker = rememberPickedImagePicker(viewModel::pick)
-    val resetDescription = stringResource(R.string.adaptive_icon_reset_transform)
 
     // The patch keeps its Morphe logo for the icons a picture without transparency cannot be cut into
     val morpheLogo = rememberDrawablePainter(
@@ -138,62 +136,58 @@ fun IconCreatorScreen(
         createEnabled = picture != null,
         isCreating = viewModel.isCreating,
         onCreate = openFolderPicker,
-        onBack = onBack
-    ) {
-        // The picture placed on the icon, with the image picked right on the editor
-        CreatorCard(title = stringResource(R.string.adaptive_icon_launcher)) {
-            IconEditor(
-                foreground = picture?.image,
-                maxScale = picture?.maxIconScale() ?: IconMeasures.MAX_SCALE,
-                background = background,
-                transform = transform,
-                onTransformChange = { viewModel.transform = it },
-                onSelectImage = openForegroundPicker,
-                modifier = Modifier.align(Alignment.CenterHorizontally)
-            )
-
-            if (picture != null) {
-                Text(
-                    text = stringResource(R.string.adaptive_icon_gesture_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.align(Alignment.CenterHorizontally)
-                )
-
-                // Adaptive scale slider
-                ScaleSliderRow(
-                    value = transform.scale,
-                    onValueChange = { viewModel.transform = transform.copy(scale = it) },
-                    valueRange = IconMeasures.MIN_SCALE..picture.maxIconScale()
+        onBack = onBack,
+        stage = {
+            BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                val side = minOf(maxWidth * AdaptiveIconConfig.EDITOR_FRACTION, AdaptiveIconConfig.EDITOR_MAX_SIZE)
+                Row(
+                    // As tall as the editor, and taller only where a large font needs it
+                    modifier = Modifier.height(IntrinsicSize.Max),
+                    horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
                 ) {
-                    SliderResetAction(
-                        visible = transform != picture.startingTransform(),
-                        contentDescription = resetDescription,
-                        onReset = { viewModel.transform = picture.startingTransform() }
+                    IconEditor(
+                        foreground = picture?.image,
+                        maxScale = picture?.maxIconScale() ?: IconMeasures.MAX_SCALE,
+                        background = background,
+                        transform = transform,
+                        onTransformChange = { viewModel.transform = it },
+                        onSelectImage = openForegroundPicker,
+                        modifier = Modifier.size(side)
+                    )
+                    HomeScreenPreview(
+                        picture = picture,
+                        background = background,
+                        transform = transform,
+                        notificationScale = viewModel.notificationScale,
+                        logoFallback = logoFallback,
+                        modifier = Modifier.weight(1f).fillMaxHeight()
                     )
                 }
-
-                FoldingColumn(spacing = Defaults.SpaceMedium) {
-                    AppOutlinedButton(
-                        text = stringResource(R.string.adaptive_icon_change_image),
-                        onClick = openForegroundPicker,
-                        icon = MaterialSymbols.Rounded.Image,
-                        modifier = Modifier.fillMaxWidth()
+            }
+        }
+    ) {
+        SettingsSection(title = stringResource(R.string.adaptive_icon_launcher)) {
+            if (picture == null) {
+                Footnote(text = stringResource(R.string.adaptive_icon_guide_png_title))
+            } else {
+                PictureControls(
+                    transform = transform,
+                    resetTo = picture.startingTransform(),
+                    scaleRange = IconMeasures.MIN_SCALE..picture.maxIconScale(),
+                    onTransformChange = { viewModel.transform = it },
+                    onChangeImage = openForegroundPicker
+                )
+                if (picture.isOpaque) {
+                    Footnote(
+                        text = stringResource(R.string.adaptive_icon_no_transparency_warning),
+                        tone = SemanticTone.Warning
                     )
-
-                    // Transparency warning shown when the selected image has no transparent pixels
-                    FoldingVisibility(visible = picture.isOpaque) {
-                        Footnote(
-                            text = stringResource(R.string.adaptive_icon_no_transparency_warning),
-                            tone = SemanticTone.Warning
-                        )
-                    }
                 }
             }
         }
 
-        // Background color, picked the way every color in the app is
-        CreatorCard(title = stringResource(R.string.adaptive_icon_background_color)) {
+        // Picked the way every color in the app is
+        SettingsSection(title = stringResource(R.string.adaptive_icon_background_color)) {
             ColorPresetGrid(
                 colors = BackgroundPresetColors,
                 selected = background,
@@ -202,38 +196,14 @@ fun IconCreatorScreen(
             )
         }
 
-        // Every icon the patch installs, as the device shows it
-        CreatorCard(title = stringResource(R.string.adaptive_icon_preview)) {
-            HomeScreenPreview(
-                appName = KnownApps.getAppName(packageName),
-                foreground = picture?.image,
-                background = background,
-                transform = transform,
-                themedFallback = logoFallback
-            )
-
-            // Status bar notification preview
-            Text(
-                text = stringResource(R.string.notification_icon_preview),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            StatusBarPreview(
-                picture = picture,
-                scale = viewModel.notificationScale,
-                fallback = logoFallback
-            )
-
-            // Notification scale slider
-            if (picture?.isOpaque == false) {
-                ScaleSliderRow(
-                    value = viewModel.notificationScale,
-                    onValueChange = { viewModel.notificationScale = it },
-                    valueRange = IconMeasures.MIN_SCALE..IconMeasures.MAX_NOTIFICATION_SCALE
-                ) {
-                    SliderResetAction(
-                        visible = viewModel.notificationScale != 1f,
-                        contentDescription = resetDescription,
+        if (picture?.isOpaque == false) {
+            SettingsSection(title = stringResource(R.string.adaptive_icon_guide_notification_title)) {
+                SettingsGroup {
+                    PictureScaleSetting(
+                        scale = viewModel.notificationScale,
+                        range = IconMeasures.MIN_SCALE..IconMeasures.MAX_NOTIFICATION_SCALE,
+                        onScaleChange = { viewModel.notificationScale = it },
+                        resettable = viewModel.notificationScale != 1f,
                         onReset = { viewModel.notificationScale = 1f }
                     )
                 }
@@ -243,7 +213,7 @@ fun IconCreatorScreen(
 
     // Color picker dialog
     if (showColorPicker) {
-        // The presets are already on the card behind the dialog, so repeating them inside it
+        // The presets are already on the page behind the dialog, so repeating them inside it
         // would only push the panel down
         ColorPickerDialog(
             title = stringResource(R.string.adaptive_icon_background_color),
@@ -322,9 +292,6 @@ private fun IconEditor(
 
     Box(
         modifier = modifier
-            .widthIn(max = AdaptiveIconConfig.EDITOR_MAX_WIDTH)
-            .fillMaxWidth()
-            .aspectRatio(1f)
             .clip(shape)
             .then(input)
             .drawWithCache {
@@ -374,17 +341,17 @@ private data class Backdrop(val base: Color, val accent: Color)
 @Composable
 private fun rememberBackdrop(): Backdrop {
     val context = LocalContext.current
-    val fallback = Backdrop(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.tertiaryContainer)
-    val wallpaper by produceState<Backdrop?>(null) {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) return@produceState
-        value = withContext(Dispatchers.Default) {
-            WallpaperManager.getInstance(context).getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
-        }?.let { colors ->
-            val base = Color(colors.primaryColor.toArgb())
-            Backdrop(base, colors.secondaryColor?.let { Color(it.toArgb()) } ?: base.darken(0.2f))
-        }
-    }
-    return wallpaper ?: fallback
+    // The system keeps them at hand, and read any later they would flash over the theme's
+    return remember(context) { wallpaperBackdrop(context) }
+        // Neutral, as an icon starts on the theme's own color and would be lost on it
+        ?: Backdrop(MaterialTheme.colorScheme.surfaceVariant, MaterialTheme.colorScheme.tertiaryContainer)
+}
+
+private fun wallpaperBackdrop(context: Context): Backdrop? {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O_MR1) return null
+    val colors = WallpaperManager.getInstance(context).getWallpaperColors(WallpaperManager.FLAG_SYSTEM) ?: return null
+    val base = Color(colors.primaryColor.toArgb())
+    return Backdrop(base, colors.secondaryColor?.let { Color(it.toArgb()) } ?: base.darken(0.2f))
 }
 
 /** Colors the launcher draws themed icons in, the background first. */
@@ -403,47 +370,56 @@ private fun themedIconColors(): Pair<Color, Color> {
     return MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
 }
 
-/** The standard and the themed launcher icon side by side, over the wallpaper's colors. */
+/**
+ * A home screen in miniature over the wallpaper's colors: the notification icon in its status bar,
+ * and the standard and the themed launcher icon under it.
+ */
 @Composable
 private fun HomeScreenPreview(
-    appName: String,
-    foreground: ImageBitmap?,
+    picture: PickedImage?,
     background: Color,
     transform: ImageTransform,
-    themedFallback: Painter?
+    notificationScale: Float,
+    logoFallback: Painter?,
+    modifier: Modifier = Modifier
 ) {
     val backdrop = rememberBackdrop()
-    val labelColor = remember(backdrop) { backdrop.base.contrastingContent() }
+    val contentColor = remember(backdrop) { backdrop.base.contrastingContent() }
     val [themedBackground, themedForeground] = themedIconColors()
 
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(168.dp)
-            .clip(RoundedCornerShape(Defaults.CornerLarge))
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(Defaults.CornerLargeIncreased))
             .background(backdrop.base)
             .drawBehind {
                 // Kept to the corner, since labels are colored for the base and lose contrast on it
-                drawCircle(backdrop.accent, radius = size.height * 0.5f, center = Offset(size.width, 0f))
+                drawCircle(backdrop.accent, radius = size.width * 0.4f, center = Offset(size.width, size.height))
             },
-        contentAlignment = Alignment.Center
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraExtraLarge)) {
+        StatusBar(
+            picture = picture,
+            scale = notificationScale,
+            logoFallback = logoFallback,
+            contentColor = contentColor
+        )
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.SpaceEvenly
+        ) {
             LauncherIcon(
-                label = appName,
                 caption = stringResource(R.string.adaptive_icon_standard),
-                labelColor = labelColor
-            ) { side -> drawIconLayers(side, background, foreground, transform) }
+                captionColor = contentColor
+            ) { side -> drawIconLayers(side, background, picture?.image, transform) }
             LauncherIcon(
-                label = appName,
                 caption = stringResource(R.string.adaptive_icon_themed),
-                labelColor = labelColor
+                captionColor = contentColor
             ) { side ->
-                if (themedFallback != null) {
+                if (logoFallback != null) {
                     drawRect(themedBackground, size = Size(side, side))
-                    drawCenteredLogo(themedFallback, side, AdaptiveIconConfig.FALLBACK_THEMED_LOGO_FRACTION, themedForeground)
+                    drawCenteredLogo(logoFallback, side, AdaptiveIconConfig.FALLBACK_THEMED_LOGO_FRACTION, themedForeground)
                 } else {
-                    drawIconLayers(side, themedBackground, foreground, transform, tint = themedForeground)
+                    drawIconLayers(side, themedBackground, picture?.image, transform, tint = themedForeground)
                 }
             }
         }
@@ -453,13 +429,11 @@ private fun HomeScreenPreview(
 /** An icon as the launcher lays it out, cut to its shape over the middle of [layers]. */
 @Composable
 private fun LauncherIcon(
-    label: String,
     caption: String,
-    labelColor: Color,
+    captionColor: Color,
     layers: DrawScope.(side: Float) -> Unit
 ) {
     Column(
-        modifier = Modifier.width(88.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
     ) {
@@ -474,96 +448,57 @@ private fun LauncherIcon(
                 }
         )
         Text(
-            text = label,
-            style = MaterialTheme.typography.bodySmall,
-            color = labelColor,
+            text = caption,
+            style = MaterialTheme.typography.labelMedium,
+            color = captionColor,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
-        )
-        Text(
-            text = caption,
-            style = MaterialTheme.typography.labelSmall,
-            color = labelColor.copy(alpha = 0.7f)
         )
     }
 }
 
 /**
- * Status bar simulation showing the notification icon at actual size. Content outside its slot is
- * clipped, as Android does in the real status bar.
+ * The status bar with the notification icon at actual size, tinted as Android tints it. Content
+ * outside its slot is clipped, as Android does in the real status bar.
  */
 @Composable
-private fun StatusBarPreview(
+private fun StatusBar(
     picture: PickedImage?,
     scale: Float,
-    fallback: Painter?
+    logoFallback: Painter?,
+    contentColor: Color
 ) {
-    val contentColor = MaterialTheme.colorScheme.onSurface
-    val shape = RoundedCornerShape(Defaults.CornerMedium)
-
-    Box(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
-            .height(44.dp)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-            .padding(horizontal = Defaults.SpaceLarge),
+            .padding(start = Defaults.SpaceMedium, top = Defaults.SpaceSmall, end = Defaults.SpaceMedium),
+        horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        // Left side: clock + notification icon
-        Row(
-            modifier = Modifier.align(Alignment.CenterStart),
-            horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            // Simulated clock
-            Text(
-                text = "9:41",
-                style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Medium,
-                color = contentColor
-            )
-            // Notification icon at actual status bar size, tinted as Android renders
-            // notification small icons
-            Box(
-                modifier = Modifier
-                    .size(AdaptiveIconConfig.STATUS_BAR_ICON_SIZE)
-                    .clipToBounds()
-                    .drawBehind {
-                        if (fallback != null) {
-                            drawCenteredLogo(fallback, size.width, fraction = 1f, tint = contentColor)
-                        } else if (picture != null) {
-                            val bounds = notificationBounds(size.width, picture.size, picture.content, scale)
-                            drawPicture(picture.image, bounds, tint = contentColor)
-                        }
+        Text(
+            text = "9:41",
+            style = MaterialTheme.typography.labelMedium,
+            color = contentColor
+        )
+        Box(
+            modifier = Modifier
+                .size(AdaptiveIconConfig.STATUS_BAR_ICON_SIZE)
+                .clipToBounds()
+                .drawBehind {
+                    if (logoFallback != null) {
+                        drawCenteredLogo(logoFallback, size.width, fraction = 1f, tint = contentColor)
+                    } else if (picture != null) {
+                        val bounds = notificationBounds(size.width, picture.size, picture.content, scale)
+                        drawPicture(picture.image, bounds, tint = contentColor)
                     }
-            )
-        }
-
-        // Right side: system status icons
-        Row(
-            modifier = Modifier.align(Alignment.CenterEnd),
-            horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(
-                imageVector = MaterialSymbols.Rounded.Signal_cellular_4_bar,
-                contentDescription = null,
-                modifier = Modifier.size(Defaults.IconSizeSmall),
-                tint = contentColor
-            )
-            Icon(
-                imageVector = MaterialSymbols.Rounded.Wifi,
-                contentDescription = null,
-                modifier = Modifier.size(Defaults.IconSizeSmall),
-                tint = contentColor
-            )
-            Icon(
-                imageVector = MaterialSymbols.Rounded.Battery_full,
-                contentDescription = null,
-                modifier = Modifier.size(Defaults.IconSizeSmall),
-                tint = contentColor
-            )
-        }
+                }
+        )
+        Spacer(Modifier.weight(1f))
+        Icon(
+            imageVector = MaterialSymbols.Rounded.Battery_full,
+            contentDescription = null,
+            modifier = Modifier.size(16.dp),
+            tint = contentColor
+        )
     }
 }

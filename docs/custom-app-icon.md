@@ -80,13 +80,14 @@ layer that the launcher moves and masks independently.
 
 ## Creating the icon
 
-Tap **Create adaptive icon** and the creator opens with three parts: **Launcher icon**, where
-you place the artwork, **Background color**, and a **Preview** of the result.
+Tap **Create adaptive icon** and the creator opens with the editor beside a preview of the
+result. Both stay in sight while you go through the settings under them: **Launcher icon**,
+**Background color**, and **Notification icon**.
 
 ### 1. Select the image
 
 **Select image** opens the picker. Choose your transparent PNG, and the editor and the
-previews update immediately. **Change image** swaps it later.
+preview update immediately. **Change image** swaps it later.
 
 ### 2. Position and scale it
 
@@ -94,9 +95,9 @@ previews update immediately. **Change image** swaps it later.
   <img src="images/custom-icon/05-icon-creator-adjusted.jpg" width="320" alt="Adaptive icon creator with an image loaded" />
 </p>
 
-Drag the artwork inside the editor to move it, pinch to zoom, or use the slider below it. The
-reset button next to the slider appears once you change anything and puts position and scale
-back to the defaults.
+Drag the artwork inside the editor to move it, pinch to zoom, or use the slider under
+**Launcher icon**. The reset button next to the slider appears once you change anything and puts
+position and scale back to the defaults.
 
 The outline on the editor is the icon shape of your launcher, and everything outside it is cut
 away. Other launchers use other shapes, so keep the important parts of your artwork inside the
@@ -110,13 +111,14 @@ including the parts the launcher mask crops away.
 
 ### 4. Check the preview
 
-The **Preview** shows the icon the way Android will:
+The small home screen beside the editor shows the icon the way Android will:
 
 - **Standard** - the launcher icon.
 - **Themed** - the version Android 13 and later tints from the wallpaper on launchers with
   themed icons turned on. It follows the same position and scale, so you only adjust once.
-- **Notification** - the icon in the status bar, with its own size slider. Status bar icons
-  are drawn as a flat silhouette in a single color, whatever your colors are.
+- The **notification icon** in the status bar on top, sized with the slider under **Notification
+  icon**. Status bar icons are drawn as a flat silhouette in a single color, whatever your colors
+  are.
 
 ### 5. Create
 

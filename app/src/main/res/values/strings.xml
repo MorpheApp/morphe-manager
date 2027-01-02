@@ -493,11 +493,9 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="adaptive_icon_select_image">Select image</string>
     <string name="adaptive_icon_change_image">Change image</string>
     <string name="image_load_failed">Couldn\'t load this image</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Launcher icon</string>
     <string name="adaptive_icon_gesture_hint">Drag to move, pinch to resize</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Preview</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -516,12 +514,9 @@ The patched app will not install here. Pick an APK built for this device instead
     <string name="adaptive_icon_guide_notification_body">Cut from the visible part of the image and sized like other status bar icons, whatever margin the file has. Adjust it with the slider under the preview. Android shows it in a single color.</string>
     <string name="adaptive_icon_guide_monochrome_title">Themed icon</string>
     <string name="adaptive_icon_guide_monochrome_body">Cut from the image with the same position and size as the launcher icon. On Android 13 and later, launchers with themed icons turned on color it from the wallpaper.</string>
-    <string name="notification_icon_preview">Notification</string>
 
     <!-- Header Creator -->
     <string name="header_creator_create">Create custom header</string>
-    <string name="header_creator_light_theme">Light theme header</string>
-    <string name="header_creator_dark_theme">Dark theme header</string>
     <string name="header_creator_success">Header created successfully</string>
     <string name="header_creator_failed">Failed to create header</string>
     <string name="header_creator_guide">Header creation guide</string>

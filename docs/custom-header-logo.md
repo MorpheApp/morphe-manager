@@ -26,7 +26,7 @@ Both open a page with a folder field, a **Create custom header** button, and exp
 - **Margins do not matter.** Empty space around the logo in the file is ignored, so the image
   starts at the size and place of the stock logo.
 - **You usually need two.** Most apps use a separate logo for the light and the dark theme.
-  Apps that only have a dark theme, such as YouTube Music, show a single section.
+  Apps that only have a dark theme, such as YouTube Music, take a single one.
 
 ## Creating the header
 
@@ -36,14 +36,14 @@ Tap **Create custom header**.
   <img src="images/custom-header/01-header-creator.jpg" width="320" alt="Custom header creator with light and dark previews" />
 </p>
 
-Each theme has its own section with an editor, a **Preview** of the app bar with your logo in
-it, and a scale slider:
+The editor is at the top, with the app bar your logo lands in under it. **Light** and **Dark**
+below them pick the theme you are working on, and tell which one still has no image:
 
-1. Tap **Select image** under **Light theme header** and pick the image.
+1. With **Light** picked, tap **Select image** and pick the image.
 2. Drag it inside the editor to position it, pinch to zoom, or use the slider. The dashed box
    marks where the stock logo sits, and guides appear when the image lines up with it.
    **Change image** swaps the image later.
-3. Repeat for **Dark theme header**.
+3. Switch to **Dark** and repeat.
 4. Tap **Create custom header** and choose a folder to save into.
 
 The info button in the header opens the same guidance in the app.
@@ -71,7 +71,7 @@ authoritative list, the short version is:
 | --- | --- |
 | The logo looks too small or too large | Resize it in the editor until it fills the dashed box the way you want |
 | The logo has a visible box around it | Use a PNG with a transparent background instead of a JPEG |
-| Only one theme section is shown | That app only uses a single header, which is expected for YouTube Music |
+| There is no choice between **Light** and **Dark** | That app only uses a single header, which is expected for YouTube Music |
 | The header did not change after installing | Patch options only apply when the app is patched again |
 
 ## Next steps

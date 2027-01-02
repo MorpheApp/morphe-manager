@@ -9,12 +9,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 /** Height of a window that holds a pinned preview and still leaves the options most of its room. */
@@ -25,6 +27,8 @@ private val PinnedPreviewMinHeight = 700.dp
  * [options] scroll: pinned under the header, or in a pane of its own where the window has the room
  * for one. In a low window it scrolls along.
  *
+ * @param accentColor Color of the app the page is about, see [PageScaffold].
+ * @param alwaysShowBand Keeps the header's band down at rest too, see [PageScaffold].
  * @param footer The page's actions, see [PageScaffold].
  */
 @Composable
@@ -33,6 +37,10 @@ fun PreviewScaffold(
     onBack: () -> Unit,
     preview: @Composable () -> Unit,
     modifier: Modifier = Modifier,
+    subtitle: String? = null,
+    actions: (@Composable RowScope.() -> Unit)? = null,
+    accentColor: Color? = null,
+    alwaysShowBand: Boolean = false,
     footer: (@Composable () -> Unit)? = null,
     options: @Composable ColumnScope.() -> Unit
 ) {
@@ -47,10 +55,12 @@ fun PreviewScaffold(
 
     PageScaffold(
         header = {
-            PageHeader(title = title, onBack = onBack)
+            PageHeader(title = title, subtitle = subtitle, onBack = onBack, actions = actions)
             if (pinned) Box(modifier = Modifier.padding(top = Defaults.SpaceLarge)) { preview() }
         },
         modifier = modifier,
+        accentColor = accentColor,
+        alwaysShowBand = alwaysShowBand,
         footer = footer,
         sidePane = optionsPane.takeIf { split }
     ) {
