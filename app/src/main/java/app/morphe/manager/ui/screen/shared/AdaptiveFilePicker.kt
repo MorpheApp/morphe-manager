@@ -15,17 +15,16 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.IMAGE_MIMETYPE
 import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.WILDCARD_MIMETYPE
@@ -34,10 +33,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
+import java.io.File
 
 /**
  * Folder picker for a folder used by path, as the patcher reads it through the File API. Storage
- * access comes first, then Morphe's own [FilePicker] where it is chosen or on TV, else the system one.
+ * access comes first, then Morphe's own [FilePickerScreen] where it is chosen or on TV, else the system one.
  */
 @Composable
 fun rememberFolderPickerWithPermission(onFolderPicked: (Uri) -> Unit): () -> Unit =
@@ -45,7 +45,7 @@ fun rememberFolderPickerWithPermission(onFolderPicked: (Uri) -> Unit): () -> Uni
 
 /**
  * Folder picker for a folder written through DocumentFile, see `Context.pickedFolder`. The system picker
- * grants such a folder by itself, so storage access is only asked for Morphe's own [FilePicker].
+ * grants such a folder by itself, so storage access is only asked for Morphe's own [FilePickerScreen].
  * [suggestedFolderName] names a folder made in Morphe's own picker until the user types another.
  */
 @Composable
@@ -76,7 +76,7 @@ private fun rememberFolderPicker(
 }
 
 /**
- * File picker that is Morphe's own [FilePicker] where it is chosen or on TV, else the system one.
+ * File picker that is Morphe's own [FilePickerScreen] where it is chosen or on TV, else the system one.
  * [customPickerMimeTypes] filters the own picker more tightly. [onResult] is called exactly once
  * per launch, with null when nothing was picked, so callers never wait on a finished request.
  */
@@ -84,13 +84,11 @@ private fun rememberFolderPicker(
 fun rememberAdaptiveFilePicker(
     mimeTypes: Array<String>,
     customPickerMimeTypes: Array<String> = mimeTypes,
-    onResult: (Uri?) -> Unit,
-    allowFolderSelection: Boolean = false
+    onResult: (Uri?) -> Unit
 ): () -> Unit = rememberAdaptivePicker(
     mimeTypes = mimeTypes,
     customPickerMimeTypes = customPickerMimeTypes,
     multiple = false,
-    allowFolderSelection = allowFolderSelection,
     onResult = { uris -> onResult(uris.firstOrNull()) }
 )
 
@@ -101,13 +99,11 @@ fun rememberAdaptiveFilePicker(
 @Composable
 fun rememberAdaptiveMultiFilePicker(
     mimeTypes: Array<String>,
-    customPickerMimeTypes: Array<String> = mimeTypes,
     onResult: (List<Uri>) -> Unit
 ): () -> Unit = rememberAdaptivePicker(
     mimeTypes = mimeTypes,
-    customPickerMimeTypes = customPickerMimeTypes,
+    customPickerMimeTypes = mimeTypes,
     multiple = true,
-    allowFolderSelection = false,
     onResult = onResult
 )
 
@@ -151,7 +147,6 @@ private fun rememberAdaptivePicker(
     mimeTypes: Array<String>,
     customPickerMimeTypes: Array<String>,
     multiple: Boolean,
-    allowFolderSelection: Boolean,
     onResult: (List<Uri>) -> Unit
 ): () -> Unit {
     // Both are always registered so the composable graph stays stable
@@ -167,13 +162,12 @@ private fun rememberAdaptivePicker(
         systemInput = mimeTypes.singleOrNull() ?: WILDCARD_MIMETYPE,
         mimeTypes = customPickerMimeTypes,
         multiple = multiple,
-        allowFolderSelection = allowFolderSelection,
         onResult = onResult
     )
 }
 
 /**
- * Opens Morphe's own [FilePicker] where it is chosen or on TV, else the system one behind
+ * Opens Morphe's own [FilePickerScreen] where it is chosen or on TV, else the system one behind
  * [systemLauncher], which reports to its own callback. Storage access is asked for ahead of the own
  * picker, and ahead of either when what is picked is used [byPath]. [onResult] is empty when
  * nothing was picked.
@@ -184,7 +178,7 @@ private fun <I> rememberPicker(
     systemInput: I,
     mimeTypes: Array<String>,
     multiple: Boolean = false,
-    allowFolderSelection: Boolean,
+    allowFolderSelection: Boolean = false,
     suggestedFolderName: String? = null,
     byPath: Boolean = false,
     onResult: (List<Uri>) -> Unit
@@ -197,28 +191,20 @@ private fun <I> rememberPicker(
     val useCustomPicker by prefs.useCustomFilePicker.getAsState()
     val useOwnPicker = useCustomPicker || isTV
     val currentOnResult by rememberUpdatedState(onResult)
-    var showOwnPicker by remember { mutableStateOf(false) }
-
-    DialogHost(visible = showOwnPicker) {
-        FilePicker(
-            mimeTypes = mimeTypes,
-            multiple = multiple,
-            allowFolderSelection = allowFolderSelection,
-            suggestedFolderName = suggestedFolderName,
-            onDismiss = {
-                showOwnPicker = false
-                onResult(emptyList())
-            },
-            onPicked = { files ->
-                showOwnPicker = false
-                onResult(files.map(Uri::fromFile))
-            }
-        )
+    val ownPicker = rememberScreenForResult<List<File>> { files ->
+        currentOnResult(files.orEmpty().map(Uri::fromFile))
     }
 
     val openPicker = {
-        if (useOwnPicker) showOwnPicker = true else systemLauncher.launch(systemInput)
+        if (useOwnPicker) {
+            ownPicker.open { request ->
+                Screen.FilePicker(request, mimeTypes.asList(), multiple, allowFolderSelection, suggestedFolderName)
+            }
+        } else {
+            systemLauncher.launch(systemInput)
+        }
     }
+    val currentOpenPicker by rememberUpdatedState(openPicker)
 
     // Every path reports back, including the ones that pick nothing. Callers track which
     // request is pending, and a silent exit would leave that state stuck on the last one
@@ -230,8 +216,8 @@ private fun <I> rememberPicker(
     return remember(systemLauncher, systemInput, useOwnPicker, byPath) {
         {
             when {
-                !byPath && !useOwnPicker -> openPicker()
-                fs.hasStoragePermission() -> openPicker()
+                !byPath && !useOwnPicker -> currentOpenPicker()
+                fs.hasStoragePermission() -> currentOpenPicker()
                 permissionLauncher.tryLaunch(permissionName) -> Unit
                 // Without a screen to allow all-files access on, a file manager can still hand the
                 // pick over. One read by path has nothing to fall back on, as it needs the access

@@ -70,6 +70,7 @@ class PatchRunProgressTest {
         run.completeSteps(run.now.steps.size)
 
         assertNull(run.now.runningStep)
+        assertTrue(run.now.finished)
         assertEquals(1f, run.now.progress)
     }
 
@@ -214,6 +215,7 @@ class PatchRunProgressTest {
         val run = run()
         run.holdBeforeStart()
         assertNull(run.now.runningStep)
+        assertFalse(run.now.finished)
         run.resumeBeforeStart()
         assertEquals(StepId.LOAD_PATCHES, run.now.runningStep?.id)
         run.stopStallWatch()

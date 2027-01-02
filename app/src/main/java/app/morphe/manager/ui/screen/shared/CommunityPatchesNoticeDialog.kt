@@ -40,7 +40,7 @@ fun rememberOpenCommunityPatches(search: String = "", onNoticeNeeded: () -> Unit
  * @param search What the website is opened on, see [communityPatchesUrl].
  */
 @Composable
-fun DialogHostScope.CommunityPatchesNoticeDialog(onDismiss: () -> Unit, search: String = "") {
+fun CommunityPatchesNoticeDialog(onDismiss: () -> Unit, search: String = "") {
     val prefs: PreferencesManager = koinInject()
     val appScope: AppCoroutineScope = koinInject()
     val openUrl = rememberOpenUrl()

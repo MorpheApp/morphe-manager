@@ -186,7 +186,7 @@ class ContentTranslator(
                 translations[text]?.let { CompletableDeferred(it) }
                     ?: inFlight.getOrPut(text) { CompletableDeferred<String>().also { unfetched += text } }
             }
-            // Fetched in the app scope, so a dialog closed midway still leaves the result for next time
+            // Fetched in the app scope, so a page closed midway still leaves the result for next time
             if (unfetched.isNotEmpty()) scope.launch { fetch(this@Store, unfetched) }
             return result
         }

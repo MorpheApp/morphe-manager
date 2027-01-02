@@ -313,6 +313,18 @@ class PM(
     }
 
     /**
+     * The keys that keep [file] from updating the installed [packageName], or null when they match
+     * or either side cannot be read. Logged, as a report of the conflict turns on them.
+     */
+    fun keyConflict(packageName: String, file: File): KeyConflict? {
+        val installed = getInstalledSignatureHashes(packageName)
+        val apk = getApkFileSignatureHashes(file)
+        if (installed.isEmpty() || apk.isEmpty() || installed.any { it in apk }) return null
+        Log.i(TAG, "$packageName is signed with $installed, the APK with $apk")
+        return KeyConflict(installed, apk)
+    }
+
+    /**
      * Extracts SHA-256 certificate fingerprints from the installed [packageName].
      * Returns an empty set if the package is not found or signatures cannot be read.
      * Uses full signing history to handle apps with certificate rotation.
@@ -371,14 +383,18 @@ class PM(
     /**
      * Whether [packageName] was installed by a patch manager, as those only install patched APKs.
      * Reinstalling from another source (Play, a store, adb) replaces the installer, so this does
-     * not linger after the user goes back to the original app.
+     * not linger after the user goes back to the original app. The managers themselves are left out,
+     * as one that updates itself is its own installer.
+     *
+     * @param installer What installed it, for callers that already resolved that.
      */
-    fun isInstalledByPatchManager(packageName: String): Boolean =
-        isPatchManagerInstaller(getInstallerPackageName(packageName))
+    fun isInstalledByPatchManager(
+        packageName: String,
+        installer: String? = getInstallerPackageName(packageName)
+    ): Boolean = !isPatchManager(packageName) && isPatchManager(installer)
 
-    /** [isInstalledByPatchManager] for callers that already resolved the installer. */
-    fun isPatchManagerInstaller(installer: String?): Boolean =
-        installer != null && (installer == app.packageName || installer in PATCH_MANAGER_PACKAGES)
+    private fun isPatchManager(packageName: String?): Boolean =
+        packageName == app.packageName || packageName in PATCH_MANAGER_PACKAGES
 
     /**
      * Extracts SHA-256 certificate fingerprints from an APK file.
@@ -552,6 +568,9 @@ internal fun matchesSavedApkRecord(
  * to the copy on the image, so a package of another signer can never take its place.
  */
 val ApplicationInfo.isSystemApp: Boolean get() = flags and ApplicationInfo.FLAG_SYSTEM != 0
+
+/** Certificate fingerprints of an [installed] app and of the [apk] that Android won't install over it. */
+data class KeyConflict(val installed: Set<String>, val apk: Set<String>)
 
 /** Who holds a package on this device, which decides whether uninstalling it here makes way for another signer. */
 enum class PackageOwner {

@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.unit.Dp
 
 /**
  * Names [content] in a tooltip on a long press or a hover, for a control that shows its icon
@@ -64,8 +63,7 @@ fun TooltipIconButton(
     contentDescription: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    tint: Color = LocalContentColor.current,
-    iconSize: Dp = Defaults.IconSize
+    tint: Color = LocalContentColor.current
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     IconTooltip(text = contentDescription) {
@@ -82,7 +80,7 @@ fun TooltipIconButton(
             Icon(
                 imageVector = icon,
                 contentDescription = contentDescription,
-                modifier = Modifier.size(iconSize),
+                modifier = Modifier.size(Defaults.IconSize),
                 tint = if (enabled) tint else tint.copy(alpha = tint.alpha * Defaults.DISABLED_ALPHA)
             )
         }

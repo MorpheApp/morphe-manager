@@ -5,28 +5,27 @@
 
 package app.morphe.manager.ui.model
 
-import app.morphe.manager.util.ChangelogSubject
+import kotlinx.serialization.Serializable
 
 /**
- * What a changelog dialog shows: the source it reads, the version "new" is measured from,
- * and the app the entries are narrowed to.
- */
-data class BundleChangelogRequest(
-    val bundleUid: Int,
-    val sinceVersion: String? = null,
-    val subject: ChangelogSubject? = null
-)
-
-/**
- * What "What's new" shows for an install: the changelog of each source it was patched from, in the
- * order of their tabs, and the app they are read for.
+ * What a changelog page shows of the source [uid].
  *
- * @param packageName Package the install goes by, whose icon heads the dialog.
- * @param storePackageName Package of the app it was patched from, which its color is known by.
+ * @param sinceVersion The version what is new is counted from, or null for the one the source is at.
  */
-data class AppChangelogRequest(
-    val packageName: String,
-    val storePackageName: String,
-    val appName: String,
-    val sources: List<BundleChangelogRequest>
-)
+@Serializable
+data class SourceNotes(val uid: Int, val sinceVersion: String? = null)
+
+/**
+ * What a changelog page opens on: the notes of each of the [sources], in the order of their tabs.
+ *
+ * @param packageName Package the app the notes are narrowed to is installed as, or null for
+ *   everything that is new in a source.
+ */
+@Serializable
+data class ChangelogRequest(
+    val sources: List<SourceNotes>,
+    val packageName: String? = null
+) {
+    /** Everything that is new in the source [uid]. */
+    constructor(uid: Int) : this(listOf(SourceNotes(uid)))
+}

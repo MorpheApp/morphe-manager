@@ -5,6 +5,8 @@
 
 package app.morphe.manager.patcher.patch
 
+import kotlinx.serialization.Serializable
+
 /**
  * A patch source as diagnostics refer to it: what it is called and which version was used.
  *
@@ -12,6 +14,7 @@ package app.morphe.manager.patcher.patch
  * them is deduplicated, and an app patched from several sources then reports the wrong
  * version against the wrong name.
  */
+@Serializable
 data class PatchSourceRef(
     val name: String,
     val version: String?

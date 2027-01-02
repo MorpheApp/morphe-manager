@@ -21,7 +21,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -54,7 +53,9 @@ class PeopleRepository(
     private val fs: Filesystem,
     private val json: Json
 ) {
-    private val _people = MutableStateFlow<People?>(null)
+    /** Null until the cache or the network has answered. */
+    val people: StateFlow<People?>
+        field = MutableStateFlow<People?>(null)
 
     // The lists as the API gives them, before the summaries are translated
     private var fetched: People? = null
@@ -62,10 +63,7 @@ class PeopleRepository(
     // Translated summaries for the language last asked for, null until read or fetched
     private var summaries: Summaries? = null
 
-    /** Null until the cache or the network has answered. */
-    val people: StateFlow<People?> = _people.asStateFlow()
-
-    // Both lists open off the same answer, so two dialogs opened in a row share one request
+    // Both lists open off the same answer, so two screens opened in a row share one request
     private val refreshMutex = Mutex()
 
     /**
@@ -86,12 +84,12 @@ class PeopleRepository(
             // Fetched with the lists, so the two stay in step, or on their own for a new language
             if ((aged && fetch()) || summaries == null) fetchSummaries(summaryLocale)
             publish()
-            _people.value != null
+            people.value != null
         }
     }
 
     private fun publish() {
-        _people.value = fetched?.withSummaries(summaries?.lines.orEmpty())
+        people.value = fetched?.withSummaries(summaries?.lines.orEmpty())
     }
 
     /** @return Whether fresh lists came in. */
@@ -278,7 +276,7 @@ class PeopleRepository(
     )
 
     companion object {
-        // The lists change a few times a day at most, far less often than the dialogs are opened
+        // The lists change a few times a day at most, far less often than the screens are opened
         private const val FETCH_INTERVAL_MILLIS = 60 * 60 * 1000L
 
         // Keys of the periods in the API, which key the contributor details and their translations

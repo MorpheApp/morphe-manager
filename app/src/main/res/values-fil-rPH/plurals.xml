@@ -5,6 +5,11 @@
         <item quantity="one">%s user</item>
         <item quantity="other">%s user</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s backer sa Open Collective</item>
+        <item quantity="other">%s backers sa Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -20,8 +25,8 @@
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
-        <item quantity="one">%s na aklat</item>
-        <item quantity="other">%s na aklat</item>
+        <item quantity="one">%s na library</item>
+        <item quantity="other">%s na library</item>
     </plurals>
     <plurals name="option_count">
         <item quantity="one">%s pagpipilian ng patch</item>
@@ -42,13 +47,18 @@
         <item quantity="one">Magdagdag ng %s source</item>
         <item quantity="other">Magdagdag ng %s source</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Mga pinagmumulan ng patch para sa %s app</item>
-        <item quantity="other">Mga pinagmumulan ng patch para sa %s na app</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Hindi ma-update ang %s source</item>
+        <item quantity="other">Hindi ma-update ang %s sources</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s source ay nakatago para sa app na ito. Piliin ang app sa Apps tab at buksan Patch sources upang mabalik ito</item>
         <item quantity="other">%s sources ay nakatago para sa app na ito. Piliin ang app sa Apps tab at buksan Patch sources upang mabalik sila</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Ang %s piniling patch ay ginawa para sa ibang bersyon ng app at maaaring mabigo</item>
+        <item quantity="other">Ang %s piniling mga patch ay ginawa para sa ibang bersyon ng app at maaaring mabigo</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">Nakatago ang %s na pinagmumulan. I-tap upang ipakita</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s na nailagay</item>
         <item quantity="other">%s sets</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pakete</item>
-        <item quantity="other">%s mga pakete</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Isinagawa ang %s patch</item>
@@ -91,6 +97,14 @@
         <item quantity="other">Binura ang %s apps</item>
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">Burahin ang %s app?</item>
+        <item quantity="other">Burahin ang %s apps?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Binura ang %s app</item>
+        <item quantity="other">Binura ang %s apps</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
         <item quantity="one">Burahin ang %s app?</item>
         <item quantity="other">Burahin ang %s apps?</item>
     </plurals>
@@ -142,12 +156,12 @@
         <item quantity="other">%s na-install na mga mapagkukunan</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
-        <item quantity="one">Tagatago na app %s</item>
-        <item quantity="other">Mga tagatagong app %s</item>
+        <item quantity="one">%s na app ang nakatago</item>
+        <item quantity="other">%s na app ang nakatago</item>
     </plurals>
     <plurals name="home_apps_shown_count">
-        <item quantity="one">Ipinakita na app %s</item>
-        <item quantity="other">Mga ipinakitang app %s</item>
+        <item quantity="one">%s na app ang ipinakita</item>
+        <item quantity="other">%s na app ang ipinakita</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
         <item quantity="one">Ipakita muli ang %s na app?</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s pagbabago</item>
         <item quantity="other">%s pagbabago</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s sa %2$s app</item>
+        <item quantity="other">%1$s sa %2$s apps</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d bagong</item>
         <item quantity="other">%1$s · %2$d bagong</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s bagong release</item>
-        <item quantity="other">%s bagong release</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s bagong release mula noong %2$s</item>
+        <item quantity="other">%1$s bagong release mula noong %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d naka-enable na link</item>

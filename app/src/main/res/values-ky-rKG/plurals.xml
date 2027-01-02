@@ -2,8 +2,13 @@
 <resources>
     <!-- Under the title of the contributors, how many are listed for the period picked -->
     <plurals name="contributor_count">
-        <item quantity="one">%s коллеги</item>
-        <item quantity="other">%s коллеги</item>
+        <item quantity="one">%s катышуучу</item>
+        <item quantity="other">%s катышуучу</item>
+    </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">Open Collective сайтындагы %s колдоочу</item>
+        <item quantity="other">Open Collective сайтындагы %s колдоочу</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
@@ -42,13 +47,18 @@
         <item quantity="one">%s булакты кошуу</item>
         <item quantity="other">%s булакты кошуу</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s тиркеме үчүн патч булактары</item>
-        <item quantity="other">%s тиркемелер үчүн патч булактары</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s булагы жаңыланган жок</item>
+        <item quantity="other">%s булактары жаңыланган жок</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Бул колдонмо үчүн %s булак жашырылган. Аны кайтаруу үчүн \"Колдонмолор\" өтмөгүндөн колдонмону тандаңыз жана \"Patch булактарын\" ачыңыз</item>
         <item quantity="other">Бул колдонмо үчүн %s булактары жашырылган. Аларды кайтаруу үчүн \"Тиркемелер\" өтмөгүндө колдонмону тандап, \"Patch булактарын» ачыңыз</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s тандалган патч колдонмонун башка версиялары үчүн жасалган жана иштебей калышы мүмкүн</item>
+        <item quantity="other">%s тандалган патчтар колдонмонун башка версиялары үчүн жасалган жана иштебей калышы мүмкүн</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s булак жашырылган. Көрсөтүү үчүн басыңыз</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s топ</item>
         <item quantity="other">%s топтор</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s пакет</item>
-        <item quantity="other">%s пакеттер</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s патч аткарылды</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">%s тиркемени өчүрүү?</item>
         <item quantity="other">%s тиркемени өчүрүү?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s тиркеме өчүрүлдү</item>
+        <item quantity="other">%s тиркеме өчүрүлдү</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s тиркемени өчүрөсүзбү?</item>
+        <item quantity="other">%s тиркемени өчүрөсүзбү?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s тиркеме патчтоого даяр</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s өзгөрүү</item>
         <item quantity="other">%s өзгөрүү</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s тиркемесинин %1$s бөлүгү</item>
+        <item quantity="other">%2$s тиркемесинин %1$s бөлүгү</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d жаңы</item>
         <item quantity="other">%1$s · %2$d жаңы</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s жаңы версия</item>
-        <item quantity="other">%s жаңы версия</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s версиясынан бери %1$s жаңы чыгарылым</item>
+        <item quantity="other">%2$s версиясынан бери %1$s жаңы чыгарылым</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d шилтеме күйгүзүлгөн</item>

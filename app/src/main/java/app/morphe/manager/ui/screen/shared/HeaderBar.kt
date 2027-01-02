@@ -13,7 +13,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -32,18 +34,20 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import app.morphe.manager.R
 import kotlin.math.roundToInt
 
 /**
- * The top line every header shares, of a dialog or a page alike: a way back where there is one,
- * the [title], its [actions] and the toggle of its [search] last.
+ * The top line every header shares: a way back where there is one, the [title], its [actions] and
+ * the toggle of its [search] last.
  *
  * Opening the search draws the toggle out into the field along the same line, covering the title
  * and pushing everything ahead of it off the screen, so only the toggle stays to close it again.
@@ -51,7 +55,6 @@ import kotlin.math.roundToInt
  * @param searchLabel What the field searches, as its placeholder and the toggle's description.
  * @param searchEnabled Whether there is anything to search yet. The toggle stays in place while
  *   there is not, so the title does not reflow when a loading list fills in.
- * @param controlsModifier Applied to the actions and the toggle, such as an entrance of their own.
  */
 @Composable
 fun HeaderBar(
@@ -61,8 +64,7 @@ fun HeaderBar(
     actions: (@Composable RowScope.() -> Unit)? = null,
     search: SearchFieldState? = null,
     searchLabel: String? = null,
-    searchEnabled: Boolean = true,
-    controlsModifier: Modifier = Modifier
+    searchEnabled: Boolean = true
 ) {
     val label = searchLabel ?: stringResource(R.string.search)
     val open = search?.visible == true
@@ -96,7 +98,7 @@ fun HeaderBar(
             {
                 if (actions != null) {
                     Row(
-                        modifier = controlsModifier.then(covered),
+                        modifier = covered,
                         horizontalArrangement = Arrangement.spacedBy(ControlGap),
                         verticalAlignment = Alignment.CenterVertically,
                         content = actions
@@ -125,13 +127,9 @@ fun HeaderBar(
                     )
                 }
             },
-            {
-                if (search != null) {
-                    Row(modifier = controlsModifier) { SearchToggleAction(search, label, enabled = searchEnabled) }
-                }
-            }
+            { if (search != null) Box { SearchToggleAction(search, label, enabled = searchEnabled) } }
         ),
-        modifier = modifier
+        modifier = modifier.heightIn(min = minHeight)
     ) { [navigationM, titleM, actionsM, fieldM, toggleM], constraints ->
         val width = constraints.maxWidth
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
@@ -177,6 +175,12 @@ fun HeaderBar(
         }
     }
 }
+
+/** Height of a title over a subtitle, kept without one too, so the controls stand level from page to page. */
+private val minHeight: Dp
+    @Composable get() = with(LocalDensity.current) {
+        MaterialTheme.typography.run { headlineSmall.lineHeight.toDp() + bodyMedium.lineHeight.toDp() }
+    }
 
 /** Gap between the way back, the title and the controls of a [HeaderBar]. */
 private val GroupGap = Defaults.SpaceMedium

@@ -4,6 +4,10 @@
     <plurals name="contributor_count">
         <item quantity="other">%s 人のユーザー</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="other">Open Collective の支援者 %s 名</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="other">+%s件のコミット</item>
@@ -33,11 +37,15 @@
     <plurals name="sources_dialog_add_count">
         <item quantity="other">%s 件のソースを追加</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">%s 個のアプリのパッチソース</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="other">%s 個のソースを更新できませんでした</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">このアプリでは %s 個のソースが非表示になっています。再表示するには、「アプリ」タブで対象のアプリを選び、「パッチソース」を開いてください</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="other">選択された%s個のパッチは他のアプリバージョン向けに作成されており、適用に失敗する可能性があります</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="other">%s 件のソースは非表示になっています。タップして表示してください</item>
@@ -47,9 +55,6 @@
     </plurals>
     <plurals name="selection_set_count">
         <item quantity="other">%s セット</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="other">パッケージ %s 件</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="other">%s 個のパッチを実行</item>
@@ -71,6 +76,12 @@
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="other">%s 個のアプリをアンインストールしますか？</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="other">%s 個のアプリを削除しました</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="other">%s 個のアプリを削除しますか？</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s 個のアプリがパッチ適用可能です</item>
@@ -144,12 +155,17 @@
     <plurals name="changelog_change_count">
         <item quantity="other">%s 件の変更</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="other">%2$s 個のアプリ中 %1$s 個</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="other">%1$s · %2$d 新規</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="other">%s 件の新規リリース</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="other">%2$s 以降に %1$s 件の新規リリースがあります</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="other">%d 件のアプリリンクが有効</item>

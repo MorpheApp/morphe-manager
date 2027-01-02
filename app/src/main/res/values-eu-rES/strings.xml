@@ -7,14 +7,15 @@
     <string name="home_unpatched_version_installed">Bertsio patchagaririk gabe instalatua</string>
     <string name="home_app_status_newer_version">Eguneratu %s bertsiora</string>
     <string name="home_app_status_newer_patches">Patch berriak</string>
+    <string name="home_app_status_mount_hidden">Patch-a aplikazioari ezkututa dago</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">Telebista</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">Telefonoa</string>
     <string name="form_factor_automotive">Automobila</string>
     <string name="home_no_patches_available">Ez dago patchingik eskuragarri</string>
-    <string name="home_no_patches_for_build">Ez dagoenik patchik aplikazio honen %s builderako</string>
-    <string name="home_no_patches_for_phone_build">Ez dagoenik patchik aplikazio honen telefono builderako</string>
+    <string name="home_no_patches_for_build">Ez dago patchik aplikazio honen %s builderako</string>
+    <string name="home_no_patches_for_phone_build">Ez dago patchik aplikazio honen telefono builderako</string>
     <string name="home_app_hide_title">Ezkutatu aplikazio hau ?</string>
     <string name="home_more_apps_title">Aplikazio gehiago</string>
     <string name="home_more_apps_hide_title">Ezkutatu txartel hau?</string>
@@ -46,10 +47,12 @@
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <string name="mpp_import_update_message">Hau %s-ren bertsio berria da. Eguneratu nahi duzu?</string>
     <string name="mpp_import_unreadable">Fitxategi hau ezin da irakurri</string>
-    <string name="incoming_file_not_patch_source">Fitxamen hau ez da patch-iturri bat</string>
+    <string name="incoming_file_not_patch_source">Fitxategi hau ez da patch-iturri bat</string>
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe eguneratze bat dago eskuragarri</string>
     <string name="home_update_available_subtitle">Bertsio berria instalatzeko prest</string>
+    <string name="home_whats_new_subtitle">Sakatu zeren berria den ikusteko</string>
+    <string name="home_manager_update_failed_subtitle">Sakatu zer den gaizki atera ikusteko</string>
     <string name="home_blocked_source_title">Patch-iturri blokeatua detektatu da</string>
     <string name="home_blocked_source_subtitle">Sakatu berrikusteko eta kentzeko</string>
     <string name="home_metadata_errors_title">Patch-iturri batzuk ez daude eskuragarri</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">Sakatu deskargatzeko</string>
     <string name="home_repatch_available_subtitle">Patch berriak edo aplikazio bertsioak</string>
     <string name="home_repatch_available_add_subtitle">Sakatu ilaran gehitzeko</string>
+    <string name="home_update_incomplete">Eguneratzea osatugabe dago</string>
     <string name="home_update_error">Eguneraketak huts egin du</string>
     <string name="home_update_error_subtitle">Arazo bat izan da iturriak eguneratzean</string>
     <string name="home_updating_sources">Iturriak eguneratzen…</string>
@@ -189,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Patch-en fitxategia esportatzeak huts egin du</string>
     <string name="sources_management_failed_to_open_url">Ezin izan da URLa ireki</string>
     <string name="sources_apps">Aplikazioak</string>
-    <string name="sources_apps_description">Markatutako aplikazioak iturri honetatik datoz. Sakatu aplikazio bat kanpora uzteko edo berriz sartzeko, eta irrastu haren patchak ikusteko. Aplikazio bat etxeko pantailatik desagertzen da iturri batek ekartzen ez duenean, baldin eta patchatu ez baduzu</string>
+    <string name="sources_apps_description">Markatutako aplikazioak iturri honekoa dira. Itsurik gabeko aplikazio batek pantaila nagusia utziko du, patchatu ez baduzu</string>
     <string name="sources_apps_brought">Iturri honek ekarria</string>
     <string name="sources_apps_left_out">Iturri honetatik kanpo utzia</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -220,6 +224,7 @@
     <string name="sources_management_metadata_unavailable_hint">Azken bertsioa ezin izan da egiaztatu. Instalatutako paketearekin patching egiteak oraindik funtzionatzen du, eta hurrengo eguneratze-egiaztapenak berriro saiatuko da</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Patch-bundle-a ezin izan da deskargatu. Iturri-URLa okerra izan daiteke edo fitxategia ez dago</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Patch-bundlea ezin da deskargatu. Iturriaren URLa okerra izan daiteke edo fitxategia ez da existitzen. Sakatu aldatzeko</string>
+    <string name="sources_management_awaits_download_hint">Patch paketea oraindik ez da deskargatu. Sakatu deskargatzeko</string>
     <string name="sources_management_outdated_manager_badge">Eguneratu Morphe</string>
     <string name="sources_management_outdated_manager_hint">Iturri hau %1$s patcherrarentzat egin da, baina Morphe %2$s-ek %3$s patcherra dauka. Eguneratu Morphe erabiltzeko</string>
     <string name="sources_management_held_back_badge">Crash egin du</string>
@@ -269,8 +274,9 @@
     <string name="sources_signing_key_changed_named">\'%s\' ez da eguneratzen, azken bertsioa lehenago erabili zuen gakoarekin ez dagoelako sinatuta</string>
     <string name="sources_signing_key_changed_local">Fitxategia ez dago iturri honek lehenago erabili zuen gakoarekin sinatuta. Fidagarritzat hartzeko, ezabatu iturria eta gehitu berriro fitxategia</string>
     <string name="sources_release_incomplete_named">\'%s\' ez da eguneratu, azken bertsioak ez duelako dituen Morphek kargatu ditzakeen patching-ik</string>
-    <string name="sources_release_incomplete_local">Fitxari ez zaizkio Morphek kargatu ditzakeen patching-ik. Probabilmente Android support gabe build egin zen</string>
-    <string name="sources_signing_key_trust_title">Gako berriak konfiantza eman?</string>
+    <string name="sources_release_incomplete_local">Fitxategiak ez du Morphek kargatu dezakeen patchik. Ziurrenik Android euskarririk gabe eraiki zen</string>
+    <string name="sources_signing_key_changed">Sinatzeko giltza aldatu da</string>
+    <string name="sources_signing_key_missing">Bertsioa ez dago sinatuta</string>
     <string name="sources_signing_key_trust_message">Azken bertsioa gako desberdin batek sinatu du. Garatzaileak gakoa aldatu du, edo beste norbaitek argitaratu du bertsio hau. Garatzaileak gako berri bat jakinarazi badu soilik eman konfiantza</string>
     <string name="sources_signing_key_trust_message_unsigned">Azken bertsioa ez dago sinatuta. Garatzaileak sinatzeari utzi dio, edo beste norbaitek argitaratu du bertsio hau. Garatzaileak jakinarazi badu soilik eman konfiantza</string>
     <string name="sources_signing_key_trusted">Gako fidagarria</string>
@@ -296,7 +302,7 @@
     <string name="home_apk_helper_description">Morphe-k beheko laguntza-aplikazioari eskatuko dio original APKa deskargatzeko eta fitxategia itzultzeko</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_apk_helper_continue">Laguntzailea ireki</string>
-    <string name="home_apk_helper_warning">Jarraitu soilik laguntza-aplikazio honetan konfiantza baduzu. Morphe-k paketea, bertsioa eta sinpeatura egiaztatzen ditu jasotzen duen edozein fitxategi patch-atu aurretik</string>
+    <string name="home_apk_helper_warning">Jarraitu soilik laguntza-aplikazio honetan konfiantza baduzu. Morphe-k paketea, bertsioa eta sinadura egiaztatzen ditu jasotzen duen edozein fitxategi patchatu aurretik</string>
     <string name="home_apk_helper_warning_unverified">Jarraitu soilik laguntzaile aplikazio honetan konfiantza baduzu. Morphe-k ezin du APK honen sinadura egiaztatu, beraz fitxategi aldatua ez litzateke detektatuko</string>
     <string name="home_apk_helper_no_result">Laguntzaile aplikazioak ez du APK bat itzuli</string>
     <string name="home_apk_helper_no_access">Laguntzaile aplikazioak ez du itzuli duen APKra sartzeko baimena eman</string>
@@ -327,7 +333,7 @@
     <string name="home_download_instructions_step2_search_note">Morphe-k ezin ditu webgune hauek bermatu. APK fitxategi baten ordez beren aplikazio-denda eskaintzen dutenak saltatu</string>
     <string name="home_download_instructions_step3_search">Webgun horretan, deskargatu &lt;b&gt;%s&lt;/b&gt; bertsioaren APKa, ez berriena</string>
     <string name="home_download_instructions_step3_search_any">Webgun horretan, deskargatu aplikazioaren APKa. &lt;b&gt;Bertsio edozein&lt;/b&gt; patchatuko da</string>
-    <string name="home_download_instructions_step2_github">%s releaseko &lt;b&gt;Assets&lt;/b&gt; atarean, sakatu &lt;b&gt;.apk&lt;/b&gt; bota duten fitxategia</string>
+    <string name="home_download_instructions_step2_github">&lt;b&gt;%s&lt;/b&gt; releaseko &lt;b&gt;Assets&lt;/b&gt; atarean, sakatu &lt;b&gt;.apk&lt;/b&gt; amaiera duen fitxategia</string>
     <string name="home_download_instructions_step2_github_latest">Azken releaseko &lt;b&gt;Assets&lt;/b&gt; atarean, sakatu &lt;b&gt;.apk&lt;/b&gt; bota duten fitxategia</string>
     <string name="home_download_instructions_step2_github_note">APK fitxategi asko badaude, aukeratu %s-ren izenekoa edo universala</string>
     <string name="home_download_instructions_download_button_toast">Sakatu deskargatzeko webgunean, ez hemen 😊</string>
@@ -345,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopiatu esteka</string>
     <string name="home_download_instructions_link_copied">Esteka kopiatuta</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Aukeratu %s APK</string>
     <string name="home_file_picker_prompt_where">Nabigatzaileek normalean Deskargak karpetan gordetzen dute</string>
     <string name="home_file_picker_prompt_open_apk">Ireki APK fitxategia</string>
     <string name="home_recommended_version">Bertsio gomendatua</string>
@@ -389,21 +393,25 @@ Aukeratu non hartu APK-a"</string>
     <string name="expert_mode_universal_patches">Patch universalak</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Bateragarri diren bertsioak</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Desautatu haiek</string>
     <string name="expert_mode_new_patches">Berria</string>
     <string name="expert_mode_options_customized">Pertsonalizatua</string>
     <string name="expert_mode_patch_required_by_installer">Hautatutako instalazio helburuetarako beharrezkoa</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Hala ere aplikatuta, honako hauek behar dute: %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ez dago eskuragarri hautatutako instalazio helburuetarako</string>
-    <string name="expert_mode_patch_unavailable_for_architecture">%s rakuin buildatutako APK bat behar du</string>
+    <string name="expert_mode_patch_unavailable_for_architecture">%s-rentzat buildatutako APK bat behar du</string>
     <string name="expert_mode_multiple_sources_warning_title">Iturri anitz hautatuta</string>
     <string name="expert_mode_multiple_sources_warning_conflict">Iturri desberdinetako patch-ak ez daude elkarrekin funtzionatzeko diseinatuta eta gatazka sortu ditzakete edo aplikazioa hondatu dezakete</string>
     <!-- Home Screen - Home Sub-Dialogs -->
     <string name="home_invalid_signature_title">Egiaztatu gabeko APK</string>
     <string name="home_invalid_signature_message">&lt;b&gt;%s&lt;/b&gt;-rako hautatu duzun APKak ez du espero zen sinadura-ziurtagiriarekin bat egiten. Aldatua izan daiteke edo iturri ez-fidagarri batetik etorri</string>
     <string name="home_invalid_signature_badge">APK hau agian ez da originala</string>
-    <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt; rakin aukeratutako APKaren sinatura egizakia huts egin du. Probabilmente kaltetuta dago edo oraindik ez da guztiz deskargatu, beraz, deskargatu berriro edo beste fitxamen bat aukeratu</string>
-    <string name="home_invalid_signature_broken_badge">APK hau kaltetuta edo incomplete egon daiteke</string>
-    <string name="home_invalid_signature_expected">Espero zen ziropatua</string>
-    <string name="home_invalid_signature_actual">APKren ziropatua</string>
+    <string name="home_invalid_signature_broken_message">&lt;b&gt;%s&lt;/b&gt;-rentzat aukeratutako APKaren sinatura egiaztapenak huts egin du. Probabilmente kaltetuta dago edo oraindik ez da guztiz deskargatu, beraz, deskargatu berriro edo beste fitxategi bat aukeratu</string>
+    <string name="home_invalid_signature_broken_badge">APK hau kaltetuta edo osatugabe egon daiteke</string>
+    <string name="home_invalid_signature_expected">Espero zen ziurtagiria</string>
+    <string name="home_invalid_signature_actual">APKren ziurtagiria</string>
     <string name="home_invalid_signature_none">Ez dago sinatura baliagaririk</string>
     <string name="home_split_apk_warning_title">APK multzoa detektatuta</string>
     <string name="home_split_apk_warning_message">"Fitxategi hau APK bundle bat da
@@ -411,21 +419,21 @@ Aukeratu non hartu APK-a"</string>
 
 Emaitza onenak lortzeko, aplikazio honek &lt;b&gt;APK osoa&lt;/b&gt; patchatzea gomendatzen du"</string>
     <string name="home_split_apk_warning_pick_another">Hautatu beste APK bat</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Deskargatu APK beste bat</string>
     <string name="home_foreign_abi_warning_title">Beste gailu batentzat egindako APK bat</string>
     <string name="home_foreign_abi_warning_message">"APK honek &lt;b&gt;%1$s&lt;/b&gt; rakuin kode nativoa soilik du, eta gailu honek (&lt;b&gt;%2$s&lt;/b&gt;) ezin du exekutatu.
 
 Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako APK bat aukeratu hobeki"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Experimentala</string>
     <string name="home_dialog_unsupported_version_experimental_description">Bertsio honek laguntza esperimentala du, eta ezegonkorra edo osatugabea izan daiteke</string>
-    <string name="morphe_experimental_app_version_dialog_title">Experimentatu nahi duzu? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Bertsio honek &lt;b&gt;%s&lt;/b&gt;-ren laguntza esperimentalaren hasierako fasea du.
 
 🔧 Portaera arraroak edo identifikatu gabeko akatsak espera daitezke, patch-ak bertsio honetarako doitzen diren bitartean"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Bertsio ez-onartua</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Bertsio onartu gabea</string>
     <string name="home_dialog_unsupported_version_dialog_description">APK hau ez da gomendatutako aplikazio bertsioa. Jarraitzeak aplikazioa funtzionatzea eragin dezake</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Jarraitu hala ere</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Bertsio kompatibleak:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Onartzen ez dena</string>
     <string name="home_version_copy">Kopiatu bertsioa</string>
     <string name="home_version_copied">Bertsioa kopiatuta</string>
@@ -434,8 +442,8 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="home_dialog_unsupported_version_build_mismatch_description">Hau bertsio berdinaren beste build bat da. Patchek build zehatz bat behar dute</string>
     <string name="home_dialog_wrong_package_title">Pakete okerra hautatua</string>
     <string name="home_dialog_wrong_package_description">Hautatutako APKa ez da patchatzea nahi zenuen aplikaziorako</string>
-    <string name="home_dialog_expected_package">Espero den paketea:</string>
-    <string name="home_dialog_selected_package">Hautatutako paketea:</string>
+    <string name="home_dialog_expected_package">Espero zen paketea</string>
+    <string name="home_dialog_selected_package">Hautatutako paketea</string>
     <string name="home_outdated_patches_dialog_title">Patchak zaharkituta egon daitezke</string>
     <string name="home_outdated_patches_dialog_message">Patch berriagoak eskuragarri dira, baina oraindik ez dira deskargatu</string>
     <string name="home_outdated_patches_dialog_warning">Zaharkitutako patchekin patchatzeak aplikazio hondatua eragin dezake</string>
@@ -472,11 +480,9 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="adaptive_icon_select_image">Aukeratu irudia</string>
     <string name="adaptive_icon_change_image">Aldatu irudia</string>
     <string name="image_load_failed">Ezin izan da irudi hau kargatu</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Abiarazlearen ikonoa</string>
     <string name="adaptive_icon_gesture_hint">Arrastatu mugitzeko, pinch-atu tamaina aldatzeko</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Aurrebista</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Estandar</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -495,11 +501,8 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="adaptive_icon_guide_notification_body">Irudiaren zati ikusgarritik moztuta eta beste egoera-barra ikonoen neurrian, fitxategiak duen marjina edozein izanda ere. Doitu aurrebistaren azpian dagoen irristagailuarekin. Android-ek kolore bakarrean erakutsiko du.</string>
     <string name="adaptive_icon_guide_monochrome_title">Ikono tematizatua</string>
     <string name="adaptive_icon_guide_monochrome_body">Iruditik moztu, launcher-ikonoaren posizio eta neurri berekin. Android 13 eta berriagoetan, ikono tematizatuak aktibatuta dituzten launcher-ek wallpaper-tik hartuko dute kolorea.</string>
-    <string name="notification_icon_preview">Jakinarazpena</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Sortu goiburu pertsonalizatua</string>
-    <string name="header_creator_light_theme">Goiburu argi temarako</string>
-    <string name="header_creator_dark_theme">Goiburu iluna temarako</string>
     <string name="header_creator_success">Goiburua ongi sortu da</string>
     <string name="header_creator_failed">Goiburua sortzeak huts egin du</string>
     <string name="header_creator_guide">Goiburuak sortzeko gida</string>
@@ -515,6 +518,7 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="batch_patch_planning">Ilara prestatzen...</string>
     <string name="batch_patch_preparing_next">Hurrengo aplikazioa prestatzen...</string>
     <string name="batch_patch_progress_counter">%2$s-tik %1$s patchatzen</string>
+    <string name="batch_patch_stopped_title">Patchatzea stopatu da</string>
     <string name="batch_patch_summary">%1$s patchatuta, %2$s huts egin ditu, %3$s salto egin ditu</string>
     <string name="batch_patch_saved_hint">Patchatutako APKak gorde dira. Instalatu orain edo geroago pantaila nagusitik</string>
     <string name="batch_patch_not_kept_hint">Patchatutako APKak ez dira gordetzen. Instalatu edo esportatu pantaila hau itxi baino lehen</string>
@@ -532,9 +536,9 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="batch_patch_apk_selected">APK hautatua</string>
     <string name="batch_patch_auto_download_stopped">APK automatikoen deskargak geldi dira</string>
     <string name="batch_patch_auto_download_stop">Geldi deskargak</string>
-    <string name="batch_patch_auto_download_kept">%s rako deskargatutako APKa ezin da izan, beraz, aurrekoa gordetzen da</string>
-    <string name="batch_patch_auto_skip_unverifiable">Ez da automatikoki deskargatu, deskargatutako APK bat aplikazioaren sinaturarekin ezin baita egiztatu</string>
-    <string name="batch_patch_auto_skip_ignored">Ez da automatikoki deskargatu, bertsio hau ezagututa dagoelako</string>
+    <string name="batch_patch_auto_download_kept">%s-rako deskargatutako APKa ezin izan da erabili, beraz, aurrekoa gordetzen da</string>
+    <string name="batch_patch_auto_skip_unverifiable">Ez da automatikoki deskargatu, deskargatutako APK bat aplikazioaren sinaturarekin ezin baita egiaztatu</string>
+    <string name="batch_patch_auto_skip_ignored">Ez da automatikoki deskargatu, bertsio hau ezikusia dagoelako</string>
     <string name="batch_patch_auto_skip_stock_newer">Ez da automatikoki deskargatu, mount batzuak aplikazio jatorrizkoa bertsio onartuan behar duelako eta instalatua berriagoa dela</string>
     <string name="batch_patch_auto_skip_install_newer">Ez da automatikoki deskargatu, gailu honetako aplikazio patched bertsioa berriagoa baita eta Androidek ezin duelako bertsio zahago bat instalatu gainetik</string>
     <string name="batch_patch_edit_patches">Aukeratu patch-ak</string>
@@ -551,18 +555,21 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <!-- Label of a footer button beside "Close". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_start">Hasi</string>
     <string name="batch_patch_stop_title">Batch patching gelditu?</string>
-    <string name="batch_patch_stop_description">Eguneko aplikazioa eta gainerako herramendu-sarra bertan utziko dira</string>
+    <string name="batch_patch_stop_description">Uneko aplikazioa eta ilararen gainerakoak bertan behera geratuko dira</string>
     <!-- Label of a footer button beside "Done". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="batch_patch_install_all">Denak instalatu</string>
     <string name="batch_patch_install_failed">Instalazioa huts egin du</string>
     <string name="batch_patch_in_progress">Batch patching martxan dago</string>
     <string name="batch_patch_nothing_outdated">Patchatutako aplikazio guztiak eguneratuta daude</string>
     <string name="batch_queue_add_action">Gehitu ilarara</string>
+    <string name="batch_queue_app_added">%s ilaran gehituta da</string>
+    <string name="batch_queue_app_already_added">%s dago jada ilaran</string>
+    <string name="batch_queue_finished_unseen">Egin lehenik amaitutako ilaran begiratu, eta gero gehitu aplikazio berriak</string>
     <string name="batch_queue_pending_subtitle">Sakatu berrikusteko eta hasteko</string>
     <string name="batch_queue_clear_title">Ilara hustu?</string>
     <string name="batch_queue_clear_description">Ilaratik aplikazio guztiak kenduko dira</string>
     <string name="batch_queue_keep_title">Ilara mantendu?</string>
-    <string name="batch_queue_keep_description">Ilarak hasierako pantailan itxaroten du zu hasi arte</string>
+    <string name="batch_queue_keep_description">Ilarak hasierako pantailan itxaroten du zuk hasi arte</string>
     <string name="batch_queue_keep">Mantendu</string>
     <string name="shortcut_repatch_short">Berriz patchatu</string>
     <string name="shortcut_repatch_long">Berriz patchatu zaharkitutako aplikazioak</string>
@@ -572,6 +579,7 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="home_app_info_uninstall_title">Desinstalatu aplikazio hau?</string>
     <string name="home_app_info_uninstall_removes_data">Aplikazioa eta haren datuak gailu honetatik kenduko dira</string>
     <string name="batch_uninstall_confirm_body">Hautatutako aplikazioak betiko kenduko dira zure gailutik</string>
+    <string name="batch_delete_confirm_body">Gailu honetan oraindik dauden aplikazioak haien datuekin batera desinstalatu egiten dira. Gordetako patchatutako eta jatorrizko APKak ere ezabatzen dira</string>
     <string name="home_app_info_remove_app_warning">Honek betiko ezabatuko du:</string>
     <string name="home_app_info_delete_item_database">Databasen sarrera</string>
     <string name="home_app_info_delete_item_patched_apk">Patchatutako APK fitxategia</string>
@@ -592,7 +600,7 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="home_app_info_install_type_root_play_store">Root Play Store bidezko instalazioa</string>
     <string name="home_app_info_install_type_shizuku_play_store">Shizuku Play Store bidezko instalazioa</string>
     <string name="home_app_info_patch_update_available">Patch-en eguneratzea eskuragarri dago</string>
-    <string name="home_app_info_patch_update_available_description">Bertsio honentzat patch berriagoak daude. Patchatu berriro azken konpon我们就ak lortzeko</string>
+    <string name="home_app_info_patch_update_available_description">Bertsio honentzat patch berriagoak daude. Patchatu berriro azken konponketak lortzeko</string>
     <string name="home_app_info_app_update_available">Aplikazio eguneratze bat dago eskuragarri</string>
     <string name="home_app_info_app_update_available_description">Patch-iturriek aplikazio honen bertsio berriago bat onartzen dute. Berriz patchatu bertsio horretara pasatzeko</string>
     <string name="home_app_info_newest_supported_version">Onartutako bertsio berriena</string>
@@ -600,9 +608,11 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="home_app_info_version_restore">%1$s instalatuta, %2$s patchatuta</string>
     <string name="home_app_info_app_deleted_warning">Aplikazioa Morphe-tik kanpo desinstalatu da</string>
     <string name="home_app_info_app_deleted_description">Aplikazioa ez dago gehiago gailu honetan. Patchatu berriro berreskuratzeko</string>
-    <string name="home_app_info_not_patched_description">Patchik gabekoa bertsio batek Morphek patchatutakoa ordezkat cationic du. Berriz patchatu itzuli dira duten arte</string>
+    <string name="home_app_info_not_patched_description">Patchik gabeko bertsio batek Morphek patchatutakoa ordezkatu du. Berriz patchatu berreskuratzeko</string>
     <string name="home_app_info_mount_replaced_description">Beste bertsio batek ordezkatutako du mountatutako aplikazioa, beraz patcha ez da aplikatzen. Restore-k patchatutako bertsioa berriz jartzen du</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play-k mountatutako aplikazioa eguneratu du, beraz patcha ez da aplikatzen. Restore-k patchatutako bertsioa berriz jartzen du. Patchatuta mantentzeko, Google Play-en automatiko eguneratzeak desaktibatu aplikazio horretarako</string>
+    <string name="home_app_info_mount_hidden">Aplikazioa muntatuta dago baina patchik gabera dabil, muntatzeak ikusten ez duelako. Berr------+itu aplikazioa. Hau jarraitzen bada, txukatu zure root kudeatzailean modulua desmuntatzeko edo ezkutatzeko aukera aplikazio honentzat</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Aplikazioa muntatuta dago baina patchik gabe irekitzen da, NoMount-en kanporatze zerrendan dagoelako. Kendu zerrendatik eta berr------+itu aplikazioa</string>
     <string name="app_links_title">Onartutako web-estekak</string>
     <string name="app_links_description">Android 12+ bertsioetan, onartu ez bada, domeinu onartuen estekak zure nabigatzailean irekiko dira lehenik</string>
     <string name="app_links_unverified_banner_title">Web estekak ez dira egiaztatu</string>
@@ -620,7 +630,7 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="app_links_fix">Konpondu estekak</string>
     <string name="app_links_allow_shizuku">Baimenu Shizuku sarrerari</string>
     <string name="app_links_shizuku_permission_hint">Baimenu Morphe-ri Shizuku erabiltzeko esteka hauek aktibatzeko</string>
-    <string name="app_links_shizuku_not_running_hint">Hasi Shizuku Morphe-k esteka hauek aktiba ditzan zure behazaz</string>
+    <string name="app_links_shizuku_not_running_hint">Hasi Shizuku Morphe-k esteka hauek aktibatu ditzan zure ordez</string>
     <string name="configure">Konfiguratu</string>
     <string name="patcher_rename_title">Honek klon bat instalatu egingo du</string>
     <string name="patcher_rename_description">Patch-ek aplikazio hau bere package-izen propioarekin eraiki dute, beraz instalatzeak &lt;b&gt;%s&lt;/b&gt;-ren ondoan klon bat gehitzen du, eguneratzearen ordez</string>
@@ -630,7 +640,7 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="home_app_info_cpu_arch">CPU arkitektura</string>
     <!-- Home Screen - Root Mode -->
     <string name="root_install_apk_required">Root moduak APK originala gailuan instalatuta egotea eskatzen du patchatu aurretik</string>
-    <string name="root_pre_patch_installer_title">Aukeratu patch-edo modu</string>
+    <string name="root_pre_patch_installer_title">Aukeratu patch modua</string>
     <string name="root_pre_patch_installer_description">Zure gailuak root sarbidea du. Aukeratu aplikazio hau root mount-erako patch-otu behar den ala instalazio standarrea egin</string>
     <string name="root_pre_patch_installer_mount_title">Root mount modua</string>
     <string name="root_pre_patch_installer_mount_description">Root mount-erako patch-otzen du, eta gero APKa stock aplikazio egokiari gainez mount-atzen du. GmsCore ez da beharrezkoa</string>
@@ -640,6 +650,7 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Galdetu da %1$s %2$s-ra konfiguratuta dagoen bitartean. Patch-modua ezin da aldatu patchatu ondoren</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">App bat patchatzen ari gara</string>
     <string name="patcher_error_copied">Errorea arbelean kopiatu da</string>
     <string name="patcher_error_log">Errore-erregistroa</string>
     <string name="patcher_error_technical">Xehetasun teknikoak</string>
@@ -698,10 +709,11 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="patcher_split_step_writing">Batutako APKa idazten</string>
     <string name="patcher_split_step_finalizing">Batutako APKa osatzen</string>
     <string name="patcher_conflict_title">Paketeen gatazka</string>
-    <string name="patcher_conflict_subtitle">Lehendik dagoen bertsioa desinstalatu behar duzu</string>
-    <string name="patcher_conflict_unremovable_subtitle">Bada existing bertsioa, ezin da hemen ezinstalatu</string>
-    <string name="patcher_conflict_permissions_subtitle">Beste aplikazio batzuek dute deklaratzen dituen baimenak</string>
-    <string name="patcher_conflict_hint">Patchatutako aplikazioak instalatutako bertsioaren ziurtagiri desberdina erabiltzen du. Desinstalatzeak aplikazioaren datu guztiak ezabatuko ditu</string>
+    <string name="patcher_conflict_hint">Instalatutako aplikazioa giltza ezberdin batekin dago sinatuta, beraz Androidek ezin du eguneratu. Desinstalatu lehenago. Honek bere datuak ezabatuko ditu</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Instalatuen aplikazioa patchingatuta dago dirudionez, baina sinagatze-gako beste bat duelako. Bere datuak gordetzeko, gako hori %1$s-en importatu eta patchingatu berriz. Gakoa gabe, desinstalatu lehen aplikazioa. Honek bere datuak ezabatuko ditu</string>
+    <string name="patcher_conflict_newer_hint">Androidek ezin du instalatutako aplikazioa bertsio zahar batekin ordezkatzeko. Bere datuak gordetzeko, bertsio berdin bat edo bertsio berriago bat patchingatu, edo desinstalatu lehen</string>
+    <string name="patcher_conflict_key_installed">Instalatutako gakoa</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s rarentzat buildatuta dago, beraz agian hemen ez dabil. Gorde gailu horretan instalatzeko</string>
     <string name="patcher_installed_conflict_title">Desinstalazioa beharrezkoa da</string>
@@ -775,9 +787,9 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="patcher_message_10">Patch onek itxarona merezi dute… ⏳</string>
     <string name="patcher_message_11">Pixelak distiratu arte leuntzen… 💎</string>
     <string name="patcher_message_12">Mesedez, eseri zaitez kapitainak \"Patching in progress\" seinalea itzali arte… 💺✈️</string>
-    <string name="patcher_message_13">Zure patched aplikazioa prestatzen, bero-bero… 🍳</string>
+    <string name="patcher_message_13">Zure patchatutako aplikazioa prestatzen, bero-bero… 🍳</string>
     <!-- "bytecode" can be translated from "the app code" -->
-    <string name="patcher_message_14">Bytecodearekin modu jatorrean negoziatzen… 🤝</string>
+    <string name="patcher_message_14">Bytecodearekin modu kortesean negoziatzen… 🤝</string>
     <!-- Space flight communications callout. -->
     <string name="patcher_message_15">Sistema guztiak normal… patching-aren ibilbidea egonkorra da… 🚀</string>
     <string name="patcher_message_16">Potentzia gehigarria ateratzen, digital limoi batetik zukua bezala… 🍋</string>
@@ -785,7 +797,7 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <!-- Quantum physics (box emoji is a reference to Schrödinger's cat). -->
     <string name="patcher_message_18">Aplikazioaren gainjartzea patchik gabetik patchatura aldatzen… 📦⚛️</string>
     <!-- Throw away reference to a Saturday Night Live sketch. "fever" means sickness or the flu. "prescription" means medical treatment or can be translated from "cure" -->
-    <string name="patcher_message_19">Zure aplikazioak sukarra du, eta errezeta bakarra patch gehiago dira… 🩺🔔</string>
+    <string name="patcher_message_19">Zure aplikazioak sukarra du, eta errezeta bakarra patch gehiago da… 🩺🔔</string>
     <string name="patcher_message_20">Zentzugabekeriak kentzen. Mesedez, itxaron… 🗑️</string>
     <!-- Expert patcher Screen -->
     <string name="patching_app">Aplikazioa patchatzen</string>
@@ -804,6 +816,8 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcher-ak memoria agortu du %1$s MB heap-arekin. Aplikazio hau handiegia da hautatutako patch-entzat. Saiatu patch-iturri gutxiagorekin, edo hautatu patch gutxiago</string>
     <string name="install_app_success">Ongi instalatu da</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Aplikazioa instalatuta dago, baina Morphek ezin izan du zure patchatutako aplikazioen artean gehitu</string>
     <string name="install_app_fail">Aplikazioa instalatzeak huts egin du: %s</string>
     <string name="install_ignore_signature">Instalatu hala ere</string>
     <string name="install_ignore_signature_description">Aplikazioaren datuak gordetzen ditu, baina root modulu batek Androiden sinadura egiaztapena desaktibatzen badu bakarrik funtzionatzen du</string>
@@ -858,7 +872,6 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="automatic">Automatikoa</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Atzeko planoko animazioa</string>
-    <string name="settings_appearance_background_description">Aplikazioaren pantailen atzean erreproduzitzen den animazioa</string>
     <string name="settings_appearance_background_circles">Zirkuluak</string>
     <string name="settings_appearance_background_rings">Eraztunak</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
@@ -899,11 +912,20 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="settings_appearance_color_accents_description">Accent kolorearen ordez, aplikazio eta iturri bakoitzaren kolorea erabiltzen du</string>
     <string name="settings_appearance_outlines">Ertzak</string>
     <string name="settings_appearance_outlines_description">Ertz mehe bat marraztu karten, panelen eta botoien inguruan</string>
+    <string name="settings_appearance_hide_buttons">Ezagutu botoiak scroll egitean</string>
+    <string name="settings_appearance_hide_buttons_description">Tabak eta botoi sekundarioak alde batera mugitzen ditu behera scroll egitean</string>
+    <string name="settings_appearance_glass">Kristal estiloa</string>
     <string name="settings_appearance_blur">Lauratzea</string>
+    <string name="settings_appearance_glass_solid">Solidoa</string>
+    <string name="settings_appearance_glass_solid_description">Goiburuen, barren eta panelen azpian korritzen den edukia ezkutatzen du</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Frostatua</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Likidoa</string>
+    <string name="settings_appearance_glass_liquid_description">Lente batek bezala, goiburuen, barren eta panelen azpian korritzen den edukia okertzen du</string>
     <string name="settings_appearance_blur_description">Goiburuen, barren eta panelen azpian korritzen den edukia lausotzen du</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Aplikazioaren hizkuntza</string>
-    <string name="settings_appearance_app_language_current">Oraineko hizkuntza</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Itzuli edukia</string>
     <string name="settings_appearance_translation_language_automatic_description">Aplikazioaren hizkuntza, edo gailuzko hizkuntza aplikazioa ingelesez dagoen bitartean</string>
@@ -911,17 +933,30 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="settings_appearance_translations_info_title">Hizkuntza batzuen itzulpenak falta edo osatugabeak izan daitezke</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interfazearen eskala</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Hasierako pantaila</string>
-    <string name="settings_appearance_screens">Pantailak</string>
     <string name="settings_appearance_greeting_phrases">Agurtzeko esaldiak</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Agur-mezu bat erakusten du</string>
     <string name="settings_appearance_repatch_notice">Berriz patchatzearen abisua</string>
-    <string name="settings_appearance_repatch_notice_description">Patchatutako aplikazioak eguneratu dazadinean banner bat erakusten du</string>
+    <string name="settings_appearance_repatch_notice_description">Patchatutako aplikazioak eguneratu daitezkeenean banner bat erakusten du</string>
+    <string name="settings_appearance_swipes">Txartel irrastek</string>
+    <string name="settings_appearance_swipes_left">Irristatu ezkerrera</string>
+    <string name="settings_appearance_swipes_right">Irristatu eskuinean</string>
+    <string name="home_swipe_none">Bat ere ez</string>
+    <string name="home_swipe_switch_page">Aldatu orrialdea</string>
+    <string name="home_swipe_patches_description">Aplikaziorako eskuragarri diren patch-ak erakusten ditu</string>
+    <string name="home_swipe_whats_new_description">Patchatutako aplikazio baten oharrak erakusten ditu</string>
+    <string name="home_swipe_patch_description">Aplikazioa patchatzen hasten da, edo berriz eraikitzen du jada patchatuta badago</string>
+    <string name="home_swipe_queue_description">Aplikazioa ilaran gehitzen du, eta hasi arte pantaila nagusian itxarongo du</string>
+    <string name="home_swipe_open_description">Aplikazioa irekitzen du instalatuta badago</string>
+    <string name="home_swipe_reinstall_description">Gordetako eta patchatutako APKa berriz instalatzen du aplikazioa desinstalatu ondoren</string>
+    <string name="home_swipe_sources_description">Zein iturriek patchatzen duten aplikazioa aukeratzen du</string>
+    <string name="home_swipe_hide_description">Txartela etxeko pantailatik ezkutatzen du</string>
+    <string name="home_swipe_delete_description">Patchatutako aplikazioa gailutik eta Morphe-tatik ezabatzen du</string>
+    <string name="home_swipe_switch_page_description">Hurrengo orrialdera jotzen du, txartelen ondoan irristatzeak bezala</string>
+    <string name="home_swipe_none_description">Txartela geldi mantentzen du, ezer ustekabean ez dadin aktibatzen</string>
     <string name="settings_appearance_more_apps_card">Aplikazio gehiagoko txartela</string>
     <string name="settings_appearance_more_apps_card_description">Komunitateko patchetara eramaten duen txartela erakusten du aplikazioen azpian</string>
-    <string name="settings_appearance_games_button">Jokoen botoia</string>
-    <string name="settings_appearance_games_button_description">Patching egiten ari den bitartean eta emaitzan mini-jokoen botoi bat erakutsi</string>
     <string name="settings_appearance_app_card_colors">Karta-koloreak</string>
     <string name="settings_appearance_app_card_colors_default">Lehenetsua</string>
     <string name="settings_appearance_app_card_colors_default_description">Eman aplikazio eta iturri bakoitzari bere kolorea</string>
@@ -939,7 +974,6 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Erabili hemen aplikazio edo iturri bakoitzaren kolorea, automatikoki moldatuta</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Aplikazioaren ikona</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe zure hasierako pantailan eta aplikazioen zerrendan nola agertzen den</string>
     <string name="settings_appearance_app_icon_default">Lehenetsia</string>
     <string name="settings_appearance_app_icon_light_2">Zerua</string>
     <string name="settings_appearance_app_icon_light_3">Ilunabarra</string>
@@ -963,7 +997,7 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="settings_appearance_app_icon_mark_black">Beltza</string>
     <string name="settings_appearance_app_icon_change_dialog_title">Aplikazioaren ikona aldatu nahi duzu?</string>
     <!-- %s is the name of the icon picked -->
-    <string name="settings_appearance_app_icon_change_restarts">Morphe berrifiziatu egiten da &lt;b&gt;%s&lt;/b&gt;ra aldatzeko</string>
+    <string name="settings_appearance_app_icon_change_restarts">Morphe berrabiarazten da &lt;b&gt;%s&lt;/b&gt;ra aldatzeko</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="settings_appearance_app_icon_change_dialog_confirm">Ikona aldatu</string>
     <!-- Settings - Advanced Tab - Updates Section -->
@@ -977,7 +1011,6 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
 Patch-ak ez dira eraginduak: gaitu aurre-lanzamenduko patchak iturri bakoitzaren patch-iturrien zerrendan"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Eguneratze automatikoak</string>
-    <string name="settings_auto_updates_description">Morphe-k eguneratzeekin egiten duena irekitzean. Beheko bultzada batek beti egiaztatzen du</string>
     <string name="settings_auto_updates_download">Deskargatu automatikoki</string>
     <string name="settings_auto_updates_download_description">Eguneratzeak egiaztatzen ditu Morphe irekitzean eta patch-en eguneratzeak edozein sarean deskargatzen ditu</string>
     <string name="settings_auto_updates_wifi_only">Wi-Fi bidez bakarrik deskargatu</string>
@@ -999,6 +1032,8 @@ Patch-ak ez dira eraginduak: gaitu aurre-lanzamenduko patchak iturri bakoitzaren
     <string name="settings_advanced_update_interval_battery_warning">Atzeko planoko egiaztapenek agian ez dute ondo funtzionatuko aplikazioak mugatzen dituzten gailuetan, Xiaomi, Huawei, Samsung eta OnePlus bezalakoetan</string>
     <string name="settings_advanced_external_batch_patch">Kanpoko piztagaileak onartu</string>
     <string name="settings_advanced_external_batch_patch_description">Automatizazio-aplikazioei batch-patchinga hasten utzi</string>
+    <string name="settings_appearance_games_button">Jokoen botoia</string>
+    <string name="settings_appearance_games_button_description">Patching egiten ari den bitartean eta emaitzan mini-jokoen botoi bat erakutsi</string>
     <string name="external_batch_patch_title">Batch patching hasi?</string>
     <string name="external_batch_patch_description">%s-k aplikazioak patchatu eta instalatzea nahi du Morphe-ren bidez</string>
     <string name="external_batch_patch_trust_caller">Aplikazio hau beti onartu</string>
@@ -1048,14 +1083,13 @@ Patch-ak ez dira eraginduak: gaitu aurre-lanzamenduko patchak iturri bakoitzaren
     <string name="settings_advanced_access_token_unreachable">Ezin izan da %s-era konektatu token hau egiaztatzeko</string>
     <string name="settings_advanced_github_pat_export_include_label">Sartu konfigurazio-esportazioan</string>
     <string name="settings_advanced_access_token_export_include_supporting">Gehitu zure tokenak esportatutako Morphe konfigurazioei</string>
-    <string name="settings_advanced_access_token_export_warning">Ez partekatu zure tokenak. Konfigurazio-esportazioan sartzen badituzu, mantendu fitxategia pribatu tokenak dauskalako</string>
+    <string name="settings_advanced_access_token_export_warning">Ez partekatu zure tokenak. Konfigurazio-esportazioan sartzen badituzu, mantendu fitxategia pribatu tokenak dituelako</string>
     <!-- Settings - Advanced Tab - Patch Options Section -->
     <string name="settings_advanced_patch_options">Patch aukerak</string>
     <string name="settings_advanced_patch_options_restart_message">Patch aukerak aldatzeak aplikazioa berriro patchatzea eskatzen du, eragina izan dezan</string>
     <string name="settings_advanced_patch_options_expert_mode_notice">Aditu moduan, patch aukerak patchatze prozesuan eskuragarri egongo dira</string>
     <string name="settings_advanced_patch_options_loading">Patch aukerak kargatzen…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Itxaron patch iturria eguneratu arte</string>
-    <string name="settings_advanced_patch_options_load_error">Patch aukerak kargatzeak huts egin du</string>
     <string name="settings_advanced_patch_options_no_available">Ez dago aukerarik patch honentzat</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Marka pertsonalizatua</string>
@@ -1152,20 +1186,20 @@ Irudien dimentsioak honako hauek izan behar dira:
     <string name="installer_status_shizuku_unsupported">Instalatutako Shizuku bertsioa ez da onartzen</string>
     <string name="installer_action_open_shizuku">Ireki Shizuku</string>
     <string name="installer_hint_generic">Instalazioak huts egin du. Saiatu berriro edo aldatu beste instalatzaile batera</string>
-    <string name="installer_hint_conflict">Pakete-izen honekin beste aplikazio bat instalatuta dago. Desinstalatu jarraitu aurretik</string>
     <string name="installer_hint_conflict_system">Pakete-izen honekin sistema-aplikazio bat instalatuta dago, eta sistema-aplikazioak ezin dira ezinstalatu. Patchatu bertsio propio bateko pakete-izen batean, edo mountatu root-arekin</string>
-    <string name="installer_hint_conflict_elsewhere">Aplikazio honen kopia differentially sinatua instalatuta dago beste profil batean, lan-profil batean edo espazio pribatu batean. Gainera, datuak gordetuta ezinstalatu izana izan daiteke. Jarraitzeko, kendu kopia hori</string>
+    <string name="installer_hint_conflict_elsewhere">Aplikazio honen bestela sinatutako kopia bat instalatuta dago gailu honen beste erabiltzaile baterako edo beste profil batean, lan-profil batean edo espazio pribatuan, adibidez. Datuak gordetuta desinstalatutako kopia bat ere izan daiteke. Kopia hori kendu jarraitzeko</string>
     <string name="installer_hint_conflict_permissions">Aplikazio hauek baimenak partekatzen dituzte aplikazio honekin eta modu desberdinean sinatuta daude: %s. Ezinstalatu aplikazio hauek, edo patchatu aplikazio hau bertsio propio bateko pakete-izen batean</string>
-    <string name="installer_hint_conflict_permissions_unremovable">Aplikazio hauek bideak partekatzen dituzte aplikazio honekin eta modu desberdinean sinatuta daude: %s. Batzuk ez daitezke hemen desinstalatu, beraz, patchatu aplikazio hau bere pakete izen batekin</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Aplikazio hauek baimenak partekatzen dituzte aplikazio honekin eta modu desberdinean sinatuta daude: %s. Batzuk ez daitezke hemen desinstalatu, beraz, patchatu aplikazio hau bere pakete izen batekin</string>
     <string name="installer_confirm_notification_title">Konfirmatu instalazioa</string>
     <string name="installer_confirm_notification_text">Sakatu patchatutako aplikazioaren instalazioa amaitzeko</string>
     <string name="installer_reopen">Ireki instalatzailea</string>
     <string name="installer_external_launched">%s irekitzen...</string>
     <string name="installer_external_timeout">%s-ek ez du instalazioa berretsi. Egiaztatu beste aplikazioa eta saiatu berriro</string>
     <string name="installer_external_success">%s-ek instalazio arrakastatsua jakinarazi du</string>
-    <string name="installer_unavailable_title">%s ez dago eskuragarri</string>
+    <string name="installer_unavailable_badge">Instalatzailea ez dago eskuragarri</string>
     <string name="installer_unavailable_message">Zure lehentasuneko instalatzailea (%s) une honetan ez dago eskuragarri. Arazoa konpondu eta berriro saia zaitezke, edo erabili instalatzaile estandarra</string>
-    <string name="installer_unavailable_shizuku_hint">Ziurtatu Shizuku abian dagoela eta aplikazio honi baimena eman zaiola</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Instalazioa berriro saiatu daitezakezu</string>
     <string name="installer_choose_another">Beste instalatzaile bat aukeratu</string>
     <string name="installer_play_store_warning_title">Play Store gisa instalatu?</string>
     <string name="installer_play_store_warning_message">Patchatutako aplikazioa Google Play Store-tik instalatuta dagoela erregistratuko da. Honek Android Auto bezalako zerbitzuei Play Store-ko aplikazio gisa ezagutzen lagun diezaieke, baina ez da aplikazio eta gailu guztietarako bermatua. Portaera Android bertsioaren, ROM-aren, gailu markaren eta aplikazioaren egiaztapenen arabera alda daiteke</string>
@@ -1199,7 +1233,6 @@ Irudien dimentsioak honako hauek izan behar dira:
     <string name="installer_shizuku_status_supported">Onartua</string>
     <string name="installer_shizuku_status_running">Exekutatzen</string>
     <string name="installer_shizuku_status_permission">Baimena</string>
-    <string name="installer_shizuku_status_mode">Modua</string>
     <string name="installer_shizuku_status_provider">Hornitzailea</string>
     <string name="installer_shizuku_status_granted">Ematea</string>
     <string name="installer_shizuku_status_missing">Falta</string>
@@ -1222,7 +1255,7 @@ Xehetasunak: %2$s"</string>
     <string name="settings_system_jvm_runtime_description">Morphe-ren Java VM propioan patchatzen du, memoria gehiago erabil dezake. Desaktibatu Android-en runtime-a erabiltzeko</string>
     <string name="settings_system_jvm_runtime_unavailable">ARM edo 64-bit x86 gailu bat behar du</string>
     <string name="settings_system_patcher_completion_sound">Amaierako soinua</string>
-    <string name="settings_system_patcher_completion_sound_description">Arrazoizko edo huts egineko tonu bereizia txarondoa amaitzean</string>
+    <string name="settings_system_patcher_completion_sound_description">Arrakastarako edo hutsegiterako tonu bereizi bat erreproduzitzen du patching-a amaitzean</string>
     <!-- Settings - System Tab - Notifications Section -->
     <string name="settings_system_notifications">Jakinarazpenak</string>
     <string name="settings_system_notifications_description">Morphe-k nola mantentzen zaituen informatuta</string>
@@ -1237,16 +1270,24 @@ Xehetasunak: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Sinatzeko giltzea</string>
     <string name="settings_system_signing_key_description">Egin segurtasun-kopia edo berreskuratu patchatutako aplikazioak sinatzen dituen gakoa</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe-k patchatutako aplikazio guztiak giltza honekin sinatzen dira. Gorde kopia bat: giltzarik gabe, patchatutako aplikazioak ez dira eguneratu ahal izango desinstalatu ondoren soilik</string>
     <string name="settings_system_signing_key_missing">Morphe-k bat sortuko du zure lehen patch-arekin</string>
     <string name="settings_system_signing_key_created">%s sortuta</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 hatz-marka</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s eguneko kopia egina da</string>
+    <string name="settings_system_signing_key_not_copied">Ordezko kopiarik ez dago oraindik. Esportatu giltza eta gorde ziurtasuntsuz: giltzarik gabe, patchatutako aplikazioak desinstalatu ondoren soilik eguneratu ahal izango dira</string>
+    <string name="settings_system_signing_key_apps">Giltza honekin sinatuta</string>
+    <string name="settings_system_signing_key_other_apps">Beste giltza batekin sinatuta</string>
+    <string name="settings_system_signing_key_other_apps_hint">Aplikazio hauek sinatu dituzten giltzailearekin bakarrik eguneratu daitezke. Inportatu giltza hori, edo uninstall aplikazioak lehenik, horrek haien datuak ezabatuko ditu</string>
+    <string name="settings_system_signing_key_replace_title">Sinatze-giltza ordeztu?</string>
+    <string name="settings_system_signing_key_replace_message">Giltza egunganean ez du kopiarik erregistroan. Behin ordezkatuta, betiko galduko da, eta hura erabiliz sinatutako aplikazioak uninstall egin ondoren bakarrik eguneratu daitezke. Esportatu lehenik kopia bat gordetzeko</string>
+    <string name="settings_system_signing_key_replace">Ordeztu</string>
     <string name="settings_system_backup_appearance_description">Tema, koloreak eta hizkuntza</string>
     <string name="settings_system_backup_home_description">Taldeak, aplikazio ezkutukoak, ordena eta aktibatzaileak</string>
     <string name="settings_system_backup_patching">Patchatzea eta instalatzea</string>
     <string name="settings_system_backup_patching_description">Instalatzailea, patchatzailea eta APK gordeak</string>
     <string name="settings_system_backup_updates_description">Pre-release bertsioak eta eguneratze egiaztapenak</string>
-    <string name="settings_system_backup_sources_description">Iturri pertsonalizatuak eta GitHub tokena</string>
+    <string name="settings_system_backup_sources_description">Iturri pertsonalizatuak eta sarbide-tokenak</string>
     <string name="settings_system_backup_patch_selections_description">Aplikazio bakoitzeko patch aukeratuak</string>
     <string name="settings_system_backup_signing_key_note">Sinatzeko giltzaren kopia bereiz egiten da</string>
     <string name="settings_system_import_keystore_dialog_title">Sartu keystore-aren kredentzialak</string>
@@ -1260,7 +1301,7 @@ Xehetasunak: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Gordetako gakoen fitxategia esportatzeak huts egin du</string>
     <string name="settings_system_show_password_field">Erakutsi pasahitza</string>
     <string name="settings_system_hide_password_field">Ezkutatu pasahitza</string>
-    <string name="settings_system_morphe_settings">Morphe konfigurazioak</string>
+    <string name="settings_system_settings_backup">Konfigurazioen babeskopia</string>
     <string name="settings_system_import_manager_settings_description">Zure Morphe konfigurazioaren babes-kopia egiten du eta berrezartzen du</string>
     <string name="settings_system_export_manager_settings_title">Esportatu Morphe-ren konfigurazioak</string>
     <string name="settings_system_export_manager_settings_description">Hautatzen dituzun konfigurazioak fitxategi batean gordetzen ditu</string>
@@ -1276,9 +1317,9 @@ Xehetasunak: %2$s"</string>
     <string name="settings_system_auto_backup_folder_name">Morphe backupak</string>
     <string name="settings_system_auto_backup_folder_failed">Ezin izan da karpeta hau erabili: %s</string>
     <string name="settings_system_auto_backup_interval">Backup-en maiztasuna</string>
-    <string name="settings_system_auto_backup_signing_key">Saga-giltza inprimatu</string>
-    <string name="settings_system_auto_backup_signing_key_description">Aplikazio patchedak sinatzen dituen giltza gordetzen du arauetan ondo</string>
-    <string name="settings_system_auto_backup_signing_key_warning_title">Saga-giltza backup-atu?</string>
+    <string name="settings_system_auto_backup_signing_key">Sinatze-giltza sartu</string>
+    <string name="settings_system_auto_backup_signing_key_description">Patchatutako aplikazioak sinatzen dituen giltza ezarpenekin batera gordetzen du</string>
+    <string name="settings_system_auto_backup_signing_key_warning_title">Sinatze-giltza babeskopiatu?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">Fitxategi hau lortu duen edozein norbitek zure aplikazio patchedak gainditzen dituzten eguneratzeak sinatu ditzake. Mantendu karpeta pribatu eta parteka soilik zure gailuekin</string>
     <string name="settings_system_auto_backup_footer">Kopia bat gorde egiten da zerbait aldatu ondoren Morphe utzi zuenean. Berrienak %s mantentzen dira</string>
     <string name="settings_system_auto_backup_failed">Azken backup-a ezin izan da gorde. Aukeratu berriro karpeta</string>
@@ -1327,7 +1368,7 @@ Xehetasunak: %2$s"</string>
     <string name="settings_system_storage_temporary_title">Fitxategi temporaleak</string>
     <string name="settings_system_storage_temporary_description">Patching prozesuan sortutako lan-fitxategiak</string>
     <string name="settings_system_storage_clear_all">Garbitu cache guztia</string>
-    <string name="settings_system_storage_clear_all_description">Goian zerrendatutako 모든 cache-ak</string>
+    <string name="settings_system_storage_clear_all_description">Goian zerrendatutako cache guztiak</string>
     <string name="settings_system_storage_clear_all_confirm">Goiko cache guztiak garbituko dira. APK originalak eta patchatutakoak gordetzen dira</string>
     <string name="settings_system_storage_cleared">%s askatu da</string>
     <string name="settings_system_storage_patch_running_warning">Patch bat exekutatzen ari da eta fitxategi hauek erabiltzen ditu. Orain garbitzeak huts eginaraziko luke</string>
@@ -1343,7 +1384,7 @@ Xehetasunak: %2$s"</string>
     <string name="settings_system_patched_apks_title">Patch-atutako APKak</string>
     <string name="settings_system_patched_apks_empty">Oraindik ez da patch-atutako APKrik gorde</string>
     <string name="settings_system_patched_apks_delete_title">Patch-atutako APKa ezabatu?</string>
-    <string name="settings_system_patched_apks_deleted">Patchatutako APKaezabatuta</string>
+    <string name="settings_system_patched_apks_deleted">Patchatutako APK ezabatuta</string>
     <string name="settings_system_patched_apks_delete_all_title">Patch-atutako APK guztiak ezabatu?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Jatorrizko APKak</string>
@@ -1361,8 +1402,8 @@ Xehetasunak: %2$s"</string>
     <string name="settings_system_patch_selection_total_summary_format">%2$s-ko %1$s</string>
     <string name="settings_system_patch_selection_source_format">Iturria #%s</string>
     <string name="settings_system_patch_selection_reset_all_warning">Honek betiko ezabatuko ditu pakete eta iturri guztien gordetako patch hautapenak</string>
-    <string name="settings_system_patch_selection_reset_source_warning">Honek betiko ezabatuko ditu &lt;b&gt;%2$s&lt;/b&gt;n gorde diren patch hautaketuneak &lt;b&gt;%1$s&lt;/b&gt;ra</string>
-    <string name="settings_system_patch_selection_reset_selected_warning">Honek betiko ezabatuko ditu hautatutako paketeen gorde diren patch hautaketun guztiak</string>
+    <string name="settings_system_patch_selection_reset_source_warning">Honek betiko ezabatuko ditu &lt;b&gt;%2$s&lt;/b&gt;n &lt;b&gt;%1$s&lt;/b&gt;rentzat gorde diren patch hautapenak</string>
+    <string name="settings_system_patch_selection_reset_selected_warning">Honek betiko ezabatuko ditu hautatutako paketeen gorde diren patch hautapen guztiak</string>
     <string name="settings_system_export_source_data_fail">Iturriko datuak esportatzea huts egin du</string>
     <string name="settings_system_export_source_data_success">Iturriko datuak arrakastaz esportatu dira</string>
     <string name="settings_system_import_source_data_fail">Iturriko datuak importatzea huts egin du</string>
@@ -1399,10 +1440,10 @@ Xehetasunak: %2$s"</string>
     <string name="settings_system_apk_download_helper_installed_by_unknown">Instalatzailea ezaguna ez da</string>
     <string name="settings_system_apk_download_helper_open_directly">Ireki laguntzailea berehala</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Saltatu deskarga-instrukzioak eta irekitzen du konfiantza duen laguntzailea</string>
-    <string name="settings_system_apk_download_helper_auto_batch">Deskargatu APKak automatikoki txoketan</string>
-    <string name="settings_system_apk_download_helper_auto_batch_description">Herren egutegian dauden aplikazio guztiek bere patch-ek onartzen duten azken bertsioa duten ala ez egiaztatzen du, eta faltatzen badu edo zaharkatuta dagoenean, lehenengo helper fidagarriarekin deskargatzen du</string>
+    <string name="settings_system_apk_download_helper_auto_batch">Deskargatu APKak automatikoki multzoka</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">Ilaran dauden aplikazio guztiek beren patch-ek onartzen duten azken bertsioa duten ala ez egiaztatzen du, eta faltatzen badu edo zaharkatuta dagoenean, lehenengo laguntzaile fidagarriarekin deskargatzen du</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable">Deskargatu automatikoki egiaztatu gabeko APKak</string>
-    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphek ezin dituen sinpatziak egiaztatu APKak ere deskargatzen ditu, beraz, fitxarru aldatua ez litzateke detektatuko</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Morphek sinadura egiaztatu ezin dituen APKak ere deskargatzen ditu, beraz, aldatutako fitxategia ez litzateke detektatuko</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Ez da fitxategirik hemen</string>
     <string name="file_picker_read_error">Ezin da direktorio hau irakurri</string>
@@ -1421,8 +1462,8 @@ Xehetasunak: %2$s"</string>
     <string name="file_picker_new_folder">Karpeta berria</string>
     <string name="file_picker_folder_name">Karpeta-izena</string>
     <string name="file_picker_new_folder_description">%1$s-en sortua eta berehala irekita</string>
-    <string name="file_picker_folder_name_taken">Izen honekin zerbait dagoleba dirudi</string>
-    <string name="file_picker_folder_name_invalid">Karpeta-izenak ezin ditu \" * / : &lt; &gt; ? \\ | zehazkinak izan</string>
+    <string name="file_picker_folder_name_taken">Izen honekin zerbait dago jada</string>
+    <string name="file_picker_folder_name_invalid">Karpeta-izenak ezin ditu \" * / : &lt; &gt; ? \\ | karaktere hauek izan</string>
     <string name="file_picker_new_folder_failed">Ezin izan da karpeta sortu</string>
     <!-- Settings - System Tab - About Section -->
     <string name="settings_system_about">Honi buruz</string>
@@ -1448,7 +1489,6 @@ Xehetasunak: %2$s"</string>
     <string name="contributor_commits_search">Bilatu haien commit-ak GitHuben</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Sarea</string>
-    <string name="supporters_description">Open Collective-ko babesleak</string>
     <string name="supporters_become">Bifesi laguntzaile bat</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Eta %s gehiago</string>
@@ -1497,9 +1537,7 @@ Xehetasunak: %2$s"</string>
     <string name="reset">Berrezarri</string>
     <string name="reset_all">Berrezarri guztia</string>
     <string name="apply">Aplikatu</string>
-    <string name="confirm">Berretsi</string>
     <string name="warning">Abisua</string>
-    <string name="error_">Errorea</string>
     <string name="failed">Huts egin du</string>
     <string name="canceled">Ezeztatuta</string>
     <string name="ready">Prest</string>
@@ -1612,11 +1650,11 @@ Xehetasunak: %2$s"</string>
     <string name="importing_ellipsis">Inportatzen…</string>
     <string name="imported_successfully">Arrakastaz inportatu da</string>
     <string name="changelog">Ikusi aldaketa-erregistroak</string>
-    <string name="changelog_for_app">Aldaketak %s rarentzat</string>
+    <string name="changelog_for_app">Aldaketak %s-rentzat</string>
     <string name="changelog_general_changes">Aldaketa orokorrak</string>
     <string name="whats_new">Zer dago berria</string>
     <string name="changelog_description">Zer dago berria bertsio honetan</string>
-    <string name="changelog_download_fail">Aldaketa-egunerizegia deskargatzen ezin izan da: %s</string>
+    <string name="changelog_download_fail">Aldaketa-erregistroa deskargatzeak huts egin du: %s</string>
     <string name="changelog_empty">Ez dago changelog-ik eskuragarri</string>
     <string name="changelog_earlier_releases">Aurreko kaleratzeak</string>
     <string name="changelog_patched_with">%s-rekin patchatuta</string>
@@ -1643,10 +1681,10 @@ Xehetasunak: %2$s"</string>
     <string name="changelog_show_less">Gutxiago erakutsi</string>
     <string name="no_network_toast">Ez dago interneteko konexiorik</string>
     <string name="download_waiting_for_network">Sarearen zain</string>
-    <string name="update_available">Eguneratze bat dago eskuragarri</string>
-    <string name="ready_to_install_update">Eguneratzea instalatzeko prest</string>
     <string name="update_completed">Eguneratzea instalatuta</string>
     <string name="install_update_manager_failed">Eguneratzea instalatzeak huts egin du</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Instalatutako Morphe gako beste bat batekin sinatuta dago, eta Androidek ezin du eguneratu. Egin kopia %1$s-en, desinstalatu, eta gero instalatu bertsio berria %2$s-tik</string>
     <string name="installing_manager_update">Eguneratzea instalatzen…</string>
     <string name="installing_manager_update_hint">Morphe itxi egingo da eguneratzea amaitzeko</string>
     <string name="downloading_manager_update">Eguneratzea deskargatzen…</string>
@@ -1669,6 +1707,7 @@ Xehetasunak: %2$s"</string>
     <string name="onboarding_signing_key_desc">Egin segurtasun-kopia zure aplikazio patchatuak sinatzen dituen gakoaren. Gakorik gabe, aplikazioak desinstalatu ondoren bakarrik eguneratu ahal izango dira</string>
     <string name="onboarding_swipe_title">Irristatzeko keinuak</string>
     <string name="onboarding_swipe_desc">Irristatu eskuinera aplikazio-txartelean eskuragarri dauden patchak ikusteko. Irristatu ezkerrera txartela hasierako pantailatik ezkutatzeko</string>
+    <string name="onboarding_swipe_custom_desc">Irristatu aplikazio-txartela ekintza azkarretarako. Aukeratu norabide bakoitzak zer egiten duen Ezarpenetan, Itxura atalean</string>
     <string name="onboarding_settings_desc">Pertsonalizatu Morphe: itxura, aukera aurreratuak eta sistema-tresnak</string>
     <string name="onboarding_sources_patches_desc">Sakatu iturri honetako patch guztiak ikusteko</string>
     <string name="onboarding_sources_version_desc">Sakatu bertsioan iturri honen aldaketa-erregistro osoa ikusteko</string>

@@ -7,17 +7,13 @@ package app.morphe.manager.ui.screen.home
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -43,6 +39,7 @@ import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.domain.manager.HomeAppSortMode
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
+import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.model.LeftOutApp
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.screen.sources.appMatchesQuery
@@ -65,6 +62,8 @@ data class HomeAppListUi(
     val hidden: List<HomeAppItem>,
     /** Apps of the enabled sources that none of them brings here, which only a search shows. */
     val leftOut: List<LeftOutApp> = emptyList(),
+    /** What swiping a card of [visible] does. */
+    val swipes: HomeSwipes,
     val installedAppsLoading: Boolean,
     val showGestureHint: Boolean,
     val sortMode: HomeAppSortMode,
@@ -82,17 +81,24 @@ data class HomeAppListUi(
 @Stable
 class HomeAppActions(
     val onAppClick: (HomeAppItem) -> Unit,
-    /** Rebuilds the app a card offers to, as the patch button of its dialog does. */
-    val onUpdateApp: (HomeAppItem) -> Unit,
+    /** Rebuilds the app, as the patch button of its screen does, or patches one not patched yet. */
+    val onPatchApp: (HomeAppItem) -> Unit,
+    val onOpenApp: (HomeAppItem) -> Unit,
+    /** Queues the app for a batch run without leaving the home screen. */
+    val onAddToQueue: (HomeAppItem) -> Unit,
+    val onShowChangelog: (HomeAppItem) -> Unit,
     val onHideApp: (String) -> Unit,
     val onHideMultiple: (Set<String>) -> Unit,
-    val onUninstallMultiple: (List<HomeAppItem>) -> Unit,
+    val onDeleteMultiple: (List<HomeAppItem>) -> Unit,
     val onReinstallMultiple: (List<HomeAppItem>) -> Unit,
     val onPatchMultiple: (List<HomeAppItem>) -> Unit,
     val onUnhideApp: (String) -> Unit,
+    val onShowHiddenApps: () -> Unit,
     /** Brings an app the sources left out to the home screen, from a search that found it. */
     val onBringLeftOutApp: (LeftOutApp) -> Unit,
     val onShowPatches: (HomeAppItem) -> Unit,
+    /** Opens the sources the apps of these packages are patched from. */
+    val onShowPatchSources: (Set<String>) -> Unit,
     val onGestureHintShown: () -> Unit,
     val onSaveOrder: (List<String>) -> Unit,
     val onSaveSourceOrder: (Int, List<String>) -> Unit,
@@ -159,7 +165,7 @@ internal fun SectionsLayout(
         { GreetingSection(message = message, onRefresh = chromeActions.onRefresh) }
     }
 
-    PinnedHeaderPage(
+    PageScaffold(
         header = {
             HomeHeader(
                 apps = apps,
@@ -175,16 +181,16 @@ internal fun SectionsLayout(
                 tour = onboardingState
             )
         },
-        scrollState = state.listState,
         bottomBar = {
             HomeFooterBarDock(
                 host = footerBar,
                 modifier = Modifier.fillMaxWidth()
             )
         },
-        onHeaderHeightChange = onHeaderHeightChange,
-        underHeader = alertsFocus
-    ) { insets ->
+        bottomInsets = WindowInsets(bottom = bottomBarHeight),
+        underHeader = alertsFocus,
+        onHeaderHeightChange = onHeaderHeightChange
+    ) {
         MainAppsSection(
             apps = apps,
             appActions = appActions,
@@ -193,8 +199,6 @@ internal fun SectionsLayout(
             onOpenSources = chromeActions.onOpenSources,
             onHideMoreAppsCard = chromeActions.onHideMoreAppsCard,
             footerBar = footerBar,
-            insets = insets,
-            bottomBarHeight = bottomBarHeight,
             itemSpacing = windowSize.itemSpacing,
             onboardingState = onboardingState,
             showFadeOverlay = !isLandscape(),
@@ -248,12 +252,7 @@ internal fun MainAppsSection(
     onOpenSources: () -> Unit,
     onHideMoreAppsCard: () -> Unit,
     footerBar: HomeFooterBarHost,
-    // Room the page leaves for its header, the bar docked over the list's lower edge, such as a
-    // selection's, and the gutters that keep the scrollbar at the list's edge clear of the cards
-    insets: PageInsets,
     modifier: Modifier = Modifier,
-    // Height of the navigation floating over the list's lower edge
-    bottomBarHeight: Dp = 0.dp,
     itemSpacing: Dp = 16.dp,
     onboardingState: OnboardingState? = null,
     showFadeOverlay: Boolean = true,
@@ -280,9 +279,7 @@ internal fun MainAppsSection(
 
     val isSourceCategoryView = appGrouping == HomeAppCategoryViewMode.SOURCES
 
-    // Clears whichever bar reaches into the list: the floating navigation, or the docked bar that
-    // takes its place
-    val footerBarOverlap = maxOf(insets.bottom, bottomBarHeight)
+    val insets = LocalPageInsets.current
     // Room above the first row, for the page's header the list scrolls on under
     val topPadding = insets.top + Defaults.SpaceMedium
 
@@ -491,7 +488,7 @@ internal fun MainAppsSection(
 
     // Rows above the cards, which the reorder indices count
     val leadingItemCount = if (header != null) 1 else 0
-    val reorderableState = rememberPageReorderState(listState, insets.top, footerBarOverlap) { from, to ->
+    val reorderableState = rememberPageReorderState(listState, insets.top, insets.bottom) { from, to ->
         moveReorderOrder(from.index - leadingItemCount, to.index - leadingItemCount)
     }
     fun headerGroupAtListIndex(listIndex: Int): HomeCategoryGroup? {
@@ -518,7 +515,7 @@ internal fun MainAppsSection(
     // Two reorder states share `listState`: app cards drag only in isReorderMode,
     // category headers drag only in CUSTOM view via editable headers. They are never
     // active at the same time, so the shared list state does not double-handle drags.
-    val categoryReorderableState = rememberPageReorderState(listState, insets.top, footerBarOverlap) { from, to ->
+    val categoryReorderableState = rememberPageReorderState(listState, insets.top, insets.bottom) { from, to ->
         val fromGroup = headerGroupAtListIndex(from.index) ?: return@rememberPageReorderState
         val toGroup = headerGroupAtListIndex(to.index) ?: return@rememberPageReorderState
         if (fromGroup.selectionKey() == toGroup.selectionKey()) return@rememberPageReorderState
@@ -610,22 +607,22 @@ internal fun MainAppsSection(
         }
     }
 
-    // Cards that arrive after the first frame can sort above the anchor, and LazyColumn keeps
-    // the keyed first visible item in place, leaving the list scrolled past its top. Pin to the
-    // top until a real drag, so programmatic scrolls and rotation keep the user's position.
-    var userScrolledList by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(listState) {
-        listState.interactionSource.interactions.collect { interaction ->
-            if (interaction is DragInteraction.Start) userScrolledList = true
-        }
-    }
+    // Cards that arrive after the first frame can sort above the first one, and LazyColumn keeps
+    // that one in place by its key, leaving the list scrolled past its top. One at its top stays there
     val listOrderKeys = remember(homeAppItems) { homeAppItems.map { it.id } }
-    LaunchedEffect(listOrderKeys, userScrolledList) {
-        if (userScrolledList || state.isReorderMode) return@LaunchedEffect
-        if (listState.firstVisibleItemIndex != 0 || listState.firstVisibleItemScrollOffset != 0) {
-            listState.scrollToItem(0)
-        }
+    OnValueChange(listOrderKeys) {
+        if (!listState.canScrollBackward && !state.isReorderMode) listState.requestScrollToItem(0)
     }
+    val detour = rememberSearchDetour()
+    // A reorder closes the search as it begins, going to the card it began with
+    RepositionOnNewRows(listState, searchQuery, filterMode to appGrouping, detour, enabled = !state.isReordering)
+    // It saves its order as the manual sort, which the cards already stand in
+    RepositionOnNewRows(
+        state = listState,
+        order = apps.sortMode,
+        detour = detour,
+        enabled = apps.sortMode != HomeAppSortMode.MANUAL
+    )
 
     // Flat-only: grouped scrolls in enterReorder before the items list swaps
     LaunchedEffect(state.isReorderMode) {
@@ -695,9 +692,8 @@ internal fun MainAppsSection(
                             action = CardAction(
                                 icon = MaterialSymbols.Rounded.Visibility,
                                 label = pluralStringResource(R.plurals.home_app_show_hidden_count, hiddenAppItems.size, hiddenAppItems.size.toString()),
-                                onClick = { state.showHiddenAppsDialog = true }
-                            ),
-                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                onClick = appActions.onShowHiddenApps
+                            )
                         )
                     } else {
                         EmptyState(
@@ -708,8 +704,7 @@ internal fun MainAppsSection(
                                 icon = MaterialSymbols.Rounded.Folder_code,
                                 label = stringResource(R.string.sources_management_title),
                                 onClick = onOpenSources
-                            ),
-                            contentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         )
                     }
                 }
@@ -718,43 +713,22 @@ internal fun MainAppsSection(
                     // Vertical fade overlay drawn on top of LazyColumn.
                     // The overlay is pointer-transparent so swipe gestures pass through
                     Box(modifier = Modifier.fillMaxSize()) {
-                        // Clears the action bar, plus itemSpacing for a consistent card gap.
-                        // Eased rather than switched, so the last cards settle with the bar
-                        // rather than jumping
-                        val footerClearance by animateDpAsState(
-                            targetValue = if (footerBarOverlap > 0.dp) {
-                                footerBarOverlap + itemSpacing
-                            } else {
-                                0.dp
-                            },
-                            animationSpec = tween(Defaults.ANIMATION_DURATION, easing = FastOutSlowInEasing),
-                            label = "footerClearance"
-                        )
-                        // Follows the clearance as it eases in, so the card rises with the panel
-                        // rather than settling only once the panel is fully up
-                        LaunchedEffect(state.isMultiSelectMode, state.selectedAppRequester, footerClearance) {
-                            if (state.isMultiSelectMode) state.selectedAppRequester?.bringIntoView()
-                        }
-                        // Cached so the LazyColumn doesn't allocate a new PaddingValues on
-                        // every recomposition (which can be per-frame under scroll)
-                        val listContentPadding = remember(insets, alertsHeight, footerClearance) {
-                            ListContentPadding(
-                                horizontal = insets.horizontal,
-                                top = topPadding,
-                                bottom = footerClearance,
-                                extraTop = alertsHeight
-                            )
-                        }
-                        // A focused row comes out from under the header, the alerts and the footer bar
-                        ProvideBringIntoViewInsets(top = topPadding, bottom = footerClearance, extraTop = alertsHeight) {
+                        val listBackdrop = rememberGlassBackdrop()
+                        // A focused or picked row comes out from under the header, the alerts and the footer bar
+                        ProvideBringIntoViewInsets(
+                            top = topPadding,
+                            bottom = insets.bottom + itemSpacing,
+                            extraTop = alertsHeight
+                        ) {
                             LazyColumn(
                                 state = listState,
                                 modifier = Modifier
                                     .fillMaxSize()
+                                    .backdropSource(listBackdrop)
                                     .nestedScroll(pullToRefreshGuard),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.spacedBy(itemSpacing),
-                                contentPadding = listContentPadding
+                                contentPadding = rememberListPadding(gap = itemSpacing, extraTop = alertsHeight)
                             ) {
                                 if (header != null) item(key = "header") { header() }
 
@@ -782,6 +756,7 @@ internal fun MainAppsSection(
                                             groups = displayedAppGroups,
                                             appGrouping = appGrouping,
                                             firstFilteredPackage = filteredItems.firstOrNull()?.id,
+                                            swipes = apps.swipes,
                                             showGestureHint = apps.showGestureHint,
                                             appActions = appActions,
                                             categoryReorderableState = categoryReorderableState,
@@ -793,6 +768,7 @@ internal fun MainAppsSection(
                                         flatAppCards(
                                             state = state,
                                             items = filteredItems,
+                                            swipes = apps.swipes,
                                             showGestureHint = apps.showGestureHint,
                                             // Direct reorder a11y actions are exposed only when the list is
                                             // unfiltered and no multi-select is active, so the indices
@@ -817,6 +793,7 @@ internal fun MainAppsSection(
 
                                     moreAppsCard(
                                         visible = showMoreAppsCard,
+                                        swipes = apps.swipes,
                                         onOpen = openCommunityPatches,
                                         onHide = onHideMoreAppsCard,
                                         keyPrefix = keyPrefix
@@ -829,7 +806,6 @@ internal fun MainAppsSection(
                                         searchQuery = searchQuery,
                                         isSearchEmpty = isSearchEmpty,
                                         appActions = appActions,
-                                        onShowHiddenApps = { state.showHiddenAppsDialog = true },
                                         onOpenCommunityPatches = openCommunityPatches,
                                         keyPrefix = keyPrefix
                                     )
@@ -876,18 +852,12 @@ internal fun MainAppsSection(
                             )
                         }
 
-                        ListScrollbar(
+                        PageScrollIndicators(
                             listState = listState,
-                            modifier = Modifier.padding(insets.scrollbarPadding(bottom = footerBarOverlap)),
+                            backdrop = listBackdrop,
                             alphabetTargets = scrollTargets,
-                            alphabetMode = alphabetScrollMode
-                        )
-
-                        // Lifted clear of whichever bar covers the bottom of the list
-                        ScrollToTopButton(
-                            listState = listState,
-                            enabled = !state.isReordering,
-                            extraBottomPadding = footerBarOverlap
+                            alphabetMode = alphabetScrollMode,
+                            scrollToTop = !state.isReordering
                         )
                     }
 
@@ -937,7 +907,6 @@ private fun LazyListScope.filterEmptyState(
                 label = stringResource(R.string.clear),
                 onClick = onClearFilter
             ),
-            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.animateItem()
         )
     }

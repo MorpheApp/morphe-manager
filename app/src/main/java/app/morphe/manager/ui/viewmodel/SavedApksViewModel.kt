@@ -26,6 +26,8 @@ import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.apk.ResolverRecords
 import app.morphe.manager.domain.apk.exportFileName
 import app.morphe.manager.domain.installer.BatchUninstaller
+import app.morphe.manager.domain.manager.ApkSortMode
+import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.notification.UserMessages
@@ -52,14 +54,17 @@ data class OriginalApkRow(override val data: ApkItemData, val apk: OriginalApk) 
 /**
  * The saved APKs of one kind, listed for the user to install, uninstall or delete.
  *
- * The work runs here rather than in the dialog listing them, since closing the dialog would
+ * Kept by the activity rather than by the screen listing them, since leaving the screen would
  * otherwise cut a batch off halfway, with some files deleted and some apps removed.
  */
 abstract class SavedApksViewModel<T : SavedApkRow>(
     private val app: Application,
     private val messages: UserMessages,
-    private val batchUninstaller: BatchUninstaller
+    private val batchUninstaller: BatchUninstaller,
+    private val prefs: PreferencesManager
 ) : ViewModel() {
+    val sortMode = prefs.apkManagementSortMode
+
     // Installs and removals shown before the records behind the rows catch up, dropped with
     // every fresh read of them
     private val installedMarks = MutableStateFlow<Map<String, Boolean>>(emptyMap())
@@ -79,7 +84,7 @@ abstract class SavedApksViewModel<T : SavedApkRow>(
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
     }
 
-    /** Shown once a single APK is deleted, the one the user confirmed on its own. */
+    /** Shown once a single APK is deleted. */
     @get:StringRes
     protected abstract val deletedOneMessage: Int
 
@@ -106,6 +111,8 @@ abstract class SavedApksViewModel<T : SavedApkRow>(
         }
     }
 
+    fun sortBy(mode: ApkSortMode) = viewModelScope.launch { prefs.apkManagementSortMode.update(mode) }
+
     /** Whether a ZIP of saved APKs is being written, which the list waits out before it closes. */
     var isExporting by mutableStateOf(false)
         private set
@@ -129,17 +136,17 @@ abstract class SavedApksViewModel<T : SavedApkRow>(
         }
     }
 
-    fun delete(items: List<ApkItemData>) = delete(items, R.string.settings_system_apks_deleted_all)
-
-    /** Deletes the one APK of [item], confirmed on its own. */
-    fun deleteOne(item: ApkItemData) = delete(listOf(item), deletedOneMessage)
-
-    private fun delete(items: List<ApkItemData>, @StringRes deletedMessage: Int) {
+    fun delete(items: List<ApkItemData>) {
         val rows = rowsOf(items)
         if (rows.isEmpty()) return
         viewModelScope.launch {
-            val deleted = deleteFiles(rows)
-            messages.show(if (deleted) deletedMessage else R.string.settings_system_apks_delete_failed)
+            messages.show(
+                when {
+                    !deleteFiles(rows) -> R.string.settings_system_apks_delete_failed
+                    rows.size == 1 -> deletedOneMessage
+                    else -> R.string.settings_system_apks_deleted_all
+                }
+            )
         }
     }
 
@@ -173,12 +180,13 @@ class PatchedApksViewModel(
     app: Application,
     messages: UserMessages,
     batchUninstaller: BatchUninstaller,
+    prefs: PreferencesManager,
     private val installedAppRepository: InstalledAppRepository,
     private val originalApkRepository: OriginalApkRepository,
     private val appDataResolver: AppDataResolver,
     private val pm: PM,
     private val localApkSources: LocalApkSources
-) : SavedApksViewModel<PatchedApkRow>(app, messages, batchUninstaller) {
+) : SavedApksViewModel<PatchedApkRow>(app, messages, batchUninstaller, prefs) {
     override val deletedOneMessage = R.string.settings_system_patched_apks_deleted
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -256,11 +264,12 @@ class OriginalApksViewModel(
     app: Application,
     messages: UserMessages,
     batchUninstaller: BatchUninstaller,
+    prefs: PreferencesManager,
     private val originalApkRepository: OriginalApkRepository,
     private val installedAppRepository: InstalledAppRepository,
     private val appDataResolver: AppDataResolver,
     private val pm: PM
-) : SavedApksViewModel<OriginalApkRow>(app, messages, batchUninstaller) {
+) : SavedApksViewModel<OriginalApkRow>(app, messages, batchUninstaller, prefs) {
     override val deletedOneMessage = R.string.settings_system_original_apks_deleted
 
     @OptIn(ExperimentalCoroutinesApi::class)

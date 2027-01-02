@@ -31,7 +31,7 @@ import kotlinx.coroutines.withContext
  * [known] is the seen-patch snapshot that configuration recorded for the source. Null means there
  * is none, which is a different thing entirely from a source whose patches are all new: a source
  * added after the app was configured contributes nothing until the user picks from it, the same way
- * the expert dialog leaves it alone. A selection with no snapshot behind it, such as one restored
+ * the expert screen leaves it alone. A selection with no snapshot behind it, such as one restored
  * from a backup, stands as saved too, or a patch the user turned off would read as new.
  */
 internal fun newlyAddedDefaults(
@@ -51,7 +51,8 @@ internal fun newlyAddedDefaults(
  *
  * [validated] is that selection with patches the sources no longer carry already removed. Every
  * bundle in [bundles] then contributes what [newlyAddedDefaults] asks for, measured against the
- * names [known] recalls for it.
+ * names [known] recalls for it. Patches for other app versions join only where
+ * [allowIncompatible] lets the run reach them, as with the defaults of a first run.
  *
  * A bundle outside [bundles] keeps whatever [validated] holds for it. That is how a source the app
  * is kept from keeps the selection made from it while taking no part in the run.
@@ -61,13 +62,14 @@ internal fun mergeNewlyAdded(
     validated: PatchSelection,
     known: (bundleUid: Int) -> Set<String>?,
     installerType: InstallerType,
-    apkArchitecture: ApkArchitecture
+    apkArchitecture: ApkArchitecture,
+    allowIncompatible: Boolean
 ): PatchSelection = buildMap {
     putAll(validated)
 
     bundles.forEach { bundle ->
         val added = newlyAddedDefaults(
-            patches = bundle.patches,
+            patches = bundle.patchSequence(allowIncompatible).toList(),
             known = known(bundle.uid),
             installerType = installerType,
             apkArchitecture = apkArchitecture
@@ -79,7 +81,8 @@ internal fun mergeNewlyAdded(
 /**
  * What the sources changed since a selection was saved, per source.
  *
- * @param added Patches the sources took on, including the ones left out by their own default.
+ * @param added Patches the sources took on, including the ones left out by their own default. One
+ *   for other app versions counts once a run reaches it.
  * @param removed Saved patches the sources stopped carrying, which a run leaves out. They stay
  *   saved, so each one counts on the first read only.
  */
@@ -101,11 +104,12 @@ internal fun patchChangesSince(
     bundles: List<PatchBundleInfo.Scoped>,
     saved: PatchSelection,
     validated: PatchSelection,
-    known: (bundleUid: Int) -> Set<String>?
+    known: (bundleUid: Int) -> Set<String>?,
+    allowIncompatible: Boolean
 ): PatchChanges = PatchChanges(
     added = bundles.mapNotNull { bundle ->
         val seen = known(bundle.uid) ?: return@mapNotNull null
-        val new = bundle.patches.mapTo(mutableSetOf()) { it.name } - seen
+        val new = bundle.patchSequence(allowIncompatible).mapTo(mutableSetOf()) { it.name } - seen
         new.takeIf { it.isNotEmpty() }?.let { bundle.uid to it }
     }.toMap(),
     removed = saved.mapValues { [bundleUid, names] ->
@@ -129,6 +133,23 @@ internal fun patchesToKeep(
     val missing = carried[bundleUid]?.let { saved[bundleUid].orEmpty() - it }.orEmpty()
     otherBuildPatches[bundleUid].orEmpty() + missing
 }.filterValues { it.isNotEmpty() }
+
+/**
+ * What a run records as seen of a source carrying [carried]. The patches it [leftOut] wait for a run
+ * that reaches them, so each follows its own default then rather than reading as turned off.
+ *
+ * All of them count where the run took nothing from the source, or where a selection saved without
+ * a snapshot, [savedUnseen], may already have turned some off.
+ */
+internal fun patchesSeen(
+    carried: Set<String>,
+    leftOut: Set<String>,
+    selected: Set<String>,
+    known: Set<String>?,
+    savedUnseen: Boolean
+): Set<String> =
+    if (selected.isEmpty() || savedUnseen) carried
+    else carried - (leftOut - selected - known.orEmpty())
 
 /**
  * [selection] with what [stored] holds for the patches in [kept] put back. A run neither shows nor
@@ -191,12 +212,15 @@ class SavedPatchConfiguration(
      * [validSelection] brought up to date with the patches added to [bundles] since it was saved,
      * which follow their own default for the install target. Null when nothing was saved for them,
      * so a first run tells no patch apart as new.
+     *
+     * @param allowIncompatible Whether the run reaches patches for other app versions.
      */
     suspend fun selection(
         configurationKey: String,
         bundles: List<PatchBundleInfo.Scoped>,
         installerType: InstallerType,
-        apkArchitecture: ApkArchitecture
+        apkArchitecture: ApkArchitecture,
+        allowIncompatible: Boolean
     ): Selection? {
         val read = read(configurationKey, bundles) ?: return null
 
@@ -207,9 +231,10 @@ class SavedPatchConfiguration(
                 validated = read.validated,
                 known = read.seen::get,
                 installerType = installerType,
-                apkArchitecture = apkArchitecture
+                apkArchitecture = apkArchitecture,
+                allowIncompatible = allowIncompatible
             ),
-            changes = read.changes(bundles)
+            changes = read.changes(bundles, allowIncompatible)
         )
     }
 
@@ -217,8 +242,11 @@ class SavedPatchConfiguration(
      * What [bundles] changed since the selection under [configurationKey] was saved. Nothing when
      * nothing was saved for them, so a first run tells no patch apart as new.
      */
-    suspend fun changes(configurationKey: String, bundles: List<PatchBundleInfo.Scoped>): PatchChanges =
-        read(configurationKey, bundles)?.changes(bundles) ?: PatchChanges()
+    suspend fun changes(
+        configurationKey: String,
+        bundles: List<PatchBundleInfo.Scoped>,
+        allowIncompatible: Boolean
+    ): PatchChanges = read(configurationKey, bundles)?.changes(bundles, allowIncompatible) ?: PatchChanges()
 
     /** What is saved for a set of sources: the selection, what of it they still carry, and their snapshots. */
     private class Read(
@@ -226,7 +254,8 @@ class SavedPatchConfiguration(
         val validated: PatchSelection,
         val seen: Map<Int, Set<String>?>
     ) {
-        fun changes(bundles: List<PatchBundleInfo.Scoped>) = patchChangesSince(bundles, saved, validated, seen::get)
+        fun changes(bundles: List<PatchBundleInfo.Scoped>, allowIncompatible: Boolean) =
+            patchChangesSince(bundles, saved, validated, seen::get, allowIncompatible)
     }
 
     /** Null when nothing is saved for [bundles], which leaves their snapshots unread. */
@@ -268,6 +297,8 @@ class SavedPatchConfiguration(
      *
      * @param seenPatches Per source, every patch it carries now. Without this snapshot the next
      *   run cannot tell a patch the user deselected from one added since.
+     * @param leftOutPatches Per source, those of [seenPatches] made for other app versions than the
+     *   run's, see [patchesSeen].
      * @param otherBuildPatches Per source, the patches of other builds of the app, whose saved
      *   selection, options and seen state are kept as they are.
      */
@@ -277,6 +308,7 @@ class SavedPatchConfiguration(
         scope: Set<Int>,
         options: Options,
         seenPatches: Map<Int, Set<String>>,
+        leftOutPatches: Map<Int, Set<String>>,
         otherBuildPatches: Map<Int, Set<String>>
     ) = db.withTransaction {
         val stored = selectionRepository.getAllSelectionsForPackage(configurationKey)
@@ -288,10 +320,16 @@ class SavedPatchConfiguration(
         selectionRepository.updateSelection(configurationKey, keepingStored(selection, stored, kept), scope)
         optionsRepository.saveOptions(configurationKey, options, keeping = kept)
         seenPatches.forEach { [bundleUid, patchNames] ->
-            val seenForOtherBuilds = otherBuildPatches[bundleUid].orEmpty().takeIf { it.isNotEmpty() }
-                ?.let { names -> selectionRepository.getSeenPatches(configurationKey, bundleUid)?.intersect(names) }
-                .orEmpty()
-            selectionRepository.saveSeenPatches(configurationKey, bundleUid, patchNames + seenForOtherBuilds)
+            val known = selectionRepository.getSeenPatches(configurationKey, bundleUid)
+            val seen = patchesSeen(
+                carried = patchNames,
+                leftOut = leftOutPatches[bundleUid].orEmpty(),
+                selected = selection[bundleUid].orEmpty(),
+                known = known,
+                savedUnseen = known == null && !stored[bundleUid].isNullOrEmpty()
+            )
+            val seenForOtherBuilds = known.orEmpty() intersect otherBuildPatches[bundleUid].orEmpty()
+            selectionRepository.saveSeenPatches(configurationKey, bundleUid, seen + seenForOtherBuilds)
         }
     }
 

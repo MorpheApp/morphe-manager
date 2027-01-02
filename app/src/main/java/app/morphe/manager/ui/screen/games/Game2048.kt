@@ -37,19 +37,18 @@ class Game2048State(
     initialHighScore: Int = 0,
     onHighScoreUpdated: (Int) -> Unit = {}
 ) : MiniGameStateBase {
-    private var _board by mutableStateOf(emptyBoard())
-    private var _isGameOver by mutableStateOf(false)
-    private var _hasWon by mutableStateOf(false)
-    private var _isPaused by mutableStateOf(false)
+    // board is read-only from outside; only accessed within this file via BoardGrid
+    var board by mutableStateOf(emptyBoard())
+        private set
+    override var isGameOver by mutableStateOf(false)
+        private set
+    // hasWon stays true even after game over so the win message persists until restart
+    var hasWon by mutableStateOf(false)
+        private set
+    override var isPaused by mutableStateOf(false)
+        private set
     override val points = GameScore(initialHighScore, onHighScoreUpdated)
     override val haptics = GameHaptics()
-
-    // board is read-only from outside; only accessed within this file via BoardGrid
-    val board: Array<IntArray> get() = _board
-    override val isGameOver: Boolean get() = _isGameOver
-    // hasWon stays true even after game over so the win message persists until restart
-    val hasWon: Boolean get() = _hasWon
-    override val isPaused: Boolean get() = _isPaused
 
     init {
         spawnTile()
@@ -57,8 +56,8 @@ class Game2048State(
     }
 
     fun move(direction: Direction) {
-        if (_isPaused || _isGameOver) return
-        val snapshot = _board.map { it.copyOf() }.toTypedArray()
+        if (isPaused || isGameOver) return
+        val snapshot = board.map { it.copyOf() }.toTypedArray()
         val next = snapshot.map { it.copyOf() }.toTypedArray()
         var gained = 0
 
@@ -85,10 +84,10 @@ class Game2048State(
         }
 
         if (!snapshot.contentDeepEquals(next)) {
-            _board = next
+            board = next
             points.value += gained
-            if (!_hasWon && next.any { row -> row.any { it >= 2048 } }) {
-                _hasWon = true
+            if (!hasWon && next.any { row -> row.any { it >= 2048 } }) {
+                hasWon = true
                 haptics.reward()
             } else if (gained > 0) {
                 haptics.tick()
@@ -99,19 +98,19 @@ class Game2048State(
     }
 
     override fun restart() {
-        _board = emptyBoard()
+        board = emptyBoard()
         points.reset()
-        _isGameOver = false
-        _hasWon = false
-        _isPaused = false
+        isGameOver = false
+        hasWon = false
+        isPaused = false
         spawnTile()
         spawnTile()
     }
 
-    override val isPlaying get() = !_isGameOver && !_isPaused
+    override val isPlaying get() = !isGameOver && !isPaused
 
-    override fun pause() { if (!_isGameOver) _isPaused = true }
-    override fun resume() { _isPaused = false }
+    override fun pause() { if (!isGameOver) isPaused = true }
+    override fun resume() { isPaused = false }
 
     // Slides a single row/column left: collapses zeros, merges adjacent equal pairs
     // once per pair (left-to-right), then pads with zeros on the right.
@@ -137,24 +136,24 @@ class Game2048State(
     private fun spawnTile() {
         val empties = mutableListOf<Pair<Int, Int>>()
         for (r in 0 until BOARD_SIZE) for (c in 0 until BOARD_SIZE) {
-            if (_board[r][c] == 0) empties += r to c
+            if (board[r][c] == 0) empties += r to c
         }
         if (empties.isEmpty()) return
         val [r, c] = empties[Random.nextInt(empties.size)]
-        val next = _board.map { it.copyOf() }.toTypedArray()
+        val next = board.map { it.copyOf() }.toTypedArray()
         next[r][c] = if (Random.nextFloat() < 0.9f) 2 else 4
-        _board = next
+        board = next
     }
 
     private fun checkGameOver() {
-        if (_board.any { row -> row.any { it == 0 } }) return
+        if (board.any { row -> row.any { it == 0 } }) return
         for (r in 0 until BOARD_SIZE) for (c in 0 until BOARD_SIZE) {
-            val v = _board[r][c]
-            if (c + 1 < BOARD_SIZE && _board[r][c + 1] == v) return
-            if (r + 1 < BOARD_SIZE && _board[r + 1][c] == v) return
+            val v = board[r][c]
+            if (c + 1 < BOARD_SIZE && board[r][c + 1] == v) return
+            if (r + 1 < BOARD_SIZE && board[r + 1][c] == v) return
         }
         points.commit()
-        _isGameOver = true
+        isGameOver = true
     }
 
     private fun emptyBoard() = Array(BOARD_SIZE) { IntArray(BOARD_SIZE) }

@@ -30,11 +30,11 @@ class BlocklistRepository(
     private val prefs: PreferencesManager,
     private val json: Json
 ) {
-    private val _entries = MutableStateFlow<Map<String, BlockedEntry>>(emptyMap())
-    val entries: StateFlow<Map<String, BlockedEntry>> = _entries
+    val entries: StateFlow<Map<String, BlockedEntry>>
+        field = MutableStateFlow<Map<String, BlockedEntry>>(emptyMap())
 
     suspend fun loadFromCache() {
-        _entries.value = decode(prefs.blocklistCache.get())
+        entries.value = decode(prefs.blocklistCache.get())
     }
 
     /** Keeps the previous value on failure so offline callers keep working. */
@@ -49,12 +49,12 @@ class BlocklistRepository(
             .asSequence()
             .filter { it.provider.isNotBlank() && it.repo.isNotBlank() }
             .associateBy { key(it.provider, it.repo) }
-        _entries.value = fresh
+        entries.value = fresh
         prefs.blocklistCache.update(json.encodeToString(fresh.values.toList()))
     }
 
     /** Whether the source at [url] is blocked. */
-    fun isBlocked(url: String): Boolean = _entries.value.entryFor(url) != null
+    fun isBlocked(url: String): Boolean = entries.value.entryFor(url) != null
 
     private fun decode(cached: String): Map<String, BlockedEntry> {
         if (cached.isBlank()) return emptyMap()

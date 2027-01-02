@@ -9,6 +9,15 @@
         <item quantity="many">%s مستخدمًا</item>
         <item quantity="other">%s مستخدم</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="zero">%s داعم على Open Collective</item>
+        <item quantity="one">%s داعم على Open Collective</item>
+        <item quantity="two">%s داعمين على Open Collective</item>
+        <item quantity="few">%s داعمين على Open Collective</item>
+        <item quantity="many">%s من الداعمين على Open Collective</item>
+        <item quantity="other">%s من الداعمين على Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="zero">+%s اعتماد</item>
@@ -78,13 +87,14 @@
         <item quantity="many">أضف %s مصدر</item>
         <item quantity="other">أضف %s مصدر</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="zero">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="one">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="two">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="few">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="many">مصدر تعديل لـ %s تطبيق</item>
-        <item quantity="other">مصدر تعديل لـ %s تطبيق</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="zero">%s تعذر تحديث المصدر</item>
+        <item quantity="one">%s تعذر تحديث المصدر</item>
+        <item quantity="two">%s تعذر تحديث المصدر</item>
+        <item quantity="few">%s تعذر تحديث المصدر</item>
+        <item quantity="many">%s تعذر تحديث المصدر</item>
+        <item quantity="other">%s تعذر تحديث المصدر</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="zero">%s مصدر مخفي لهذا التطبيق. اختر التطبيق على تبويب التطبيقات وافتح مصادر التعديل لإعادته</item>
@@ -93,6 +103,14 @@
         <item quantity="few">%s مصادر مخفية لهذا التطبيق. اختر التطبيق على تبويب التطبيقات وافتح مصادر التعديل لإعادتها</item>
         <item quantity="many">%s مصدر مخفي لهذا التطبيق. اختر التطبيق على تبويب التطبيقات وافتح مصادر التعديل لإعادتها</item>
         <item quantity="other">%s مصدر مخفي لهذا التطبيق. اختر التطبيق على تبويب التطبيقات وافتح مصادر التعديل لإعادتها</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="zero">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="one">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="two">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="few">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="many">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
+        <item quantity="other">التعديلات المحددة %s مخصصة لإصدارات أخرى من التطبيق وقد تفشل</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="zero">%s مصدر مخفي. انقر لإظهاره</item>
@@ -117,14 +135,6 @@
         <item quantity="few">%s مجموعات</item>
         <item quantity="many">%s مجموعة</item>
         <item quantity="other">%s مجموعة</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="zero">%s حزمة</item>
-        <item quantity="one">%s حزمة</item>
-        <item quantity="two">%s حزمة</item>
-        <item quantity="few">%s حزمة</item>
-        <item quantity="many">%s حزمة</item>
-        <item quantity="other">%s حزمة</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="zero">تم تنفيذ %s تعديل</item>
@@ -181,6 +191,22 @@
         <item quantity="few">إلغاء تثبيت %s تطبيق؟</item>
         <item quantity="many">إلغاء تثبيت %s تطبيق؟</item>
         <item quantity="other">إلغاء تثبيت %s تطبيق؟</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="zero">تم حذف %s تطبيق</item>
+        <item quantity="one">تم حذف %s تطبيق</item>
+        <item quantity="two">تم حذف %s تطبيق</item>
+        <item quantity="few">تم حذف %s تطبيقات</item>
+        <item quantity="many">تم حذف %s تطبيق</item>
+        <item quantity="other">تم حذف %s تطبيقات</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="zero">حذف %s تطبيقات؟</item>
+        <item quantity="one">حذف %s تطبيق؟</item>
+        <item quantity="two">حذف %s تطبيق؟</item>
+        <item quantity="few">حذف %s تطبيقات؟</item>
+        <item quantity="many">حذف %s تطبيقات؟</item>
+        <item quantity="other">حذف %s تطبيق؟</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="zero">%s تطبيق جاهز للتعديل</item>
@@ -369,6 +395,15 @@
         <item quantity="many">%s تغييرًا</item>
         <item quantity="other">%s تغيير</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="zero">%1$s من %2$s تطبيقات</item>
+        <item quantity="one">%1$s من تطبيق %2$s</item>
+        <item quantity="two">%1$s من أصل %2$s تطبيقين</item>
+        <item quantity="few">%1$s من أصل %2$s تطبيقات</item>
+        <item quantity="many">%1$s من أصل %2$s تطبيقاً</item>
+        <item quantity="other">%1$s من %2$s تطبيقات</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="zero">%1$s · %2$d جديد</item>
@@ -378,13 +413,14 @@
         <item quantity="many">%1$s · %2$d جديدًا</item>
         <item quantity="other">%1$s · %2$d جديد</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="zero">%s إصدار جديد</item>
-        <item quantity="one">%s إصدار جديد</item>
-        <item quantity="two">%s إصدار جديد</item>
-        <item quantity="few">%s إصدارات جديدة</item>
-        <item quantity="many">%s إصدارًا جديدًا</item>
-        <item quantity="other">%s إصدار جديد</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="zero">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="one">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="two">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="few">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="many">%1$s إصدار جديد منذ %2$s</item>
+        <item quantity="other">%1$s إصدار جديد منذ %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="zero">%d رابط مفعّل</item>

@@ -6,13 +6,19 @@
 package app.morphe.manager.ui.viewmodel
 
 import android.content.pm.PackageInfo
+import android.util.Log
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.domain.apk.*
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.avatarUrls
+import app.morphe.manager.domain.installer.HiddenMountCause
+import app.morphe.manager.domain.installer.HiddenMountChecker
 import app.morphe.manager.domain.installer.RootInstaller
+import app.morphe.manager.domain.installer.updatedWith
+import app.morphe.manager.domain.links.AppLinksManager
+import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.manager.*
 import app.morphe.manager.domain.repository.*
 import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFAULT_SOURCE_UID
@@ -44,7 +50,20 @@ data class AppChangelog(
     val app: InstalledApp,
     val bundleUids: List<Int>,
     val updates: List<AppPatchUpdate>
-)
+) {
+    /**
+     * The notes as their page opens on them. A source with a pending update is read from the version
+     * the app was patched with, any other from its current release.
+     */
+    val request: ChangelogRequest
+        get() {
+            val patchedWith = updates.associate { it.bundleUid to it.patchedWithVersion }
+            return ChangelogRequest(
+                sources = bundleUids.map { SourceNotes(it, sinceVersion = patchedWith[it]) },
+                packageName = app.currentPackageName
+            )
+        }
+}
 
 /**
  * Combined home screen app state - emitted atomically so visible and hidden lists
@@ -56,7 +75,16 @@ data class HomeAppState(
     val categoryState: CategoryState,
     val categoryViewMode: HomeAppCategoryViewMode,
     val sourceGroups: List<HomeAppSourceGroup>
-)
+) {
+    /** The card of that [id], a hidden one as well. */
+    fun card(id: String): HomeAppItem? = find { it.id == id }
+
+    /** The card of the app patched here as [packageName], which is not its id where patching renamed it. */
+    fun installedCard(packageName: String): HomeAppItem? =
+        find { it.installedApp?.currentPackageName == packageName }
+
+    private fun find(matches: (HomeAppItem) -> Boolean) = visible.find(matches) ?: hidden.find(matches)
+}
 
 /**
  * Apps grouped by the enabled patch source that declares them. A package can appear in
@@ -64,12 +92,15 @@ data class HomeAppState(
  *
  * The default (Morphe) source is treated specially: it can never be collapsed by the user
  * ([collapsible] is false and [isDefault] is true), so its group always stays open.
+ *
+ * @param cardOrder Ids of its cards as the user arranged them, empty where they did not. A card it
+ *   does not name comes after those it does, and an id left of a card that is gone changes nothing.
  */
 data class HomeAppSourceGroup(
     val uid: Int,
     val name: String,
     val packageNames: Set<String>,
-    val packageOrder: List<String>,
+    val cardOrder: List<String>,
     val collapsed: Boolean,
     val avatarUrl: String?,
     val fallbackAvatarUrl: String?
@@ -103,6 +134,49 @@ private data class HomeCategoryPrefs(
 )
 
 /**
+ * The groups the home list sorts its cards into by source, in the order the user keeps the sources.
+ * The sort mode arranges the cards within a group and never moves the group itself.
+ *
+ * @param enabledInfo The sources that are on.
+ * @param appsBySource The apps each source brings, without those it is kept from.
+ */
+internal fun homeAppSourceGroups(
+    enabledInfo: Map<Int, PatchBundleInfo.Global>,
+    appsBySource: Map<Int, Set<String>>,
+    sources: Map<Int, PatchBundleSource>,
+    sortMode: HomeAppSortMode,
+    sourceOrders: Map<Int, List<String>>
+): List<HomeAppSourceGroup> {
+    val sourceOrder = sources.keys.mapIndexed { index, uid -> uid to index }.toMap()
+    return enabledInfo.values
+        .sortedWith(
+            compareBy(
+                { sourceOrder[it.uid] ?: Int.MAX_VALUE },
+                { it.uid }
+            )
+        )
+        .mapNotNull { info ->
+            // A source kept from an app does not list it, even while another source does
+            val packageNames = appsBySource[info.uid].orEmpty()
+            if (packageNames.isEmpty()) return@mapNotNull null
+
+            val source = sources[info.uid]
+            val avatarUrls = source?.avatarUrls
+            HomeAppSourceGroup(
+                uid = info.uid,
+                name = source?.displayTitle?.takeUnless { it.isBlank() }
+                    ?: info.name.takeUnless { it.isBlank() }
+                    ?: "#${info.uid}",
+                packageNames = packageNames,
+                cardOrder = if (sortMode == HomeAppSortMode.MANUAL) sourceOrders[info.uid].orEmpty() else emptyList(),
+                collapsed = false,
+                avatarUrl = avatarUrls?.primary,
+                fallbackAvatarUrl = avatarUrls?.fallback
+            )
+        }
+}
+
+/**
  * The home screen's app list: the cards built from the bundles, the records and the device,
  * the verdicts on tracked installs behind them, and the preferences arranging them.
  *
@@ -121,7 +195,9 @@ class HomeApps(
     private val appDataResolver: AppDataResolver,
     versionCatalog: AppVersionCatalog,
     private val localApkSources: LocalApkSources,
+    private val appLinksManager: AppLinksManager,
     private val rootInstaller: RootInstaller,
+    private val hiddenMountChecker: HiddenMountChecker,
     private val appPatchUpdates: AppPatchUpdateChecker
 ) {
     /** Changes the user's own categories, whose items are the ids of the cards. */
@@ -211,9 +287,12 @@ class HomeApps(
     private val _appStateTicker = MutableStateFlow(0L)
     private val trackedAppInspectionSemaphore = Semaphore(4)
 
-    private data class TrackedSnapshotEntry(
+    /** What is known of a tracked app once its install has been looked into. */
+    data class InspectedApp(
         val app: InstalledApp,
-        val snapshot: TrackedAppSnapshot
+        val snapshot: TrackedAppSnapshot,
+        val hasOriginalApk: Boolean,
+        val appLinksStatus: AppLinksStatus?
     )
 
     private data class TrackedInspectionInputs(
@@ -224,7 +303,11 @@ class HomeApps(
 
     // Verified tracked installs, keyed by the package the record currently occupies.
     // Resolved away from the home state so inspecting archives never holds the cards back.
-    private val _trackedSnapshots = MutableStateFlow<Map<String, TrackedSnapshotEntry>>(emptyMap())
+    private val _trackedSnapshots = MutableStateFlow<Map<String, InspectedApp>>(emptyMap())
+
+    /** What was found out about [app], null while that is still being read. */
+    fun inspected(app: InstalledApp): InspectedApp? =
+        _trackedSnapshots.value[app.currentPackageName]?.takeIf { it.app == app }
 
     // Counted per package, so invalidating one app never discards results already produced for
     // the others in the same pass
@@ -233,10 +316,17 @@ class HomeApps(
     @Volatile
     private var activeTrackedApps: Map<String, InstalledApp> = emptyMap()
 
-    // Both signals rebuild the same cards, so they reach the home state as one source
-    private val appStateSignal = combine(_appStateTicker, _trackedSnapshots) { ticker, snapshots ->
-        ticker to snapshots
-    }
+    /** What keeps the mounted patch from an app, by package name, only for the apps it is known of. */
+    val hiddenMountCauses: StateFlow<Map<String, HiddenMountCause>>
+        field = MutableStateFlow<Map<String, HiddenMountCause>>(emptyMap())
+
+    private val hiddenMountTicker = MutableStateFlow(0L)
+
+    // These signals rebuild the same cards, so they reach the home state as one source
+    private val appStateSignal =
+        combine(_appStateTicker, _trackedSnapshots, hiddenMountCauses) { _, snapshots, hiddenMounts ->
+            snapshots to hiddenMounts.keys
+        }
 
     // Package names worth reacting to, refreshed from the same flow that feeds the home cards
     @Volatile
@@ -306,9 +396,30 @@ class HomeApps(
     /** A mount swaps the APK behind a package without a broadcast, so it joins the package changes. */
     private fun observeMountChanges() = scope.launch {
         rootInstaller.mountChanges.collect { packageName ->
+            // A cause found for the previous mount says nothing about the new one
+            hiddenMountCauses.update { it - packageName }
             pendingPackageChanges.update { it + packageName }
         }
     }
+
+    private fun observeHiddenMounts() = scope.launch {
+        combine(installedAppRepository.getAll(), _appStateTicker, hiddenMountTicker) { apps, _, _ ->
+            apps.filter { it.installType == InstallType.MOUNT }.map { it.currentPackageName }
+        }.collectLatest { mountedApps ->
+            val checked = try {
+                hiddenMountChecker.check(mountedApps)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(LOG_TAG, "Failed to check for hidden mounts", e)
+                return@collectLatest
+            }
+            hiddenMountCauses.update { it.updatedWith(checked, mountedApps) }
+        }
+    }
+
+    /** Checks the mounted apps again, as what hides a mount changes outside Morphe and without a signal. */
+    fun refreshHiddenMounts() = hiddenMountTicker.update { it + 1 }
 
     /** Drops what is known about [packageNames] and rebuilds the home state around them. */
     private fun refreshPackages(packageNames: Set<String>) {
@@ -384,17 +495,20 @@ class HomeApps(
                     inputs.apps.map { installed ->
                         val generation = bumpTrackedInspection(installed.currentPackageName)
                         launch {
-                            val snapshot = trackedAppInspectionSemaphore.withPermit {
-                                localApkSources.trackedAppSnapshot(installed)
+                            val [snapshot, appLinksStatus] = trackedAppInspectionSemaphore.withPermit {
+                                val snapshot = localApkSources.trackedAppSnapshot(installed)
+                                snapshot to snapshot.installedPackageInfo?.let { appLinksManager.getStatus(it.packageName) }
                             }
                             if (trackedInspectionGenerations[installed.currentPackageName] != generation ||
                                 activeTrackedApps[installed.currentPackageName] != installed
                             ) return@launch
 
                             _trackedSnapshots.update { snapshots ->
-                                snapshots + (installed.currentPackageName to TrackedSnapshotEntry(
+                                snapshots + (installed.currentPackageName to InspectedApp(
                                     app = installed,
-                                    snapshot = snapshot
+                                    snapshot = snapshot,
+                                    hasOriginalApk = installed.originalPackageName in inputs.originalEvidence,
+                                    appLinksStatus = appLinksStatus
                                 ))
                             }
                         }
@@ -483,7 +597,8 @@ class HomeApps(
         val prefs: HomePrefs,
         val installedApps: List<InstalledApp>,
         val updates: Map<String, List<AppPatchUpdate>>?,
-        val trackedSnapshots: Map<String, TrackedSnapshotEntry>
+        val trackedSnapshots: Map<String, InspectedApp>,
+        val hiddenMounts: Set<String>
     )
 
     /**
@@ -509,8 +624,8 @@ class HomeApps(
         },
         appUpdatesAvailable,
         appStateSignal,
-    ) { bundle, prefs, installedApps, updates, [_, trackedSnapshots] ->
-        HomeInputs(bundle, prefs, installedApps, updates, trackedSnapshots)
+    ) { bundle, prefs, installedApps, updates, [trackedSnapshots, hiddenMounts] ->
+        HomeInputs(bundle, prefs, installedApps, updates, trackedSnapshots, hiddenMounts)
     }
         // Inputs arriving mid-build are coalesced, only the newest one is built
         .conflate()
@@ -571,7 +686,7 @@ class HomeApps(
 
     /** The home cards for [inputs], or the cached ones while the bundles load. */
     private suspend fun buildHomeCards(inputs: HomeInputs): HomeCards? {
-        val [homeBundle, homePrefs, installedApps, updatesMap, trackedSnapshots] = inputs
+        val [homeBundle, homePrefs, installedApps, updatesMap, trackedSnapshots, hiddenMounts] = inputs
         val [bundleState, compatibleVersions, ignoredVersions, keptFrom, patchedFrom] = homeBundle
         val ready = bundleState as? PatchBundleRepository.BundleState.Ready
             ?: return cachedHomeCards?.toCards(installedApps, homePrefs)
@@ -580,7 +695,7 @@ class HomeApps(
         val [metadata, bundleNames] = homeMetadataFor(ready.info, enabledInfo)
         val appsBySource = enabledInfo.mapValues { [_, info] -> info.appsBrought(keptFrom) }
         val packages = appsBySource.values.flatMapTo(mutableSetOf()) { it }
-        val sourceGroups = buildHomeAppSourceGroups(
+        val sourceGroups = homeAppSourceGroups(
             enabledInfo = enabledInfo,
             appsBySource = appsBySource,
             sources = ready.sources,
@@ -670,6 +785,7 @@ class HomeApps(
                 isInstallStateNotPatched = trackedPresentation?.isNotPatched == true,
                 isInstallStateUnknown = trackedPresentation?.isUnknown == true,
                 isInstallStatePending = isInstallStatePending,
+                isMountHidden = installedApp?.currentPackageName in hiddenMounts,
                 savedApkFile = savedPatchedApk,
                 hasUpdate = hasUpdate,
                 // Keyed by the package the sources know: a clone shares that package with the
@@ -754,57 +870,6 @@ class HomeApps(
         installedAppRepository.updateInstalledVersion(app, liveVersion)
     }
 
-    private fun buildHomeAppSourceGroups(
-        enabledInfo: Map<Int, PatchBundleInfo.Global>,
-        appsBySource: Map<Int, Set<String>>,
-        sources: Map<Int, PatchBundleSource>,
-        sortMode: HomeAppSortMode,
-        sourceOrders: Map<Int, List<String>>
-    ): List<HomeAppSourceGroup> {
-        // enabledInfo is already filtered to enabled entries by the caller
-        // Keep source sections in repository order. Home sorting should reorder app cards
-        // inside each source section, not move source headers around.
-        val sourceOrder = sources.keys.mapIndexed { index, uid -> uid to index }.toMap()
-        return enabledInfo.values
-            .sortedWith(
-                compareBy(
-                    { sourceOrder[it.uid] ?: Int.MAX_VALUE },
-                    { it.uid }
-                )
-            )
-            .mapNotNull { info ->
-                // A source kept from an app does not list it, even while another source does
-                val packageNames = appsBySource[info.uid].orEmpty()
-
-                if (packageNames.isEmpty()) {
-                    null
-                } else {
-                    val packageOrder = if (sortMode == HomeAppSortMode.MANUAL) {
-                        sourceOrders[info.uid]
-                            .orEmpty()
-                            .filter { packageName -> packageName in packageNames }
-                    } else {
-                        emptyList()
-                    }
-                    val source = sources[info.uid]
-                    val avatarUrls = source?.avatarUrls
-                    val sourceName = source?.displayTitle
-                        ?.takeUnless { it.isBlank() }
-                        ?: info.name.takeUnless { it.isBlank() }
-                        ?: "#${info.uid}"
-                    HomeAppSourceGroup(
-                        uid = info.uid,
-                        name = sourceName,
-                        packageNames = packageNames,
-                        packageOrder = packageOrder,
-                        collapsed = false,
-                        avatarUrl = avatarUrls?.primary,
-                        fallbackAvatarUrl = avatarUrls?.fallback
-                    )
-                }
-            }
-    }
-
     private fun sortHomeAppItems(
         items: List<HomeAppItem>,
         sortMode: HomeAppSortMode,
@@ -863,10 +928,10 @@ class HomeApps(
     }
 
     /**
-     * Invalidates AppDataResolver cache for [packageName] and forces homeAppState recomputation.
+     * Invalidates AppDataResolver cache for [packageNames] and forces homeAppState recomputation.
      * Call this after any install/uninstall operation that doesn't change the DB record.
      */
-    fun notifyAppStateChanged(packageName: String) = refreshPackages(setOf(packageName))
+    fun notifyAppStateChanged(vararg packageNames: String) = refreshPackages(packageNames.toSet())
 
     /** Triggers the swipe gesture hint whenever a custom bundle is added. */
     val showSwipeGestureHint = MutableStateFlow(false)
@@ -877,6 +942,7 @@ class HomeApps(
         observeSavedPatchedApkChanges()
         observeAppStateChanges()
         observeMountChanges()
+        observeHiddenMounts()
         observeTrackedApps()
         observeInstalledAppUpdates()
     }
@@ -891,8 +957,8 @@ class HomeApps(
         homeAppButtonPrefs.saveOrder(packageNames)
     }
 
-    fun saveAppSourceOrder(sourceUid: Int, packageNames: List<String>) {
-        homeAppButtonPrefs.saveSourceOrder(sourceUid, packageNames)
+    fun saveAppSourceOrder(sourceUid: Int, cardIds: List<String>) {
+        homeAppButtonPrefs.saveSourceOrder(sourceUid, cardIds)
     }
 
     fun resetAppOrder() {
@@ -907,7 +973,7 @@ class HomeApps(
         scope.launch {
             val visibleUids = sourceUids.distinct()
             val visibleUidSet = visibleUids.toSet()
-            val currentUids = patchBundleRepository.sources.first().map { it.uid }
+            val currentUids = patchBundleRepository.awaitSnapshot().sources.map { it.uid }
             val mergedUids = visibleUids + currentUids.filter { it !in visibleUidSet }
             prefs.sourceBundleSortMode.update(SourceBundleSortMode.MANUAL.name)
             patchBundleRepository.reorderBundles(mergedUids)
@@ -968,31 +1034,5 @@ class HomeApps(
                     _appUpdatesAvailable.value = appPatchUpdates.check(installedApps)
                 }
         }
-    }
-
-    /**
-     * The changelog dialog for [changelog], with the notes of each of its sources. A source with a
-     * pending update is read from the version the app was patched with, any other from its current
-     * release.
-     */
-    suspend fun changelogRequest(changelog: AppChangelog): AppChangelogRequest = withContext(Dispatchers.IO) {
-        val app = changelog.app
-        val patchedWith = changelog.updates.associate { it.bundleUid to it.patchedWithVersion }
-        // Read once for every source, as the names take a trip to the package manager
-        val bundlesInfo = patchBundleRepository.allBundlesInfoFlow.first()
-        val appNames = appPatchUpdates.changelogNames(app.originalPackageName)
-        AppChangelogRequest(
-            packageName = app.currentPackageName,
-            storePackageName = app.originalPackageName,
-            // The name it was patched under, which a record of an older build lacks
-            appName = app.appLabel ?: appNames.firstOrNull() ?: app.originalPackageName,
-            sources = changelog.bundleUids.map { bundleUid ->
-                BundleChangelogRequest(
-                    bundleUid = bundleUid,
-                    sinceVersion = patchedWith[bundleUid],
-                    subject = appPatchUpdates.changelogSubject(app, bundleUid, appNames, bundlesInfo)
-                )
-            }
-        )
     }
 }

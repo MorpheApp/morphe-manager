@@ -5,6 +5,11 @@
         <item quantity="one">%s ব্যৱহাৰকাৰী</item>
         <item quantity="other">%s ব্যৱহাৰকাৰী</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">Open Collective-ত %s জন সমৰ্থক</item>
+        <item quantity="other">Open Collective-ত %s জন সমৰ্থক</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s কমিট</item>
@@ -42,13 +47,18 @@
         <item quantity="one">%s টা উত্‍স যোগ কৰক</item>
         <item quantity="other">%s টা উত্‍স যোগ কৰক</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s এপৰ বাবে প্যাচ উত্‍স</item>
-        <item quantity="other">%s এপৰ বাবে পেচৰ উৎসসমূহ</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s উৎস আপডেট কৰিব পৰা নগ\'ল</item>
+        <item quantity="other">%s উৎসসমূহ আপডেট কৰিব পৰা নগ\'ল</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">এই এপটোৰ বাবে %s উৎস লুকাই থোৱা হৈছে। ইয়াক ঘূৰাই আনিবলৈ Apps টেবত এপটো বাছনি কৰক আৰু Patch sources খোলক</item>
         <item quantity="other">এই এপটোৰ বাবে %s উৎস লুকাই থোৱা হৈছে। ইয়াক ঘূৰাই আনিবলৈ Apps টেবত এপটো বাছনি কৰক আৰু Patch sources খোলক</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">নিৰ্বাচিত %s টা পেচ অন্য এপ সংস্কৰণৰ বাবে তৈয়াৰ কৰা হৈছে আৰু ই বিফল হ\'ব পাৰে</item>
+        <item quantity="other">নিৰ্বাচিত %s টা পেচ অন্য এপ সংস্কৰণৰ বাবে তৈয়াৰ কৰা হৈছে আৰু ই বিফল হ\'ব পাৰে</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s উৎস লুকাই আছে। দেখিবলৈ টেপ কৰক</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s ছেট</item>
         <item quantity="other">%s ছেট</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s প্যাকেজ</item>
-        <item quantity="other">%s টা প্যাকেজ</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s টা প্যাচ কাৰ্যান্বিত কৰা হৈছে</item>
@@ -94,6 +100,14 @@
         <item quantity="one">%s টা এপ আন-ইনষ্টল কৰিব নেকি?</item>
         <item quantity="other">%s টা এপ আন-ইনষ্টল কৰিব নেকি?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s খন এপ ডিলিট কৰা হৈছে</item>
+        <item quantity="other">%s খন এপ ডিলিট কৰা হৈছে</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s খন এপ ডিলিট কৰিবনে?</item>
+        <item quantity="other">%s খন এপ ডিলিট কৰিবনে?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s টা এপ পেচ কৰিবলৈ সাজু</item>
         <item quantity="other">%s টা এপ্‌স পেচ কৰিবলৈ সাজু</item>
@@ -113,7 +127,7 @@
         <item quantity="other">যেতিয়ালৈকে ইয়াৰ এনেকুৱা APK নাপায় য\'ৰ পৰা সেইবোৰৰ পেচ কৰিব পৰা যায়, তেতিয়ালৈকে %s এপবোৰ বাদ দিয়া হ\'ব</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
-        <item quantity="one">কিউতত %s টা এপಿದೆ</item>
+        <item quantity="one">কিউত %s টা এপ আছে</item>
         <item quantity="other">কিউতত %s টা এপি আছে</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
@@ -189,14 +203,20 @@
         <item quantity="one">%s পৰিৱৰ্তন</item>
         <item quantity="other">%s পৰিৱৰ্তন</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s টা এপৰ ভিতৰত %1$s টা এপ</item>
+        <item quantity="other">%2$s টা এপৰ ভিতৰত %1$s টা এপ</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d নতুন</item>
         <item quantity="other">%1$s · %2$d নতুন</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s নতুন মুক্তি</item>
-        <item quantity="other">%s টা নতুন মুক্তি</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s ৰ পৰা %1$s টা নতুন মুক্তি</item>
+        <item quantity="other">%2$s ৰ পৰা %1$s টা নতুন মুক্তি</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d টা লিংক সক্ৰিয় কৰা হৈছে</item>

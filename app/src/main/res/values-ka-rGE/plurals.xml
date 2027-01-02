@@ -5,6 +5,11 @@
         <item quantity="one">%s მომწოდებელი</item>
         <item quantity="other">%s მომწოდებელი</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s მხარდამჭერი Open Collective-ზე</item>
+        <item quantity="other">%s მხარდამჭერი Open Collective-ზე</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s კომიტი</item>
@@ -42,13 +47,18 @@
         <item quantity="one">დაამატეთ %s წყარო</item>
         <item quantity="other">დაამატეთ %s წყარო</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">პაჩის წყაროები %s აპლიკაციისთვის</item>
-        <item quantity="other">პაჩის წყაროები %s აპლიკაციისთვის</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">წყაროს %s განახლება ვერ მოხერხდა</item>
+        <item quantity="other">წყაროების %s განახლება ვერ მოხერხდა</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s წყარო დამალულია ამ აპლიკაციისთვის. აირჩიეთ აპლიკაცია აპების ჩანართზე და გახსენით პაჩის წყაროები, რომ დააბრუნოთ ის.</item>
         <item quantity="other">%s წყარო დამალულია ამ აპლიკაციისთვის. აირჩიეთ აპლიკაცია აპების ჩანართზე და გახსენით პაჩის წყაროები, რომ დააბრუნოთ ისინი.</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">შერჩეული %s პატჩია, რომელიც შექმნილია აპლიკაციის სხვა ვერსიებისთვის და შესაძლოა არ იმუშაოს</item>
+        <item quantity="other">შერჩეული %s პატჩია, რომლებიც შექმნილია აპლიკაციის სხვა ვერსიებისთვის და შესაძლოა არ იმუშაოს</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s წყარო დამალულია. შეეხეთ საჩვენებლად</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s ნაკრები</item>
         <item quantity="other">%s ნაკრები</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s პაკეტი</item>
-        <item quantity="other">%s პაკეტი</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">შესრულდა %s პაჩი</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">წავშალოთ %s აპლიკაცია?</item>
         <item quantity="other">წავშალოთ %s აპლიკაცია?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">წაშლილია %s აპლიკაცია</item>
+        <item quantity="other">წაშლილია %s აპლიკაცია</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">წაიშალოს %s აპლიკაცია?</item>
+        <item quantity="other">წაიშალოს %s აპლიკაცია?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s აპლიკაცია მზად არის დასაპაჩად</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s ცვლილება</item>
         <item quantity="other">%s ცვლილება</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s აპლიკაციიდან %1$s</item>
+        <item quantity="other">%2$s აპლიკაციიდან %1$s</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d ახალი</item>
         <item quantity="other">%1$s · %2$d ახალი</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s ახალი გამოშვება</item>
-        <item quantity="other">%s ახალი გამოშვება</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ახალი გამოშვება %2$s-ის შემდეგ</item>
+        <item quantity="other">%1$s ახალი გამოშვება %2$s-ის შემდეგ</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d ბმული ჩართულია</item>

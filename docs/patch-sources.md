@@ -13,8 +13,8 @@ subtitle, a **+** button to add another, and a search through sources and their 
   <img src="images/patch-sources/01-sources-sheet.jpg" width="320" alt="Sources page with the pre-installed source" />
 </p>
 
-Each card shows when the source was last updated, and a **Pre-installed** badge on the one
-that ships with Morphe. With more than one source the cards fold, tap one to open it.
+Each card shows when the source was last updated. With more than one source the cards fold, tap
+one to open it, and a small mark on each icon shows where that source comes from.
 
 ### What is on a source card
 
@@ -28,12 +28,18 @@ that ships with Morphe. With more than one source the cards fold, tap one to ope
   to the people who wrote it rather than to Morphe.
 - **Share** - shares a link that adds the source on another device, see the deep links under
   [Remote](#remote). Offered for sources added from a repository.
+- **Signed by** - fingerprint of the key the releases of the source are signed with. Tap the row
+  to copy the key.
+- **Export patches file** - saves the `.mpp` file of the source.
 
 A card can also carry a badge explaining why the source is not pulling its weight:
 
 | Badge | What it means |
 | --- | --- |
-| **Metadata N/A** | The remote metadata could not be read. Patching with the bundle you already have still works, auto-update does not |
+| **Not downloaded** | The patches are not on the device yet, or could not be downloaded |
+| **Metadata N/A** | The latest release could not be checked. Patching with the bundle you already have still works, and the next update check tries again |
+| **Key changed** | The latest release is not signed by the key the source used before, so it was not installed. Tap the notice on the card to review it |
+| **Broken release** | The latest release has no patches Morphe can load, so it was not installed. Its author has to publish a fixed one |
 | **Update Morphe** | The source needs a newer patcher than this build of Morphe carries |
 | **Crashed** | The source crashed Morphe while loading and is being skipped. Update or re-import it to try again |
 | **Blocked** | The source is on the block list and its patches are not used |
@@ -74,26 +80,31 @@ The pill row at the bottom of a card holds the actions available for that source
 The pre-installed source cannot be renamed or deleted.
 
 Long-press a card to select it, then tap other cards to add them. The bar that appears updates,
-disables, enables, or deletes every selected source at once, and **Reorder list** lets you drag
-them into place. While the page is grouped, **Move to category** is there too, see
+disables, enables, or deletes every selected source at once, and switches their pre-release
+patches and experimental app versions. **Reorder list** lets you drag them into place. While the
+page is grouped, **Move to category** is there too, see
 [Sorting, filtering and grouping](#sorting-filtering-and-grouping).
 
 ## Adding a source
 
-Tap **+** and pick where the bundle comes from.
+Tap **+** to open the **Add patch source** panel. It takes addresses and files together, and its
+two switches apply to everything you add: **Choose apps**, see
+[Choosing which apps a source brings](#choosing-which-apps-a-source-brings), and **Pre-release
+patches**, for sources that publish them.
+
+<p align="center">
+  <img src="images/patch-sources/02-add-source.jpg" width="320" alt="Add patch source panel" />
+</p>
 
 ### Remote
 
-<p align="center">
-  <img src="images/patch-sources/02-add-remote.jpg" width="320" alt="Add patch source dialog, Remote tab" />
-</p>
-
-Paste the address, or several at once to add them all. Morphe accepts a GitHub or GitLab
-repository, or a direct link to a bundle's JSON metadata:
+Paste the address into **Source URL**, or several at once to add them all. Morphe accepts a
+GitHub, GitLab or Codeberg repository, or a direct link to a bundle's JSON metadata:
 
 ```
 github.com/owner/repo
 gitlab.com/owner/repo
+codeberg.org/owner/repo
 example.com/patches-bundle.json
 ```
 
@@ -105,6 +116,7 @@ A source can also arrive as a deep link, which carries the repository in the add
 ```
 https://morphe.software/add-source?github=owner/repo
 https://morphe.software/add-source?gitlab=owner/repo
+https://morphe.software/add-source?codeberg=owner/repo
 ```
 
 An optional `&name=` sets the display name, and an optional `&app=` with a package name adds
@@ -112,27 +124,23 @@ the source for that one app: its other apps, the ones it adds later included, ar
 the start, see [New apps](#new-apps). The **Add** button next to an app on the community
 patches website opens such a link. If the source is already added, the link brings that app
 back to it instead. Opening a link hands the repository to Morphe, which asks **Do you want to
-add this patch source to Morphe?** before anything is added. Only GitHub and GitLab repositories are
-accepted this way.
+add this patch source to Morphe?** before anything is added. Only GitHub, GitLab and Codeberg
+repositories are accepted this way.
 
-**Community patches** opens the community patches website, where third-party sources can be
-added with one tap through such a link. Morphe reminds you first that it does not review or
-verify those patches.
+**Community patches** in the header of the panel opens the community patches website, where
+third-party sources can be added with one tap through such a link. Morphe reminds you first that
+it does not review or verify those patches.
 
 > [!WARNING]
 > Only add sources you trust. A patch source decides what ends up inside your patched apps.
 
 ### Local
 
-<p align="center">
-  <img src="images/patch-sources/03-add-local.jpg" width="320" alt="Add patch source dialog, Local tab" />
-</p>
-
-Pick one or more `.mpp` patch bundles from storage, **Add more files** adds further ones to the
-same step. Local sources never update on their own: when a new file comes out, tap **Update**
-on the source card and pick it. A new version of a local source is recognized by its bundle
-name, so picking it here or opening it from a file manager offers to update that source instead
-of adding a second one, and its patch selection and options stay as they were.
+Tap **Select patch source files** and pick one or more `.mpp` patch bundles from storage. Tap it
+again to add further ones. Local sources never update on their own: when a new file comes out,
+tap **Update** on the source card and pick it. A new version of a local source is recognized by
+its bundle name, so picking it here or opening it from a file manager offers to update that
+source instead of adding a second one, and its patch selection and options stay as they were.
 
 #### Updating from a computer
 
@@ -152,17 +160,17 @@ asks, since any app can open a file this way.
 
 ### Choosing which apps a source brings
 
-Some sources carry patches for hundreds of apps when you only want one or two. Tick **Pick
-which of its apps to keep once the source has loaded** before tapping **Add**, and once the
-source has loaded Morphe opens a list of every app it has patches for. The same choice is offered in the confirmation shown for a deep link or a
-`.mpp` file opened from a file manager, and the list is always one tap away from the **Apps**
-row on the source card.
+Some sources carry patches for hundreds of apps when you only want one or two. Turn on **Choose
+apps** before tapping **Add**, and once the source has loaded Morphe opens a list of every app it
+has patches for. The same choice is offered on the page shown for a deep link or a `.mpp` file
+opened from a file manager, and the list is always one tap away from the **Apps** row on the
+source card.
 
 The list works like a patch list. A ticked app is brought by the source, and each app shows how
 many patches the source has for it. Tap an app to leave it out of this source, and tap it again
 to bring it back. The button in the header brings back every app the search left, or leaves
 them all out once all of them are brought. To keep a few apps out of hundreds, tap it once to
-leave out everything, then tap the apps you want.
+leave out everything, then tap the apps you want. Swiping an app shows its patches.
 
 An app left out no longer comes from this source: the source is not offered when the app is
 patched, the same as unticking it in [Choosing sources per app](#choosing-sources-per-app). An
@@ -187,10 +195,10 @@ out, only the ones that come after.
 
 Extra sources change how patching behaves:
 
-- **Simple mode** asks which source to use in a **Select patch source** dialog whenever more
+- **Simple mode** asks which source to use on the **Select patch source** page whenever more
   than one has patches for the app you tapped.
-- **Expert mode** gives each source its own tab on the patch selection screen. The action
-  buttons there apply to the tab you are viewing.
+- **Expert mode** gives each source its own tab on the patch selection screen. The
+  **Selections** panel there applies to the tab you are viewing.
 
 ### Choosing sources per app
 
@@ -199,19 +207,19 @@ source and Reddit from another, you can say so per app instead of switching sour
 globally.
 
 Long-press an app on the home screen, select as many as you like, and tap **Patch sources** in
-the bar. The dialog lists the sources that have patches for them, and unticking one stops it
+the bar. The page lists the sources that have patches for them, and unticking one stops it
 being offered to those apps. A source you untick keeps its patches and stays on everywhere
 else, and the patches it adds later never join a selection for these apps on their own.
 
-In Simple mode the **Select patch source** dialog offers the same thing in passing: tick
+In Simple mode the **Select patch source** page offers the same thing in passing: tick
 **Always use this source for this app** and the sources you turned down stop being offered, so
-the dialog has nothing left to ask next time.
+there is nothing left to ask next time.
 
 Every app needs one source left to patch from, so the last one cannot be unticked here. To drop
 an app entirely, untick it in its source's app list instead.
 
 Expert mode does not hide the fact: a source kept from the app is missing from the tabs, and a
-notice above the list says how many. Tapping it shows them again for that run only, without
+button beside them says how many are. Tapping it shows them again for that run only, without
 changing the decision.
 
 > [!WARNING]
@@ -219,7 +227,7 @@ changing the decision.
 > built independently and can conflict, so Morphe asks you to confirm before patching such a
 > selection. Sticking to one source per app is the safe default.
 
-The **Update** badge on a home card is tied to the source the app was patched with, see
+The update a home card offers is tied to the source the app was patched with, see
 [Updating a patched app](updating-patched-apps.md).
 
 ## Keeping sources up to date
@@ -232,11 +240,10 @@ and warns you before patching with a source that has one waiting.
 
 ## Sorting, filtering and grouping
 
-With two or more sources the header gets a sort button. **Sort** offers **Manual order**
-(long-press a card to reorder), **Last updated**, **Name (A-Z)** and **(Z-A)**, and **Enabled
-first**. **Filter** narrows the page to enabled or disabled sources, the ones with an update
-waiting, or the ones that **Need attention** because they are blocked, failed to load, or need
-a newer Morphe.
+With two or more sources the header gets a sort button. **Sort** offers **Manual** (long-press a
+card to reorder), **Last updated**, **Name (A-Z)** and **(Z-A)**, and **Enabled first**.
+**Filter** narrows the page to enabled or disabled sources, or to the ones that **Need
+attention** because they are blocked, failed to load, or need a newer Morphe.
 
 **Group** set to **Categories** splits the page into categories of your own. Long-press a source,
 tap **Move to category**, and pick one or make a new one with **Add category**. Tap a category to
@@ -248,9 +255,9 @@ fold it, or long-press it to rename, reorder, or delete it. Deleting one moves i
 | Problem | What to do |
 | --- | --- |
 | "This source has already been added" | The same URL is already in your list |
-| "Invalid source URL" | The address must point to a GitHub or GitLab repository, or to a `.json` metadata file |
+| "Invalid source URL" | The address must point to a GitHub, GitLab or Codeberg repository, or to a `.json` metadata file |
 | **Blocked** badge on a source | The source is blocked and cannot be used. Remove it |
-| **Metadata N/A** on a card | The remote metadata file is unavailable. Patching with the installed bundle still works, but this source will not auto-update |
+| **Metadata N/A** on a card | The latest release could not be checked. Patching with the installed bundle still works, and the next update check tries again |
 | A patch shows an **Expert** badge | That patch is not part of the default selection. Enable Expert mode to include it manually |
 | The file will not add | Local bundles must have the `.mpp` extension |
 

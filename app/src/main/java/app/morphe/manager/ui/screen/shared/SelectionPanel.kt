@@ -7,12 +7,12 @@ package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -84,16 +84,10 @@ fun SelectionPanel(
                         PanelTitle(text = title)
                         if (subtitle != null) PanelSubtitle(text = subtitle)
                     }
-                }
-            ) {
-                headerActions()
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = stringResource(R.string.close),
-                    onClick = onClose,
-                    style = TitleActionStyle.Neutral
-                )
-            }
+                },
+                onClose = onClose,
+                actions = headerActions
+            )
             // Held short of the list it acts on, which stays in view above it, and scrolled once the
             // keyboard leaves less room than that
             val scrollState = rememberScrollState()
@@ -125,7 +119,7 @@ fun SelectionPanel(
         }
     }
 
-    DialogHost(target = pendingDelete) { set ->
+    pendingDelete?.let { set ->
         DeleteSelectionSetDialog(
             set = set,
             onConfirm = {
@@ -136,7 +130,7 @@ fun SelectionPanel(
         )
     }
 
-    DialogHost(target = pendingRename) { set ->
+    pendingRename?.let { set ->
         RenameSelectionSetDialog(
             set = set,
             takenNames = sets?.sets.orEmpty().mapTo(mutableSetOf()) { it.name },
@@ -154,14 +148,14 @@ fun SelectionPanel(
  * [takenNames], replaces that set, which the button says before it does.
  */
 @Composable
-fun DialogHostScope.RenameSelectionSetDialog(
+fun RenameSelectionSetDialog(
     set: SelectionSetSummary,
     takenNames: Set<String>,
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var name by remember(set.uid) { mutableStateOf(set.name) }
-    val trimmed = name.trim()
+    val name = rememberTextFieldState(set.name)
+    val trimmed = name.text.trim().toString()
     // Its own name is no rename at all, so the button waits for another
     val canRename = trimmed.isNotEmpty() && trimmed != set.name
     val replaces = trimmed != set.name && trimmed in takenNames
@@ -169,8 +163,7 @@ fun DialogHostScope.RenameSelectionSetDialog(
     TextInputDialog(
         title = stringResource(R.string.selection_set_rename_title),
         description = stringResource(R.string.selection_set_rename_description),
-        value = name,
-        onValueChange = { name = it },
+        text = name,
         label = stringResource(R.string.selection_set_name),
         leadingIcon = MaterialSymbols.Rounded.Bookmark,
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
@@ -199,7 +192,7 @@ fun selectionSetActions(onRename: () -> Unit, onDelete: () -> Unit): List<Select
 
 /** Asks before [set] is deleted, which cannot be undone. */
 @Composable
-fun DialogHostScope.DeleteSelectionSetDialog(
+fun DeleteSelectionSetDialog(
     set: SelectionSetSummary,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit
@@ -264,13 +257,13 @@ private fun SetsSection(
  */
 @Composable
 private fun SaveSetField(sets: List<SelectionSetSummary>, onSave: (String) -> Unit) {
-    var name by rememberSaveable { mutableStateOf("") }
-    val trimmed = name.trim()
+    val name = rememberTextFieldState()
+    val trimmed = name.text.trim().toString()
     val replaces = sets.any { it.name == trimmed }
     val save = {
         if (trimmed.isNotEmpty()) {
             onSave(trimmed)
-            name = ""
+            name.clearText()
         }
     }
 
@@ -281,15 +274,14 @@ private fun SaveSetField(sets: List<SelectionSetSummary>, onSave: (String) -> Un
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        AppDialogTextField(
-            value = name,
-            onValueChange = { name = it },
+        AppTextField(
+            state = name,
             label = { Text(stringResource(R.string.selection_set_name)) },
             keyboardOptions = KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
                 imeAction = ImeAction.Done
             ),
-            keyboardActions = KeyboardActions(onDone = { save() }),
+            onDone = save,
             modifier = Modifier.weight(1f)
         )
         TitleAction(
@@ -305,7 +297,6 @@ private fun SaveSetField(sets: List<SelectionSetSummary>, onSave: (String) -> Un
 }
 
 /** The selections [targetName] can copy from, those it has a patch in common with. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun CopySection(
     targetName: String,
@@ -326,7 +317,7 @@ private fun CopySection(
                     .padding(Defaults.SpaceMedium),
                 contentAlignment = Alignment.Center
             ) {
-                LoadingIndicator(modifier = Modifier.size(Defaults.SpaceExtraExtraLarge))
+                PulsingLogoIndicator(size = CompactLogoSize, delayed = true)
             }
 
             candidates.isEmpty() -> Text(

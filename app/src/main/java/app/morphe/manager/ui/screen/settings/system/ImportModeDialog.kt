@@ -6,9 +6,7 @@
 package app.morphe.manager.ui.screen.settings.system
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.repository.PatchBundleRepository.ImportMode
@@ -22,7 +20,7 @@ import com.composables.icons.materialsymbols.rounded.*
  * the backup exactly. The safe one leads, and the one that removes things says so with its icon.
  */
 @Composable
-fun DialogHostScope.ImportModeDialog(
+fun ImportModeDialog(
     @StringRes titleRes: Int,
     @StringRes descriptionRes: Int,
     onDismiss: () -> Unit,
@@ -34,11 +32,7 @@ fun DialogHostScope.ImportModeDialog(
         description = stringResource(descriptionRes),
         footer = {
             // The rows are the choice, so the way out is kept outlined
-            AppDialogOutlinedButton(
-                text = stringResource(android.R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
         }
     ) {
         SettingsGroup {
@@ -53,7 +47,7 @@ fun DialogHostScope.ImportModeDialog(
                 title = stringResource(R.string.import_mode_replace_title),
                 subtitle = stringResource(R.string.import_mode_replace_description),
                 leadingContent = {
-                    ThemedIcon(icon = MaterialSymbols.Rounded.Swap_vert, tint = dialogDestructiveColor())
+                    ThemedIcon(icon = MaterialSymbols.Rounded.Swap_vert, tint = destructiveColor())
                 }
             )
         }

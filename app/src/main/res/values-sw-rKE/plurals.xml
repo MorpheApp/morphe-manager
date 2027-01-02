@@ -5,6 +5,11 @@
         <item quantity="one">mtumiaji %s</item>
         <item quantity="other">watumiaji %s</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">mwezeshaji %s kwenye Open Collective</item>
+        <item quantity="other">wewezeshaji %s kwenye Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -42,13 +47,18 @@
         <item quantity="one">Ongeza chanzo %s</item>
         <item quantity="other">Ongeza vyanzo %s</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Vyanzo vya patch kwa ajili ya app %s</item>
-        <item quantity="other">Vyanzo vya patch kwa ajili ya apps %s</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">chanzo %s hakikuweza kusasishwa</item>
+        <item quantity="other">vyanzo %s havikuweza kusasishwa</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">chanzo %s kimefichwa kwa programu hii. Chagua programu kwenye tabo ya Programu na ufungue Vyanzo vya Patch ili kukirudisha</item>
         <item quantity="other">vyanzo %s vimefichwa kwa programu hii. Chagua programu kwenye tabo ya Programu na ufungue Vyanzo vya Patch ili kuvirudisha</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">patch %s iliyochaguliwa imeundwa kwa ajili ya matoleo mengine ya programu na inaweza kufeli</item>
+        <item quantity="other">patch %s zilizochaguliwa zimeundwa kwa ajili ya matoleo mengine ya programu na zinaweza kufeli</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">Chanzo %s kimefichwa. Gusa ili kuonyesha</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s imewekwa</item>
         <item quantity="other">%s zimewekwa</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">kifurushi %s</item>
-        <item quantity="other">vifurushi %s</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Imetekelezwa patch %s</item>
@@ -91,6 +97,14 @@
         <item quantity="other">Imeondoa programu %s</item>
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">Ondoa programu %s?</item>
+        <item quantity="other">Ondoa programu %s?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Umeondoa programu %s</item>
+        <item quantity="other">Umeondoa programu %s</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
         <item quantity="one">Ondoa programu %s?</item>
         <item quantity="other">Ondoa programu %s?</item>
     </plurals>
@@ -189,14 +203,20 @@
         <item quantity="one">mabadiliko %s</item>
         <item quantity="other">mabadiliko %s</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s ya programu %2$s</item>
+        <item quantity="other">%1$s ya programu %2$s</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d mpya</item>
         <item quantity="other">%1$s · %2$d mpya</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">toleo %s jipya</item>
-        <item quantity="other">matoleo %s mapya</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">toleo %1$s jipya tangu %2$s</item>
+        <item quantity="other">matoleo %1$s mapya tangu %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">linki %d imewezeshwa</item>

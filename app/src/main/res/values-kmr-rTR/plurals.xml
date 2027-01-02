@@ -5,6 +5,11 @@
         <item quantity="one">%s bikar</item>
         <item quantity="other">%s bikar</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s piştgir di Open Collective de</item>
+        <item quantity="other">%s piştgir di Open Collective de</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -42,13 +47,18 @@
         <item quantity="one">%s çavkaniyê zêde bike</item>
         <item quantity="other">%s çavkaniyan zêde bike</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Çavkaniyên Pêçanê ji bo %s sepanê</item>
-        <item quantity="other">Çavkaniyên Pêçanê ji bo %s sepanan</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Çavkaniya %s nehat nûkirin</item>
+        <item quantity="other">Çavkaniyên %s nehatin nûkirin</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s çavkanî ji bo vê sepanê veşartî ye. Di taba Sepan de sepanê hilbijêre û Çavkaniyên Pêçanê veke da ku ew vegere.</item>
         <item quantity="other">%s çavkanî ji bo vê sepanê veşartî ne. Di taba Sepan de sepanê hilbijêre û Çavkaniyên Pêçanê veke da ku ew dîsa werin.</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">patchê %s ê hat hilbijartî ji bo versiyonên din ên sepanê hatiye çêkirin û dibe ku bisekinê</item>
+        <item quantity="other">patchên %s yên hatin hilbijartin ji bo versiyonên din ên sepanê hatine çêkirin û dibe ku bisekinên</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s çavkanî veşartî ye. Ji bo nîşandanê bikirtîne</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s set</item>
         <item quantity="other">%s set</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pakêt</item>
-        <item quantity="other">%s pakêtan</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s yamê hat kirin</item>
@@ -94,9 +100,17 @@
         <item quantity="one">%s app bêdeng bike?</item>
         <item quantity="other">%s appan bêdeng bike?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s sepan jê kir</item>
+        <item quantity="other">%s sepan jê kirin</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s sepan jê bike?</item>
+        <item quantity="other">%s sepan jê bike?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
-        <item quantity="one">%s app pêşniyar kirin bo paqijkirinê</item>
-        <item quantity="other">%s appan pêşniyar kirin bo paqijkirinê</item>
+        <item quantity="one">%s app amade ji bo patchkirinê</item>
+        <item quantity="other">%s appan amade ji bo patchkirinê</item>
     </plurals>
     <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
@@ -109,8 +123,8 @@
         <item quantity="other">%s app bi hişyariyan hatin patchkirin</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s app dê hatin paşguh kirin heta ku APKyek hebe ku ew bi wê bê patched kirin</item>
-        <item quantity="other">%s app dê hatin paşguh kirin heta ku APKyek hebin ku ew bi wan bê patched kirin</item>
+        <item quantity="one">%s app dê hate paşguh kirin heta ku APKyek hebe ku ew bi wê bê patchkirin</item>
+        <item quantity="other">%s app dê hatin paşguh kirin heta ku her yek ji wan APKyek hebe ku bi wê bê patchkirin</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s app di rêzê de ye</item>
@@ -126,7 +140,7 @@
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
-        <item quantity="one">%s appên din dikarin werin nûkirin</item>
+        <item quantity="one">%s app din dikare were nûkirin</item>
         <item quantity="other">%s appên din dikarin werin nûkirin</item>
     </plurals>
     <plurals name="batch_skipped_summary">
@@ -189,14 +203,20 @@
         <item quantity="one">%s guhertin</item>
         <item quantity="other">%s guhertin</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s ji %2$s sepan</item>
+        <item quantity="other">%1$s ji %2$s sepan</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d nû</item>
         <item quantity="other">%1$s · %2$d nû</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s guhertoya nû</item>
-        <item quantity="other">%s guhertoyên nû</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s berdana nû ji %2$s ve</item>
+        <item quantity="other">%1$s berdanên nû ji %2$s ve</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d girêdan çalak e</item>

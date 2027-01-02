@@ -10,17 +10,19 @@ import android.content.ComponentName
 import android.content.Intent
 import android.net.Uri
 import android.util.Log
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.SavedStateHandleSaveableApi
+import androidx.lifecycle.viewmodel.compose.saveable
 import app.morphe.manager.R
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.data.room.apps.installed.InstallType
-import app.morphe.manager.domain.apk.DownloadedApk
 import app.morphe.manager.domain.apk.DownloadedApkFinder
 import app.morphe.manager.domain.apk.InstalledApkInfo
 import app.morphe.manager.domain.apk.LocalApkSources
@@ -37,162 +39,51 @@ import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.domain.repository.SelectionSetSummary
 import app.morphe.manager.domain.repository.SourceMuteRepository
-import app.morphe.manager.domain.selection.CopySelectionCandidate
 import app.morphe.manager.domain.selection.PatchChanges
-import app.morphe.manager.domain.selection.PatchSelectionUtils.applyAvailability
-import app.morphe.manager.domain.selection.PatchSelectionUtils.listedWith
-import app.morphe.manager.domain.selection.PatchSelectionUtils.mergeBundleOptions
-import app.morphe.manager.domain.selection.PatchSelectionUtils.spansMultipleBundles
+import app.morphe.manager.domain.selection.PatchTarget
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
+import app.morphe.manager.domain.worker.PatcherWorker
+import app.morphe.manager.domain.worker.WorkerRepository
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.patcher.patch.*
-import app.morphe.manager.patcher.patch.PatchBundleInfo.Extensions.patchesByName
-import app.morphe.manager.ui.model.ApkDownloadHelperHost
+import app.morphe.manager.ui.model.ApkRequest
 import app.morphe.manager.ui.model.DownloadedApkLookup
 import app.morphe.manager.ui.model.PostPatchPrompts
+import app.morphe.manager.ui.model.SourceQuestion
 import app.morphe.manager.ui.model.createApkDownloadHelperRequest
 import app.morphe.manager.ui.model.helperSignatureCheckAvailable
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.*
-import app.morphe.patcher.patch.ApkArchitecture
-import app.morphe.patcher.patch.AppTarget
-import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.compareVersions
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * Live patch selection for one queued app while its editor is open.
- *
- * Mirrors the state the expert dialog drives in the single-app flow, so the batch screen can
- * reuse that dialog instead of growing a second patch list. Edits stay here until they are
- * applied, which keeps a canceled edit from touching the plan.
- */
-class BatchPatchEdit(
-    scope: CoroutineScope,
-    override val panel: SelectionPanelController,
-    val itemId: String,
-    /** Key this item saves its patches and options under, and the one a copy excludes itself by. */
-    val configurationKey: String,
-    /** The app's own package, which a clone's [configurationKey] is not. */
-    val packageName: String,
-    val appName: String,
-    val bundles: List<PatchBundleInfo.Scoped>,
-    val savedSelection: PatchSelection,
-    val changes: PatchChanges,
-    // Kept for restoring the saved selection, as switching to a set replaces the options
-    private val initialOptions: Options,
-    private val installerType: InstallerType,
-    private val apkArchitecture: ApkArchitecture,
-    // Whether the queue reaches patches that declare other app versions, so bulk actions offer
-    // the same set the plan was resolved from
-    private val allowIncompatible: Boolean
-) : PatchSelectionEditor(scope) {
-    init {
-        start(savedSelection, initialOptions)
-    }
-
-    val allPatchesInfo: List<Pair<PatchBundleInfo.Scoped, List<Pair<PatchInfo, Boolean>>>>
-        get() = bundles.listedWith(selection, openedWith = savedSelection)
-
-    val totalSelectedCount get() = selection.values.sumOf { it.size }
-
-    val hasMultipleBundles get() = selection.spansMultipleBundles()
-
-    private val patchesByName = bundles.patchesByName()
-
-    override fun lockState(patch: PatchInfo) =
-        patch.lockState(installerType, apkArchitecture, !hasMultipleBundles)
-
-    /** Availability rules of the install target, so an edit lands on the plan already settled. */
-    override fun settle(selection: PatchSelection) =
-        selection.applyAvailability(installerType, apkArchitecture, patchesByName)
-
-    override fun patchOf(bundleUid: Int, patchName: String) = patchesOf(bundleUid)[patchName]
-
-    /** What the plan would have resolved on its own. */
-    override fun defaultsOf(bundleUid: Int) = bundles.firstOrNull { it.uid == bundleUid }
-        ?.patchSequence(allowIncompatible)
-        ?.filter { it.defaultSelected(installerType, apkArchitecture) }
-        ?.mapTo(mutableSetOf()) { it.name }
-
-    override val setsPackageName get() = packageName
-
-    override val hasSavedSelection get() = savedSelection.values.any { it.isNotEmpty() }
-
-    override fun restoreSaved() {
-        update(savedSelection)
-        options = initialOptions
-        panel.restored()
-    }
-
-    /** Patch schema of [bundleUid], which a copied selection is filtered against. */
-    private fun patchesOf(bundleUid: Int) = patchesByName[bundleUid].orEmpty()
-
-    /** Excludes the selection this item saves under, which a clone keeps apart from its app. */
-    override fun loadCopyCandidates(targetBundleUid: Int) {
-        panel.loadCandidates(
-            scope = scope,
-            targetPackageName = configurationKey,
-            targetBundleUid = targetBundleUid,
-            targetPatchNames = patchesOf(targetBundleUid).keys
-        )
-    }
-
-    /**
-     * Changes reach the plan only when the user confirms the editor, and the database only after
-     * the run itself.
-     */
-    override fun applyCopy(candidate: CopySelectionCandidate) {
-        val targetBundleUid = panel.copyTargetUid ?: return
-
-        scope.launch {
-            val copied = panel.resolveCopy(
-                candidate = candidate,
-                targetPatches = patchesOf(targetBundleUid)
-            ) ?: return@launch
-
-            replaceBundle(targetBundleUid, copied.patches)
-            options = options.mergeBundleOptions(targetBundleUid, copied.options)
-            panel.copied(copied.patches.size)
-        }
-    }
-
-    override fun applySet(set: SelectionSetSummary) {
-        scope.launch {
-            val snapshot = panel.resolveSet(set, bundles)
-            update(snapshot.patches)
-            options = snapshot.options
-            panel.applied(set)
-        }
-    }
-
-    override fun saveSet(name: String) {
-        panel.saveSet(scope, packageName, name, selection, options)
-    }
-}
-
-/**
  * Screen-level wrapper around [BatchPatchCoordinator].
  *
  * The run itself lives in the coordinator on the application scope, so leaving and reopening
- * the batch screen keeps a queue going. This ViewModel only owns screen state such as which
- * item a file picker was opened for.
+ * the batch screen keeps a queue going. This ViewModel only owns screen state, such as which
+ * of the apps is being set up on the screens over it.
+ *
+ * @param queue The screen it belongs to, which the steps of setting an app up open over.
  */
+@OptIn(SavedStateHandleSaveableApi::class)
 class BatchPatcherViewModel(
+    private val navigator: Navigator,
+    private val queue: Screen.BatchPatcher,
+    savedState: SavedStateHandle,
     private val app: Application,
     private val messages: UserMessages,
     private val fs: Filesystem,
     private val pm: PM,
     private val coordinator: BatchPatchCoordinator,
+    private val workerRepository: WorkerRepository,
     private val installedAppRepository: InstalledAppRepository,
     private val patchBundleRepository: PatchBundleRepository,
     private val savedConfiguration: SavedPatchConfiguration,
@@ -205,14 +96,17 @@ class BatchPatcherViewModel(
     updateDelivery: UpdateNotificationDelivery,
     downloadedApkFinder: DownloadedApkFinder,
     rootInstaller: RootInstaller,
-    /** Panel the editor docks under its list, with the sets kept for the app and the copies. */
-    val editPanel: SelectionPanelController
-) : ViewModel(), ApkDownloadHelperHost {
+    private val selectionPanel: SelectionPanelController
+) : ViewModel(), RunSetup {
     val state = coordinator.state
 
-    /** The sources, and what they declare for each app, which the queue's dialogs show. */
-    val sources = patchBundleRepository.sources
-    val appMetadata = patchBundleRepository.appMetadata
+    /** Whether the screen of the queue is still open, rather than on its way out. */
+    val isOpen by derivedStateOf { queue in navigator.screens }
+
+    private val steps = RunSteps(navigator, queue, onLeft = ::endSetup)
+
+    // The app being set up through the steps open, null while none are
+    private var setUpItem: BatchPatchItem? = null
 
     /** Settings the queue screen reads, edited elsewhere. */
     val useExpertMode = prefs.useExpertMode
@@ -221,75 +115,74 @@ class BatchPatcherViewModel(
     /** Notification and tour prompts raised once the queue installs or saves an app. */
     val postPatchPrompts = PostPatchPrompts(prefs, updateDelivery, viewModelScope)
 
-    /** Package the attach-APK picker was opened for, null when no picker is pending. */
-    var attachTarget: String? by mutableStateOf(null)
-        private set
+    // Whether the queue of this screen was planned, which one the system brought back keeps
+    private var isPlanned by savedState.saveable { mutableStateOf(false) }
 
     /**
-     * Adds [targets] to the queue being prepared, so re-entering the screen with the same apps
-     * changes nothing. A finished run is kept for its own apps and replaced for any others.
+     * Adds the apps the screen was opened with to the queue being prepared. A run that has an
+     * outcome is kept for its own apps, and replaced for any others. A screen the system brought
+     * back keeps any run, as retrying one leaves it fewer apps than the screen was opened with.
      */
-    fun ensurePlan(targets: List<BatchTarget>) {
+    private suspend fun plan() {
         // Two cards can stand for the same install, such as a mount and a renamed build of one
         // app, and the queue lists each install once
-        val queued = targets.distinctBy { it.id }
-        val current = state.value
+        val targets = queue.targets.distinctBy { it.id }
+        val current = coordinator.current()
+        val isBack = isPlanned
+        isPlanned = true
         if (current?.phase == BatchPhase.FINISHED) {
-            if (current.targets == queued) return
+            if (isBack || (current.hasOutcome && current.targets == targets)) return
             coordinator.clear()
         }
-        // A queue the screen re-enters with the same apps keeps what its pass already tried
-        if (current == null || current.phase != BatchPhase.PREFLIGHT || !current.targets.containsAll(queued)) {
-            resetAutoDownload()
-        }
-        coordinator.enqueue(queued)
-    }
-
-    fun requestAttach(packageName: String) {
-        attachTarget = packageName
+        coordinator.enqueue(targets)
     }
 
     /**
-     * Everything the APK availability dialog needs about one queued app: which versions the
-     * sources cover, and what is already on the device to patch from.
+     * What is known of the APK of one queued app: which versions the sources cover, and what is
+     * already on the device to patch from.
      */
-    data class ApkChoice(
+    private data class ApkChoice(
         val item: BatchPatchItem,
-        val recommended: AppTarget?,
-        val compatible: List<BundledAppTarget>,
-        val saved: SavedApkInfo?,
-        val installed: InstalledApkInfo?,
-        /** The unpatched version on the device, even where [installed] is no source to patch from. */
-        val installedVersion: String?,
+        override val compatibleVersions: List<BundledAppTarget>,
+        override val savedApk: SavedApkInfo?,
+        override val installedApk: InstalledApkInfo?,
+        override val installedVersion: String?,
         val hasStockInstall: Boolean,
-        /** Kept with its source, since sources share versions and the pick is one entry. */
-        val selectedVersion: BundledAppTarget?,
-        /** Sources the app is kept from, which the dialog says how to bring back. */
-        val hiddenSources: Int
-    )
+        val recommended: BundledAppTarget?,
+        override val selectedVersion: BundledAppTarget?,
+        override val hiddenSources: Int,
+        override val downloadUrl: String? = null
+    ) : ApkRequest {
+        override val packageName get() = item.packageName
+        override val appName get() = item.appName
+        override val recommendedVersion get() = recommended?.target
+        override val lacksMountTarget get() = item.useMount && !hasStockInstall
+    }
 
-    var apkChoice: ApkChoice? by mutableStateOf(null)
-        private set
+    private var apkChoice: ApkChoice? by mutableStateOf(null)
+
+    override val apkRequest: ApkRequest? get() = apkChoice
 
     /**
-     * Opens the APK availability dialog, asking simple mode which source to patch from first the
-     * way the single-app flow does: the source settles which versions are worth looking for.
+     * Shows where the APK of [item] comes from, asking simple mode which source to patch from first
+     * the way the single-app flow does: the source settles which versions are worth looking for.
      */
     fun beginApkChoice(item: BatchPatchItem) {
-        // The user took over this app, so the pass does not ask for it again
-        autoDownloadTried += item.id
-        cancelAutoDownload()
+        takeOver(item)
         viewModelScope.launch {
             if (!prefs.useExpertMode.get()) {
                 val choices = withContext(Dispatchers.IO) {
                     patchBundleRepository.simpleSourceChoices(item.packageName)
                 }
                 if (choices.size > 1) {
-                    sourcePick = SourcePick(
-                        item = item,
+                    sourceQuestion = SourceQuestion(
+                        packageName = item.packageName,
+                        appName = item.appName,
                         choices = choices,
-                        versions = versionCatalog.loadedCompatibleVersions()[item.packageName].orEmpty()
+                        versions = versionCatalog.loadedCompatibleVersions()[item.packageName].orEmpty(),
+                        picked = item.chosenBundleUid
                     )
+                    advanceTo(Screen.SourceChoice(queue))
                     return@launch
                 }
             }
@@ -297,12 +190,33 @@ class BatchPatcherViewModel(
         }
     }
 
+    /** Leaves [item] to the user, so the automatic pass does not ask for it again. */
+    private fun takeOver(item: BatchPatchItem) {
+        autoDownloadTried += item.id
+        autoDownload = null
+        setUpItem = item
+    }
+
+    /** Opens [step] in place of those the app went through so far. */
+    private fun advanceTo(step: Screen.RunStep) = steps.advanceTo(step, origin = queue)
+
+    /** Lets go of the app being set up, once it is or the user has gone back to the queue. */
+    private fun endSetup() {
+        setUpItem = null
+        sourceQuestion = null
+        apkChoice = null
+        patchChoice = null
+        downloadRedirectJob?.cancel()
+        downloadedApk.clear()
+        steps.closeAll()
+    }
+
     /**
-     * The availability dialog for [item], covering the versions of [bundleUid] alone when given.
+     * Shows where the APK of [item] comes from, covering the versions of [bundleUid] alone when given.
      * Looking into the APKs on hand can take a while for an installed app, which is checked for
      * being the stock one, so the screen says it is busy meanwhile.
      */
-    private suspend fun showApkChoice(item: BatchPatchItem, bundleUid: Int?) = whileProcessingApk {
+    private suspend fun showApkChoice(item: BatchPatchItem, bundleUid: Int?) = apkWork.during {
         val allCompatible = versionCatalog.loadedCompatibleVersions()[item.packageName].orEmpty()
         val compatible = allCompatible.filter { it.bundleUid == bundleUid }.ifEmpty { allCompatible }
         // The version the newer version badge and the automatic pass name, out of every one shown
@@ -311,69 +225,39 @@ class BatchPatcherViewModel(
         val device = withContext(Dispatchers.IO) {
             localApkSources.installed(item.packageName)
         }
-        val choice = ApkChoice(
+        apkChoice = ApkChoice(
             item = item,
-            recommended = recommended?.target,
-            compatible = compatible,
-            saved = withContext(Dispatchers.IO) { localApkSources.saved(item.packageName) },
+            compatibleVersions = compatible,
+            savedApk = withContext(Dispatchers.IO) { localApkSources.saved(item.packageName) },
             // The installed source is an expert-mode offer, and only for a version the
             // patches target: the two conditions the single-app flow puts on the button
-            installed = device.apk.takeIf { expertMode }.patchableBy(compatible),
+            installedApk = device.apk.takeIf { expertMode }.patchableBy(compatible),
             installedVersion = device.version,
             hasStockInstall = device.hasStockInstall,
+            recommended = recommended,
             selectedVersion = recommended,
             hiddenSources = patchBundleRepository.hiddenSourceCount(item.packageName)
         )
-
-        // Takes over from the source question it may follow, which stays up until now
-        sourcePick = null
-        apkChoice = choice
+        advanceTo(Screen.ApkSource(queue))
     }
 
-    fun selectApkVersion(target: BundledAppTarget) {
-        apkChoice = apkChoice?.copy(selectedVersion = target)
+    override fun selectVersion(version: BundledAppTarget) {
+        apkChoice = apkChoice?.copy(selectedVersion = version)
     }
 
-    fun cancelApkChoice() {
-        apkChoice = null
-    }
+    override fun useSavedApk() = useApkOnHand(preferInstalled = false)
+
+    override fun useInstalledApk() = useApkOnHand(preferInstalled = true)
 
     /**
      * Keeps the APK already on hand, re-resolving in case the user switched between the two. The
-     * question stays up until the answer is in, so the editor it may lead to takes over from it.
+     * steps stay open until the answer is in, so the editor it may lead to takes over from them.
      */
-    fun useApkSource(preferInstalled: Boolean) {
-        val choice = apkChoice ?: return
-        val resolution = coordinator.useSource(choice.item.id, preferInstalled)
-        viewModelScope.launch { settleGivenApk(choice.item.id, resolution) }
+    private fun useApkOnHand(preferInstalled: Boolean) {
+        val item = setUpItem ?: return
+        val resolution = coordinator.useSource(item.id, preferInstalled)
+        viewModelScope.launch { settleGivenApk(item.id, resolution) }
     }
-
-    /**
-     * App the download instructions are open for, with the best URL known so far.
-     *
-     * The unfollowed search URL is published first and replaced once the redirect resolves,
-     * which is what tells the dialog the destination is not known yet.
-     */
-    data class ApkSearch(
-        val item: BatchPatchItem,
-        val version: String?,
-        val url: String,
-        /**
-         * Versions the sources cover, carried so a download helper can be told what else is
-         * acceptable when the requested version is no longer offered anywhere.
-         */
-        val compatible: List<BundledAppTarget> = emptyList(),
-        /**
-         * True when the queue asked a helper for this APK on its own. Such a search has no
-         * instructions dialog and is dropped by [stopAutoDownload] rather than left waiting.
-         */
-        val auto: Boolean = false,
-        /** True once an automatic search was handed to a helper. */
-        val launched: Boolean = false
-    )
-
-    var apkSearch: ApkSearch? by mutableStateOf(null)
-        private set
 
     /** The source version the APK is searched at, which names the build and form factor the patches need. */
     private fun searchTarget(item: BatchPatchItem, version: String?, compatible: List<BundledAppTarget>) =
@@ -381,32 +265,47 @@ class BatchPatcherViewModel(
             it.target.version == version && (item.chosenBundleUid == null || it.bundleUid == item.chosenBundleUid)
         }
 
-    /** [version] is what the user picked in the availability dialog, not just the recommended one. */
-    fun beginApkSearch(item: BatchPatchItem, version: String?) {
-        // Read before the choice is dropped, which is where the covered versions were resolved
-        val compatible = apkChoice?.takeIf { it.item.id == item.id }?.compatible.orEmpty()
-        apkChoice = null
-        val target = searchTarget(item, version, compatible)
-        apkSearch = ApkSearch(
-            item = item,
-            version = version,
-            url = downloadUrlResolver.apiSearchUrl(item.packageName, version, target),
-            compatible = compatible
-        )
-        viewModelScope.launch {
+    // The redirect being resolved, given up for the next one when the user comes back for another version
+    private var downloadRedirectJob: Job? = null
+
+    /**
+     * The unfollowed search URL is published first and replaced once the redirect resolves,
+     * which is what tells the screen the destination is not known yet.
+     */
+    override fun openDownload() {
+        val choice = apkChoice ?: return
+        val item = choice.item
+        val version = choice.requestedVersion
+        val target = searchTarget(item, version, choice.compatibleVersions)
+        apkChoice = choice.copy(downloadUrl = downloadUrlResolver.apiSearchUrl(item.packageName, version, target))
+        steps.open(Screen.ApkDownload(queue))
+
+        downloadRedirectJob?.cancel()
+        downloadRedirectJob = viewModelScope.launch {
             val resolved = withContext(Dispatchers.IO) {
                 val uids = item.chosenBundleUid?.let(::listOf) ?: item.bundles.map { it.uid }
                 val patchSources = patchBundleRepository.patchSourceHeaders(item.packageName, uids)
                 downloadUrlResolver.resolve(item.packageName, version, patchSources, target)
             }
-            // A search reopened meanwhile, for another version or a clone, waits on its own answer
-            apkSearch = apkSearch?.takeIf { it.item.id == item.id && it.version == version }?.copy(url = resolved)
+            apkChoice = apkChoice?.copy(downloadUrl = resolved)
         }
     }
 
-    fun cancelApkSearch() {
-        apkSearch = null
-    }
+    /**
+     * An APK the queue asks a helper for on its own. It has no screen of its own and is dropped by
+     * [stopAutoDownload] rather than left waiting.
+     *
+     * @param launched True once it was handed to a helper.
+     */
+    data class AutoDownloadRequest(
+        val item: BatchPatchItem,
+        val version: String?,
+        val compatible: List<BundledAppTarget>,
+        val launched: Boolean = false
+    )
+
+    var autoDownload: AutoDownloadRequest? by mutableStateOf(null)
+        private set
 
     /** A queued app the automatic pass would fetch an APK for, with the versions it may ask for. */
     private data class AutoDownloadCandidate(
@@ -479,11 +378,7 @@ class BatchPatcherViewModel(
         if (!autoStartPending) return AutoDownloadStep.Wait
         // A helper is an activity of its own, so the next app is asked for only once nothing
         // else holds the screen
-        if (apkSearch != null || processingApk || attachTarget != null || apkChoice != null ||
-            sourcePick != null || attachPrompt != null || edit != null
-        ) {
-            return AutoDownloadStep.Wait
-        }
+        if (autoDownload != null || isProcessingApk || navigator.screens.last() != queue) return AutoDownloadStep.Wait
         if (!autoDownloadEnabled || autoDownloadStopped || autoHelperAvailable == false) {
             return AutoDownloadStep.StartQueue
         }
@@ -495,97 +390,72 @@ class BatchPatcherViewModel(
     }
 
     private fun requestAutoDownload(candidate: AutoDownloadCandidate) {
-        val item = candidate.item
-        val version = candidate.newest?.target?.version
-        autoDownloadTried += item.id
-        apkSearch = ApkSearch(
-            item = item,
-            version = version,
-            url = downloadUrlResolver.apiSearchUrl(item.packageName, version, candidate.newest),
-            compatible = candidate.compatible,
-            auto = true
+        autoDownloadTried += candidate.item.id
+        autoDownload = AutoDownloadRequest(
+            item = candidate.item,
+            version = candidate.newest?.target?.version,
+            compatible = candidate.compatible
         )
     }
 
     /** Marks the automatic request as handed to a helper, so coming back cannot start it twice. */
     fun onAutoDownloadLaunched() {
-        val search = apkSearch?.takeIf { it.auto } ?: return
-        apkSearch = search.copy(launched = true)
+        autoDownload = autoDownload?.copy(launched = true)
     }
 
     /** Drops an automatic request the screen could not hand to a helper, leaving the app for the user. */
     fun cancelAutoDownload() {
-        if (apkSearch?.auto == true) apkSearch = null
+        autoDownload = null
     }
 
     /** Ends the pass, leaving every app still waiting for a download to the user. */
     fun stopAutoDownload() {
-        if (!autoStartPending && apkSearch?.auto != true) return
+        if (!autoStartPending && autoDownload == null) return
         cancelAutoDownload()
         autoStartPending = false
         autoDownloadStopped = true
         messages.show(R.string.batch_patch_auto_download_stopped)
     }
 
-    private fun resetAutoDownload() {
-        // A request already with a helper is left to finish
-        if (apkSearch?.auto == true) return
-        autoDownloadTried = emptySet()
-        autoDownloadStopped = false
-    }
-
     override fun onHelperDismissed() {
-        if (apkSearch?.auto == true) stopAutoDownload()
+        if (autoDownload != null) stopAutoDownload()
     }
 
-    /** App waiting for its downloaded file, null when nothing was sent to the browser. */
-    var attachPrompt: BatchPatchItem? by mutableStateOf(null)
-        private set
-
-    /** The APK [attachPrompt] waits on, given to its app once the browser saved it. */
-    val downloadedApk = DownloadedApkLookup(downloadedApkFinder, ::useDownloadedApk)
+    override val downloadedApk = DownloadedApkLookup(downloadedApkFinder) { apk ->
+        useApk(Uri.fromFile(apk.file))
+    }
 
     /**
-     * Hands the download page to the browser or the clipboard and leaves a prompt behind.
+     * Hands the download page to the browser or the clipboard and leaves a step behind that waits
+     * for the file.
      *
-     * The file picker deliberately waits for that prompt rather than opening straight away:
+     * The file picker deliberately waits there for a tap rather than opening straight away:
      * the browser is coming to the front at this moment, and Android does not let a
      * backgrounded app reliably start anything on top of it.
      */
-    fun confirmApkSearch(handOff: (String) -> Boolean) {
-        val search = apkSearch ?: return
-        apkSearch = null
-        if (handOff(search.url)) {
-            attachPrompt = search.item
-            downloadedApk.expect(search.item.packageName)
+    override fun leaveForDownload(handOff: (url: String) -> Boolean) {
+        val choice = apkChoice ?: return
+        val url = choice.downloadUrl ?: return
+        if (handOff(url)) {
+            downloadedApk.expect(choice.item.packageName)
+            steps.open(Screen.ApkFile(queue))
         } else {
             messages.show(R.string.sources_management_failed_to_open_url)
         }
     }
 
-    fun dismissAttachPrompt() {
-        attachPrompt = null
-        downloadedApk.clear()
-    }
-
-    /** Gives the app [attachPrompt] waits on the APK found in the Download folder. */
-    private fun useDownloadedApk(apk: DownloadedApk) {
-        val item = attachPrompt ?: return
-        dismissAttachPrompt()
-        attachApk(item.id, Uri.fromFile(apk.file), fetched = false)
-    }
+    /** What a helper is asked for: the APK the automatic pass needs, or the one being set up. */
+    private val helperRequest: AutoDownloadRequest?
+        get() = autoDownload ?: apkChoice?.let { AutoDownloadRequest(it.item, it.requestedVersion, it.compatibleVersions) }
 
     override val helperSignatureCheckAvailable: Boolean
-        get() = apkSearch?.let {
+        get() = helperRequest?.let {
             helperSignatureCheckAvailable(patchBundleRepository.appMetadata.value[it.item.packageName])
         } == true
 
-    /**
-     * Build the request for an APK download helper, describing the original APK of the queued app
-     * the download instructions are open for.
-     */
+    /** Build the request for an APK download helper, describing the original APK of the queued app. */
     override fun createApkDownloadHelperIntent(component: ComponentName): Intent? {
-        val search = apkSearch ?: return null
+        val search = helperRequest ?: return null
         val packageName = search.item.packageName
 
         return createApkDownloadHelperRequest(
@@ -612,14 +482,13 @@ class BatchPatcherViewModel(
      * package, version and signature checks an attached file does.
      */
     override fun onHelperApkReceived(uri: Uri) {
-        val search = apkSearch ?: return
-        apkSearch = null
-        dismissAttachPrompt()
-        attachApk(search.item.id, uri, fetched = search.auto)
+        val automatic = autoDownload ?: return useApk(uri)
+        autoDownload = null
+        attachApk(automatic.item.id, uri, fetched = true)
     }
 
     override fun onHelperInstalledAppChosen(packageName: String) {
-        val item = apkSearch?.item ?: return
+        val item = helperRequest?.item ?: return
         if (packageName != item.packageName) {
             // The helper answered about an app the queue never asked to patch
             messages.show(R.string.home_apk_helper_wrong_package)
@@ -627,56 +496,44 @@ class BatchPatcherViewModel(
             return
         }
 
-        apkSearch = null
-        dismissAttachPrompt()
+        autoDownload = null
         // Re-resolved rather than taken on the helper's word: an installed app is only accepted
         // while it still looks like the stock one, see BatchPlanResolver
         val resolution = coordinator.useSource(item.id, preferInstalled = true)
         viewModelScope.launch { settleGivenApk(item.id, resolution) }
     }
 
+    private val apkWork = BusyCount()
+
     /**
      * True while the APKs on hand for a queued app are looked into, or one given to it is read and
      * the app resolved against it.
      */
-    val processingApk get() = apkProcessingCount > 0
-
-    // Counted rather than flagged, so APKs given one over another keep it up until the last is in
-    private var apkProcessingCount by mutableIntStateOf(0)
-
-    private suspend fun <T> whileProcessingApk(block: suspend () -> T): T {
-        apkProcessingCount++
-        try {
-            return block()
-        } finally {
-            apkProcessingCount--
-        }
-    }
+    val isProcessingApk: Boolean get() = apkWork.isBusy
 
     /**
      * Waits for [itemId] to be resolved against the APK just given to it. When none of its
      * patches is selected, the editor opens next, as the single-app flow opens the selection after
-     * the APK, so the app is not left for the user to find the editor for. Otherwise, the APK
-     * question is closed, having waited for the answer.
+     * the APK, so the app is not left for the user to find the editor for. Otherwise, the steps
+     * are closed, having waited for the answer.
      *
      * @param confirm whether the user chose the APK, which is then confirmed with a message.
      */
-    private suspend fun settleGivenApk(itemId: String, resolution: Job?, confirm: Boolean = true) = whileProcessingApk {
+    private suspend fun settleGivenApk(itemId: String, resolution: Job?, confirm: Boolean = true) = apkWork.during {
         resolution?.join()
         // Another APK given to the app meanwhile settles all this itself
-        if (resolution?.isCancelled == true) return@whileProcessingApk
+        if (resolution?.isCancelled == true) return@during
         val item = state.value?.items?.firstOrNull { it.id == itemId }?.takeIf { resolution != null }
         // The card changes little for an APK of the version it already had, so the choice is confirmed
         if (confirm && item?.source != null) messages.show(R.string.batch_patch_apk_selected)
         if (item?.state == BatchItemState.NO_SELECTION && item.source != null) {
             openEdit(item)
-        } else if (apkChoice?.item?.id == itemId) {
-            apkChoice = null
+        } else if (setUpItem?.id == itemId) {
+            endSetup()
         }
     }
 
-    /** Patch selection editor for one queued app, null when none is open. */
-    var edit: BatchPatchEdit? by mutableStateOf(null)
+    override var patchChoice: PatchSelectionEditor? by mutableStateOf(null)
         private set
 
     /**
@@ -684,97 +541,80 @@ class BatchPatcherViewModel(
      * resolved so the user never sees patches that could not run against it anyway.
      */
     fun beginEdit(item: BatchPatchItem) {
-        autoDownloadTried += item.id
-        cancelAutoDownload()
+        takeOver(item)
         viewModelScope.launch { openEdit(item) }
     }
 
     private suspend fun openEdit(item: BatchPatchItem) {
         val source = item.source ?: return
         val bundles = patchBundleRepository
-            .offeredBundleInfoFlow(item.packageName, source.version, source.versionCode) { source.formFactor() }
-            .first()
+            .offeredBundleInfo(item.packageName, source.version, source.versionCode) { source.formFactor() }
             .filter { it.enabled }
 
-        val opened = BatchPatchEdit(
+        setUpItem = item
+        patchChoice = PatchSelectionEditor(
             scope = viewModelScope,
-            panel = editPanel,
-            itemId = item.id,
-            configurationKey = item.configurationKey,
+            messages = messages,
+            panel = selectionPanel,
             packageName = item.packageName,
             appName = item.appName,
-            bundles = bundles,
+            configurationKey = item.configurationKey,
+            allBundles = bundles,
             savedSelection = item.selection,
-            changes = if (prefs.useExpertMode.get()) savedConfiguration.changes(item.configurationKey, bundles)
-            else PatchChanges(),
-            initialOptions = item.options,
-            // The plan was resolved against this app's install target, so the editor has to
-            // lock patches by the same rules the run will be executed with
-            installerType = installerTypeFor(item.useMount),
-            // Read from the same APK the plan was resolved against, so an edit answers the
-            // architecture rules with what the run will hand the patcher
-            apkArchitecture = source.apkArchitecture(),
+            savedOptions = item.options,
+            changes = if (prefs.useExpertMode.get()) {
+                savedConfiguration.changes(item.configurationKey, bundles, item.forceVersionMismatch)
+            } else {
+                PatchChanges()
+            },
             // Same rule the plan was resolved with, see BatchPlanResolver
-            allowIncompatible = item.forceVersionMismatch
+            allowIncompatible = item.forceVersionMismatch,
+            // The plan was resolved against this app's install target and APK, so the editor has to
+            // lock patches by the same rules the run will be executed with
+            target = PatchTarget(
+                installerType = installerTypeFor(item.useMount),
+                apkArchitecture = source.apkArchitecture(),
+                ignoresRules = false
+            )
         )
-
-        // Takes over from the APK question it may follow, which stays up until now
-        apkChoice = null
-        edit = opened
+        advanceTo(Screen.PatchChoice(queue))
     }
 
-    fun cancelEdit() {
-        edit = null
-        editPanel.close()
-    }
-
-    /** The source question simple mode answers before an APK is chosen for one queued app. */
-    data class SourcePick(
-        val item: BatchPatchItem,
-        val choices: List<Pair<PatchBundleInfo.Scoped, Set<String>>>,
-        val versions: List<BundledAppTarget>
-    )
-
-    var sourcePick: SourcePick? by mutableStateOf(null)
+    override var sourceQuestion: SourceQuestion? by mutableStateOf(null)
         private set
-
-    fun cancelSourcePick() {
-        sourcePick = null
-    }
 
     /**
      * Patches the app from [bundleUid] and moves on to its APK. [rememberChoice] keeps the app
      * from the other sources the same way the single-app question does. The question stays up
      * until the APK one takes over from it.
      */
-    fun pickSource(bundleUid: Int, rememberChoice: Boolean) {
-        val pick = sourcePick ?: return
-        coordinator.chooseSource(pick.item.id, bundleUid)
+    override fun chooseSource(bundleUid: Int, rememberChoice: Boolean) {
+        val item = setUpItem ?: return
+        val question = sourceQuestion ?: return
+        coordinator.chooseSource(item.id, bundleUid)
         viewModelScope.launch {
             if (rememberChoice) {
-                val offered = pick.choices.mapTo(mutableSetOf()) { [bundle, _] -> bundle.uid }
-                sourceMuteRepository.keepOnly(pick.item.packageName, bundleUid, offered)
+                val offered = question.choices.mapTo(mutableSetOf()) { [bundle, _] -> bundle.uid }
+                sourceMuteRepository.keepOnly(item.packageName, bundleUid, offered)
             }
-            showApkChoice(pick.item, bundleUid)
+            showApkChoice(item, bundleUid)
         }
     }
 
-    fun applyEdit() {
-        val current = edit ?: return
-        coordinator.updateSelection(current.itemId, current.selection, current.options)
-        edit = null
-        editPanel.close()
+    override fun confirmPatches() {
+        val item = setUpItem ?: return
+        val choice = patchChoice ?: return
+        coordinator.updateSelection(item.id, choice.selection, choice.options)
+        endSetup()
     }
 
     /**
      * Copies the picked APK into the manager's private storage before handing it to the
      * resolver, because the content URI is not readable once the picker session ends.
      */
-    fun onApkPicked(uri: Uri?) {
-        val itemId = attachTarget
-        attachTarget = null
-        if (uri == null || itemId == null) return
-        attachApk(itemId, uri, fetched = false)
+    override fun useApk(uri: Uri?) {
+        val item = setUpItem ?: return
+        if (uri != null) attachApk(item.id, uri, fetched = false)
     }
 
     /**
@@ -783,15 +623,15 @@ class BatchPatcherViewModel(
      */
     private fun attachApk(itemId: String, uri: Uri, fetched: Boolean) {
         viewModelScope.launch {
-            whileProcessingApk {
+            apkWork.during {
                 val file = withContext(Dispatchers.IO) { copyToWorkspace(uri) }
                 if (file == null) {
                     messages.show(R.string.home_invalid_apk_io_error)
-                    return@whileProcessingApk
+                    return@during
                 }
                 if (!fetched) {
                     settleGivenApk(itemId, coordinator.attachApk(itemId, file))
-                    return@whileProcessingApk
+                    return@during
                 }
                 val resolution = coordinator.attachFetchedApk(itemId, file)
                 resolution?.join()
@@ -815,8 +655,8 @@ class BatchPatcherViewModel(
     fun setInstallTarget(itemId: String, useMount: Boolean) = coordinator.setInstallTarget(itemId, useMount)
 
     /**
-     * Accepts an unsupported version. Confirmed with a message because the card only swaps a
-     * badge, which does not say what was just taken on.
+     * Accepts an unsupported version. Confirmed with a message because the card only drops its
+     * notice, which does not say what was just taken on.
      */
     fun forceVersion(itemId: String) {
         coordinator.forceVersion(itemId)
@@ -825,12 +665,16 @@ class BatchPatcherViewModel(
 
     /**
      * Accepts an APK signed by someone the sources do not vouch for. Confirmed with a message for
-     * the same reason as [forceVersion]: the card only swaps a badge.
+     * the same reason as [forceVersion].
      */
     fun acceptUnverifiedSignature(itemId: String) {
         coordinator.acceptUnverifiedSignature(itemId)
         messages.show(R.string.batch_patch_accept_signature_done)
     }
+
+    /** Deselects what [item] has picked for other versions of the app, as the editor would. */
+    fun deselectOtherVersions(item: BatchPatchItem) =
+        coordinator.updateSelection(item.id, item.selectionForVersion(), item.options)
 
     fun setPolicy(policy: BatchInstallPolicy) = coordinator.setPolicy(policy)
 
@@ -854,7 +698,16 @@ class BatchPatcherViewModel(
     /** Starts the queue, first fetching the APKs the automatic pass finds missing or behind. */
     fun start() {
         if (autoStartPending) return
-        if (hasAutoDownloadWork) autoStartPending = true else coordinator.start()
+        viewModelScope.launch {
+            // The patcher works on one app at a time, and the queue would end the run under way
+            if (workerRepository.isActive<PatcherWorker>()) {
+                messages.show(R.string.patcher_in_progress)
+                return@launch
+            }
+            // One still waiting for an answer would end the queue in turn once it gets that
+            navigator.closeAll { it is Screen.Patcher }
+            if (hasAutoDownloadWork) autoStartPending = true else coordinator.start()
+        }
     }
 
     fun cancel() {
@@ -869,6 +722,12 @@ class BatchPatcherViewModel(
         cancelAutoDownload()
         autoStartPending = false
         coordinator.clear()
+    }
+
+    /** Ends the automatic pass with the screen it goes on for, and a run whose results the user is done with. */
+    private fun onBack() {
+        stopAutoDownload()
+        if (state.value?.phase == BatchPhase.FINISHED) clear()
     }
 
     fun retryUnfinished() = coordinator.retryUnfinished()
@@ -929,6 +788,8 @@ class BatchPatcherViewModel(
 
     // Last in the class, as the pass reads state declared all over it
     init {
+        navigator.onBackFrom(queue, ::onBack)
+        viewModelScope.launch { plan() }
         viewModelScope.launch {
             prefs.autoDownloadApkHelpersInBatch.flow.collect { autoDownloadEnabled = it }
         }

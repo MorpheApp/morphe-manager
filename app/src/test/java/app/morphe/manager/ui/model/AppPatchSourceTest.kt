@@ -11,7 +11,7 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-/** The order the sources of an app stand in as tabs of its patches dialog. */
+/** The order the sources of an app stand in as tabs of its patches screen. */
 class AppPatchSourceTest {
     private fun patch(name: String, universal: Boolean = false) = PatchInfo(
         name = name,

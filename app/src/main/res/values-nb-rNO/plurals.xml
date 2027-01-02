@@ -5,6 +5,11 @@
         <item quantity="one">%s bruker</item>
         <item quantity="other">%s brukere</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s støttespiller på Open Collective</item>
+        <item quantity="other">%s støttespillere på Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -42,13 +47,18 @@
         <item quantity="one">Legg til %s kilde</item>
         <item quantity="other">Legg til %s kilder</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Patchkilder for %s app</item>
-        <item quantity="other">Patchkilder for %s apper</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s kilde kunne ikke oppdateres</item>
+        <item quantity="other">%s kilder kunne ikke oppdateres</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s kilde er skjult for denne appen. Velg appen på fanen Apper og åpne Patch-kilder for å få den tilbake</item>
         <item quantity="other">%s kilder er skjult for denne appen. Velg appen på fanen Apper og åpne Patch-kilder for å få dem tilbake</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s valgte patch er laget for andre app-versjoner og kan feile</item>
+        <item quantity="other">%s valgte patcher er laget for andre app-versjoner og kan feile</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s kilde er skjult. Trykk for å vise</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s sett</item>
         <item quantity="other">%s sett</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pakke</item>
-        <item quantity="other">%s pakker</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Utførte %s patch</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">Avinstallere %s app?</item>
         <item quantity="other">Avinstallere %s apper?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Slettet %s app</item>
+        <item quantity="other">Slettet %s apper</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Slette %s app?</item>
+        <item quantity="other">Slette %s apper?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s app klar for patching</item>
@@ -143,15 +157,15 @@
     </plurals>
     <plurals name="home_apps_hidden_count">
         <item quantity="one">%s app er skjult</item>
-        <item quantity="other">%sapper er skjult</item>
+        <item quantity="other">%s apper er skjult</item>
     </plurals>
     <plurals name="home_apps_shown_count">
         <item quantity="one">%s app vist</item>
-        <item quantity="other">%sapper er vist</item>
+        <item quantity="other">%s apper er vist</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="one">Skjul ikke %s app?</item>
-        <item quantity="other">Skjul ikke %s apper?</item>
+        <item quantity="one">Vis %s app igjen?</item>
+        <item quantity="other">Vis %s apper igjen?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s skjult app</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s endring</item>
         <item quantity="other">%s endringer</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s av %2$s app</item>
+        <item quantity="other">%1$s av %2$s apper</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d ny</item>
         <item quantity="other">%1$s · %2$d nye</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s ny utgivelse</item>
-        <item quantity="other">%s nye utgivelser</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ny utgivelse siden %2$s</item>
+        <item quantity="other">%1$s nye utgivelser siden %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d lenke aktivert</item>

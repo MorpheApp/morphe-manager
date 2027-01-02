@@ -12,9 +12,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.ui.model.PostPatchPrompts
 import app.morphe.manager.ui.screen.settings.system.NotificationPermissionDialog
+import app.morphe.manager.ui.screen.shared.AppButtonRow
 import app.morphe.manager.ui.screen.shared.AppDialog
-import app.morphe.manager.ui.screen.shared.AppDialogButtonRow
-import app.morphe.manager.ui.screen.shared.DialogHost
 
 /**
  * Notification permission and onboarding tour dialogs raised by [PostPatchPrompts].
@@ -34,7 +33,7 @@ fun PostPatchPromptDialogs(
     val showNotification by prompts.notification.collectAsStateWithLifecycle()
     val showTour by prompts.tour.collectAsStateWithLifecycle()
 
-    DialogHost(visible = showNotification) {
+    if (showNotification) {
         NotificationPermissionDialog(
             title = stringResource(R.string.notification_post_patch_dialog_title),
             onDismissRequest = { prompts.onNotificationResult(granted = false) },
@@ -42,7 +41,7 @@ fun PostPatchPromptDialogs(
         )
     }
 
-    DialogHost(visible = showTour) {
+    if (showTour) {
         AppDialog(
             onDismissRequest = {
                 prompts.consumeTour()
@@ -51,7 +50,7 @@ fun PostPatchPromptDialogs(
             title = stringResource(R.string.tour_prompt_title),
             description = stringResource(R.string.tour_prompt_desc),
             footer = {
-                AppDialogButtonRow(
+                AppButtonRow(
                     primaryText = stringResource(R.string.tour_prompt_confirm),
                     onPrimaryClick = {
                         prompts.consumeTour()

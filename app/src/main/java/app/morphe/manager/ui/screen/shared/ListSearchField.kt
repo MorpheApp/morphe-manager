@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -47,9 +46,7 @@ fun ListSearchField(
     state: TextFieldState,
     label: String,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true,
     requestFocus: Boolean = false,
-    container: Color = HeaderControlDefaults.container(),
     trailing: (@Composable RowScope.() -> Unit)? = null
 ) {
     val focusRequester = remember { FocusRequester() }
@@ -62,14 +59,14 @@ fun ListSearchField(
         }
     }
 
-    val textColor = dialogTextColor()
+    val textColor = MaterialTheme.colorScheme.onSurface
     val iconColor = textColor.copy(alpha = 0.7f)
     val textStyle = MaterialTheme.typography.bodyLarge.copy(color = textColor)
+    val container = HeaderControlDefaults.container()
 
     TextFieldLine {
         BasicTextField(
             state = state,
-            enabled = enabled,
             lineLimits = TextFieldLineLimits.SingleLine,
             textStyle = textStyle,
             cursorBrush = SolidColor(textColor),

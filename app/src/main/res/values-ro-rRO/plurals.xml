@@ -6,6 +6,12 @@
         <item quantity="few">%s utilizatori</item>
         <item quantity="other">%s utilizatori</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s susținător pe Open Collective</item>
+        <item quantity="few">%s susținători pe Open Collective</item>
+        <item quantity="other">%s susținători pe Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -51,15 +57,21 @@
         <item quantity="few">Adaugă %s surse</item>
         <item quantity="other">Adaugă %s de surse</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Surse de patch pentru %s aplicație</item>
-        <item quantity="few">Surse de patch pentru %s aplicații</item>
-        <item quantity="other">Surse de patch pentru %s de aplicații</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Sursa %s nu a putut fi actualizată</item>
+        <item quantity="few">%s surse nu au putut fi actualizate</item>
+        <item quantity="other">%s surse nu au putut fi actualizate</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s sursa este ascunsă pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Sursa patch-ului pentru a o aduce înapoi</item>
-        <item quantity="few">%sursele sunt ascunse pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Surse patch-ului pentru a le aduce înapoi</item>
+        <item quantity="one">%s sursă este ascunsă pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Sursele patch-urilor pentru a o aduce înapoi</item>
+        <item quantity="few">%s surse sunt ascunse pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Sursele patch-urilor pentru a le aduce înapoi</item>
         <item quantity="other">%s surse sunt ascunse pentru această aplicație. Selectați aplicația din fila Aplicații și deschideți Surse patch-ului pentru a le aduce înapoi</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Patch-ul selectat %s este creat pentru alte versiuni ale aplicației și ar putea eșua</item>
+        <item quantity="few">Cele %s patch-uri selectate sunt create pentru alte versiuni ale aplicației și ar putea eșua</item>
+        <item quantity="other">Cele %s patch-uri selectate sunt create pentru alte versiuni ale aplicației și ar putea eșua</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s sursă ascunsă. Atingeți pentru a afișa</item>
@@ -75,11 +87,6 @@
         <item quantity="one">%s set</item>
         <item quantity="few">%s seturi</item>
         <item quantity="other">%s seturi</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pachet</item>
-        <item quantity="few">%s pachete</item>
-        <item quantity="other">%s de pachete</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">A executat patch-ul %s</item>
@@ -115,6 +122,16 @@
         <item quantity="one">Dezinstalare %s aplicaţie?</item>
         <item quantity="few">Dezinstalare %s aplicaţii?</item>
         <item quantity="other">Dezinstalare %s de aplicaţii?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">S-a șters %s aplicație</item>
+        <item quantity="few">S-au șters %s aplicații</item>
+        <item quantity="other">S-au șters %s aplicații</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Ștergi %s aplicație?</item>
+        <item quantity="few">Ștergi %s aplicații?</item>
+        <item quantity="other">Ștergi %s aplicații?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplicaţie gata de patch</item>
@@ -192,12 +209,12 @@
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s aplicație ascunsă</item>
         <item quantity="few">%s aplicații ascunse</item>
-        <item quantity="other">%s aplicații ascunse</item>
+        <item quantity="other">%s de aplicații ascunse</item>
     </plurals>
     <plurals name="home_category_app_count">
         <item quantity="one">%s aplicație</item>
         <item quantity="few">%s aplicații</item>
-        <item quantity="other">%s aplicații</item>
+        <item quantity="other">%s de aplicații</item>
     </plurals>
     <plurals name="expert_mode_selected_count">
         <item quantity="one">%s selectat</item>
@@ -234,16 +251,23 @@
         <item quantity="few">%s modificări</item>
         <item quantity="other">%s de modificări</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s din %2$s aplicații</item>
+        <item quantity="few">%1$s din %2$s aplicații</item>
+        <item quantity="other">%1$s din %2$s aplicații</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d nouă</item>
         <item quantity="few">%1$s · %2$d noi</item>
         <item quantity="other">%1$s · %2$d de noi</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s versiune nouă</item>
-        <item quantity="few">%s versiuni noi</item>
-        <item quantity="other">%s de versiuni noi</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s versiune nouă din %2$s</item>
+        <item quantity="few">%1$s versiuni noi din %2$s</item>
+        <item quantity="other">%1$s versiuni noi din %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link activat</item>

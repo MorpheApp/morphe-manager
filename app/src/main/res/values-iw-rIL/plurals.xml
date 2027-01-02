@@ -6,6 +6,12 @@
         <item quantity="two">%s משתמשים</item>
         <item quantity="other">%s משתמשים</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s תומך ב-Open Collective</item>
+        <item quantity="two">%s תומכים ב-Open Collective</item>
+        <item quantity="other">%s תומכים ב-Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s קומיט</item>
@@ -18,13 +24,13 @@
         <item quantity="other">%s תיקונים</item>
     </plurals>
     <plurals name="universal_patch_count">
-        <item quantity="one">%s טלאי אוניברסלי</item>
-        <item quantity="two">%s טלאים אוניברסליים</item>
+        <item quantity="one">%s תיקון אוניברסלי</item>
+        <item quantity="two">%s תיקונים אוניברסליים</item>
         <item quantity="other">%s טלאים אוניברסליים</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
-        <item quantity="one">ספרייה אחת של %s</item>
+        <item quantity="one">%s ספרייה</item>
         <item quantity="two">%s ספריות</item>
         <item quantity="other">%s ספריות</item>
     </plurals>
@@ -51,15 +57,21 @@
         <item quantity="two">הוסף %s מקורות</item>
         <item quantity="other">הוסף %s מקורות</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">מקורות תיקון עבור %s אפליקציה</item>
-        <item quantity="two">מקורות תיקון עבור %s אפליקציות</item>
-        <item quantity="other">מקורות תיקון עבור %s אפליקציות</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">לא ניתן היה לעדכן את המקור %s</item>
+        <item quantity="two">לא ניתן היה לעדכן %s מקורות</item>
+        <item quantity="other">לא ניתן היה לעדכן את %s המקורות</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s המקור מוסתר עבור יישום זה. בחר את היישום בכרטיסייה \'יישומונים\' ופתח \'תיקון מקורות\' כדי להחזיר אותו</item>
         <item quantity="two">%s מקורות מוסתרים עבור יישום זה. בחר את היישום בכרטיסייה \'יישומונים\' ופתח \'תיקון מקורות\' כדי להחזיר אותם</item>
         <item quantity="other">%s מקורות מוסתרים עבור יישום זה. בחר את היישום בכרטיסייה \'יישומונים\' ופתח \'תיקון מקורות\' כדי להחזיר אותם</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s תיקון שנבחר נועד לגרסאות אפליקציה אחרות ועלול להיכשל</item>
+        <item quantity="two">%s תיקונים שנבחרו נועדו לגרסאות אפליקציה אחרות ועלולים להיכשל</item>
+        <item quantity="other">%s תיקונים שנבחרו נועדו לגרסאות אפליקציה אחרות ועלולים להיכשל</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s מקור מוסתר. הקש כדי להציג</item>
@@ -76,11 +88,6 @@
         <item quantity="two">%s סטים</item>
         <item quantity="other">%s סטים</item>
     </plurals>
-    <plurals name="package_count">
-        <item quantity="one">חבילה אחת</item>
-        <item quantity="two">שתי חבילות</item>
-        <item quantity="other">%s חבילות</item>
-    </plurals>
     <plurals name="patches_executed">
         <item quantity="one">הופעל תיקון %s</item>
         <item quantity="two">התבצעו %s תיקונים</item>
@@ -92,7 +99,7 @@
         <item quantity="other">%s קבצי APK</item>
     </plurals>
     <plurals name="batch_install_summary">
-        <item quantity="one">הותקנו %s אפליקציות</item>
+        <item quantity="one">הותקנה %s אפליקציה</item>
         <item quantity="two">הותקנו %s אפליקציות</item>
         <item quantity="other">הותקנו %s אפליקציות</item>
     </plurals>
@@ -102,12 +109,12 @@
         <item quantity="other">הורכבו %s אפליקציות</item>
     </plurals>
     <plurals name="batch_reinstall_summary">
-        <item quantity="one">הותקנו מחדש %s אפליקציה</item>
+        <item quantity="one">הותקנה מחדש %s אפליקציה</item>
         <item quantity="two">הותקנו מחדש %s אפליקציות</item>
         <item quantity="other">הותקנו מחדש %s אפליקציות</item>
     </plurals>
     <plurals name="batch_uninstall_summary">
-        <item quantity="one">הוסרו %s אפליקציות</item>
+        <item quantity="one">הוסרה %s אפליקציה</item>
         <item quantity="two">הוסרו %s אפליקציות</item>
         <item quantity="other">הוסרו %s אפליקציות</item>
     </plurals>
@@ -115,6 +122,16 @@
         <item quantity="one">להסיר %s אפליקציה?</item>
         <item quantity="two">להסיר %s אפליקציות?</item>
         <item quantity="other">להסיר %s אפליקציות?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">נמחקה %s אפליקציה</item>
+        <item quantity="two">נמחקו %s אפליקציות</item>
+        <item quantity="other">נמחקו %s אפליקציות</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">למחוק %s אפליקציה?</item>
+        <item quantity="two">למחוק %s אפליקציות?</item>
+        <item quantity="other">למחוק %s אפליקציות?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s אפליקציה מוכנה לתיקון</item>
@@ -205,7 +222,7 @@
         <item quantity="other">%s נבחרו</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
-        <item quantity="one">הועתקו %s תיקונים מהחבילה הנבחרת</item>
+        <item quantity="one">הועתק %s תיקון מהחבילה הנבחרת</item>
         <item quantity="two">הועתקו %s תיקונים מהחבילה הנבחרת</item>
         <item quantity="other">הועתקו %s תיקונים מהחבילה הנבחרת</item>
     </plurals>
@@ -234,16 +251,23 @@
         <item quantity="two">%s שינויים</item>
         <item quantity="other">%s שינויים</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s מתוך %2$s אפליקציה</item>
+        <item quantity="two">%1$s מתוך %2$s אפליקציות</item>
+        <item quantity="other">%1$s מתוך %2$s אפליקציות</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d חדש</item>
         <item quantity="two">%1$s · %2$d שתיים חדשות</item>
         <item quantity="other">%1$s · %2$d חדשים</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s גרסה חדשה</item>
-        <item quantity="two">%s גרסאות חדשות</item>
-        <item quantity="other">%s גרסאות חדשות</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s גרסה חדשה מאז %2$s</item>
+        <item quantity="two">%1$s גרסאות חדשות מאז %2$s</item>
+        <item quantity="other">%1$s גרסאות חדשות מאז %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d קישור מופעל</item>

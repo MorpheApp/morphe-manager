@@ -5,6 +5,11 @@
         <item quantity="one">%s օգտատեր</item>
         <item quantity="other">%s օգտատեր</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s աջակից Open Collective-ում</item>
+        <item quantity="other">%s աջակիցներ Open Collective-ում</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s կոմիտ</item>
@@ -15,8 +20,8 @@
         <item quantity="other">%s կարկատաններ</item>
     </plurals>
     <plurals name="universal_patch_count">
-        <item quantity="one">%s համամուտ լապա</item>
-        <item quantity="other">%s համամուտ լապա</item>
+        <item quantity="one">%s համընդհանուր պատչ</item>
+        <item quantity="other">%s համընդհանուր պատչ</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -42,13 +47,18 @@
         <item quantity="one">Ավելացնել %s աղբյուր</item>
         <item quantity="other">Ավելացնել %s աղբյուրներ</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Կարկատման աղբյուրներ %s հավելվածի համար</item>
-        <item quantity="other">Կարկատման աղբյուրներ %s հավելվածների համար</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s աղբյուրը չհաջողվեց թարմացնել</item>
+        <item quantity="other">%s աղբյուրները չհաջողվեց թարմացնել</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s աղբյուր թաքցված է այս հավելվածի համար։ Ընտրեք հավելվածը «Հավելվածներ» ներդիրում և բացեք «Կարկատման աղբյուրներ»՝ այն հետ բերելու համար</item>
         <item quantity="other">%s աղբյուրներ թաքցված են այս հավելվածի համար։ Ընտրեք հավելվածը «Հավելվածներ» ներդիրում և բացեք «Կարկատման աղբյուրներ»՝ դրանք հետ բերելու համար</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s ընտրված փաթեթը ստեղծված է հավելվածի այլ տարբերակների համար և կարող է չաշխատել</item>
+        <item quantity="other">%s ընտրված փաթեթները ստեղծված են հավելվածի այլ տարբերակների համար և կարող են չաշխատել</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s աղբյուր թաքցված է։ Հպեք՝ ցույց տալու համար</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s հավաքածու</item>
         <item quantity="other">%s հավաքածու</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s փաթեթ</item>
-        <item quantity="other">%s փաթեթներ</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Կատարվեց %s կարկատան</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">Տեղահանե՞լ %s հավելվածը</item>
         <item quantity="other">Տեղահանե՞լ %s հավելվածները</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Ջնջված է %s հավելված</item>
+        <item quantity="other">Ջնջված է %s հավելված</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Ջնջե՞լ %s հավելվածը։</item>
+        <item quantity="other">Ջնջե՞լ %s հավելվածները։</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s հավելված պատրաստ է կարկատման</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s փոփոխություն</item>
         <item quantity="other">%s փոփոխություններ</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s հավելվածներից %1$s-ն</item>
+        <item quantity="other">%2$s հավելվածներից %1$s-ը</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d նոր</item>
         <item quantity="other">%1$s · %2$d նոր</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s նոր թողարկում</item>
-        <item quantity="other">%s նոր թողարկումներ</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s նոր թողարկում %2$s-ից սկսած</item>
+        <item quantity="other">%1$s նոր թողարկում %2$s-ից սկսած</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d հղում միացված է</item>

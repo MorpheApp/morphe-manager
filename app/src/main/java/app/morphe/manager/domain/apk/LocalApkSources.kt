@@ -15,6 +15,7 @@ import app.morphe.manager.domain.manager.KeystoreManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
+import app.morphe.manager.patcher.util.NativeLibs
 import app.morphe.manager.util.*
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -42,7 +43,7 @@ data class SavedApkInfo(
     val versionCode: Long? = null
 )
 
-/** Installed APK information for display in APK selection dialog. */
+/** Installed APK information for display where the APK of a run is picked. */
 data class InstalledApkInfo(
     val version: String,
     val versionCode: Long? = null,
@@ -88,6 +89,19 @@ data class InstalledAppSource(
     }
 }
 
+/**
+ * A patched app installed, which only takes an update from a key it is signed with.
+ *
+ * @param isTracked Whether Morphe has a record of it, lost once its data is cleared.
+ * @param certificates Fingerprints of the certificates it carries.
+ */
+data class SignedInstall(
+    val packageName: String,
+    val name: String,
+    val isTracked: Boolean,
+    val certificates: Set<String>
+)
+
 /** Whether an installed app has already been patched. */
 enum class InstalledPatchState {
     Patched,
@@ -101,14 +115,16 @@ enum class InstalledPatchState {
  * [patchState] is null exactly when nothing is installed under the tracked package name, and
  * [savedPatchedApkInfo] is the archive parse behind [savedPatchedApk] so callers can read the
  * label or version without opening the file again. [mounted] is only known for a mount install
- * whose mount table could be read.
+ * whose mount table could be read. [installedAbis] are those the installed APK ships native
+ * libraries for.
  */
 data class TrackedAppSnapshot(
     val installedPackageInfo: PackageInfo?,
     val savedPatchedApk: File?,
     val savedPatchedApkInfo: PackageInfo?,
     val patchState: InstalledPatchState?,
-    val mounted: Boolean? = null
+    val mounted: Boolean? = null,
+    val installedAbis: List<String> = emptyList()
 )
 
 /**
@@ -168,6 +184,28 @@ internal fun canRemoveTrackedRecord(
     hasSavedApk ||
             installType == InstallType.SAVED ||
             patchState != InstalledPatchState.Patched
+
+/** What deleting an app takes, besides its record and the APKs kept for it. */
+internal enum class AppRemoval {
+    /** The patched build is on the device and has to leave it first. */
+    Uninstall,
+
+    /** Nothing of the record is on the device, so only what Morphe keeps goes. */
+    Forget,
+
+    /** The device holds a build that may not be the patched one, so the app is left alone. */
+    Keep
+}
+
+/** How to delete an app tracked as [installType], whose package is in [patchState], null when absent. */
+internal fun appRemoval(installType: InstallType, patchState: InstalledPatchState?): AppRemoval = when {
+    // Lifting a mount never touches the package, and its module may outlast the app under it
+    installType == InstallType.MOUNT -> AppRemoval.Uninstall
+    patchState == InstalledPatchState.Patched -> AppRemoval.Uninstall
+    // A saved-only record claims nothing on the device, whatever is installed under its name
+    patchState == null || installType == InstallType.SAVED -> AppRemoval.Forget
+    else -> AppRemoval.Keep
+}
 
 /**
  * The APKs already on the device that an app could be patched from: the original Morphe kept
@@ -254,6 +292,29 @@ class LocalApkSources(
     }
 
     /**
+     * The patched apps on the device, each with the certificates its updates have to match. One mounted
+     * over the app it patches is left out, as that app keeps its own certificate and needs no key.
+     */
+    suspend fun signedInstalls(): List<SignedInstall> = withContext(Dispatchers.IO) {
+        val records = installedAppRepository.getAll().first().associateBy { it.currentPackageName }
+        val installed = pm.getInstalledPackages().filter {
+            it.packageName != pm.application.packageName &&
+                    records[it.packageName]?.installType != InstallType.MOUNT
+        }
+        val patched = patchedInstalls(installed)
+        installed.filter { it.packageName in patched }.mapNotNull { info ->
+            val record = records[info.packageName]
+            SignedInstall(
+                packageName = info.packageName,
+                name = record?.appLabel ?: with(pm) { info.label() },
+                isTracked = record != null,
+                // One that cannot be read tells nothing about the key
+                certificates = pm.getInstalledSignatureHashes(info.packageName).ifEmpty { return@mapNotNull null }
+            )
+        }
+    }
+
+    /**
      * Whether [apk], a plain APK of [packageName], is a patched build: it carries Morphe's own
      * signature, or a package name only a patch gives an app.
      */
@@ -261,6 +322,13 @@ class LocalApkSources(
         if (installedAppRepository.get(packageName).isRenamedByPatch) return@withContext true
         val signingHashes = keystoreManager.signingCertificateHashes()
         pm.getApkFileSignatureHashes(apk).any { it in signingHashes }
+    }
+
+    /** Whether the app installed as [packageName] is itself a patched build, not one with a mount over it. */
+    suspend fun isPatchedInstall(packageName: String): Boolean = withContext(Dispatchers.IO) {
+        val installed = pm.getPackageInfo(packageName) ?: return@withContext false
+        !pm.hasSourceApkSignatureMismatch(packageName) &&
+                patchState(packageName, installed.versionName, mounted = false) == InstalledPatchState.Patched
     }
 
     /**
@@ -317,6 +385,17 @@ class LocalApkSources(
         }
     }
 
+    /**
+     * Drops the record of [app] with its patched APK, and the original APK once no other record can
+     * repatch from it. The patch selection and options stay for the next time the app is patched.
+     */
+    suspend fun forget(app: InstalledApp) {
+        // The archive is kept under the app's own package name and answers for every record of it
+        val keepsOriginalApk = installedAppRepository.hasSiblingRecords(app)
+        installedAppRepository.delete(app)
+        if (!keepsOriginalApk) originalApkRepository.delete(app.originalPackageName)
+    }
+
     /** Drops the remembered snapshot of [packageName] so the next read inspects the disk again. */
     fun invalidate(packageName: String) {
         synchronized(snapshotCache) { snapshotCache.remove(packageName) }
@@ -355,7 +434,7 @@ class LocalApkSources(
                 savedPatchedHashes = savedPatchedApk?.let(pm::getApkFileSignatureHashes).orEmpty(),
                 originalHashes = referenceSignatureHashes(app.originalPackageName),
                 managerSigningHashes = signingHashes,
-                installedByPatchManager = pm.isPatchManagerInstaller(installer),
+                installedByPatchManager = pm.isInstalledByPatchManager(app.currentPackageName, installer),
                 installerAttributionMatches = installerMatchesRecord(app.installType, installer),
                 installedAfterPatching = installedAfterPatching(app, installedPackageInfo)
             )
@@ -376,7 +455,10 @@ class LocalApkSources(
             savedPatchedApk = savedPatchedApk,
             savedPatchedApkInfo = savedPatchedInfo,
             patchState = patchState,
-            mounted = mounted
+            mounted = mounted,
+            installedAbis = installedPackageInfo.applicationInfo?.sourceDir
+                ?.let { NativeLibs.abisOf(File(it)) }
+                .orEmpty()
         )
     }
 

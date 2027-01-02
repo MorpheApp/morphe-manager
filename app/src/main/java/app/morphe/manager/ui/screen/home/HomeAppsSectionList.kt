@@ -9,21 +9,20 @@ import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.zIndex
 import app.morphe.manager.domain.manager.HomeAppCategoryViewMode
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
+import app.morphe.manager.ui.model.HomeSwipes
 import app.morphe.manager.ui.screen.shared.DragHandle
+import app.morphe.manager.ui.screen.shared.boundsOnScreen
 import app.morphe.manager.ui.screen.shared.moved
+import app.morphe.manager.ui.screen.shared.risesOverPanel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.ReorderableLazyListState
 
@@ -70,14 +69,9 @@ internal fun LazyListScope.reorderableAppCards(
                         selectedPackages.toggle(item.id)
                     }
                 },
-                onHide = {},
-                onShowPatches = {},
-                showGestureHint = false,
-                onGestureHintShown = {},
                 isSelected = selectedPackages.contains(item.id),
                 isMultiSelectMode = selectedPackages.isNotEmpty,
                 onLongPress = { selectedPackages.toggle(item.id) },
-                swipeActionsEnabled = false,
                 dragHandleModifier = Modifier.draggableHandle(
                     onDragStarted = {
                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -120,6 +114,7 @@ internal fun LazyListScope.groupedAppCards(
     groups: List<HomeCategoryGroup>,
     appGrouping: HomeAppCategoryViewMode,
     firstFilteredPackage: String?,
+    swipes: HomeSwipes,
     showGestureHint: Boolean,
     appActions: HomeAppActions,
     categoryReorderableState: ReorderableLazyListState,
@@ -186,31 +181,33 @@ internal fun LazyListScope.groupedAppCards(
                 key = { item -> "category_${group.id ?: "uncategorized"}_${item.id}" },
                 contentType = { APP_CARD_CONTENT_TYPE }
             ) { item ->
-                val requester = remember { BringIntoViewRequester() }
                 DynamicAppCard(
                     item = item,
                     onAppClick = {
                         if (state.isMultiSelectMode) {
-                            state.toggleInGroup(item.id, groupKey, requester)
+                            state.toggleInGroup(item.id, groupKey)
                         } else {
                             appActions.onAppClick(item)
                         }
                     },
-                    onHide = { appActions.onHideApp(item.id) },
-                    onShowPatches = { appActions.onShowPatches(item) },
+                    swipes = swipes,
+                    onSwipe = { action -> state.runSwipe(action, item, appActions) },
                     showGestureHint = item.id == firstFilteredPackage && showGestureHint,
                     onGestureHintShown = appActions.onGestureHintShown,
-                    onUpdate = { appActions.onUpdateApp(item) },
+                    onUpdate = { appActions.onPatchApp(item) },
                     isSelected = selectedPackages.contains(item.id),
                     isMultiSelectMode = state.isMultiSelectMode,
                     onLongPress = {
                         // Skip so the category bar doesn't overlap with app multi-select
                         if (!state.isCategoryBarVisible) {
                             state.isMultiSelectMode = true
-                            state.toggleInGroup(item.id, groupKey, requester)
+                            state.toggleInGroup(item.id, groupKey)
                         }
                     },
-                    modifier = Modifier.animatedAppRow(this, state).bringIntoViewRequester(requester)
+                    modifier = Modifier
+                        .animatedAppRow(this, state)
+                        // An app can stand in several groups, and only the card tapped is to rise
+                        .risesOverPanel(selectedPackages.latest == item.id && state.pickedGroupKey == groupKey)
                 )
             }
         }
@@ -221,6 +218,7 @@ internal fun LazyListScope.groupedAppCards(
 internal fun LazyListScope.flatAppCards(
     state: HomeAppsSectionState,
     items: List<HomeAppItem>,
+    swipes: HomeSwipes,
     showGestureHint: Boolean,
     directReorderAllowed: Boolean,
     appActions: HomeAppActions,
@@ -235,7 +233,6 @@ internal fun LazyListScope.flatAppCards(
         key = { _, item -> item.id },
         contentType = { _, _ -> APP_CARD_CONTENT_TYPE }
     ) { index, item ->
-        val requester = remember { BringIntoViewRequester() }
         // Moves the card one step and reports where it landed, so a screen reader user hears
         // the result of an action they cannot see
         fun moveBy(offset: Int, announcePosition: Int) {
@@ -256,23 +253,22 @@ internal fun LazyListScope.flatAppCards(
             onAppClick = {
                 if (state.isMultiSelectMode) {
                     // In multi-select mode taps toggle selection
-                    state.toggleSelection(item.id, requester)
+                    selectedPackages.toggle(item.id)
                 } else {
                     appActions.onAppClick(item)
                 }
             },
-            onHide = { appActions.onHideApp(item.id) },
-            onShowPatches = { appActions.onShowPatches(item) },
+            swipes = swipes,
+            onSwipe = { action -> state.runSwipe(action, item, appActions) },
             // Hint plays only on the first card
             showGestureHint = index == 0 && showGestureHint,
             onGestureHintShown = appActions.onGestureHintShown,
-            onUpdate = { appActions.onUpdateApp(item) },
+            onUpdate = { appActions.onPatchApp(item) },
             isSelected = selectedPackages.contains(item.id),
             isMultiSelectMode = state.isMultiSelectMode,
             onLongPress = {
                 // Long-press enters multi-select and toggles this card
-                state.isMultiSelectMode = true
-                state.toggleSelection(item.id, requester)
+                selectedPackages.pick(item.id)
             },
             onMoveUp = if (directReorderAllowed && index > 0) {
                 { moveBy(offset = -1, announcePosition = 0) }
@@ -282,11 +278,11 @@ internal fun LazyListScope.flatAppCards(
             } else null,
             modifier = Modifier
                 .animatedAppRow(this, state)
-                .bringIntoViewRequester(requester)
+                .risesOverPanel(selectedPackages.latest == item.id)
                 .then(
                     if (index == 0 && onboardingState != null)
                         Modifier.onGloballyPositioned { coords ->
-                            onboardingState.firstAppCardBounds = coords.boundsInWindow()
+                            onboardingState.firstAppCardBounds = coords.boundsOnScreen()
                         }
                     else Modifier
                 )

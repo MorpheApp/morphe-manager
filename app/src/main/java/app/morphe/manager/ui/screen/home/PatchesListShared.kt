@@ -18,6 +18,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -378,11 +380,10 @@ internal fun PatchCardText(
  * "No results" empty state used when search or filter yields no patches.
  */
 @Composable
-internal fun PatchesListEmptyState(modifier: Modifier = Modifier) {
+internal fun PatchesListEmptyState() {
     EmptyState(
         message = stringResource(R.string.expert_mode_no_results),
-        icon = MaterialSymbols.Rounded.Search_off,
-        modifier = modifier
+        icon = MaterialSymbols.Rounded.Search_off
     )
 }
 
@@ -392,7 +393,7 @@ internal fun PatchesListEmptyState(modifier: Modifier = Modifier) {
  * Only explicit toggles are stored, so a block the user never touched follows its own default.
  */
 @Immutable
-internal data class PatchFolds(private val overrides: Map<String, Boolean>) {
+internal data class PatchFolds(val overrides: Map<String, Boolean> = emptyMap()) {
     fun isExpanded(sectionKey: Any, group: PatchGroup<*>) =
         overrides[foldKey(sectionKey, group.key)] ?: group.defaultExpanded
 
@@ -411,8 +412,8 @@ private fun foldKey(sectionKey: Any, groupKey: String) = "$sectionKey:$groupKey"
  * list to observe a read made while it was assembling its items.
  */
 @Stable
-internal class PatchSectionState {
-    var folds by mutableStateOf(PatchFolds(emptyMap()))
+internal class PatchSectionState(folds: PatchFolds = PatchFolds()) {
+    var folds by mutableStateOf(folds)
         private set
 
     fun toggle(sectionKey: Any, group: PatchGroup<*>) {
@@ -424,5 +425,10 @@ internal class PatchSectionState {
     }
 }
 
+private val PatchSectionStateSaver = Saver<PatchSectionState, Map<String, Boolean>>(
+    save = { HashMap(it.folds.overrides) },
+    restore = { PatchSectionState(PatchFolds(it)) }
+)
+
 @Composable
-internal fun rememberPatchSectionState() = remember { PatchSectionState() }
+internal fun rememberPatchSectionState() = rememberSaveable(saver = PatchSectionStateSaver) { PatchSectionState() }

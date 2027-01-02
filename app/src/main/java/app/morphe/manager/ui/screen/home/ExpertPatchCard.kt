@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -78,7 +79,7 @@ internal fun BulkSelectActions(
         enabled = canEnableMore
     )
 
-    DialogHost(visible = showUniversalAllWarning) {
+    if (showUniversalAllWarning) {
         ConfirmDialog(
             title = stringResource(R.string.expert_mode_universal_all_warning_title),
             message = stringResource(R.string.expert_mode_universal_all_warning_message),
@@ -129,6 +130,8 @@ internal fun RemovedPatchCard(
 /**
  * Individual patch card with toggle and options button.
  *
+ * @param requiredBy Selected patches that apply this one although it is not selected. It stays
+ *   free to toggle, as its options are only used while it is selected itself.
  * @param shape Its place among the rows of its block, see [ListSegment].
  */
 @Composable
@@ -141,6 +144,7 @@ internal fun PatchCard(
     hasRequiredOptionsMissing: Boolean = false,
     hasCustomOptions: Boolean = false,
     lockState: PatchLockState = PatchLockState.None,
+    requiredBy: List<String> = emptyList(),
     onToggle: () -> Unit,
     onConfigureOptions: () -> Unit,
     hasOptions: Boolean,
@@ -161,15 +165,28 @@ internal fun PatchCard(
     }
 
     val messages = koinInject<UserMessages>()
-    val lockedMessage = when (lockState) {
-        PatchLockState.LockedOn     -> stringResource(R.string.expert_mode_patch_required_by_installer)
-        is PatchLockState.LockedOff -> lockState.neededAbis.takeIf { it.isNotEmpty() }
-            ?.let { stringResource(R.string.expert_mode_patch_unavailable_for_architecture, it.joinToString()) }
-            ?: stringResource(R.string.expert_mode_patch_unavailable_for_installer)
+    val lockNote = when (lockState) {
+        PatchLockState.LockedOn     -> PatchNote(
+            icon = MaterialSymbols.Rounded.Lock,
+            text = stringResource(R.string.expert_mode_patch_required_by_installer)
+        )
+        is PatchLockState.LockedOff -> PatchNote(
+            icon = MaterialSymbols.Rounded.Block,
+            text = lockState.neededAbis.takeIf { it.isNotEmpty() }
+                ?.let { stringResource(R.string.expert_mode_patch_unavailable_for_architecture, it.joinToString()) }
+                ?: stringResource(R.string.expert_mode_patch_unavailable_for_installer)
+        )
         PatchLockState.None         -> null
     }
-    val onCardClick: () -> Unit = if (lockState.blocksToggle(isEnabled) && lockedMessage != null) {
-        { messages.show(lockedMessage) }
+    val note = lockNote ?: requiredBy.takeIf { it.isNotEmpty() }?.let {
+        PatchNote(
+            icon = MaterialSymbols.Rounded.Link,
+            text = stringResource(R.string.expert_mode_patch_required_by_patches, it.joinToString())
+        )
+    }
+    val shownNote = rememberLatest(note)
+    val onCardClick: () -> Unit = if (lockState.blocksToggle(isEnabled) && lockNote != null) {
+        { messages.show(lockNote.text) }
     } else onToggle
 
     val colors = MaterialTheme.colorScheme
@@ -291,40 +308,45 @@ internal fun PatchCard(
                 }
             }
 
-            if (lockedMessage != null) {
-                SettingsDivider(fullWidth = true)
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(colors.onSurface.copy(alpha = 0.06f))
-                        .padding(
-                            horizontal = Defaults.SpaceLarge,
-                            vertical = Defaults.SpaceSmall,
-                        ),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-                    ) {
-                        Icon(
-                            imageVector = when (lockState) {
-                                PatchLockState.LockedOn     -> MaterialSymbols.Rounded.Lock
-                                is PatchLockState.LockedOff -> MaterialSymbols.Rounded.Block
-                                PatchLockState.None         -> MaterialSymbols.Rounded.Lock
-                            },
-                            contentDescription = null,
-                            modifier = Modifier.size(14.dp),
-                            tint = colors.onSurfaceVariant,
-                        )
-                        Text(
-                            text = lockedMessage,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = colors.onSurfaceVariant,
-                        )
-                    }
-                }
+            ListRowFold(visible = note != null) {
+                shownNote?.let { PatchNoteBar(it) }
             }
+        }
+    }
+}
+
+/** Why the patch of a [PatchCard] is applied or left out regardless of what the user picks. */
+private data class PatchNote(val icon: ImageVector, val text: String)
+
+/** The strip along the bottom of a [PatchCard] holding its [note]. */
+@Composable
+private fun PatchNoteBar(note: PatchNote) {
+    val colors = MaterialTheme.colorScheme
+
+    Column {
+        SettingsDivider(fullWidth = true)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(colors.onSurface.copy(alpha = 0.06f))
+                .padding(
+                    horizontal = Defaults.SpaceLarge,
+                    vertical = Defaults.SpaceSmall,
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall, Alignment.CenterHorizontally),
+        ) {
+            Icon(
+                imageVector = note.icon,
+                contentDescription = null,
+                modifier = Modifier.size(14.dp),
+                tint = colors.onSurfaceVariant,
+            )
+            Text(
+                text = note.text,
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.onSurfaceVariant,
+            )
         }
     }
 }

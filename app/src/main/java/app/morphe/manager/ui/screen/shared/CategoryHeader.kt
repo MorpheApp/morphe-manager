@@ -19,7 +19,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -35,7 +34,7 @@ import com.composables.icons.materialsymbols.rounded.*
  * A non-null [color] replaces the frosted fill, for rows that belong to something already
  * carrying a color of its own. [below] goes under the title, in its column, as a list item's
  * supporting line does. A [shape] given outright, as a segment of a block takes from its place,
- * is taken over [cornerRadius] and eased into as it changes.
+ * is eased into as it changes.
  */
 @Composable
 internal fun GlassCategoryRow(
@@ -45,14 +44,13 @@ internal fun GlassCategoryRow(
     onLongClick: (() -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
     count: String? = null,
-    cornerRadius: Dp = Defaults.CornerLargeIncreased,
     shape: CornerBasedShape? = null,
     color: Color? = null,
     borderColor: Color? = null,
     below: (@Composable () -> Unit)? = null,
     trailing: @Composable RowScope.() -> Unit = {}
 ) {
-    val shape = shape?.let { animateCornersAsState(it) } ?: RoundedCornerShape(cornerRadius)
+    val shape = shape?.let { animateCornersAsState(it) } ?: RoundedCornerShape(Defaults.CornerLargeIncreased)
     val containerColor = color ?: GlassButtonDefaults.containerColor()
     val borderColor = borderColor ?: GlassButtonDefaults.borderColor()
     val contentColor = MaterialTheme.colorScheme.onSurface

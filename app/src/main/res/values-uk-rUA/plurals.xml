@@ -7,6 +7,13 @@
         <item quantity="many">%s користувачів</item>
         <item quantity="other">%s користувача</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s спонсор на Open Collective</item>
+        <item quantity="few">%s спонсори на Open Collective</item>
+        <item quantity="many">%s спонсорів на Open Collective</item>
+        <item quantity="other">%s спонсора на Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s коміт</item>
@@ -60,17 +67,24 @@
         <item quantity="many">Додати %s джерел</item>
         <item quantity="other">Додати %s джерела</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Джерела патчів для %s застосунку</item>
-        <item quantity="few">Джерела патчів для %s застосунків</item>
-        <item quantity="many">Джерела патчів для %s застосунків</item>
-        <item quantity="other">Джерела патчів для %s застосунку</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Не вдалося оновити %s джерело</item>
+        <item quantity="few">Не вдалося оновити %s джерела</item>
+        <item quantity="many">Не вдалося оновити %s джерел</item>
+        <item quantity="other">Не вдалося оновити %s джерела</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s джерело приховано для цього застосунку. Виберіть застосунок на вкладці \"Застосунки\" та відкрийте \"Джерела патчів\", щоб повернути його</item>
         <item quantity="few">%s джерела приховано для цього застосунку. Виберіть застосунок на вкладці \"Застосунки\" та відкрийте \"Джерела патчів\", щоб повернути їх</item>
         <item quantity="many">%s джерел приховано для цього застосунку. Виберіть застосунок на вкладці \"Застосунки\" та відкрийте \"Джерела патчів\", щоб повернути їх</item>
         <item quantity="other">%s джерела приховано для цього застосунку. Виберіть застосунок на вкладці \"Застосунки\" та відкрийте \"Джерела патчів\", щоб повернути їх</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s вибраний патч створено для інших версій застосунку, він може не спрацювати</item>
+        <item quantity="few">%s вибрані патчі створено для інших версій застосунку, вони можуть не спрацювати</item>
+        <item quantity="many">%s вибраних патчів створено для інших версій застосунку, вони можуть не спрацювати</item>
+        <item quantity="other">%s вибраного патча створено для інших версій застосунку, він може не спрацювати</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s джерело приховано. Натисніть, щоб показати</item>
@@ -89,12 +103,6 @@
         <item quantity="few">%s набори</item>
         <item quantity="many">%s наборів</item>
         <item quantity="other">%s набору</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s пакет</item>
-        <item quantity="few">%s пакети</item>
-        <item quantity="many">%s пакетів</item>
-        <item quantity="other">%s пакета</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Застосовано %s патч</item>
@@ -133,6 +141,18 @@
         <item quantity="other">Видалено %s застосунку</item>
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">Видалити %s застосунок?</item>
+        <item quantity="few">Видалити %s застосунки?</item>
+        <item quantity="many">Видалити %s застосунків?</item>
+        <item quantity="other">Видалити %s застосунку?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Видалено %s застосунок</item>
+        <item quantity="few">Видалено %s застосунки</item>
+        <item quantity="many">Видалено %s застосунків</item>
+        <item quantity="other">Видалено %s застосунку</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
         <item quantity="one">Видалити %s застосунок?</item>
         <item quantity="few">Видалити %s застосунки?</item>
         <item quantity="many">Видалити %s застосунків?</item>
@@ -279,6 +299,13 @@
         <item quantity="many">%s змін</item>
         <item quantity="other">%s зміни</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s з %2$s застосунку</item>
+        <item quantity="few">%1$s з %2$s застосунків</item>
+        <item quantity="many">%1$s з %2$s застосунків</item>
+        <item quantity="other">%1$s з %2$s застосунку</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d новий</item>
@@ -286,11 +313,12 @@
         <item quantity="many">%1$s · %2$d нових</item>
         <item quantity="other">%1$s · %2$d нового</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s новий реліз</item>
-        <item quantity="few">%s нові релізи</item>
-        <item quantity="many">%s нових релізів</item>
-        <item quantity="other">%s нового релізу</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s новий реліз після %2$s</item>
+        <item quantity="few">%1$s нові релізи після %2$s</item>
+        <item quantity="many">%1$s нових релізів після %2$s</item>
+        <item quantity="other">%1$s нового релізу після %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d посилання увімкнено</item>

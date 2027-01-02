@@ -5,6 +5,11 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import app.morphe.manager.domain.manager.GLASS_BLUR_MAX
+import app.morphe.manager.domain.manager.GLASS_BLUR_STEP
+import app.morphe.manager.domain.manager.UI_SCALE_MAX
+import app.morphe.manager.domain.manager.UI_SCALE_MIN
+import app.morphe.manager.domain.manager.UI_SCALE_STEP
 import kotlin.math.abs
 import kotlin.math.round
 import kotlin.test.Test
@@ -62,5 +67,12 @@ class SliderOptionInputTest {
             abs(stepsFromMin - round(stepsFromMin)) <= 1e-4f,
             "snapped value $value is off the 0.1 scale"
         )
+    }
+
+    /** An arrow key goes from tick to tick, and without any it would not get a snapping slider off its stop. */
+    @Test
+    fun `the sliders of the settings have a tick for every stop`() {
+        assertEquals(9, tickCount(UI_SCALE_MIN, UI_SCALE_MAX, UI_SCALE_STEP))
+        assertEquals(19, tickCount(0f, GLASS_BLUR_MAX.toFloat(), GLASS_BLUR_STEP.toFloat()))
     }
 }

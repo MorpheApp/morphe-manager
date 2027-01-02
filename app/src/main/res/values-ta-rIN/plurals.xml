@@ -5,19 +5,113 @@
         <item quantity="one">%s பயனர்</item>
         <item quantity="other">%s பயனர்கள்</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">Open Collective-இல் %s ஆதரவாளர்</item>
+        <item quantity="other">Open Collective-இல் %s ஆதரவாளர்கள்</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s கமிட்</item>
         <item quantity="other">+%s கமிட்கள்</item>
+    </plurals>
+    <plurals name="patch_count">
+        <item quantity="one">%s பேட்ச்</item>
+        <item quantity="other">%s பேட்ச்கள்</item>
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s உலகளாவிய பேட்ச்</item>
         <item quantity="other">%s உலகளாவிய பேட்ச்கள்</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
+    <plurals name="library_count">
+        <item quantity="one">%s நூலகம்</item>
+        <item quantity="other">%s நூலகங்கள்</item>
+    </plurals>
+    <plurals name="option_count">
+        <item quantity="one">%s பேட்ச் விருப்பம்</item>
+        <item quantity="other">%s பேட்ச் விருப்பங்கள்</item>
+    </plurals>
     <!-- How many files and folders a folder holds, under its name in the file picker -->
+    <plurals name="file_picker_item_count">
+        <item quantity="one">%s உருப்படி</item>
+        <item quantity="other">%s உருப்படிகள்</item>
+    </plurals>
     <!-- Button that confirms the files checked in the file picker -->
+    <plurals name="file_picker_select_count">
+        <item quantity="one">%s கோப்பைத் தேர்ந்தெடு</item>
+        <item quantity="other">%s கோப்புகளைத் தேர்ந்தெடு</item>
+    </plurals>
     <!-- Button that adds every source waiting in the add source dialog -->
+    <plurals name="sources_dialog_add_count">
+        <item quantity="one">%s மூலத்தைச் சேர்</item>
+        <item quantity="other">%s மூலங்களைச் சேர்</item>
+    </plurals>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s மூலத்தை புதுப்பிக்க முடியவில்லை</item>
+        <item quantity="other">%s மூலங்களை புதுப்பிக்க முடியவில்லை</item>
+    </plurals>
+    <plurals name="home_apk_availability_hidden_sources">
+        <item quantity="one">இந்தச் செயலிக்கு %s மூலம் மறைக்கப்பட்டுள்ளது. செயலிகள் தாவலில் செயலியைத் தேர்ந்தெடுத்து, அதை மீண்டும் கொண்டுவர பேட்ச் மூலங்களைத் திற</item>
+        <item quantity="other">இந்தச் செயலிக்கு %s மூலங்கள் மறைக்கப்பட்டுள்ளன. செயலிகள் தாவலில் செயலியைத் தேர்ந்தெடுத்து, அவற்றை மீண்டும் கொண்டுவர பேட்ச் மூலங்களைத் திற</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">தேர்ந்தெடுக்கப்பட்ட %s பேட்ச் மற்ற ஆப் பதிப்புகளுக்காக உருவாக்கப்பட்டது, எனவே இது தோல்வியடையக்கூடும்</item>
+        <item quantity="other">தேர்ந்தெடுக்கப்பட்ட %s பேட்ச்கள் மற்ற ஆப் பதிப்புகளுக்காக உருவாக்கப்பட்டன, எனவே இவை தோல்வியடையக்கூடும்</item>
+    </plurals>
+    <plurals name="expert_mode_hidden_sources_notice">
+        <item quantity="one">%s மூலம் மறைக்கப்பட்டுள்ளது. காட்ட தட்டவும்</item>
+        <item quantity="other">%s மூலங்கள் மறைக்கப்பட்டுள்ளன. காட்ட தட்டவும்</item>
+    </plurals>
+    <plurals name="source_count">
+        <item quantity="one">%s மூலம்</item>
+        <item quantity="other">%s மூலங்கள்</item>
+    </plurals>
+    <plurals name="selection_set_count">
+        <item quantity="one">%s தொகுப்பு</item>
+        <item quantity="other">%s தொகுப்புகள்</item>
+    </plurals>
+    <plurals name="patches_executed">
+        <item quantity="one">%s பேட்ச் செயல்படுத்தப்பட்டது</item>
+        <item quantity="other">%s பேட்ச்கள் செயல்படுத்தப்பட்டன</item>
+    </plurals>
+    <plurals name="settings_system_apks_count">
+        <item quantity="one">%s APK கோப்பு</item>
+        <item quantity="other">%s APK கோப்புகள்</item>
+    </plurals>
+    <plurals name="batch_install_summary">
+        <item quantity="one">%s செயலி நிறுவப்பட்டது</item>
+        <item quantity="other">%s செயலிகள் நிறுவப்பட்டன</item>
+    </plurals>
+    <plurals name="batch_mount_summary">
+        <item quantity="one">%s செயலி மவுண்ட் செய்யப்பட்டது</item>
+        <item quantity="other">%s செயலிகள் மவுண்ட் செய்யப்பட்டன</item>
+    </plurals>
+    <plurals name="batch_reinstall_summary">
+        <item quantity="one">%s செயலி மீண்டும் நிறுவப்பட்டது</item>
+        <item quantity="other">%s செயலிகள் மீண்டும் நிறுவப்பட்டன</item>
+    </plurals>
+    <plurals name="batch_uninstall_summary">
+        <item quantity="one">%s செயலியின் நிறுவல் நீக்கப்பட்டது</item>
+        <item quantity="other">%s செயலிகளின் நிறுவல் நீக்கப்பட்டது</item>
+    </plurals>
+    <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">%s செயலியின் நிறுவலை நீக்கவா?</item>
+        <item quantity="other">%s செயலிகளின் நிறுவலை நீக்கவா?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s செயலி நீக்கப்பட்டது</item>
+        <item quantity="other">%s செயலிகள் நீக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s செயலியை நீக்க வேண்டுமா?</item>
+        <item quantity="other">%s செயலிகளை நீக்க வேண்டுமா?</item>
+    </plurals>
+    <plurals name="batch_patch_ready_count">
+        <item quantity="one">%s செயலி பேட்ச் செய்யத் தயார்</item>
+        <item quantity="other">%s செயலிகள் பேட்ச் செய்யத் தயார்</item>
+    </plurals>
     <!-- Badge on an app of a finished queue and value of the report row on a result: how many warnings the patching logged -->
     <plurals name="patcher_warning_count">
         <item quantity="one">%s எச்சரிக்கை</item>
@@ -36,6 +130,10 @@
         <item quantity="one">வரிசையில் %s செயலி உள்ளது</item>
         <item quantity="other">வரிசையில் %s செயலிகள் உள்ளன</item>
     </plurals>
+    <plurals name="home_alerts_snoozed_count">
+        <item quantity="one">மறைக்கப்பட்ட %s அறிவிப்பு, காட்ட தட்டவும்</item>
+        <item quantity="other">மறைக்கப்பட்ட %s அறிவிப்புகள், அவற்றைக் காட்ட தட்டவும்</item>
+    </plurals>
     <plurals name="repatch_available_count">
         <item quantity="one">%s செயலியைப் புதுப்பிக்க முடியும்</item>
         <item quantity="other">%s செயலிகளைப் புதுப்பிக்க முடியும்</item>
@@ -45,9 +143,87 @@
         <item quantity="one">இன்னும் %s செயலியைப் புதுப்பிக்க முடியும்</item>
         <item quantity="other">இன்னும் %s செயலிகளைப் புதுப்பிக்க முடியும்</item>
     </plurals>
+    <plurals name="batch_skipped_summary">
+        <item quantity="one">%s செயலி தவிர்க்கப்பட்டது</item>
+        <item quantity="other">%s செயலிகள் தவிர்க்கப்பட்டன</item>
+    </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">இறக்குமதி செய்யப்பட்டது, இந்த சாதனத்தில் சேர்க்கப்படாத %s மூலத்தின் தேர்வுகளைத் தவிர</item>
         <item quantity="other">இறக்குமதி செய்யப்பட்டது, இந்த சாதனத்தில் சேர்க்கப்படாத %s மூலங்களின் தேர்வுகளைத் தவிர</item>
     </plurals>
+    <plurals name="sources_management_subtitle">
+        <item quantity="one">%s மூலம் நிறுவப்பட்டது</item>
+        <item quantity="other">%s மூலங்கள் நிறுவப்பட்டன</item>
+    </plurals>
+    <plurals name="home_apps_hidden_count">
+        <item quantity="one">%s செயலி மறைக்கப்பட்டது</item>
+        <item quantity="other">%s செயலிகள் மறைக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="home_apps_shown_count">
+        <item quantity="one">%s செயலி காட்டப்பட்டது</item>
+        <item quantity="other">%s செயலிகள் காட்டப்பட்டன</item>
+    </plurals>
+    <plurals name="home_apps_unhide_title">
+        <item quantity="one">%s செயலியின் மறைப்பை நீக்கவா?</item>
+        <item quantity="other">%s செயலிகளின் மறைப்பை நீக்கவா?</item>
+    </plurals>
+    <plurals name="home_app_show_hidden_count">
+        <item quantity="one">%s மறைக்கப்பட்ட செயலி</item>
+        <item quantity="other">மறைக்கப்பட்ட %s செயலிகள்</item>
+    </plurals>
+    <plurals name="home_category_app_count">
+        <item quantity="one">%s செயலி</item>
+        <item quantity="other">%s செயலிகள்</item>
+    </plurals>
+    <plurals name="expert_mode_selected_count">
+        <item quantity="one">%s தேர்ந்தெடுக்கப்பட்டது</item>
+        <item quantity="other">%s தேர்ந்தெடுக்கப்பட்டது</item>
+    </plurals>
+    <plurals name="expert_mode_copy_from_bundle_done">
+        <item quantity="one">தேர்ந்தெடுக்கப்பட்ட தொகுப்பிலிருந்து %s பேட்ச் நகலெடுக்கப்பட்டது</item>
+        <item quantity="other">தேர்ந்தெடுக்கப்பட்ட தொகுப்பிலிருந்து %s பேட்ச்கள் நகலெடுக்கப்பட்டன</item>
+    </plurals>
+    <plurals name="core_count">
+        <item quantity="one">%s கோர்</item>
+        <item quantity="other">%s கோர்கள்</item>
+    </plurals>
+    <plurals name="changelog_feature_count">
+        <item quantity="one">%s அம்சம்</item>
+        <item quantity="other">%s அம்சங்கள்</item>
+    </plurals>
+    <plurals name="changelog_fix_count">
+        <item quantity="one">%s திருத்தம்</item>
+        <item quantity="other">%s திருத்தங்கள்</item>
+    </plurals>
+    <plurals name="changelog_performance_count">
+        <item quantity="one">%s மேம்படுத்தல்</item>
+        <item quantity="other">%s மேம்படுத்தல்கள்</item>
+    </plurals>
+    <plurals name="changelog_change_count">
+        <item quantity="one">%s மாற்றம்</item>
+        <item quantity="other">%s மாற்றங்கள்</item>
+    </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s செயலிகளில் %1$s</item>
+        <item quantity="other">%2$s செயலிகளில் %1$s</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
+    <plurals name="sources_apps_count_with_new">
+        <item quantity="one">%1$s · %2$d புதியவை</item>
+        <item quantity="other">%1$s · %2$d புதியவை</item>
+    </plurals>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s முதல் %1$s புதிய வெளியீடு</item>
+        <item quantity="other">%2$s முதல் %1$s புதிய வெளியீடுகள்</item>
+    </plurals>
+    <plurals name="app_links_count_enabled">
+        <item quantity="one">%d இணைப்பு இயக்கப்பட்டது</item>
+        <item quantity="other">%d இணைப்புகள் இயக்கப்பட்டுள்ளன</item>
+    </plurals>
+    <plurals name="app_links_count_unverified">
+        <item quantity="one">சரிபார்க்கப்படாத %d இணைப்பு</item>
+        <item quantity="other">சரிபார்க்கப்படாத %d இணைப்புகள்</item>
+    </plurals>
 </resources>

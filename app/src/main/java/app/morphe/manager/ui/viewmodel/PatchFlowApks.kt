@@ -7,13 +7,11 @@ package app.morphe.manager.ui.viewmodel
 
 import android.app.Application
 import android.content.pm.PackageInfo
-import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Build
 import android.util.Log
 import app.morphe.manager.data.platform.Filesystem
 import app.morphe.manager.domain.apk.ApkFormFactorResolver
-import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.InstalledApkInfo
 import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.PM
@@ -44,14 +42,13 @@ data class InstalledAppPickerItem(
 /** Result of attempting to load a local APK file. */
 sealed interface ApkLoadResult {
     /**
-     * File was read and parsed successfully, with the app's icon and label where it carries them.
+     * File was read and parsed successfully, with the app's label where it carries one.
      *
      * @param certificates Certificate fingerprints of the file, null where the sources declare none
      *   to check them against.
      */
     data class Success(
         val app: SelectedApp.Local,
-        val icon: Drawable?,
         val label: String?,
         val certificates: Set<String>? = null
     ) : ApkLoadResult
@@ -67,7 +64,7 @@ sealed interface ApkLoadResult {
 
 /**
  * Gets the APK of a single-app run ready from wherever it comes: a picked file, the saved
- * original, or an app installed on the device. Only reads and copies files, so which dialog
+ * original, or an app installed on the device. Only reads and copies files, so what
  * follows is left to [PatchFlow].
  *
  * Files of the run go to [Filesystem.uiTempDir] rather than the cache directory, which Android
@@ -77,7 +74,6 @@ class PatchFlowApks(
     private val app: Application,
     private val pm: PM,
     private val filesystem: Filesystem,
-    private val appDataResolver: AppDataResolver,
     private val localApkSources: LocalApkSources,
     private val originalApkRepository: OriginalApkRepository,
     private val patchBundleRepository: PatchBundleRepository
@@ -91,8 +87,8 @@ class PatchFlowApks(
             val tempFile = uri.copyApkInto(filesystem.uiTempDir, "temp_apk", app.contentResolver)
                 ?: return@withContext ApkLoadResult.Unreadable
 
-            // A split archive is read through its base module, deleted after the call, so the icon
-            // and the label are read in it
+            // A split archive is read through its base module, deleted after the call, so the label
+            // is read in it
             val result = SplitApkInspector.withRepresentativeApk(
                 source = tempFile,
                 workspace = filesystem.uiTempDir
@@ -110,7 +106,6 @@ class PatchFlowApks(
                             file = tempFile,
                             temporary = true
                         ),
-                        icon = packageInfo?.let(appDataResolver::detachedArchiveIcon),
                         label = packageInfo?.readableLabel(app.packageManager) ?: identity.label,
                         // Read while the module is unpacked, which the signature check would otherwise repeat
                         certificates = if (

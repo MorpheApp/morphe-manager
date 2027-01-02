@@ -8,7 +8,7 @@ package app.morphe.manager.ui.model
 import androidx.compose.runtime.Immutable
 import app.morphe.manager.patcher.patch.PatchInfo
 
-/** One source with patches for an app, as the app's patches dialog has a tab for it. */
+/** One source with patches for an app, as the app's patches screen has a tab for it. */
 @Immutable
 data class AppPatchSource(
     val uid: Int,

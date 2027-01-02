@@ -15,6 +15,7 @@ import app.morphe.manager.util.LOG_TAG
 import app.morphe.manager.util.enumByNameOrNull
 import app.morphe.manager.util.writeTextAtomically
 import app.morphe.patcher.patch.FormFactor
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -176,7 +177,9 @@ internal data class CachedSourceGroup(
     val uid: Int,
     val name: String,
     val packageNames: Set<String>,
-    val packageOrder: List<String>,
+    // Named as the files of older builds name it, so those are still read
+    @SerialName("packageOrder")
+    val cardOrder: List<String>,
     val collapsed: Boolean,
     val avatarUrl: String?,
     val fallbackAvatarUrl: String?
@@ -185,13 +188,13 @@ internal data class CachedSourceGroup(
         uid = group.uid,
         name = group.name,
         packageNames = group.packageNames,
-        packageOrder = group.packageOrder,
+        cardOrder = group.cardOrder,
         collapsed = group.collapsed,
         avatarUrl = group.avatarUrl,
         fallbackAvatarUrl = group.fallbackAvatarUrl
     )
 
     fun toGroup() = HomeAppSourceGroup(
-        uid, name, packageNames, packageOrder, collapsed, avatarUrl, fallbackAvatarUrl
+        uid, name, packageNames, cardOrder, collapsed, avatarUrl, fallbackAvatarUrl
     )
 }

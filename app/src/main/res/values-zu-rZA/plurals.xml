@@ -5,6 +5,11 @@
         <item quantity="one">umsebenzisi %s</item>
         <item quantity="other">abasebenzisi %s</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s uxhaseli ku-Open Collective</item>
+        <item quantity="other">%s uxhaseli ku-Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s isibophezelo</item>
@@ -16,7 +21,7 @@
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s i-patch yonke</item>
-        <item quantity="other">ama-patch anamandla angu-%s</item>
+        <item quantity="other">ama-patch aphelele angu-%s</item>
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
@@ -42,13 +47,18 @@
         <item quantity="one">Yengeka umthombo owodwa u%s</item>
         <item quantity="other">Faka imithombo engu %s</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Imithombo ye-patch yo-app olunye u%s</item>
-        <item quantity="other">Imithombo ye-patch yo-app u%s</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">u-%s akukwazanga ukubuyiselwa kwakhe</item>
+        <item quantity="other">imithombo u-%s akukwazanga ukubuyiselwa kwayo</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Umthombo owodwa %s ufihliwe kule app. Khetha i-app kuthabu ye-Apps bese uvula u-Patch sources ukuze ubuyise</item>
         <item quantity="other">Imithombo eyi-%s ifihliwe kule app. Khetha i-app kuthabu ye-Apps bese uvula u-Patch sources ukuze uyibuyise</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">i-patch ekezelwe ka-%s yenzelwe ezinye izinguqulo zohlelo futhi ingase ihlebelelwe</item>
+        <item quantity="other">ama-patch akhethiwe engama-%s anzelwe ezinye izinguqulo zohlelo futhi angase ahlebelelwe</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">Umthombo owodwa u%s ufihliwe. Thinta ukuze ubonakale</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">isethi eyodwa (%s)</item>
         <item quantity="other">izethi %s</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">i-package eyodwa %s</item>
-        <item quantity="other">ama-package %s</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Kusebenza i-patch eyodwa (%s)</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">Susa uhlelo lwe-app olu-%s?</item>
         <item quantity="other">Susa izinhlelo ze-app ezi-%s?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Kusulwa kohlelo lwama-%s</item>
+        <item quantity="other">Kusulwa kohlelo lwama-%s</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Usule uhlelo lwama-%s?</item>
+        <item quantity="other">Usule uhlelo lwama-%s?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">Uhlelo lwe-app olu-%s selulungele uku-patch-wa</item>
@@ -139,7 +153,7 @@
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">u-%s source ufakwe</item>
-        <item quantity="other">izinkomba ezingu-%s ezifakwe</item>
+        <item quantity="other">imithombo engu-%s efakiwe</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
         <item quantity="one">i-app eyodwa efihliwe %s</item>
@@ -189,14 +203,20 @@
         <item quantity="one">ushintsho olulodwa u%s</item>
         <item quantity="other">ushintsho u%s</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s kwe-app %2$s</item>
+        <item quantity="other">%1$s kwe-app %2$s</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d entsha</item>
         <item quantity="other">%1$s · %2$d ezintsha</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">ukukhipha okusha okukodwa u%s</item>
-        <item quantity="other">ukukhipha okusha u%s</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ukukhishwa okusha kusukela ku-%2$s</item>
+        <item quantity="other">%1$s ukukhishwa okusha kusukela ku-%2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">ukuxhumana okukodwa oku %d kuvunyelwe</item>

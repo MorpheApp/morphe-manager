@@ -11,8 +11,6 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.graphics.drawable.Drawable
 import androidx.core.content.res.ResourcesCompat
-import androidx.core.graphics.drawable.toBitmap
-import androidx.core.graphics.drawable.toDrawable
 import app.morphe.manager.data.room.apps.installed.InstalledApp
 import app.morphe.manager.data.room.apps.original.OriginalApk
 import app.morphe.manager.domain.repository.InstalledAppRepository
@@ -94,7 +92,6 @@ class AppDataResolver(
     scope: AppCoroutineScope
 ) {
     private val packageManager: PackageManager = context.packageManager
-    private val resources = context.resources
 
     // In-memory cache - keyed by packageName + preferredSource.
     // Avoids redundant IO when multiple composables resolve the same package simultaneously.
@@ -160,6 +157,10 @@ class AppDataResolver(
         cache.clear()
         sourceCache.clear()
     }
+
+    /** What [resolveAppData] found for [packageName] before, at hand without asking again, else null. */
+    fun known(packageName: String, preferredSource: AppDataSource = AppDataSource.INSTALLED): ResolvedAppData? =
+        cache[packageName to preferredSource]
 
     /**
      * Resolve app data from any available source.
@@ -374,19 +375,10 @@ class AppDataResolver(
      * round. Falls back the way [ApplicationInfo.loadIcon] does.
      */
     private fun archiveIcon(appInfo: ApplicationInfo): Drawable =
-        archiveIconOrNull(appInfo) ?: packageManager.defaultActivityIcon
-
-    private fun archiveIconOrNull(appInfo: ApplicationInfo): Drawable? =
         runCatching {
             val resources = packageManager.getResourcesForApplication(appInfo)
             appInfo.icon.takeIf { it != 0 }?.let { ResourcesCompat.getDrawable(resources, it, null) }
-        }.getOrNull()
-
-    /** Icon of a parsed archive drawn into a bitmap, so it outlives the file. Null where it has none. */
-    fun detachedArchiveIcon(packageInfo: PackageInfo): Drawable? =
-        packageInfo.applicationInfo
-            ?.let(::archiveIconOrNull)
-            ?.let { icon -> runCatching { icon.toBitmap().toDrawable(resources) }.getOrNull() }
+        }.getOrNull() ?: packageManager.defaultActivityIcon
 
     /**
      * Try to get app display name from patch bundle metadata, see

@@ -38,7 +38,7 @@ suspend fun loadCopySelectionCandidates(
     val sets = setRepository.summaries.first().filter { it.packageName != targetPackageName }
     if (summary.isEmpty() && sets.isEmpty()) return emptyList()
 
-    val sources = patchBundleRepository.sources.first().associateBy { it.uid }
+    val sources = patchBundleRepository.awaitSnapshot().sources.associateBy { it.uid }
     val targetEndpointKey = normalizedEndpointKey(patchBundleRepository, targetBundleUid)
     val displayNameCache = mutableMapOf<String, String>()
 

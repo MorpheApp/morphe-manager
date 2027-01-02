@@ -8,6 +8,14 @@
         <item quantity="many">%s úsáideoir</item>
         <item quantity="other">%s úsáideoir</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s tacaitheoir ar Open Collective</item>
+        <item quantity="two">%s tacaitheoirí ar Open Collective</item>
+        <item quantity="few">%s tacaitheoirí ar Open Collective</item>
+        <item quantity="many">%s tacaitheoirí ar Open Collective</item>
+        <item quantity="other">%s tacaitheoirí ar Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s tiomantas</item>
@@ -69,12 +77,13 @@
         <item quantity="many">Cuir %s bhfoinse leis</item>
         <item quantity="other">Cuir %s foinse leis</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Foinsí paiste le haghaidh %s aip</item>
-        <item quantity="two">Foinsí paiste le haghaidh %s aip</item>
-        <item quantity="few">Foinsí paiste le haghaidh %s aip</item>
-        <item quantity="many">Foinsí paiste le haghaidh %s n-aip</item>
-        <item quantity="other">Foinsí paiste le haghaidh %s aip</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Ní féidir antolistiúr %s a nuashonrú</item>
+        <item quantity="two">Ní féidir natolistiúir %s a nuashonrú</item>
+        <item quantity="few">Ní féidir natolistiúir %s a nuashonrú</item>
+        <item quantity="many">Ní raibh féidir %s fhoinse a nuashonrú</item>
+        <item quantity="other">Ní raibh féidir %s fhoinse a nuashonrú</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Tá an fhoinse %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paisteála chun í a thabhairt ar ais.</item>
@@ -82,6 +91,13 @@
         <item quantity="few">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
         <item quantity="many">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
         <item quantity="other">Tá foinsí %s i bhfolach don aip seo. Roghnaigh an aip ar an gcluaisín Aipeanna agus oscail Foinsí paiste chun iad a thabhairt ar ais.</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Tá an paiste %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfeadh sé</item>
+        <item quantity="two">Tá na paistí %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfidís</item>
+        <item quantity="few">Tá na paistí %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfidís</item>
+        <item quantity="many">Tá na paistí %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfidís</item>
+        <item quantity="other">Tá na paistí %s roghnaithe déanta do leaganacha eile den aip agus seans go bhfailfidís</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s fhoinse i bhfolach. Tapáil chun taispeáint.</item>
@@ -103,13 +119,6 @@
         <item quantity="few">tacair %s</item>
         <item quantity="many">tacair %s</item>
         <item quantity="other">tacair %s</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pacáiste</item>
-        <item quantity="two">%s pacáistí</item>
-        <item quantity="few">%s pacáistí</item>
-        <item quantity="many">%s pacáistí</item>
-        <item quantity="other">%s pacáistí</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Paiste %s curtha i gcrích</item>
@@ -159,6 +168,20 @@
         <item quantity="few">Díshuiteáil %s aipanna?</item>
         <item quantity="many">Díshuiteáil %s aipanna?</item>
         <item quantity="other">Díshuiteáil %s aipanna?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Scrios %s app</item>
+        <item quantity="two">Scrios %s aip</item>
+        <item quantity="few">Scrios %s aip</item>
+        <item quantity="many">Scrios %s aip</item>
+        <item quantity="other">Scrios %s aip</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Scrios %s app?</item>
+        <item quantity="two">Scrios %s aip?</item>
+        <item quantity="few">Scrios %s aip?</item>
+        <item quantity="many">Scrios %s aip?</item>
+        <item quantity="other">Scrios %s aip?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aip réidh le paisteáil</item>
@@ -324,6 +347,14 @@
         <item quantity="many">%s n-athrú</item>
         <item quantity="other">%s athrú</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s de %2$s app</item>
+        <item quantity="two">%1$s de %2$s apps</item>
+        <item quantity="few">%1$s as Gaeilge as %2$s apps</item>
+        <item quantity="many">%1$s as Gaeilge as %2$s apps</item>
+        <item quantity="other">%1$s as Gaeilge as %2$s apps</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d nua</item>
@@ -332,12 +363,13 @@
         <item quantity="many">%1$s · %2$d nua</item>
         <item quantity="other">%1$s · %2$d nua</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s leagan nua</item>
-        <item quantity="two">%s leagan nua</item>
-        <item quantity="few">%s leagan nua</item>
-        <item quantity="many">%s leagan nua</item>
-        <item quantity="other">%s leagan nua</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s leagan nua ón %2$s ósna</item>
+        <item quantity="two">%1$s leagan nua ón %2$s ósna</item>
+        <item quantity="few">%1$s leagan nua ón %2$s ósna</item>
+        <item quantity="many">%1$s leagan nua ón %2$s ósna</item>
+        <item quantity="other">%1$s leagan nua ó %2$s i leith</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d nasc cumasaithe</item>

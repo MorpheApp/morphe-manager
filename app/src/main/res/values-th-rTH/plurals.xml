@@ -4,6 +4,10 @@
     <plurals name="contributor_count">
         <item quantity="other">ผู้ใช้ %s คน</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="other">ผู้สนับสนุน %s คนบน Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="other">+%s คอมมิต</item>
@@ -33,11 +37,15 @@
     <plurals name="sources_dialog_add_count">
         <item quantity="other">เพิ่ม %s แหล่งที่มา</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="other">แหล่งที่มาแพตช์สำหรับ %s แอป</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="other">ไม่สามารถอัปเดตแหล่งที่มา %s แหล่งได้</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="other">แหล่งที่มา %s ถูกซ่อนไว้สำหรับแอปนี้ เลือกแอปในแท็บแอปและเปิดแหล่งที่มาแพตช์เพื่อนำกลับคืนมา</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="other">แพตช์ที่เลือก %s รายการถูกสร้างขึ้นสำหรับแอปเวอร์ชันอื่นและอาจล้มเหลว</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="other">ซ่อนแหล่งที่มาไว้ %s รายการ แตะเพื่อแสดง</item>
@@ -47,9 +55,6 @@
     </plurals>
     <plurals name="selection_set_count">
         <item quantity="other">%s เซต</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="other">%s แพ็กเกจ</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="other">ดำเนินการแพตช์ %s รายการแล้ว</item>
@@ -71,6 +76,12 @@
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="other">ถอนการติดตั้ง %s แอป?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="other">ลบ %s แอปแล้ว</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="other">ลบ %s แอปหรือไม่?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="other">%s แอปพร้อมสำหรับการแพตช์</item>
@@ -144,12 +155,17 @@
     <plurals name="changelog_change_count">
         <item quantity="other">การเปลี่ยนแปลง %s รายการ</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="other">%1$s จาก %2$s แอป</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="other">%1$s · %2$d ใหม่</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="other">รุ่นใหม่ %s รุ่น</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="other">รุ่นใหม่ %1$s รุ่น ตั้งแต่ %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="other">เปิดใช้งานแล้ว %d ลิงก์</item>

@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -89,7 +88,7 @@ fun TitleAction(
             contentDescription = contentDescription,
             modifier = sizedModifier,
             enabled = enabled,
-            tint = dialogTextColor()
+            tint = MaterialTheme.colorScheme.onSurface
         )
     } else {
         val interactionSource = remember { MutableInteractionSource() }
@@ -100,7 +99,7 @@ fun TitleAction(
             }
             // A toggle engaging or letting go blends into its next look rather than snapping, its edge
             // fading in and out of the color it takes while engaged
-            val edgeColor = HeaderControlDefaults.activeBorder(active = true) ?: Color.Transparent
+            val edgeColor = HeaderControlDefaults.activeBorder()
             val container by animateColorAsState(containerColor, tween(Defaults.ANIMATION_DURATION), label = "title_action_container")
             val contentColor by animateColorAsState(contentTarget, tween(Defaults.ANIMATION_DURATION), label = "title_action_content")
             val edge by animateColorAsState(
@@ -125,7 +124,7 @@ fun TitleAction(
                     contentColor = contentColor,
                     // Scaled rather than set, so a tint that is already see-through fades further
                     disabledContainerColor = container.copy(alpha = container.alpha * Defaults.DISABLED_ALPHA),
-                    disabledContentColor = dialogTextColor().copy(alpha = Defaults.DISABLED_ALPHA)
+                    disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = Defaults.DISABLED_ALPHA)
                 )
             ) {
                 val markColor = LocalAccent.current ?: MaterialTheme.colorScheme.primary

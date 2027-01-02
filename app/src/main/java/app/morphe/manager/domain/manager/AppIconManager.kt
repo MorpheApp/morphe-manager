@@ -55,3 +55,10 @@ fun AppIcon.componentName(context: Context) = ComponentName(context.packageName,
 /** The icon built from [background] and [mark], or null for a pair that does not read. */
 fun AppIcon.Companion.of(background: IconBackground, mark: IconMark): AppIcon? =
     AppIcon.entries.firstOrNull { it.background == background && it.mark == mark }
+
+/**
+ * This icon on another [background]. It keeps its mark where the two read together, and takes the
+ * one the background comes with otherwise.
+ */
+fun AppIcon.on(background: IconBackground): AppIcon =
+    checkNotNull(AppIcon.of(background, mark) ?: AppIcon.of(background, background.baseMark))

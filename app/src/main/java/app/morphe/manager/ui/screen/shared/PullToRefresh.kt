@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -15,7 +14,8 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -43,12 +43,12 @@ fun AppPullToRefreshBox(
     indicatorTop: () -> Dp = { 0.dp },
     content: @Composable BoxScope.() -> Unit
 ) {
-    val view = LocalView.current
+    val haptics = LocalHapticFeedback.current
     val state = rememberPullToRefreshState()
     PullToRefreshBox(
         isRefreshing = isRefreshing,
         onRefresh = {
-            view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
             onRefresh()
         },
         modifier = modifier,

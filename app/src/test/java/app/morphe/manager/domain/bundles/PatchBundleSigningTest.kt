@@ -24,6 +24,7 @@ class PatchBundleSigningTest {
 
     @AfterTest
     fun cleanUp() {
+        directory.makeBundlesDeletable()
         directory.deleteRecursively()
     }
 

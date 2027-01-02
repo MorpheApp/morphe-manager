@@ -41,12 +41,13 @@ import app.morphe.manager.notification.NotificationChannels
 import app.morphe.manager.notification.PatchingNotifications
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.notification.UpdateNotifications
-import app.morphe.manager.ui.screen.shared.AppIconPixels
+import app.morphe.manager.ui.screen.shared.AppIconFetcher
 import app.morphe.manager.ui.screen.shared.PlayStoreIconFetcher
 import app.morphe.manager.ui.screen.shared.PlayStoreIconKeyer
 import app.morphe.manager.util.*
-import coil.Coil
-import coil.ImageLoader
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.serviceLoaderEnabled
 import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
@@ -54,8 +55,6 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
-import me.zhanghai.android.appiconloader.coil.AppIconFetcher
-import me.zhanghai.android.appiconloader.coil.AppIconKeyer
 import org.koin.android.ext.android.inject
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
@@ -130,21 +129,19 @@ class ManagerApplication : Application() {
             )
         }
 
-        // App icon loader (Coil)
-        // Non-adaptive icons are drawn as they are rather than shrunk onto a white plate: icon
-        // packs on One UI hand out finished bitmap icons, and the plate showed around each of them
-        val shrinkNonAdaptiveIcons = false
-        Coil.setImageLoader(
-            ImageLoader.Builder(this)
+        // App icon loader (Coil), built for the first icon shown
+        SingletonImageLoader.setSafe { context ->
+            ImageLoader.Builder(context)
+                // All of its parts are listed here, so the APK is not searched for more
+                .serviceLoaderEnabled(false)
                 .components {
-                    add(AppIconKeyer())
-                    add(AppIconFetcher.Factory(AppIconPixels, shrinkNonAdaptiveIcons, this@ManagerApplication))
+                    add(AppIconFetcher.Factory(context))
                     // Apps with no icon on the device show theirs from the Play Store
                     add(PlayStoreIconKeyer())
                     add(PlayStoreIconFetcher.Factory(playStoreIcons))
                 }
                 .build()
-        )
+        }
 
         // LibSuperuser: always use mount master mode
         Shell.enableVerboseLogging = BuildConfig.DEBUG
@@ -369,7 +366,7 @@ class ManagerApplication : Application() {
             patchBundleRepository.updateCheck()
         }
 
-        // Preload bundle avatar images while the user hasn't opened the sheet yet.
+        // Preload bundle avatar images while the user hasn't opened the sources yet.
         // Suspends until sources are ready, then loads them all in parallel, a fallback only for
         // a source whose own picture does not load
         scope.launch(Dispatchers.IO) {

@@ -6,15 +6,16 @@
 package app.morphe.manager.ui.screen.settings
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import app.morphe.manager.R
 import app.morphe.manager.notification.UserMessages
+import app.morphe.manager.ui.model.navigation.Screen
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.home.OnboardingState
 import app.morphe.manager.ui.screen.home.TourTarget
 import app.morphe.manager.ui.screen.home.tourTarget
@@ -30,9 +31,11 @@ import org.koin.compose.koinInject
 
 /**
  * The settings page of the main screen: every setting in its group, with the [SettingsSubpage]s
- * too long for a group each opening a page of its own.
+ * too long for a group each opening a screen of its own.
  *
- * @param navigation Where the page and the pages it opens lead out to.
+ * @param onOpen Opens another screen, such as one of the subpages.
+ * @param onStartTour Restarts the onboarding tour.
+ * @param scrollState The page's scroll, which the navigation floating over it follows.
  * @param bottomBarHeight Height of the navigation floating over the page, which it ends clear of.
  * @param onboardingState Set while the tour runs, which points at some of the rows.
  * @param onHeaderHeightChange Told the header's height, for the alerts floating over the page below it.
@@ -40,68 +43,50 @@ import org.koin.compose.koinInject
 @Composable
 fun SettingsPage(
     homeViewModel: HomeViewModel,
-    navigation: SettingsNavigation,
+    onOpen: (Screen) -> Unit,
+    onStartTour: () -> Unit,
+    scrollState: ScrollState,
     bottomBarHeight: Dp,
     modifier: Modifier = Modifier,
     onboardingState: OnboardingState? = null,
     onHeaderHeightChange: (Dp) -> Unit = {},
     settingsViewModel: SettingsViewModel = koinViewModel()
 ) {
-    val scrollState = rememberScrollState()
     val search = rememberSearchFieldState()
     val settingsSearch = remember(search) { SettingsSearch { search.query } }
     val searchLabel = stringResource(R.string.settings_search)
     // Registered inside the page so it outranks the main screen's own back handling
     SearchFieldBackHandler(search)
 
-    PinnedHeaderPage(
+    PageScaffold(
         header = {
             PageHeader(title = stringResource(R.string.settings), search = search, searchLabel = searchLabel)
         },
-        scrollState = scrollState,
         modifier = modifier,
+        bottomInsets = WindowInsets(bottom = bottomBarHeight),
         onHeaderHeightChange = onHeaderHeightChange
-    ) { insets ->
+    ) {
         CompositionLocalProvider(LocalSettingsSearch provides settingsSearch) {
-            // A row the tour turns to comes out from under the header and the navigation
-            ProvideBringIntoViewInsets(top = insets.top, bottom = bottomBarHeight) {
-                SettingsColumn(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .verticalScrollFade(scrollState)
-                        .verticalScroll(scrollState)
-                        .padding(
-                            start = insets.horizontal,
-                            top = insets.top + Defaults.SpaceMedium,
-                            end = insets.horizontal,
-                            bottom = bottomBarHeight + Defaults.SpaceLarge
-                        )
-                ) {
-                    GeneralSection(navigation.openSubpage, onboardingState)
-                    PatchingSection(settingsViewModel, navigation, onboardingState)
-                    UpdatesSection(settingsViewModel, homeViewModel)
-                    FilesSection(settingsViewModel, onboardingState, navigation.openSubpage)
-                    AboutGroup(navigation.openSubpage)
-                    if (settingsSearch.isActive) SubpageMatches(homeViewModel, settingsViewModel, navigation)
+            PageScrollColumn(state = scrollState, query = search.query) {
+                SettingsColumn {
+                    GeneralSection(onOpen, onboardingState)
+                    PatchingSection(settingsViewModel, onOpen, onboardingState)
+                    UpdatesSection(settingsViewModel, homeViewModel, onOpen)
+                    FilesSection(settingsViewModel, onboardingState, onOpen)
+                    AboutGroup(onOpen)
+                    if (settingsSearch.isActive) {
+                        SubpageMatches(homeViewModel, settingsViewModel, onOpen, onStartTour)
+                    }
                     AnimatedVisibility(
                         visible = settingsSearch.isActive && settingsSearch.shown == 0,
                         enter = Animations.fadeIn,
                         exit = Animations.fadeOut
                     ) {
-                        EmptyState(
-                            message = stringResource(R.string.search_no_results),
-                            icon = MaterialSymbols.Rounded.Search_off
-                        )
+                        NoSearchResults()
                     }
                 }
             }
         }
-
-        ListScrollbar(
-            scrollState = scrollState,
-            modifier = Modifier.padding(insets.scrollbarPadding(bottom = bottomBarHeight))
-        )
-        ScrollToTopButton(scrollState = scrollState, extraBottomPadding = bottomBarHeight)
     }
 }
 
@@ -112,14 +97,14 @@ fun SettingsPage(
 @Composable
 private fun PatchingSection(
     settingsViewModel: SettingsViewModel,
-    navigation: SettingsNavigation,
+    onOpen: (Screen) -> Unit,
     tour: OnboardingState?
 ) {
     val messages = koinInject<UserMessages>()
     val useExpertMode by settingsViewModel.prefs.useExpertMode.getAsState()
     var showExpertModeDialog by remember { mutableStateOf(false) }
 
-    DialogHost(visible = showExpertModeDialog) {
+    if (showExpertModeDialog) {
         ConfirmDialog(
             title = stringResource(R.string.settings_advanced_expert_mode_dialog_title),
             message = stringResource(R.string.settings_advanced_expert_mode_dialog_message),
@@ -151,24 +136,24 @@ private fun PatchingSection(
             )
             // Each folds in as the other folds away, so the group reshapes around the swap
             FoldingVisibility(visible = useExpertMode) {
-                PatchSelectionsItem(onClick = navigation.openPatchSelections)
+                PatchSelectionsItem(onClick = { onOpen(Screen.PatchSelections) })
             }
             FoldingVisibility(visible = !useExpertMode) {
-                SubpageItem(SettingsSubpage.PATCH_OPTIONS, navigation.openSubpage)
+                SubpageItem(SettingsSubpage.PATCH_OPTIONS, onOpen)
             }
             InstallerItem(
                 settingsViewModel = settingsViewModel,
-                onClick = { navigation.openSubpage(SettingsSubpage.INSTALLER) },
+                onClick = { onOpen(Screen.Settings(SettingsSubpage.INSTALLER)) },
                 modifier = Modifier.tourTarget(TourTarget.INSTALLER, tour)
             )
-            SubpageItem(SettingsSubpage.PATCHER, navigation.openSubpage)
+            SubpageItem(SettingsSubpage.PATCHER, onOpen)
         }
     }
 }
 
 /** How the manager looks and how it keeps the user informed, heading the page. */
 @Composable
-private fun GeneralSection(onOpenSubpage: (SettingsSubpage) -> Unit, tour: OnboardingState?) {
+private fun GeneralSection(onOpen: (Screen) -> Unit, tour: OnboardingState?) {
     SettingsSection(
         title = stringResource(R.string.settings_section_general),
         icon = MaterialSymbols.Rounded.Settings_suggest
@@ -176,17 +161,21 @@ private fun GeneralSection(onOpenSubpage: (SettingsSubpage) -> Unit, tour: Onboa
         SettingsGroup {
             SubpageItem(
                 subpage = SettingsSubpage.APPEARANCE,
-                onOpen = onOpenSubpage,
+                onOpen = onOpen,
                 modifier = Modifier.tourTarget(TourTarget.APPEARANCE, tour)
             )
-            SubpageItem(SettingsSubpage.NOTIFICATIONS, onOpenSubpage)
+            SubpageItem(SettingsSubpage.NOTIFICATIONS, onOpen)
         }
     }
 }
 
 /** How the manager and its sources update, and the token they reach GitHub with. */
 @Composable
-private fun UpdatesSection(settingsViewModel: SettingsViewModel, homeViewModel: HomeViewModel) {
+private fun UpdatesSection(
+    settingsViewModel: SettingsViewModel,
+    homeViewModel: HomeViewModel,
+    onOpen: (Screen) -> Unit
+) {
     SettingsSection(
         title = stringResource(R.string.settings_section_updates),
         icon = MaterialSymbols.Rounded.System_update
@@ -194,7 +183,8 @@ private fun UpdatesSection(settingsViewModel: SettingsViewModel, homeViewModel: 
         SettingsGroup {
             UpdatesItems(
                 settingsViewModel = settingsViewModel,
-                onManagerPrereleasesToggle = { homeViewModel.triggerUpdateCheck() }
+                onManagerPrereleasesToggle = homeViewModel::checkForManagerUpdates,
+                onOpen = onOpen
             )
         }
     }
@@ -204,12 +194,12 @@ private fun UpdatesSection(settingsViewModel: SettingsViewModel, homeViewModel: 
 @Composable
 internal fun SubpageItem(
     subpage: SettingsSubpage,
-    onOpen: (SettingsSubpage) -> Unit,
+    onOpen: (Screen) -> Unit,
     modifier: Modifier = Modifier,
-    subtitle: String = stringResource(subpage.summaryRes)
+    subtitle: String? = subpage.summaryRes?.let { stringResource(it) }
 ) {
     SettingsItem(
-        onClick = { onOpen(subpage) },
+        onClick = { onOpen(Screen.Settings(subpage)) },
         title = stringResource(subpage.titleRes),
         subtitle = subtitle,
         icon = subpage.icon,
@@ -225,7 +215,8 @@ internal fun SubpageItem(
 private fun SubpageMatches(
     homeViewModel: HomeViewModel,
     settingsViewModel: SettingsViewModel,
-    navigation: SettingsNavigation
+    onOpen: (Screen) -> Unit,
+    onStartTour: () -> Unit
 ) {
     val useExpertMode by settingsViewModel.prefs.useExpertMode.getAsState()
     SettingsSubpage.entries.forEach { subpage ->
@@ -235,9 +226,9 @@ private fun SubpageMatches(
         SettingsSection(
             title = stringResource(subpage.titleRes),
             icon = subpage.icon,
-            onTitleClick = { navigation.openSubpage(subpage) }
+            onTitleClick = { onOpen(Screen.Settings(subpage)) }
         ) {
-            SettingsSubpageContent(subpage, homeViewModel, navigation)
+            SettingsSubpageContent(subpage, homeViewModel, onOpen, onStartTour)
         }
     }
 }

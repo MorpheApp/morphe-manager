@@ -30,9 +30,8 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.ui.screen.shared.Defaults
-import app.morphe.manager.ui.screen.shared.dialogSecondaryTextColor
-import app.morphe.manager.ui.screen.shared.dialogTextColor
 import app.morphe.manager.ui.screen.shared.ShimmerText
+import app.morphe.manager.ui.screen.shared.shownOnceLoadLasts
 import app.morphe.manager.util.formatBytes
 
 /** A single stacked-bar segment. Order in the caller-provided list determines stacking order. */
@@ -147,7 +146,7 @@ private fun HistogramBar(
     Box(
         modifier = modifier
             .clip(Defaults.PillShape)
-            .background(dialogSecondaryTextColor().copy(alpha = 0.12f))
+            .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.12f))
             .onSizeChanged { barHeightPx = it.height }
     ) {
         Column(
@@ -229,13 +228,14 @@ private fun LegendItem(segment: StorageSegment, loading: Boolean) {
             Text(
                 text = segment.label,
                 style = MaterialTheme.typography.bodyMedium,
-                color = dialogTextColor(),
+                color = MaterialTheme.colorScheme.onSurface,
                 fontWeight = FontWeight.Medium
             )
             val sizeStyle = MaterialTheme.typography.bodySmall
             if (loading) {
                 // A line's height, so the row keeps the size the reading lands in
                 ShimmerText(
+                    modifier = Modifier.shownOnceLoadLasts(),
                     widthFraction = 0.35f,
                     height = with(LocalDensity.current) { sizeStyle.lineHeight.toDp() }
                 )
@@ -243,7 +243,7 @@ private fun LegendItem(segment: StorageSegment, loading: Boolean) {
                 Text(
                     text = LocalContext.current.formatBytes(segment.bytes),
                     style = sizeStyle,
-                    color = dialogSecondaryTextColor()
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }

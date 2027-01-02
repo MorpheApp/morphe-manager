@@ -6,7 +6,6 @@
 package app.morphe.manager.ui.screen.home
 
 import android.content.pm.PackageInfo
-import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.*
@@ -34,7 +33,6 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -159,7 +157,7 @@ internal fun AppCardScope.AppCardContent(
         // one after another while the app is read and checked
         AnimatedContent(
             targetState = subtitle,
-            transitionSpec = Animations.fadeThrough(),
+            transitionSpec = Animations.fadeThrough,
             contentAlignment = Alignment.CenterStart,
             label = "app_card_subtitle"
         ) { line ->
@@ -232,6 +230,11 @@ private fun HomeAppStatus.line(): AppCardLine? = when (this) {
     )
     HomeAppStatus.Uninstalled -> AppCardLine(stringResource(R.string.uninstalled), AppStateIcons.Uninstalled)
     HomeAppStatus.Unverified -> AppCardLine(stringResource(R.string.home_unverified), AppStateIcons.Unverified)
+    is HomeAppStatus.HiddenMount -> AppCardLine(
+        stringResource(R.string.home_app_status_mount_hidden),
+        AppStateIcons.NotPatched,
+        emphasized = true
+    )
     is HomeAppStatus.NewerVersion -> AppCardLine(
         stringResource(R.string.home_app_status_newer_version, version.withVersionPrefix()),
         AppStateIcons.NewerVersion,
@@ -307,7 +310,7 @@ internal fun HomeAppCard(
         AppCardContent(
             // Named after the package the record was installed under: a clone carries an icon of
             // its own, which is regularly the whole point of keeping several copies of an app apart
-            packageName = installedApp?.currentPackageName ?: item.packageName,
+            packageName = item.currentPackageName,
             // Where none of its copies has an icon, the Play Store only knows the app itself
             storePackageName = item.packageName,
             packageInfo = item.packageInfo,
@@ -333,7 +336,7 @@ internal fun HomeAppCard(
 private val AppCardTrailingSize = Defaults.PillHeightLarge
 
 /**
- * Rebuilds the app from its card, as the patch button of its dialog does. A glyph without a label,
+ * Rebuilds the app from its card, as the patch button of its screen does. A glyph without a label,
  * as the line beside it already says what the rebuild brings, and a label in some languages would
  * take the room that line needs. The label is in the tooltip and read out instead.
  */
@@ -406,7 +409,6 @@ internal fun AppCardLayout(
     val baseStyle = glassCardStyle(subtitleAlpha = 0.85f)
     val cardStyle = baseStyle.onCard(gradientColors)
     val shape = RoundedCornerShape(cardStyle.cardRadius)
-    val view = LocalView.current
     val longClickLabel = onLongClickLabel.takeIf { onLongClick != null }
 
     val colors = cardStyle.cardColors(gradientColors)
@@ -488,17 +490,9 @@ internal fun AppCardLayout(
                 interactionSource = interactionSource,
                 // A press scales the card instead
                 indication = shapedIndication(shape, press = false),
-                onClick = {
-                    view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
-                    onClick()
-                },
+                onClick = rememberHapticClick(onClick),
                 onLongClickLabel = longClickLabel,
-                onLongClick = if (onLongClick != null) {
-                    {
-                        view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                        onLongClick()
-                    }
-                } else null
+                onLongClick = onLongClick
             )
             .semantics { if (selected != null) this.selected = selected }
     ) {

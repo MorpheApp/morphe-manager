@@ -194,10 +194,11 @@ nomount_scope="--uid-range all --uid-excluded 1000-1000"
 redirected=0
 
 # Finds the NoMount CLI whose driver is loaded and speaks the protocol of the UID scoped rules.
-# It prints the protocol and build count, such as "22 (605)".
+# It prints the protocol and build count, such as "22 (605)". The one Morphe puts in the module comes
+# last, for drivers built into a kernel or a root manager, which bring no CLI.
 find_nomount() {
   nm_bin=""
-  for nm in /data/adb/modules/nomount/bin/nm /data/adb/ksu/bin/nm /data/adb/ap/bin/nm; do
+  for nm in /data/adb/modules/nomount/bin/nm /data/adb/ksu/bin/nm /data/adb/ap/bin/nm "$module_dir/nm"; do
     [ -x "$nm" ] || continue
     protocol="$("$nm" version 2>/dev/null)" || continue
     if [ "${protocol%% *}" -ge 22 ] 2>/dev/null; then

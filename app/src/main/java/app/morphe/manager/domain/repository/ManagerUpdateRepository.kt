@@ -15,7 +15,6 @@ import app.morphe.manager.util.requireCompleteZip
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import java.io.File
@@ -23,7 +22,7 @@ import java.io.File
 /**
  * Single source of truth for the available Morphe Manager update.
  *
- * The home banner, the update dialog and the background worker resolve the same asset here,
+ * The home banner, the update screen and the background worker resolve the same asset here,
  * so every surface announces and downloads exactly the release the others resolved.
  */
 class ManagerUpdateRepository(
@@ -38,19 +37,18 @@ class ManagerUpdateRepository(
      */
     val downloadedApk: File = fs.tempDir.resolve("updater.apk")
 
-    private val _lastCheck = MutableStateFlow<AppUpdateCheck?>(null)
-
     /**
      * What the last check came back with, or null before the first one. It tells a manager that
      * is up to date from one whose check failed.
      */
-    val lastCheck: StateFlow<AppUpdateCheck?> = _lastCheck.asStateFlow()
+    val lastCheck: StateFlow<AppUpdateCheck?>
+        field = MutableStateFlow<AppUpdateCheck?>(null)
 
     // Outlives the caller that started a check, so callers sharing it are not left waiting on
     // a request canceled by whichever of them went away first
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    // Guards the in-flight checks so a pull-to-refresh and an opening dialog share one network
+    // Guards the in-flight checks so a pull-to-refresh and an opening screen share one network
     // round trip instead of racing each other. Keyed by channel: a check for the channel the
     // user just left cannot answer for the new one
     private val refreshMutex = Mutex()
@@ -114,7 +112,7 @@ class ManagerUpdateRepository(
             // A slower check for the previous channel must not overwrite the current one's answer
             if (prereleases == requestedPrereleases) {
                 resolved = Resolved(prereleases, System.currentTimeMillis(), update)
-                _lastCheck.value = check
+                lastCheck.value = check
             }
         }
         return update

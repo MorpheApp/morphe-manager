@@ -7,6 +7,13 @@
         <item quantity="many">%s użytkowników</item>
         <item quantity="other">%s użytkowników</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s darczyńca na Open Collective</item>
+        <item quantity="few">%s darczyńców na Open Collective</item>
+        <item quantity="many">%s darczyńców na Open Collective</item>
+        <item quantity="other">%s darczyńcy na Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -60,17 +67,24 @@
         <item quantity="many">Dodaj %s źródeł</item>
         <item quantity="other">Dodaj %s źródeł</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Źródła modyfikacji dla %s aplikacji</item>
-        <item quantity="few">Źródła modyfikacji dla %s aplikacji</item>
-        <item quantity="many">Źródła modyfikacji dla %s aplikacji</item>
-        <item quantity="other">Źródła modyfikacji dla %s aplikacji</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Nie udało się zaktualizować %s źródła</item>
+        <item quantity="few">Nie udało się zaktualizować %s źródeł</item>
+        <item quantity="many">Nie udało się zaktualizować %s źródeł</item>
+        <item quantity="other">Nie udało się zaktualizować %s źródeł</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s źródło jest ukryte dla tej aplikacji. Wybierz aplikację w zakładce Aplikacje i otwórz Źródła modyfikacji, aby je przywrócić</item>
         <item quantity="few">%s źródła są ukryte dla tej aplikacji. Wybierz aplikację w zakładce Aplikacje i otwórz Źródła modyfikacji, aby je przywrócić</item>
         <item quantity="many">%s źródeł jest ukrytych dla tej aplikacji. Wybierz aplikację w zakładce Aplikacje i otwórz Źródła modyfikacji, aby je przywrócić</item>
         <item quantity="other">%s źródeł jest ukrytych dla tej aplikacji. Wybierz aplikację w zakładce Aplikacje i otwórz Źródła modyfikacji, aby je przywrócić</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s wybrana modyfikacja została stworzona dla innych wersji aplikacji i może nie zadziałać</item>
+        <item quantity="few">%s wybrane modyfikacje zostały stworzone dla innych wersji aplikacji i mogą nie zadziałać</item>
+        <item quantity="many">%s wybranych modyfikacji zostało stworzonych dla innych wersji aplikacji i może nie zadziałać</item>
+        <item quantity="other">%s wybranych modyfikacji zostało stworzonych dla innych wersji aplikacji i może nie zadziałać</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">Ukryto %s źródło. Dotknij, aby pokazać</item>
@@ -89,12 +103,6 @@
         <item quantity="few">%s zestawy</item>
         <item quantity="many">%s zestawów</item>
         <item quantity="other">%s zestawów</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pakiet</item>
-        <item quantity="few">%s pakiety</item>
-        <item quantity="many">%s pakietów</item>
-        <item quantity="other">%s pakietów</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Zastosowano %s modyfikację</item>
@@ -137,6 +145,18 @@
         <item quantity="few">Odinstalować %s aplikacje?</item>
         <item quantity="many">Odinstalować %s aplikacji?</item>
         <item quantity="other">Odinstalować %s aplikacji?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Usunięto %s aplikację</item>
+        <item quantity="few">Usunięto %s aplikacje</item>
+        <item quantity="many">Usunięto %s aplikacji</item>
+        <item quantity="other">Usunięto %s aplikacji</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Usunąć %s aplikację?</item>
+        <item quantity="few">Usunąć %s aplikacje?</item>
+        <item quantity="many">Usunąć %s aplikacji?</item>
+        <item quantity="other">Usunąć %s aplikacji?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplikacja gotowa do modyfikacji</item>
@@ -279,6 +299,7 @@
         <item quantity="many">%s zmian</item>
         <item quantity="other">%s zmian</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d nowa</item>
@@ -286,11 +307,12 @@
         <item quantity="many">%1$s · %2$d nowych</item>
         <item quantity="other">%1$s · %2$d nowych</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nowe wydanie</item>
-        <item quantity="few">%s nowe wydania</item>
-        <item quantity="many">%s nowych wydań</item>
-        <item quantity="other">%s nowych wydań</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nowe wydanie od %2$s</item>
+        <item quantity="few">%1$s nowe wydania od %2$s</item>
+        <item quantity="many">%1$s nowych wydań od %2$s</item>
+        <item quantity="other">%1$s nowych wydań od %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d włączony link</item>

@@ -17,6 +17,7 @@ import app.morphe.manager.domain.manager.KeystoreManager
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.ScheduleInterval
 import app.morphe.manager.domain.manager.SettingsSection
+import app.morphe.manager.domain.manager.SigningKeyInfo
 import app.morphe.manager.util.FilenameUtils
 import app.morphe.manager.util.JSON_MIMETYPE
 import app.morphe.manager.util.KEYSTORE_MIMETYPE
@@ -114,6 +115,13 @@ class AutoBackup(
         AutoBackupWorker.schedule(app, (dueAt - System.currentTimeMillis()).coerceAtLeast(0), replace)
     }
 
+    /** When the file of [key] in the folder was written, null where the folder holds none. */
+    suspend fun signingKeyCopiedAt(key: SigningKeyInfo): Long? = withContext(Dispatchers.IO) {
+        val folderUri = prefs.autoBackupFolder.get().ifEmpty { return@withContext null }
+        // A storage that keeps no dates answers 0
+        app.pickedFolder(folderUri.toUri())?.findFile(key.fileName)?.lastModified()?.takeIf { it > 0 }
+    }
+
     /**
      * Writes a copy into the folder unless it would match the last one and is not [forced][force],
      * along with the signing key where the user wants it. False when the folder could not be
@@ -153,16 +161,18 @@ class AutoBackup(
         pruneOldCopies(folder)
     }
 
-    /**
-     * Writes the key under a name taken from its fingerprint, so it is written once, and a key the
-     * user imports later goes beside it rather than over the one older apps were signed with.
-     */
     private suspend fun backUpSigningKey(folder: DocumentFile) {
         val key = keystoreManager.signingKeyInfo() ?: return
-        val name = "$SIGNING_KEY_FILE_PREFIX${key.sha256.take(8)}.p12"
-        if (folder.findFile(name) != null) return
-        folder.writeNew(KEYSTORE_MIMETYPE, name) { output -> keystoreManager.export(output) }
+        if (folder.findFile(key.fileName) != null) return
+        folder.writeNew(KEYSTORE_MIMETYPE, key.fileName) { output -> keystoreManager.export(output) }
     }
+
+    /**
+     * Taken from the fingerprint, so a key is written once, and one the user imports later goes beside
+     * it rather than over the one older apps were signed with.
+     */
+    private val SigningKeyInfo.fileName: String
+        get() = "$SIGNING_KEY_FILE_PREFIX${sha256.take(8)}.p12"
 
     /**
      * Leaves the newest [KEPT_COPIES] copies in the folder. Files it holds besides them are never

@@ -7,7 +7,6 @@ package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import app.morphe.manager.ui.theme.isDarkBackground
 import app.morphe.manager.ui.theme.isDarkTheme
 
 /*
@@ -25,20 +24,12 @@ private val DestructiveColorLight = Color(0xFFD32F2F)
 private const val DESTRUCTIVE_EDGE_ALPHA = 0.35f
 
 /**
- * Destructive content color readable on the current dialog background.
- * Shared with dialog content that marks a destructive choice outside a button.
- */
-@Composable
-fun dialogDestructiveColor(): Color =
-    if (dialogTextColor().isDarkBackground()) DestructiveColorLight else DestructiveColorDark
-
-/**
- * The same red on the theme's own surfaces. A dark scheme's error color is a pastel meant for its
- * error container, and on the veil it reads as pink.
+ * The red of a destructive choice on the theme's surfaces. A dark scheme's error color is a pastel
+ * meant for its error container, and on the veil it reads as pink.
  */
 @Composable
 fun destructiveColor(): Color = if (isDarkTheme()) DestructiveColorDark else DestructiveColorLight
 
-/** Edge of a destructive action drawn in [red]. */
+/** Edge of a destructive action. */
 @Composable
-fun destructiveEdgeColor(red: Color = destructiveColor()): Color = red.copy(alpha = DESTRUCTIVE_EDGE_ALPHA)
+fun destructiveEdgeColor(): Color = destructiveColor().copy(alpha = DESTRUCTIVE_EDGE_ALPHA)

@@ -11,7 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.settings.SettingsSubpage
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.settings.system.BatteryOptimizationItem
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
@@ -21,14 +21,16 @@ import org.koin.androidx.compose.koinViewModel
 
 /**
  * How the patcher runs: the process it runs in, whether it keeps running in the background, how
- * much of the app it leaves out of the APK, and whether other apps may start it, on a page of
- * their own, see [SettingsSubpage.PATCHER]. A change made here is saved at once.
+ * much of the app it leaves out of the APK, whether other apps may start it, and what its screens
+ * offer besides the run, on a page of their own, see [SettingsSubpage.PATCHER]. A change made here
+ * is saved at once.
  */
 @Composable
 fun PatcherSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
     val prefs = settingsViewModel.prefs
     val stripUnusedNativeLibs by prefs.stripUnusedNativeLibs.getAsState()
     val externalBatchPatchEnabled by prefs.externalBatchPatchEnabled.getAsState()
+    val showGamesButton by prefs.showGamesButton.getAsState()
 
     SettingsColumn {
         SettingsSection(
@@ -64,6 +66,13 @@ fun PatcherSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
                     title = stringResource(R.string.settings_advanced_external_batch_patch),
                     subtitle = stringResource(R.string.settings_advanced_external_batch_patch_description)
                 )
+                SettingsSwitchItem(
+                    checked = showGamesButton,
+                    onToggle = { settingsViewModel.toggleShowGamesButton(showGamesButton) },
+                    icon = MaterialSymbols.Rounded.Sports_esports,
+                    title = stringResource(R.string.settings_appearance_games_button),
+                    subtitle = stringResource(R.string.settings_appearance_games_button_description)
+                )
             }
         }
     }
@@ -98,7 +107,7 @@ private fun JvmRuntimeUnavailable() {
                     leadingContent = {
                         ThemedIcon(
                             icon = MaterialSymbols.Rounded.Call_split,
-                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+                            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = Defaults.DISABLED_ALPHA)
                         )
                     },
                     title = title,

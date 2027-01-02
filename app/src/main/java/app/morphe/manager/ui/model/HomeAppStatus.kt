@@ -9,12 +9,14 @@ import androidx.compose.runtime.Immutable
 
 /**
  * What a home screen card says about its app. A card has room for one line of it, so an app is
- * described by the state that matters most, see [HomeAppItem.status], and its dialog tells the rest.
+ * described by the state that matters most, see [HomeAppItem.status], and its screen tells the rest.
  */
 @Immutable
 sealed interface HomeAppStatus {
-    /** Whether rebuilding the app is what this state asks for, which the card then offers. */
-    val offersRebuild: Boolean get() = false
+    /** The newer version or patches the card offers to rebuild the app for, null for none. */
+    val rebuild: HomeAppStatus? get() = null
+
+    val offersRebuild: Boolean get() = rebuild != null
 
     /** The install has not been checked against the record yet. */
     data object Pending : HomeAppStatus
@@ -28,14 +30,17 @@ sealed interface HomeAppStatus {
     /** The install could not be checked against the record. */
     data object Unverified : HomeAppStatus
 
+    /** The patch is mounted, but hidden from the app, which opens unpatched. A [rebuild] is still offered. */
+    data class HiddenMount(override val rebuild: HomeAppStatus?) : HomeAppStatus
+
     /** The sources support a newer [version] of the app, which takes a newer APK. */
     data class NewerVersion(val version: String) : HomeAppStatus {
-        override val offersRebuild: Boolean get() = true
+        override val rebuild: HomeAppStatus get() = this
     }
 
     /** Newer patches for the version installed, which the APK already there can take. */
     data object NewerPatches : HomeAppStatus {
-        override val offersRebuild: Boolean get() = true
+        override val rebuild: HomeAppStatus get() = this
     }
 
     /** Patched and up to date, at [version], empty where neither the device nor the record knows it. */

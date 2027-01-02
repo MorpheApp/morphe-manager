@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import app.morphe.manager.R
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.util.toFilePath
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -153,20 +154,17 @@ private fun RowScope.OptionStatus(heading: OptionHeading) {
 @Composable
 fun OptionInstructions(description: String) {
     if (description.isBlank()) return
-    ExpandableSurface(
-        title = stringResource(R.string.patch_option_instructions),
-        content = {
-            ScrollableInstruction(description = description, maxHeight = 280.dp)
-        }
-    )
+    ExpandableSurface(title = stringResource(R.string.patch_option_instructions)) {
+        ScrollableInstruction(description = description, maxHeight = 280.dp)
+    }
 }
 
 /** What the creator of an option that asks for a picture of the app makes. */
 enum class OptionAsset { Icon, Header }
 
 /**
- * Button that makes [asset] for an option asking for one, with the dialog it opens. Hands the
- * folder the picture was made in to [onCreated].
+ * Button that opens the screen making [asset] for an option asking for one. Hands the folder the
+ * picture was made in to [onCreated].
  */
 @Composable
 fun AssetCreatorAction(
@@ -174,41 +172,29 @@ fun AssetCreatorAction(
     packageName: String,
     onCreated: (String) -> Unit
 ) {
-    var showCreator by remember { mutableStateOf(false) }
+    val creator = rememberScreenForResult<String> { folder -> folder?.let(onCreated) }
 
-    AppDialogOutlinedButton(
+    AppOutlinedButton(
         text = stringResource(
             when (asset) {
                 OptionAsset.Icon -> R.string.adaptive_icon_create
                 OptionAsset.Header -> R.string.header_creator_create
             }
         ),
-        onClick = { showCreator = true },
+        onClick = {
+            creator.open { request ->
+                when (asset) {
+                    OptionAsset.Icon -> Screen.IconCreator(request, packageName)
+                    OptionAsset.Header -> Screen.HeaderCreator(request, packageName)
+                }
+            }
+        },
         icon = when (asset) {
             OptionAsset.Icon -> MaterialSymbols.Rounded.Auto_awesome
             OptionAsset.Header -> MaterialSymbols.Rounded.Image
         },
         modifier = Modifier.fillMaxWidth()
     )
-
-    DialogHost(visible = showCreator) {
-        val onDone: (String) -> Unit = { path ->
-            onCreated(path)
-            showCreator = false
-        }
-        when (asset) {
-            OptionAsset.Icon -> AdaptiveIconCreatorDialog(
-                packageName = packageName,
-                onDismiss = { showCreator = false },
-                onIconCreated = onDone
-            )
-            OptionAsset.Header -> HeaderCreatorDialog(
-                packageName = packageName,
-                onDismiss = { showCreator = false },
-                onHeaderCreated = onDone
-            )
-        }
-    }
 }
 
 /**
@@ -247,9 +233,8 @@ fun FolderOptionCard(
                     onClear = { onValueChange("") }
                 )
             } else {
-                AppDialogTextField(
-                    value = value,
-                    onValueChange = onValueChange,
+                AppTextField(
+                    state = rememberSyncedTextFieldState(value, onValueChange),
                     placeholder = { Text(placeholder, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     isError = heading.missing || isGone,
                     showClearButton = true,

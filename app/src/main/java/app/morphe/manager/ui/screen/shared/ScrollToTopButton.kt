@@ -39,7 +39,10 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 private val ButtonPadding: Dp = 16.dp
-private val DefaultScrollThresholdDp: Dp = 600.dp
+
+/** How far down a page or a list goes before a way back up is offered. */
+private val ScrollThreshold: Dp = 600.dp
+private const val FIRST_VISIBLE_ITEM_THRESHOLD = 3
 
 /** How long the button stays once a scroll back up comes to rest. */
 private val RestingHideDelay = 3.seconds
@@ -48,25 +51,27 @@ private val RestingHideDelay = 3.seconds
  * Floating "scroll to top" button for a LazyColumn, shown while the user scrolls back up from
  * further down. Place inside a Box that overlays the list.
  *
+ * @param backdrop The list, which the button blurs.
  * @param enabled False while the rows' trailing edge holds drag handles, which the button would
  *   cover, turning a grab of the last handle into a jump to the top.
  */
 @Composable
 fun BoxScope.ScrollToTopButton(
     listState: LazyListState,
+    backdrop: GlassBackdrop,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    firstVisibleItemThreshold: Int = 3,
     extraBottomPadding: Dp = 0.dp
 ) {
-    val awayFromTop by remember(listState, firstVisibleItemThreshold) {
-        derivedStateOf { listState.firstVisibleItemIndex >= firstVisibleItemThreshold }
+    val awayFromTop by remember(listState) {
+        derivedStateOf { listState.firstVisibleItemIndex >= FIRST_VISIBLE_ITEM_THRESHOLD }
     }
     ScrollToTopButtonImpl(
         scrollable = listState,
         scrollDeltas = remember(listState) { listState.scrollDeltas() },
         awayFromTop = enabled && awayFromTop,
         scrollToTop = { listState.animateScrollToTop() },
+        backdrop = backdrop,
         modifier = modifier.align(Alignment.BottomEnd),
         extraBottomPadding = extraBottomPadding
     )
@@ -75,15 +80,17 @@ fun BoxScope.ScrollToTopButton(
 /**
  * Floating "scroll to top" button for a Column with verticalScroll, shown while the user scrolls
  * back up from further down. Place inside a Box that overlays the content.
+ *
+ * @param backdrop The content, which the button blurs.
  */
 @Composable
 fun BoxScope.ScrollToTopButton(
     scrollState: ScrollState,
+    backdrop: GlassBackdrop,
     modifier: Modifier = Modifier,
-    scrollThreshold: Dp = DefaultScrollThresholdDp,
     extraBottomPadding: Dp = 0.dp
 ) {
-    val thresholdPx = with(LocalDensity.current) { scrollThreshold.toPx().toInt() }
+    val thresholdPx = with(LocalDensity.current) { ScrollThreshold.toPx().toInt() }
     val awayFromTop by remember(scrollState, thresholdPx) {
         derivedStateOf { scrollState.value >= thresholdPx }
     }
@@ -92,6 +99,7 @@ fun BoxScope.ScrollToTopButton(
         scrollDeltas = remember(scrollState) { scrollState.scrollDeltas() },
         awayFromTop = awayFromTop,
         scrollToTop = { scrollState.animateScrollTo(0) },
+        backdrop = backdrop,
         modifier = modifier.align(Alignment.BottomEnd),
         extraBottomPadding = extraBottomPadding
     )
@@ -173,6 +181,7 @@ private fun ScrollToTopButtonImpl(
     scrollDeltas: Flow<Float>,
     awayFromTop: Boolean,
     scrollToTop: suspend () -> Unit,
+    backdrop: GlassBackdrop,
     modifier: Modifier = Modifier,
     extraBottomPadding: Dp = 0.dp
 ) {
@@ -230,6 +239,7 @@ private fun ScrollToTopButtonImpl(
             onClick = onClick,
             icon = MaterialSymbols.Rounded.Keyboard_arrow_up,
             contentDescription = label,
+            backdrop = backdrop,
             modifier = Modifier.size(Defaults.GlassButtonHeight)
         )
     }

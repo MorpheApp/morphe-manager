@@ -80,6 +80,7 @@ class ExperimentalSourceSelectionTest {
             scope = setOf(STABLE, EXPERIMENTAL),
             options = emptyMap(),
             seenPatches = bundles.patchNamesByUid(),
+            leftOutPatches = emptyMap(),
             otherBuildPatches = emptyMap()
         )
     }
@@ -88,7 +89,7 @@ class ExperimentalSourceSelectionTest {
         bundles.contributingAt(emptySet(), pickedUids = configuration.pickedSources(PACKAGE, bundles))
 
     private suspend fun reopened() = configuration.selection(
-        PACKAGE, contributing(), InstallerType.STANDARD, ApkArchitecture.UNIVERSAL
+        PACKAGE, contributing(), InstallerType.STANDARD, ApkArchitecture.UNIVERSAL, allowIncompatible = false
     )?.patches
 
     @Test

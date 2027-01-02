@@ -9,20 +9,49 @@ reorder, group, hide, and act on several apps at once, so a long list stays your
   <img src="images/common/choose-app.jpg" width="320" alt="Home screen with the list of patchable apps" />
 </p>
 
-Each card shows an app, a version, and quick status. For an app you have patched that is the
-version of the patched build; for one you have not, it is the version sitting on your device,
-next to **Not patched yet**. A small mark on the app icon appears when newer patches exist or
-when the sources support a newer version of the app, and in the second case the card shows the
-installed version followed by an arrow and the newer one. **Uninstalled** marks a patched app
-that is gone from the device.
+Each card shows an app and one line on its state:
 
-Tapping a card starts patching if the app is not patched yet, and opens the app's info
-dialog once it is, see [Updating a patched app](updating-patched-apps.md).
+| Line | What it means |
+| --- | --- |
+| **Not patched yet** | Morphe has no build of the app yet |
+| A version | The app is patched and up to date, at this version |
+| **New patches** | Newer patches are out for the version you have |
+| **Update to** a version | The sources support a newer version of the app |
+| **Uninstalled** | The patched app is gone from the device |
+| **Unpatched version installed** | A version without the patches replaced the patched one |
+| **Unverified** | Morphe could not confirm that the installed app is the build it patched |
+| **Patch hidden from the app** | The app is mounted but still opens unpatched, see [Troubleshooting](installers.md#troubleshooting) |
 
-Two gestures work directly on a card:
+While an update is out, the card ends with a button that starts it, as **Patch** on the app's page
+does.
+
+Tapping a card starts patching if the app is not patched yet, and opens the app's page once it
+is, see [Updating a patched app](updating-patched-apps.md).
+
+Two gestures work directly on a card. Drag it aside until the action under it fills with color,
+then let go:
 
 - **Swipe right** - shows the patches available for that app.
 - **Swipe left** - hides the card from the home screen.
+
+**Card swipes** in **Settings → Appearance → Home screen** changes what each direction does:
+
+| Action | What it does |
+| --- | --- |
+| **Patches** | Shows the patches available for the app |
+| **What's new** | Shows the patch notes of a patched app |
+| **Patch** | Starts patching the app, or rebuilds it if it is already patched |
+| **Add to queue** | Adds the app to the batch queue, which waits on the home screen |
+| **Open** | Opens the app if it is installed |
+| **Reinstall** | Installs the saved patched APK again after the app was uninstalled |
+| **Patch sources** | Chooses which sources patch the app. At least one always stays on |
+| **Hide** | Hides the card from the home screen |
+| **Delete** | Deletes the patched app from the device and from Morphe |
+| **Switch page** | Turns to the next page, as a swipe beside the cards does |
+| **None** | Keeps the card still |
+
+An action that has nothing to do for an app, such as **What's new** for one not patched yet, shows
+faded under the card and does not run.
 
 Long-pressing a card enters multi-select.
 
@@ -37,58 +66,66 @@ filter** panel, with three rows: **Sort**, **Filter**, and **Group**. **Sort** o
 
 | Order | What it does |
 | --- | --- |
-| **Recommended order** | Installed and pinned apps first |
-| **Manual order** | Your own order, long-press an app and use the reorder button |
+| **Recommended** | Patched and pinned apps first |
+| **Manual** | Your own order, long-press an app and use **Reorder list** |
 | **Name (A-Z)** and **(Z-A)** | Alphabetical, either direction |
-| **Patch updates first** | Apps with newer patches on top, then recommended order. A card marked only because the sources support a newer app version stays where it is |
+| **Updates first** | Apps with newer patches or a newer supported version on top |
 | **Recently patched** | The apps you patched most recently first |
 
 **Filter** narrows the list to apps you have patched, apps you have not, apps currently
-installed, apps no longer on the device, or **Clones**, the builds that carry a package name of
-their own and sit next to the original app. Filtering is temporary and leaves your order
-untouched, and the sort button stays highlighted while one is active. **Reset** in the panel
-header puts everything back to the defaults.
+installed, apps installed but not patched, apps no longer on the device, or **Clones**, the
+builds that carry a package name of their own and sit next to the original app. Filtering is
+temporary and leaves your order untouched, and the sort button stays highlighted while one is
+active. **Reset** in the panel header puts everything back to the defaults.
 
 ## Grouping
 
-**Group** in the same panel adds a switcher above the list, with:
+**Group** in the same panel splits the list, with:
 
 - **None** - one flat list.
 - **Sources** - apps grouped by the patch source that provides them, handy when you run more
   than one source.
-- **Custom** - your own categories.
+- **Categories** - your own groups.
 
-Categories are created with **Add category**, renamed, reordered, and deleted from the
-switcher. Deleting one moves its apps back to **Uncategorized**, nothing is lost. To fill a
-category, select apps and use **Move to category**.
+To fill a category, select apps, tap **Move to category**, and pick one or make a new one with
+**Add category**. Tap a category to fold it, or long-press it to rename, reorder, or delete it.
+Deleting one moves its apps back to **Uncategorized**, nothing is lost.
 
-Setting **Group** back to **None** hides the switcher but keeps your categories.
+Setting **Group** back to **None** keeps your categories for later.
 
 ## Hiding apps
 
-Swiping a card left hides it, which is useful for apps you never patch. Morphe confirms the
-first time. Hidden apps are not gone: a **Hidden apps** button at the bottom of the list
-shows them, and tapping one brings it back.
+Swiping a card left hides it, which is useful for apps you never patch. Morphe asks you to
+confirm. Hidden apps are not gone: the **Hidden** row at the end of the list opens the **Hidden
+apps** page, where a tap brings an app back. Long-press one to pick several, or tap **Show all**
+in the header to bring back every one.
 
 ## Multi-select
 
 Long-press any card to select it, then tap others to add them. The panel that appears shows
-how many are selected, with **Select all** and **Cancel** next to the count, and offers:
+how many are selected, with **Select all**, **Reorder list** and **Close** next to the count, and
+offers:
 
 - **Patch selected** - patches everything you selected in one queue, see
-  [Patching several apps at once](batch-patching.md).
+  [Patching several apps at once](batch-patching.md). While a queue is waiting, the button reads
+  **Add to queue** instead.
 - **Patch sources** - decides which of your sources the selected apps are patched from, see
   [Choosing sources per app](patch-sources.md#choosing-sources-per-app).
-- **Move to category** - while custom grouping is on.
-- **Reorder list** - drag the selected apps into place.
-- **Reinstall** and **Uninstall** - shown only when they apply to every selected app.
+- **Move to category** - while the list is grouped by categories.
+- **Reinstall** - for selected apps that are uninstalled but still have a saved patched APK.
+- **Delete** - uninstalls the selected patched apps along with their data and deletes their saved
+  patched and original APKs. Your patch selection and options are kept. To uninstall apps but
+  keep their APKs, use the [saved APKs list](storage-and-saved-data.md#saved-apks).
 - **Hide** - takes the selected cards off the home screen.
+
+**Reorder list** lets you drag the apps into place. In a grouped list it orders the apps of one
+group at a time.
 
 ## Other apps
 
 **Select other apps** in the header opens patching for apps outside the built-in list: pick any
-APK from storage, or any app already installed on the device. This is an Expert mode feature,
-in Simple mode Morphe tells you so.
+APK from storage, or any app already installed on the device. An APK shared to Morphe from
+another app starts the same way, but only in Expert mode.
 
 Patching such an app only makes sense with universal patches, or with a source that declares
 support for it.
@@ -100,6 +137,8 @@ support for it.
 - **Re-patch notice** - the banner above the list when patched apps have fallen behind, see
   [When patches move on](batch-patching.md#when-patches-move-on). It can be turned off in the
   same place.
+- **More apps card** - the card under the apps that leads to community patches, also in the same
+  place.
 - **App icons and colors** on the cards come from the app itself or from the patch source's
   metadata.
 

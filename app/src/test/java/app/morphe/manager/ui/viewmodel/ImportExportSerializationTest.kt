@@ -8,7 +8,9 @@ package app.morphe.manager.ui.viewmodel
 import app.morphe.manager.domain.backup.BundleSnapshot
 import app.morphe.manager.domain.backup.PatchBundleDataExportFile
 import app.morphe.manager.domain.backup.SettingsExporter
+import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.domain.manager.PreferencesManager
+import app.morphe.manager.domain.manager.SettingsSection
 import kotlin.test.*
 
 /**
@@ -81,6 +83,36 @@ class ImportExportSerializationTest {
         assertEquals(true, channel("""{"bundlePrereleasesEnabled": ["0", "123"]}"""))
         assertEquals(false, channel("""{"bundlePrereleasesEnabled": ["123"]}"""))
         assertNull(channel("{}"))
+    }
+
+    @Test
+    fun `card swipes go with the home screen and are left alone by older backups`() {
+        val swipes = PreferencesManager.SettingsSnapshot(
+            swipeTowardStart = HomeSwipeAction.WHATS_NEW,
+            swipeTowardEnd = HomeSwipeAction.QUEUE
+        )
+        val home = settingsJson.decodeFromString<PreferencesManager.SettingsSnapshot>(
+            settingsJson.encodeToString(swipes.restrictedTo(setOf(SettingsSection.HOME)))
+        )
+        assertEquals(HomeSwipeAction.WHATS_NEW, home.swipeTowardStart)
+        assertEquals(HomeSwipeAction.QUEUE, home.swipeTowardEnd)
+
+        assertNull(swipes.restrictedTo(setOf(SettingsSection.APPEARANCE)).swipeTowardStart)
+        assertNull(settingsJson.decodeFromString<PreferencesManager.SettingsSnapshot>("{}").swipeTowardEnd)
+    }
+
+    @Test
+    fun `the games button goes with the patcher it is set on`() {
+        val snapshot = PreferencesManager.SettingsSnapshot(showGamesButton = false)
+        assertEquals(false, snapshot.restrictedTo(setOf(SettingsSection.PATCHING)).showGamesButton)
+        assertNull(snapshot.restrictedTo(setOf(SettingsSection.APPEARANCE)).showGamesButton)
+    }
+
+    @Test
+    fun `hiding buttons on scroll goes with the appearance`() {
+        val snapshot = PreferencesManager.SettingsSnapshot(hideButtonsOnScroll = false)
+        assertEquals(false, snapshot.restrictedTo(setOf(SettingsSection.APPEARANCE)).hideButtonsOnScroll)
+        assertNull(snapshot.restrictedTo(setOf(SettingsSection.HOME)).hideButtonsOnScroll)
     }
 
     @Test

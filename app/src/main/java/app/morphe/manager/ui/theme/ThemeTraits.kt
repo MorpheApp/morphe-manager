@@ -11,13 +11,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.morphe.manager.domain.manager.GLASS_BLUR_DEFAULT
+import app.morphe.manager.domain.manager.GlassStyle
 
 /**
  * How the appearance settings dress every screen beyond the color scheme itself. Components read
@@ -26,14 +26,16 @@ import androidx.compose.ui.unit.dp
  * @param monochrome Whether the monochrome style flattens the app's accent-heavy visuals into neutral tokens.
  * @param colorAccents Whether apps and sources wear their own colors, or the theme's accent instead.
  * @param outlines Whether cards, panels and buttons draw a hairline edge around them.
- * @param blur Whether headers, bars and panels blur what scrolls under them.
+ * @param glass How headers, bars and panels treat what scrolls under them.
+ * @param glassBlur How much liquid glass blurs it, in percent of what frosted glass does.
  */
 @Immutable
 data class ThemeTraits(
     val monochrome: Boolean = false,
     val colorAccents: Boolean = true,
     val outlines: Boolean = true,
-    val blur: Boolean = true
+    val glass: GlassStyle = GlassStyle.FROSTED,
+    val glassBlur: Int = GLASS_BLUR_DEFAULT
 )
 
 val LocalThemeTraits = staticCompositionLocalOf { ThemeTraits() }
@@ -93,12 +95,27 @@ object ThemeTraitsDefaults {
     fun outline(color: Color, width: Dp): BorderStroke? =
         if (traits.outlines) BorderStroke(width, color) else null
 
-    /** Whether a surface floating over content blurs it, or stands solid where the settings say not to. */
+    /** How a surface floating over content treats it, as far as the platform can draw the picked style. */
     @Composable
-    fun blur(): Boolean = traits.blur
+    fun glassStyle(): GlassStyle = traits.glass.supportedOn()
+
+    /** Blur of liquid glass, for which frosted glass has [frosted]. */
+    @Composable
+    fun liquidBlur(frosted: Dp): Dp = frosted * (traits.glassBlur / 100f)
+
+    /** Whether surfaces draw a decorative edge, for one that cannot take it from [outline]. */
+    @Composable
+    fun hasOutlines(): Boolean = traits.outlines
 
     @Composable
     fun cardElevation(base: Dp): Dp = if (traits.monochrome) 0.dp else base
+
+    /**
+     * Elevation of a panel that takes up most of the screen, whose tint would leave little of a
+     * pure black theme black.
+     */
+    @Composable
+    fun panelElevation(base: Dp): Dp = if (MaterialTheme.colorScheme.surface == Color.Black) 0.dp else base
 
     /** Divider between the rows of a card, tinted after the theme unless monochrome keeps it neutral. */
     @Composable
@@ -117,24 +134,4 @@ object ThemeTraitsDefaults {
      */
     @Composable
     fun textShadow(base: Shadow): Shadow? = if (traits.monochrome) null else base
-
-    /**
-     * Solid neutral fill in monochrome mode, gradient fill otherwise. Used by
-     * decorative circular icons that would otherwise carry a colored gradient.
-     */
-    @Composable
-    fun iconBackground(gradient: List<Color>): Brush =
-        if (traits.monochrome) {
-            SolidColor(MaterialTheme.colorScheme.primaryContainer)
-        } else {
-            Brush.linearGradient(gradient)
-        }
-
-    /**
-     * Paired with [iconBackground], which fills these icons with the primary container. Primary
-     * itself sits too close to that fill once a custom accent derives both from one color.
-     */
-    @Composable
-    fun iconTint(base: Color): Color =
-        if (traits.monochrome) MaterialTheme.colorScheme.onPrimaryContainer else base
 }

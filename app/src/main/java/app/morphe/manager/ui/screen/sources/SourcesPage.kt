@@ -10,10 +10,8 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.*
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -24,20 +22,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.*
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.hasPrereleaseChannel
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isDefault
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.usesPrerelease
-import app.morphe.manager.domain.bundles.RemoteUrlCheck
 import app.morphe.manager.domain.manager.SourceBundleSortMode
 import app.morphe.manager.domain.manager.SourceGrouping
 import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.ui.model.BundleChangelogRequest
 import app.morphe.manager.ui.model.CategoryGroup
+import app.morphe.manager.ui.model.ChangelogRequest
 import app.morphe.manager.ui.model.SourceFilterMode
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.screen.home.*
-import app.morphe.manager.ui.screen.patcher.IncompatiblePatcherVersionDialog
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.CategoryActions
 import app.morphe.manager.ui.viewmodel.HomeViewModel
@@ -63,6 +61,7 @@ private val SourceShimmerRows = (0 until 4).toList()
  * @param onboardingState Set while the tour runs, which points into the first source.
  * @param alertsHeight How far down the alerts reach under the header, which the list starts below.
  * @param onHeaderHeightChange Told the header's height, for the alerts floating over the page below it.
+ * @param onOpen Opens another screen, such as what a source holds.
  * @param onSourceAdded Called once sources are submitted from the add source panel.
  */
 @Composable
@@ -73,6 +72,7 @@ fun SourcesPage(
     onboardingState: OnboardingState? = null,
     alertsHeight: () -> Dp = { 0.dp },
     onHeaderHeightChange: (Dp) -> Unit = {},
+    onOpen: (Screen) -> Unit = {},
     onSourceAdded: () -> Unit = {}
 ) {
 
@@ -107,6 +107,7 @@ fun SourcesPage(
         onboardingState = onboardingState,
         alertsHeight = alertsHeight,
         onHeaderHeightChange = onHeaderHeightChange,
+        onOpen = onOpen,
         addSourcePanel = {
             AddSourcePanel(
                 visible = state.isAddingSource,
@@ -136,14 +137,10 @@ fun SourcesPage(
                 homeViewModel.sources.updateSources(bundles.filterIsInstance<RemotePatchBundle>())
             }
         },
-        onRename = { bundle ->
-            homeViewModel.sources.bundleToRename = bundle
-            homeViewModel.sources.showRenameBundleDialog = true
-        },
+        onRename = homeViewModel.sources::renameSource,
         onReorder = homeViewModel.sources::reorderSources,
         onSetUsePrerelease = homeViewModel.sources::setUsePrerelease,
         onSetUseExperimentalVersions = homeViewModel.sources::setUseExperimentalVersions,
-        onTrustSigningKey = homeViewModel.sources::trustNewSigningKey,
         onSortModeChange = homeViewModel.sourceList::setSortMode,
         onGroupingChange = homeViewModel.sourceList::setGrouping,
         categories = homeViewModel.sourceList.categories,
@@ -160,16 +157,16 @@ private fun SourcesPageContent(
     onboardingState: OnboardingState?,
     alertsHeight: () -> Dp,
     onHeaderHeightChange: (Dp) -> Unit,
+    onOpen: (Screen) -> Unit,
     addSourcePanel: @Composable () -> Unit,
     onDelete: (List<PatchBundleSource>) -> Unit,
     // Flips each source, on or off
     onToggleEnabled: (List<PatchBundleSource>) -> Unit,
     onUpdate: (List<PatchBundleSource>) -> Unit,
-    onRename: (PatchBundleSource) -> Unit,
+    onRename: (PatchBundleSource, String) -> Unit,
     onReorder: (List<Int>) -> Unit,
     onSetUsePrerelease: (List<PatchBundleSource>, Boolean) -> Unit,
     onSetUseExperimentalVersions: (List<PatchBundleSource>, Boolean) -> Unit,
-    onTrustSigningKey: (RemotePatchBundle) -> Unit,
     onSortModeChange: (SourceBundleSortMode) -> Unit,
     onGroupingChange: (SourceGrouping) -> Unit,
     categories: CategoryActions<Int>,
@@ -208,11 +205,13 @@ private fun SourcesPageContent(
             pickedFilter = SourceFilterMode.ALL
         }
     }
-    // Expanded state lifted out of LazyColumn so it survives scroll-off-screen recomposition
-    var expandedBundleUids by remember { mutableStateOf<Set<Int>>(emptySet()) }
+    // Expanded state lifted out of LazyColumn so it survives scroll-off-screen recomposition, and
+    // saved for the way back from what a card opens
+    var expandedBundleUids by rememberSaveable { mutableStateOf<Set<Int>>(emptySet()) }
 
     // Drag-and-drop state
-    val listState = rememberLazyListState()
+    val listState = state.listState
+    val listBackdrop = rememberGlassBackdrop()
     // The rows the tour points at are on the first card, which has to be in the list for them to
     // bring themselves into view
     val tourTarget = onboardingState?.target
@@ -232,13 +231,13 @@ private fun SourcesPageContent(
     // The tour points into the first source, which a collapsed category would hide
     val isGrouped = list.grouping == SourceGrouping.CATEGORIES && isSearchable && !isTourRunning
     val isManualSort = sourceSortMode == SourceBundleSortMode.MANUAL
-    // The list otherwise holds on to whichever source led it, which a new order leaves somewhere
-    // in the middle, so a new order starts the list over from its top. A search ranks its results,
-    // so every new query is a new order too, and so is a new filter or grouping. Requested in the
-    // pass that brings the order, so the list is laid out from the top at once rather than a frame
-    // later
-    val order = listOf(sourceSortMode, sourceFilter, isGrouped, search.query)
-    OnValueChange(order) { listState.requestScrollToItem(0) }
+    // A reorder closes the search as it begins, staying by what was found
+    RepositionOnNewRows(
+        state = listState,
+        query = search.query,
+        order = listOf(sourceSortMode, sourceFilter, isGrouped),
+        enabled = !state.isReordering
+    )
     val searchMatches = remember(list.search, search.query) { list.search.matches(search.query) }
     val visibleSources = remember(list, localOrder, sourceFilter, search.query, searchMatches) {
         list.arrange(localOrder, sourceFilter, search.query, searchMatches)
@@ -281,24 +280,11 @@ private fun SourcesPageContent(
         }
     }
 
-    val bundleToShowPatches = remember { mutableStateOf<PatchBundleSource?>(null) }
-    val bundleToShowApps = remember { mutableStateOf<PatchBundleSource?>(null) }
-    var bundleRequiringManagerUpdate by remember { mutableStateOf<PatchBundleSource?>(null) }
-    var bundleToTrustKey by remember { mutableStateOf<RemotePatchBundle?>(null) }
     var bundleToChangeLink by remember { mutableStateOf<RemotePatchBundle?>(null) }
-    var bundleToShowChangelogUid by remember { mutableStateOf<Int?>(null) }
-
-    // Switching branches invalidates whatever the changelog dialog is holding, so an open dialog
-    // closes rather than keeping entries from the branch that was just left
-    fun applyPrerelease(bundles: List<PatchBundleSource>, usePrerelease: Boolean) {
-        if (bundles.any { it.uid == bundleToShowChangelogUid }) {
-            bundleToShowChangelogUid = null
-        }
-        onSetUsePrerelease(bundles, usePrerelease)
-    }
+    var bundleToRename by remember { mutableStateOf<PatchBundleSource?>(null) }
 
     fun setPrerelease(bundles: List<PatchBundleSource>, usePrerelease: Boolean) {
-        if (usePrerelease) bundlesToConfirmPrerelease.value = bundles else applyPrerelease(bundles, false)
+        if (usePrerelease) bundlesToConfirmPrerelease.value = bundles else onSetUsePrerelease(bundles, false)
     }
 
     fun setExperimentalVersions(bundles: List<PatchBundleSource>, useExperimental: Boolean) =
@@ -389,7 +375,7 @@ private fun SourcesPageContent(
     // Selecting, reordering and the tour each hold the list still
     val canRefresh = !isLoadingSources && !state.isSelecting && !state.isReordering && !isTourRunning
 
-    PinnedHeaderPage(
+    PageScaffold(
         header = {
             PageHeader(
                 title = stringResource(R.string.sources),
@@ -422,7 +408,6 @@ private fun SourcesPageContent(
                 )
             }
         },
-        scrollState = listState,
         bottomBar = {
             addSourcePanel()
             ListOptionsPanel(
@@ -475,18 +460,23 @@ private fun SourcesPageContent(
                 modifier = Modifier.fillMaxWidth()
             )
         },
+        bottomInsets = WindowInsets(bottom = bottomBarHeight),
         onHeaderHeightChange = onHeaderHeightChange
-    ) { insets ->
-        // Clear of whichever floats over the list's lower edge, the navigation or the options
-        val listBottom = maxOf(bottomBarHeight, insets.bottom)
-        val reorderableState = rememberPageReorderState(listState, insets.top, listBottom) { from, to ->
+    ) {
+        val insets = LocalPageInsets.current
+        val reorderableState = rememberPageReorderState(listState, insets.top, insets.bottom) { from, to ->
             moveRow(from.index, to.index)
         }
         // Bundle cards, running on under the header and the navigation floating over the page
         val listRowResizing = remember { ListRowResizing() }
         CompositionLocalProvider(LocalListRowResizing provides listRowResizing) {
-            // A row the tour turns to comes out from under the header, the alerts and the navigation
-            ProvideBringIntoViewInsets(top = insets.top, bottom = listBottom, extraTop = alertsHeight) {
+            // A row the tour turns to or a card picked comes out from under the header, the alerts and
+            // whatever covers the lower edge
+            ProvideBringIntoViewInsets(
+                top = insets.top + Defaults.SpaceMedium,
+                bottom = insets.bottom + Defaults.SpaceMedium,
+                extraTop = alertsHeight
+            ) {
                 AppPullToRefreshBox(
                     // The cards show which sources are being updated, and the update says how it went
                     isRefreshing = false,
@@ -500,16 +490,10 @@ private fun SourcesPageContent(
                         state = listState,
                         modifier = Modifier
                             .fillMaxSize()
+                            .backdropSource(listBackdrop)
                             .verticalScrollFade(listState),
                         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium),
-                        contentPadding = remember(insets, listBottom, alertsHeight) {
-                            ListContentPadding(
-                                horizontal = insets.horizontal,
-                                top = insets.top + Defaults.SpaceMedium,
-                                bottom = listBottom + Defaults.SpaceLarge,
-                                extraTop = alertsHeight
-                            )
-                        }
+                        contentPadding = rememberListPadding(extraTop = alertsHeight)
                     ) {
                         if (isLoadingSources) {
                             items(SourceShimmerRows, key = { index -> "shimmer_$index" }) {
@@ -519,10 +503,7 @@ private fun SourcesPageContent(
 
                         if ((search.isFiltering || sourceFilter.isActive) && visibleSources.isEmpty()) {
                             item(key = "search_empty") {
-                                EmptyState(
-                                    message = stringResource(R.string.search_no_results),
-                                    icon = MaterialSymbols.Rounded.Search_off
-                                )
+                                NoSearchResults()
                             }
                         }
 
@@ -570,7 +551,6 @@ private fun SourcesPageContent(
                                 }
                             }
                             val selectOnLongPress = {
-                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                 if (state.isSelecting) toggleSelected() else state.startSelection(bundle.uid)
                             }
                             ReorderableItem(
@@ -590,15 +570,23 @@ private fun SourcesPageContent(
                                         useExperimentalVersions = useExperimentalVersions
                                     ),
                                     actions = SourceCardActions(
-                                        onPatchesClick = { bundleToShowPatches.value = bundle },
-                                        onAppsClick = { bundleToShowApps.value = bundle },
+                                        onPatchesClick = { onOpen(Screen.SourcePatches(bundle.uid, search.query)) },
+                                        onAppsClick = { onOpen(Screen.SourceApps(bundle.uid, search.query)) },
                                         onVersionClick = {
                                             if (bundle is RemotePatchBundle) {
-                                                bundleToShowChangelogUid = bundle.uid
+                                                onOpen(Screen.Changelog(ChangelogRequest(bundle.uid)))
                                             }
                                         },
-                                        onOutdatedManagerClick = { bundleRequiringManagerUpdate = bundle },
-                                        onReviewSigningKey = { (bundle as? RemotePatchBundle)?.let { bundleToTrustKey = it } },
+                                        onOutdatedManagerClick = {
+                                            onOpen(
+                                                Screen.ManagerOutdated(
+                                                    uid = bundle.uid,
+                                                    sourceName = bundle.displayTitle,
+                                                    patcherVersion = bundle.requiredPatcherVersion.orEmpty()
+                                                )
+                                            )
+                                        },
+                                        onReviewSigningKey = { onOpen(Screen.SigningKey(bundle.uid)) },
                                         // Only while nothing was downloaded, see PatchBundleRepository.changeRemoteLink
                                         onChangeLink = (bundle as? RemotePatchBundle)
                                             ?.takeIf { !it.isDefault && it.state is PatchBundleSource.State.Missing }
@@ -623,7 +611,7 @@ private fun SourcesPageContent(
                                         } else null,
                                         onDisable = { onToggleEnabled(listOf(bundle)) },
                                         onUpdate = { onUpdate(listOf(bundle)) },
-                                        onRename = { onRename(bundle) },
+                                        onRename = { bundleToRename = bundle },
                                         onDelete = { bundlesToDelete.value = listOf(bundle) }
                                     ),
                                     // Folded while reordering, so a card is dragged by its header alone
@@ -658,7 +646,9 @@ private fun SourcesPageContent(
                                         { by -> rows.indexOf(row).let { moveRow(it, it + by) } }
                                     } else null,
                                     tour = onboardingState?.takeIf { isFirstCard },
-                                    modifier = Modifier.zIndex(if (itemIsDragging) 1f else 0f)
+                                    modifier = Modifier
+                                        .zIndex(if (itemIsDragging) 1f else 0f)
+                                        .risesOverPanel(state.selection.latest == bundle.uid)
                                 )
                             }
                         }
@@ -667,22 +657,17 @@ private fun SourcesPageContent(
             }
         }
 
-        ListScrollbar(
+        PageScrollIndicators(
             listState = listState,
-            modifier = Modifier.padding(insets.scrollbarPadding(bottom = listBottom)),
+            backdrop = listBackdrop,
             alphabetTargets = sourceScrollTargets,
-            alphabetMode = alphabetScrollMode
-        )
-
-        ScrollToTopButton(
-            listState = listState,
-            enabled = !state.isReordering,
-            extraBottomPadding = listBottom
+            alphabetMode = alphabetScrollMode,
+            scrollToTop = !state.isReordering
         )
     }
 
     // Delete confirmation dialog: one source is shown as itself, several are listed by name
-    DialogHost(target = bundlesToDelete.value.takeIf { it.isNotEmpty() }) { bundles ->
+    bundlesToDelete.value.takeIf { it.isNotEmpty() }?.let { bundles ->
         val single = bundles.singleOrNull()
         ConfirmDialog(
             title = stringResource(R.string.delete),
@@ -709,7 +694,7 @@ private fun SourcesPageContent(
     }
 
     // Pre-release enable confirmation dialog, which a selection waits on as it does when deleting
-    DialogHost(target = bundlesToConfirmPrerelease.value.takeIf { it.isNotEmpty() }) { bundles ->
+    bundlesToConfirmPrerelease.value.takeIf { it.isNotEmpty() }?.let { bundles ->
         ConfirmDialog(
             title = stringResource(R.string.sources_prerelease_warning_title),
             message = stringResource(R.string.sources_prerelease_warning_message),
@@ -718,7 +703,7 @@ private fun SourcesPageContent(
             onDismiss = { bundlesToConfirmPrerelease.value = emptyList() },
             onConfirm = {
                 bundlesToConfirmPrerelease.value = emptyList()
-                applyPrerelease(bundles, true)
+                onSetUsePrerelease(bundles, true)
                 state.exitSelection()
             }
         )
@@ -728,71 +713,37 @@ private fun SourcesPageContent(
         state = state.categoryDialogs,
         actions = categories,
         categories = list.categoryState.categories,
+        counted = R.plurals.source_count,
         nameDescription = R.string.sources_category_name_description,
         deleteMessage = R.string.sources_category_delete_moves_sources,
         selection = { state.selection.keys.toSet() },
         onSelectionMoved = state::exitSelection
     )
 
-    // New signing key confirmation dialog
-    DialogHost(target = bundleToTrustKey) { bundle ->
-        SigningKeyTrustDialog(
-            bundle = bundle,
-            trustedKey = bundle.signingKeyFingerprint,
-            newKey = (metadataFetchErrors[bundle.uid] as? PatchBundleSignerChangedException)?.signerFingerprint,
-            onTrust = {
-                bundleToTrustKey = null
-                onTrustSigningKey(bundle)
-            },
-            onDismiss = { bundleToTrustKey = null }
+    bundleToRename?.let { bundle ->
+        RenameSourceDialog(
+            initialValue = bundle.displayTitle,
+            isTaken = { name -> sources.any { it.uid != bundle.uid && it.displayName.equals(name, ignoreCase = true) } },
+            onDismiss = { bundleToRename = null },
+            onConfirm = { name ->
+                bundleToRename = null
+                onRename(bundle, name)
+            }
         )
     }
 
     // Link change dialog, for a source that could not download from the link it was added with
-    DialogHost(target = bundleToChangeLink) { bundle ->
+    bundleToChangeLink?.let { bundle ->
         ChangeSourceLinkDialog(
             initialValue = bundle.typedLink.bareLink(),
             onCheckUrl = { onCheckChangedLink(it, bundle) },
-            onDismissRequest = { bundleToChangeLink = null },
+            onDismiss = { bundleToChangeLink = null },
             onConfirm = { url ->
                 bundleToChangeLink = null
                 onChangeLink(bundle, url)
             }
         )
     }
-
-    // Patches dialog
-    DialogHost(target = bundleToShowPatches.value) { src ->
-        BundlePatchesDialog(
-            onDismissRequest = { bundleToShowPatches.value = null },
-            src = src,
-            initialQuery = search.query
-        )
-    }
-
-    DialogHost(target = bundleToShowApps.value) { src ->
-        SourceAppsDialog(
-            onDismissRequest = { bundleToShowApps.value = null },
-            src = src,
-            initialQuery = search.query
-        )
-    }
-
-    // Outdated manager dialog, shared with the pre-flight check done when patching starts
-    DialogHost(target = bundleRequiringManagerUpdate) { bundle ->
-        IncompatiblePatcherVersionDialog(
-            bundleName = bundle.displayTitle,
-            requiredVersion = bundle.requiredPatcherVersion.orEmpty(),
-            onDismiss = { bundleRequiringManagerUpdate = null }
-        )
-    }
-
-    // Changelog dialog
-    BundleChangelogHost(
-        request = bundleToShowChangelogUid?.let { BundleChangelogRequest(it) },
-        sources = sources,
-        onDismissRequest = { bundleToShowChangelogUid = null }
-    )
 }
 
 /**

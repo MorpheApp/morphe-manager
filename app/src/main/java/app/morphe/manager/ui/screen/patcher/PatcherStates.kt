@@ -11,6 +11,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -25,6 +26,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
@@ -36,12 +38,12 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.patcher.patch.PatchSourceRef
-import app.morphe.manager.ui.screen.shared.*
+import app.morphe.manager.ui.model.InstallState
 import app.morphe.manager.ui.screen.home.mark
-import app.morphe.manager.ui.viewmodel.InstallViewModel.InstallState
-import app.morphe.patcher.patch.FormFactor
+import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.labelRes
 import app.morphe.manager.util.withVersionPrefix
+import app.morphe.patcher.patch.FormFactor
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import com.composables.icons.materialsymbols.roundedfilled.*
@@ -60,12 +62,6 @@ enum class PatcherState {
             false -> FAILED
         }
     }
-}
-
-/** The failure the error dialog is open on. */
-enum class PatcherFailure {
-    PATCHING,
-    INSTALL
 }
 
 /**
@@ -115,11 +111,8 @@ private fun installStatus(
         tone = SemanticTone.Error,
         icon = MaterialSymbols.RoundedFilled.Priority_high,
         label = R.string.patcher_conflict_title,
-        subtitle = when {
-            installState.permissionHolders.isNotEmpty() -> R.string.patcher_conflict_permissions_subtitle
-            !installState.canUninstall -> R.string.patcher_conflict_unremovable_subtitle
-            else -> R.string.patcher_conflict_subtitle
-        }
+        // Explained in full in its place, as the explanation of the [ResultScreen]
+        subtitle = null
     )
     installState is InstallState.Error -> ResultStatus(
         tone = SemanticTone.Error,
@@ -144,7 +137,7 @@ private fun ResultStatus.color(): Color =
 /** Font scale from which the result screen condenses its header to leave room for the rest. */
 private const val CONDENSED_HEADER_FONT_SCALE = 1.3f
 
-/** Lines an error takes on the result screen before the rest of it is left to the error dialog. */
+/** Lines an error takes on the result screen before the rest of it is left to its own page. */
 private const val ERROR_NOTICE_LINES = 3
 
 /** The package a thrown error's class is qualified with, as in `app.morphe.patcher.patch.`. */
@@ -153,7 +146,7 @@ private val ExceptionPackage = Regex("""^(?:[a-z_][\w$]*\.)+(?=[A-Z][\w$]*:)""")
 /**
  * The error with its class named without the package, which would take most of the first of the
  * few lines the result screen gives it. The class itself stays, as some errors mean little
- * without it, and the error dialog still carries the whole of it.
+ * without it, and the page on the failure still carries the whole of it.
  */
 private fun String.withShortExceptionName(): String = replaceFirst(ExceptionPackage, "")
 
@@ -231,13 +224,10 @@ fun PatchingSuccess(
         summary = summary,
         warningCount = warningCount,
         onReportClick = onReportClick,
-        notices = {
-            val foreignMark = foreignFormFactor?.mark()
-            ResultNotice(
-                text = foreignMark?.let { stringResource(R.string.patcher_built_for_other_device, stringResource(it.label)) },
-                tone = SemanticTone.Warning,
-                icon = foreignMark?.icon ?: MaterialSymbols.Rounded.Warning
-            )
+        explanation = (installState as? InstallState.Conflict)?.hint?.text(LocalResources.current),
+        // Nothing in it helps with a conflict, and it comes back once the app installs
+        showsSummary = installState !is InstallState.Conflict,
+        problem = {
             ResultNotice(
                 text = (installState as? InstallState.Error)?.message,
                 tone = SemanticTone.Error,
@@ -245,12 +235,14 @@ fun PatchingSuccess(
                 maxLines = ERROR_NOTICE_LINES,
                 overflowAction = NoticeAction(stringResource(R.string.patcher_error_details), installActions.onShowInstallError)
             )
+            FoldingContent((installState as? InstallState.Conflict)?.keys) { KeyComparison(it) }
+        },
+        notices = {
+            val foreignMark = foreignFormFactor?.mark()
             ResultNotice(
-                text = (installState as? InstallState.Conflict)?.let {
-                    it.hint(R.string.patcher_conflict_hint).let { hint -> stringResource(hint.res, *hint.args.toTypedArray()) }
-                },
-                tone = SemanticTone.Error,
-                icon = MaterialSymbols.Rounded.Warning
+                text = foreignMark?.let { stringResource(R.string.patcher_built_for_other_device, stringResource(it.label)) },
+                tone = SemanticTone.Warning,
+                icon = foreignMark?.icon ?: MaterialSymbols.Rounded.Warning
             )
             ResultNotice(
                 text = stringResource(R.string.patcher_patches_excluded_for_installer, excludedPatches.joinToString())
@@ -317,9 +309,9 @@ fun PatchingFailed(
         summary = summary,
         warningCount = warningCount,
         onReportClick = onReportClick,
-        notices = {
+        problem = {
             // The notice opens the whole error, so a long one is only cut short here. Shown even
-            // without a message, as the error dialog still has the diagnostics to offer
+            // without a message, as the page behind it still has the diagnostics to offer
             ResultNotice(
                 text = errorMessage?.rootCause()?.withShortExceptionName()?.takeIf { it.isNotBlank() }
                     ?: stringResource(R.string.patcher_unknown_error),
@@ -356,8 +348,8 @@ fun PatchingFailed(
 }
 
 /**
- * The layout every result shares: the app under its [status], what was patched, the [notices] on
- * how it went and the [actions] it leaves.
+ * The layout every result shares: the app under its [status] and the [explanation] of it, the
+ * [problem] that stopped it, what was patched, the [notices] on how it went and the [actions] it leaves.
  */
 @Composable
 private fun ResultScreen(
@@ -365,9 +357,12 @@ private fun ResultScreen(
     summary: PatchedAppSummary,
     warningCount: Int?,
     onReportClick: () -> Unit,
-    notices: @Composable () -> Unit,
     actions: (@Composable () -> Unit)?,
-    bottomBar: @Composable ColumnScope.(horizontalPadding: Dp) -> Unit
+    bottomBar: @Composable ColumnScope.(horizontalPadding: Dp) -> Unit,
+    explanation: String? = null,
+    showsSummary: Boolean = true,
+    problem: @Composable () -> Unit = {},
+    notices: @Composable () -> Unit = {}
 ) {
     val windowSize = rememberWindowSize()
     // A large font or a short window would leave the full header most of the room, and the
@@ -379,9 +374,13 @@ private fun ResultScreen(
 
     ResultLayout(
         windowSize = windowSize,
-        header = { ResultHeader(status, summary, windowSize, condensed) },
+        header = { ResultHeader(status, explanation, summary, windowSize, condensed) },
         details = {
-            ResultSummary(summary, warningCount, onReportClick)
+            // Ahead of the summary, which would push it out of view
+            problem()
+            FoldingVisibility(visible = showsSummary) {
+                ResultSummary(summary, warningCount, onReportClick)
+            }
             notices()
         },
         actions = actions,
@@ -410,7 +409,7 @@ private fun ResultLayout(
             .navigationBarsPadding()
     ) {
         if (isLandscape()) {
-            // Each column as wide as a dialog's pane
+            // Each column as wide as a page's pane
             Row(
                 modifier = Modifier
                     .weight(1f)
@@ -562,27 +561,37 @@ private fun Modifier.resultPulse(color: Color, from: Dp): Modifier {
  * a smaller icon beside the rest, for a screen with little height to give it.
  */
 @Composable
-private fun ResultHeader(status: ResultStatus, app: PatchedAppSummary, windowSize: WindowSize, condensed: Boolean) {
+private fun ResultHeader(
+    status: ResultStatus,
+    explanation: String?,
+    app: PatchedAppSummary,
+    windowSize: WindowSize,
+    condensed: Boolean
+) {
     val phone = windowSize.widthSizeClass == WindowWidthSizeClass.Compact
     val nameStyle = MaterialTheme.typography.run { if (phone && !condensed) headlineMedium else headlineSmall }
         .copy(color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.SemiBold)
 
     if (condensed) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            // The status mark overhangs the icon, so the gap is measured from the mark
-            horizontalArrangement = Arrangement.spacedBy(windowSize.itemSpacing + IconMarkOverhang),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            ResultIcon(status, app, iconSize = 64.dp)
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
+        Column(verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                // The status mark overhangs the icon, so the gap is measured from the mark
+                horizontalArrangement = Arrangement.spacedBy(windowSize.itemSpacing + IconMarkOverhang),
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                ResultBadge(status)
-                ResultName(app, nameStyle, maxLines = 2)
-                ResultSubtitle(status, TextAlign.Start)
+                ResultIcon(status, app, iconSize = 64.dp)
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
+                ) {
+                    ResultBadge(status)
+                    ResultName(app, nameStyle, maxLines = 2)
+                    if (explanation == null) ResultSubtitle(status, null, TextAlign.Start)
+                }
             }
+            // Too long for the room left beside the icon
+            if (explanation != null) ResultSubtitle(status, explanation, TextAlign.Start)
         }
         return
     }
@@ -591,14 +600,16 @@ private fun ResultHeader(status: ResultStatus, app: PatchedAppSummary, windowSiz
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(windowSize.itemSpacing)
     ) {
-        ResultIcon(status, app, iconSize = if (phone) 112.dp else 96.dp)
+        ResultIcon(status, app, iconSize = if (phone) ResultIconSize else 96.dp)
         ResultBadge(status)
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall)
+            verticalArrangement = Arrangement.spacedBy(
+                if (explanation == null) Defaults.SpaceExtraSmall else Defaults.SpaceSmall
+            )
         ) {
             ResultName(app, nameStyle, maxLines = 1)
-            ResultSubtitle(status, TextAlign.Center)
+            ResultSubtitle(status, explanation, TextAlign.Center)
         }
     }
 }
@@ -633,11 +644,11 @@ private fun ResultBadge(status: ResultStatus) {
     }
 }
 
-/** The line under the app's name, for the results that have one. */
+/** The [explanation] of the result under the app's name, or its status's own line where it has one. */
 @Composable
-private fun ResultSubtitle(status: ResultStatus, textAlign: TextAlign) {
+private fun ResultSubtitle(status: ResultStatus, explanation: String?, textAlign: TextAlign) {
     CrossfadeText(
-        text = status.subtitle?.let { stringResource(it) },
+        text = explanation ?: status.subtitle?.let { stringResource(it) },
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = textAlign,
@@ -823,6 +834,7 @@ private fun InstallActions(
                         else -> MaterialSymbols.Rounded.Install_mobile
                     },
                     failed = failed,
+                    erases = conflictPackageName != null,
                     busy = isInstalling,
                     onClick = {
                         when {
@@ -865,7 +877,7 @@ private fun InstallActions(
         }
 
         FoldingVisibility(visible = (installState as? InstallState.Conflict)?.canIgnoreSignatureMismatch == true) {
-            AppDialogOutlinedButton(
+            AppOutlinedButton(
                 text = stringResource(R.string.install_ignore_signature),
                 onClick = actions.onIgnoreSignatureMismatch,
                 modifier = Modifier.fillMaxWidth()
@@ -877,7 +889,8 @@ private fun InstallActions(
 /**
  * The action a result leads to, as wide as the panel above it. Solid in the app's color, the one
  * the screen wears, or the theme where there is none. Once [failed] it takes the error notice's
- * tonal fill instead, so the error itself stays the loudest thing on the screen.
+ * tonal fill instead, so the error itself stays the loudest thing on the screen. One that [erases]
+ * the app's data is only outlined, so it does not read as the way on.
  */
 @Composable
 private fun ResultActionButton(
@@ -887,17 +900,21 @@ private fun ResultActionButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = Defaults.PillShape,
+    erases: Boolean = false,
     busy: Boolean = false,
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }
 ) {
     val accent = LocalAccent.current ?: MaterialTheme.colorScheme.primary
-    val buttonColors = if (failed) {
-        ButtonDefaults.buttonColors(
+    val buttonColors = when {
+        erases -> ButtonDefaults.buttonColors(
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.error
+        )
+        failed -> ButtonDefaults.buttonColors(
             containerColor = SemanticTone.Error.container,
             contentColor = SemanticTone.Error.content
         )
-    } else {
-        ButtonDefaults.buttonColors(containerColor = accent, contentColor = appAccentContent(accent))
+        else -> ButtonDefaults.buttonColors(containerColor = accent, contentColor = appAccentContent(accent))
     }
 
     Button(
@@ -909,14 +926,12 @@ private fun ResultActionButton(
             .heightIn(min = PatcherActionHeight),
         shape = rememberPressShape(interactionSource, shape, enabled = !busy),
         colors = buttonColors,
+        // Drawn by its edge alone, so it keeps one whatever the outlines setting says
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)).takeIf { erases },
         contentPadding = PaddingValues(horizontal = Defaults.SpaceExtraLarge, vertical = Defaults.SpaceMedium)
     ) {
         if (busy) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(24.dp),
-                color = LocalContentColor.current,
-                strokeWidth = 2.dp
-            )
+            InlineSpinner(color = LocalContentColor.current)
         } else {
             ThemedIcon(icon = icon, tint = LocalContentColor.current)
         }

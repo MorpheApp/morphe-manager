@@ -130,7 +130,7 @@ private fun AdaptiveProgressContent(
     val useTwoColumns = isLandscape()
 
     if (useTwoColumns) {
-        // Two-column layout for landscape, each column as wide as a dialog's pane
+        // Two-column layout for landscape, each column as wide as a page's pane
         Row(
             modifier = Modifier
                 .contentColumn(Defaults.SplitContentMaxWidth)

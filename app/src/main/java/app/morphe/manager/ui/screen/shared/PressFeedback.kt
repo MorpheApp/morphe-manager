@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import android.view.HapticFeedbackConstants
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -21,7 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.util.lerp
 
@@ -32,28 +32,6 @@ const val PressedScale = 0.97f
 private const val PressedCornerScale = 0.5f
 
 /**
- * Shared spring-based press-scale factor.
- */
-@Composable
-fun rememberPressScale(
-    interactionSource: InteractionSource,
-    enabled: Boolean = true,
-    pressedScale: Float = PressedScale,
-    label: String = "press_scale"
-): State<Float> {
-    val isPressed by interactionSource.collectIsPressedAsState()
-
-    return animateFloatAsState(
-        targetValue = if (enabled && isPressed) pressedScale else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        ),
-        label = label
-    )
-}
-
-/**
  * Sinks the node while [interactionSource] reports a press. The animated value is read inside
  * the layer, so holding a button repaints it instead of recomposing it on every frame.
  */
@@ -61,10 +39,17 @@ fun rememberPressScale(
 fun Modifier.pressScale(
     interactionSource: InteractionSource,
     enabled: Boolean = true,
-    pressedScale: Float = PressedScale,
     label: String = "press_scale"
 ): Modifier {
-    val scale = rememberPressScale(interactionSource, enabled, pressedScale, label)
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val scale = animateFloatAsState(
+        targetValue = if (enabled && isPressed) PressedScale else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = label
+    )
 
     return graphicsLayer {
         scaleX = scale.value
@@ -123,16 +108,16 @@ private data class ScaledCornerSize(val base: CornerSize, val scale: Float) : Co
 }
 
 /**
- * Wraps [onClick] so it fires a [HapticFeedbackConstants.VIRTUAL_KEY] pulse first. The
+ * Wraps [onClick] so it fires a [HapticFeedbackType.VirtualKey] pulse first. The
  * returned lambda is remembered against [onClick] so repeated recompositions keep the
  * same reference.
  */
 @Composable
 fun rememberHapticClick(onClick: () -> Unit): () -> Unit {
-    val view = LocalView.current
-    return remember(view, onClick) {
+    val haptics = LocalHapticFeedback.current
+    return remember(haptics, onClick) {
         {
-            view.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
+            haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
             onClick()
         }
     }

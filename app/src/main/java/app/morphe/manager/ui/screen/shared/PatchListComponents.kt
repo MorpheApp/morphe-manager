@@ -9,15 +9,115 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import app.morphe.manager.R
 import app.morphe.manager.ui.model.PatchEntry
+import app.morphe.manager.ui.model.SourcePatchEntries
+import com.composables.icons.materialsymbols.MaterialSymbols
+import com.composables.icons.materialsymbols.rounded.Content_copy
+import com.composables.icons.materialsymbols.rounded.Tune
+
+/**
+ * A page listing the patches of the app [appName] with their options, a tab and a page for each of
+ * the [sources] they come from, which can be copied as text.
+ *
+ * @param sources Null until read.
+ * @param listName What the patches are, such as the applied ones or the set they are saved as, told
+ *   under the name of the app.
+ */
+@Composable
+fun PatchListScaffold(
+    appName: String,
+    accentColor: Color?,
+    sources: List<SourcePatchEntries>?,
+    listName: String,
+    listIcon: ImageVector,
+    onBack: () -> Unit
+) {
+    val copyToClipboard = rememberCopyToClipboard()
+    val sourcesByUid = rememberSourcesByUid()
+    val shown = sources.orEmpty()
+    val pagerState = rememberSourcePagerState(shown.map { it.uid })
+
+    PageScaffold(
+        header = {
+            PageHeader(
+                title = appName,
+                subtitle = listOfNotNull(
+                    listName,
+                    when (shown.size) {
+                        0 -> null
+                        1 -> shown.single().name
+                        else -> pluralStringResource(R.plurals.source_count, shown.size, shown.size.toString())
+                    }
+                ).joinToString(" · "),
+                subtitleLoading = sources == null,
+                onBack = onBack
+            )
+            if (shown.size > 1) {
+                SourceTabRow(pagerState, modifier = Modifier.padding(top = Defaults.SpaceSmall)) { index, selected, onClick ->
+                    val source = shown.getOrNull(index) ?: return@SourceTabRow
+                    SourceTab(
+                        source = sourcesByUid[source.uid],
+                        name = source.name,
+                        detail = pluralStringResource(R.plurals.patch_count, source.patchCount, source.patchCount.toString()),
+                        selected = selected,
+                        onClick = onClick
+                    )
+                }
+            }
+        },
+        accentColor = accentColor,
+        alwaysShowBand = true,
+        footer = if (shown.isNotEmpty()) {
+            {
+                AppButton(
+                    text = stringResource(R.string.copy),
+                    icon = MaterialSymbols.Rounded.Content_copy,
+                    onClick = { copyToClipboard(patchListText(title = appName, sources = shown)) },
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        } else null
+    ) {
+        PageBody(loading = sources == null) {
+            if (shown.isEmpty()) {
+                PageCenter {
+                    EmptyState(
+                        message = stringResource(R.string.settings_system_no_patches_or_options),
+                        icon = MaterialSymbols.Rounded.Tune
+                    )
+                }
+                return@PageBody
+            }
+
+            SourcePager(state = pagerState, modifier = Modifier.fillMaxSize()) { index, listState, modifier ->
+                val source = shown.getOrNull(index) ?: return@SourcePager
+                PageLazyList(modifier = modifier, state = listState, showIndicators = false) {
+                    item(key = "patches") {
+                        LabeledSection(
+                            // Its tab says it already where there are several
+                            title = pluralStringResource(
+                                R.plurals.patch_count, source.patchCount, source.patchCount.toString()
+                            ).takeIf { shown.size == 1 },
+                            icon = listIcon
+                        ) { PatchEntryList(source.entries) }
+                    }
+                }
+            }
+        }
+    }
+}
 
 /**
  * [entries] in a [LabeledSection], parted by dividers. A patch's options hang under its name in a
  * quieter hand, so they read as a note to it rather than rows of their own.
  */
 @Composable
-fun PatchEntryList(entries: List<PatchEntry>) {
+private fun PatchEntryList(entries: List<PatchEntry>) {
     entries.forEachIndexed { index, entry ->
         if (index > 0) SettingsDivider()
         PatchEntryRow(entry)
@@ -29,7 +129,7 @@ private const val OPTION_KEY_MAX_FRACTION = 0.4f
 
 @Composable
 private fun PatchEntryRow(entry: PatchEntry) {
-    val textColor = dialogTextColor()
+    val textColor = MaterialTheme.colorScheme.onSurface
 
     Column(
         modifier = Modifier
@@ -70,7 +170,7 @@ private fun PatchEntryRow(entry: PatchEntry) {
                                 Text(
                                     text = formatOptionValue(value),
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = dialogSecondaryTextColor(),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier
                                         .alignByBaseline()
                                         .weight(1f)
@@ -84,11 +184,11 @@ private fun PatchEntryRow(entry: PatchEntry) {
     }
 }
 
-/** Patch lists as plain text under [title] for the clipboard, options indented under their patch as shown. */
-fun patchListText(title: String, lists: List<Pair<String?, List<PatchEntry>>>): String =
-    (listOf(title) + lists.map { [heading, entries] ->
-        listOfNotNull(heading).plus(
-            entries.flatMap { entry ->
+/** The patches of the [sources] as plain text under [title] for the clipboard, options indented under their patch as shown. */
+private fun patchListText(title: String, sources: List<SourcePatchEntries>): String =
+    (listOf(title) + sources.map { source ->
+        listOf(listOfNotNull(source.name, source.version).joinToString(" ")).plus(
+            source.entries.flatMap { entry ->
                 listOf("- ${entry.name}") + entry.options.map { [key, value] ->
                     "    $key: ${formatOptionValue(value)}"
                 }
@@ -96,38 +196,23 @@ fun patchListText(title: String, lists: List<Pair<String?, List<PatchEntry>>>): 
         ).joinToString("\n")
     }).joinToString("\n\n")
 
-/** A [SectionCard] headed by a [CardHeader], with [version] and [count] as badges. */
+/** A [SectionCard] headed by a [CardHeader] where it has a [title]. */
 @Composable
 fun LabeledSection(
     modifier: Modifier = Modifier,
     title: String? = null,
-    version: String? = null,
-    count: Int? = null,
     icon: ImageVector? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val effectiveVersion = version?.takeIf { it.isNotBlank() }
-    // Edged in the color of the dialog it sits in, as the app's other cards are
+    // Edged in the color of the page it sits on, as the app's other cards are
     SectionCard(modifier = modifier.fillMaxWidth(), accentColor = LocalAccent.current) {
         Column {
-            if (title != null || effectiveVersion != null || count != null) {
-                CardHeader(
-                    title = title,
-                    icon = icon,
-                    trailing = {
-                        effectiveVersion?.let { StatusBadge(text = it) }
-                        if (count != null) {
-                            StatusBadge(text = count.toString(), tone = SemanticTone.Primary)
-                        }
-                    }
-                )
-            }
+            if (title != null) CardHeader(title = title, icon = icon)
             Column(
                 modifier = Modifier.padding(vertical = Defaults.SpaceMedium),
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
-            ) {
-                content()
-            }
+                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
+                content = content
+            )
         }
     }
 }

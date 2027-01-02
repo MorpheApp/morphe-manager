@@ -67,8 +67,13 @@ class PreferencesManager(
     /** Whether cards, panels and buttons draw the hairline edge around them. */
     val outlines = booleanPreference("outlines", true)
 
-    /** Whether headers, bars and panels blur what scrolls under them, or stand solid over it. */
-    val blur = booleanPreference("blur", true)
+    /** Whether buttons and the navigation floating over a list slide away as it scrolls on. */
+    val hideButtonsOnScroll = booleanPreference("hide_buttons_on_scroll", true)
+
+    val glassStyle = enumPreference("glass_style", GlassStyle.FROSTED)
+
+    /** How much liquid glass blurs what is under it, in percent of what frosted glass does. */
+    val glassBlur = intPreference("glass_blur", GLASS_BLUR_DEFAULT)
     val showGreetingPhrases = booleanPreference("show_greeting_phrases", true)
 
     /** The per-app badges carry the same news, so the banner is worth turning off. */
@@ -76,6 +81,10 @@ class PreferencesManager(
 
     /** Whether the apps list ends on a card leading to the community patches for more apps. */
     val showMoreAppsCard = booleanPreference("show_more_apps_card", true)
+
+    /** What swiping an app card toward each edge does, the start being the left one in left-to-right layouts. */
+    val swipeTowardStart = enumPreference("swipe_toward_start", HomeSwipeAction.HIDE)
+    val swipeTowardEnd = enumPreference("swipe_toward_end", HomeSwipeAction.PATCHES)
 
     /** The games stay reachable from the settings, so the patcher screens can do without their button. */
     val showGamesButton = booleanPreference("show_games_button", true)
@@ -161,6 +170,12 @@ class PreferencesManager(
     val keystoreAlias = stringPreference("keystore_alias", KeystoreManager.DEFAULT)
     val keystorePass = stringPreference("keystore_pass", KeystoreManager.DEFAULT)
     val keystorePassword = stringPreference("keystore_password", "")
+
+    /** Fingerprint of the signing key last saved to a file. Never exported, as an export leaves the key out. */
+    val signingKeyCopyOf = stringPreference("signing_key_copy_of", "")
+
+    /** When it was saved, 0 before the first copy. */
+    val signingKeyCopiedAt = longPreference("signing_key_copied_at", 0L)
 
     // Automatic backups, tied to this device and the folder it was granted, so never exported
 
@@ -306,6 +321,13 @@ class PreferencesManager(
                 dataStore.edit { it.remove(legacyMeteredKey) }
             }
 
+            // The glass used to be a switch between blurred and solid
+            val legacyBlurKey = booleanPreferencesKey("blur")
+            dataStore.data.first()[legacyBlurKey]?.let { blurred ->
+                glassStyle.update(glassStyleFromBlurSwitch(blurred))
+                dataStore.edit { it.remove(legacyBlurKey) }
+            }
+
             // Auto-enable prereleases for dev versions
             if (isDevVersion() && !prereleaseAutoEnabled.get()) {
                 Log.d(LOG_TAG, "Dev version detected (${BuildConfig.VERSION_NAME}), auto-enabling prereleases")
@@ -353,6 +375,10 @@ class PreferencesManager(
         val pureBlackTheme: Boolean? = null,
         val colorAccents: Boolean? = null,
         val outlines: Boolean? = null,
+        val hideButtonsOnScroll: Boolean? = null,
+        val glassStyle: GlassStyle? = null,
+        val glassBlur: Int? = null,
+        // Read from exports older than [glassStyle], never written
         val blur: Boolean? = null,
         val customAccentColor: String? = null,
         val customThemeColor: String? = null,
@@ -388,6 +414,8 @@ class PreferencesManager(
         val bundleExperimentalVersionsEnabled: Set<String>? = null,
         val showGreetingPhrases: Boolean? = null,
         val showRepatchNotice: Boolean? = null,
+        val swipeTowardStart: HomeSwipeAction? = null,
+        val swipeTowardEnd: HomeSwipeAction? = null,
         val showGamesButton: Boolean? = null,
         val backgroundType: BackgroundType? = null,
         val randomBackgroundInterval: RandomInterval? = null,
@@ -443,6 +471,9 @@ class PreferencesManager(
                 pureBlackTheme = pureBlackTheme.takeIf { appearance },
                 colorAccents = colorAccents.takeIf { appearance },
                 outlines = outlines.takeIf { appearance },
+                hideButtonsOnScroll = hideButtonsOnScroll.takeIf { appearance },
+                glassStyle = glassStyle.takeIf { appearance },
+                glassBlur = glassBlur.takeIf { appearance },
                 blur = blur.takeIf { appearance },
                 customAccentColor = customAccentColor.takeIf { appearance },
                 customThemeColor = customThemeColor.takeIf { appearance },
@@ -476,7 +507,9 @@ class PreferencesManager(
                 bundleExperimentalVersionsEnabled = bundleExperimentalVersionsEnabled.takeIf { sources },
                 showGreetingPhrases = showGreetingPhrases.takeIf { home },
                 showRepatchNotice = showRepatchNotice.takeIf { home },
-                showGamesButton = showGamesButton.takeIf { appearance },
+                swipeTowardStart = swipeTowardStart.takeIf { home },
+                swipeTowardEnd = swipeTowardEnd.takeIf { home },
+                showGamesButton = showGamesButton.takeIf { patching },
                 backgroundType = backgroundType.takeIf { appearance },
                 randomBackgroundInterval = randomBackgroundInterval.takeIf { appearance },
                 matrixBackgroundUnlocked = matrixBackgroundUnlocked.takeIf { appearance },
@@ -513,7 +546,9 @@ class PreferencesManager(
         pureBlackTheme = pureBlackTheme.get(),
         colorAccents = colorAccents.get(),
         outlines = outlines.get(),
-        blur = blur.get(),
+        hideButtonsOnScroll = hideButtonsOnScroll.get(),
+        glassStyle = glassStyle.get(),
+        glassBlur = glassBlur.get(),
         customAccentColor = customAccentColor.get(),
         customThemeColor = customThemeColor.get(),
         appCardColorMode = appCardColorMode.get(),
@@ -543,6 +578,8 @@ class PreferencesManager(
             bundleExperimentalVersionsEnabled.get().contains(DEFAULT_SOURCE_UID.toString()),
         showGreetingPhrases = showGreetingPhrases.get(),
         showRepatchNotice = showRepatchNotice.get(),
+        swipeTowardStart = swipeTowardStart.get(),
+        swipeTowardEnd = swipeTowardEnd.get(),
         showGamesButton = showGamesButton.get(),
         backgroundType = backgroundType.get(),
         randomBackgroundInterval = randomBackgroundInterval.get(),
@@ -577,7 +614,9 @@ class PreferencesManager(
         snapshot.pureBlackTheme?.let { pureBlackTheme.value = it }
         snapshot.colorAccents?.let { colorAccents.value = it }
         snapshot.outlines?.let { outlines.value = it }
-        snapshot.blur?.let { blur.value = it }
+        snapshot.hideButtonsOnScroll?.let { hideButtonsOnScroll.value = it }
+        (snapshot.glassStyle ?: snapshot.blur?.let(::glassStyleFromBlurSwitch))?.let { glassStyle.value = it }
+        snapshot.glassBlur?.let { glassBlur.value = it.toFloat().toGlassBlur() }
         snapshot.customAccentColor?.let { customAccentColor.value = it }
         snapshot.customThemeColor?.let { customThemeColor.value = it }
         snapshot.appCardColorMode?.let { appCardColorMode.value = it }
@@ -615,6 +654,8 @@ class PreferencesManager(
         snapshot.useManagerPrereleases?.let { useManagerPrereleases.value = it }
         snapshot.showGreetingPhrases?.let { showGreetingPhrases.value = it }
         snapshot.showRepatchNotice?.let { showRepatchNotice.value = it }
+        snapshot.swipeTowardStart?.let { swipeTowardStart.value = it }
+        snapshot.swipeTowardEnd?.let { swipeTowardEnd.value = it }
         snapshot.showGamesButton?.let { showGamesButton.value = it }
         snapshot.backgroundType?.let { backgroundType.value = it }
         snapshot.randomBackgroundInterval?.let { randomBackgroundInterval.value = it }
@@ -660,6 +701,10 @@ class PreferencesManager(
 /** What the mobile data updates switch, [allowed] or not, stands for among [AutoUpdates]. */
 private fun autoUpdatesFromMeteredSwitch(allowed: Boolean) =
     if (allowed) AutoUpdates.DOWNLOAD else AutoUpdates.WIFI_ONLY
+
+/** What the blur switch, on while [blurred], stands for among [GlassStyle]. */
+private fun glassStyleFromBlurSwitch(blurred: Boolean) =
+    if (blurred) GlassStyle.FROSTED else GlassStyle.SOLID
 
 /** The installer standard builds used while [installer] stored root mount, null for any other value. */
 private fun legacyRootMountInstaller(installer: String): String? = when (installer) {

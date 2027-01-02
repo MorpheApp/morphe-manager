@@ -2,9 +2,15 @@
 <resources>
     <!-- Under the title of the contributors, how many are listed for the period picked -->
     <plurals name="contributor_count">
-        <item quantity="zero">%s lietotājs</item>
+        <item quantity="zero">%s lietotāju</item>
         <item quantity="one">%s lietotājs</item>
         <item quantity="other">%s lietotāji</item>
+    </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="zero">%s atbalstītāji Open Collective</item>
+        <item quantity="one">%s atbalstītājs Open Collective</item>
+        <item quantity="other">%s atbalstītāji Open Collective</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
@@ -13,7 +19,7 @@
         <item quantity="other">+%s commiti</item>
     </plurals>
     <plurals name="patch_count">
-        <item quantity="zero">%s labojums</item>
+        <item quantity="zero">%s patchu</item>
         <item quantity="one">%s labojums</item>
         <item quantity="other">%s labojumi</item>
     </plurals>
@@ -29,7 +35,7 @@
         <item quantity="other">%s bibliotēkas</item>
     </plurals>
     <plurals name="option_count">
-        <item quantity="zero">%s labojuma iespēja</item>
+        <item quantity="zero">%s patchu iespēju</item>
         <item quantity="one">%s labojuma iespēja</item>
         <item quantity="other">%s labojuma iespējas</item>
     </plurals>
@@ -51,15 +57,21 @@
         <item quantity="one">Pievienot %s avotu</item>
         <item quantity="other">Pievienot %s avotu</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="zero">Lāpīšanas avoti %s lietotnēm</item>
-        <item quantity="one">Lāpīšanas avoti %s lietotnei</item>
-        <item quantity="other">Lāpīšanas avoti %s lietotnēm</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="zero">%s avotu neizdevās atjaunināt</item>
+        <item quantity="one">%s avots neizdevās atjaunināt</item>
+        <item quantity="other">%s avotu neizdevās atjaunināt</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="zero">Šai lietotnei ir slēpti %s avoti. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai tos atgūtu</item>
         <item quantity="one">%s avots šai lietotnei ir slēpts. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai to atgūtu</item>
         <item quantity="other">%s avoti šai lietotnei ir slēpti. Atlasiet lietotni cilnē \"Lietotnes\" un atveriet \"Patch sources\", lai tos atgūtu</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="zero">%s atlasītie patchi ir izveidoti citām lietotnes versijām un var nestrādāt</item>
+        <item quantity="one">%s atlasītais patchis ir izveidots citām lietotnes versijām un var nestrādāt</item>
+        <item quantity="other">%s atlasītie patchi ir izveidoti citām lietotnes versijām un var nestrādāt</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="zero">%s avoti slēpti. Pieskarieties, lai rādītu</item>
@@ -75,11 +87,6 @@
         <item quantity="zero">%s kopumi</item>
         <item quantity="one">%s kopums</item>
         <item quantity="other">%s kopumi</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="zero">%s pakaujas</item>
-        <item quantity="one">%s pakauja</item>
-        <item quantity="other">%s pakaujas</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="zero">Izpildīti %s patchi</item>
@@ -116,6 +123,16 @@
         <item quantity="one">Dzēst %s lietotni?</item>
         <item quantity="other">Dzēst %s lietotnes?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="zero">Dzēstas %s lietotnes</item>
+        <item quantity="one">Dzēsta %s lietotne</item>
+        <item quantity="other">Dzēstas %s lietotnes</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="zero">Dzēst %s lietotnes?</item>
+        <item quantity="one">Dzēst %s lietotni?</item>
+        <item quantity="other">Dzēst %s lietotnes?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="zero">%s lietotnes gatavas patchošanai</item>
         <item quantity="one">%s lietotne gatava patchošanai</item>
@@ -130,13 +147,13 @@
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">
         <item quantity="zero">%s lietotnes tika pielāgotas ar brīdinājumiem</item>
-        <item quantity="one">%s lietotne tika patched ar brīdinājumiem</item>
-        <item quantity="other">%s lietotnes tika patched ar brīdinājumiem</item>
+        <item quantity="one">%s lietotne tika patchēta ar brīdinājumiem</item>
+        <item quantity="other">%s lietotnes tika patchētas ar brīdinājumiem</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="zero">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs patched</item>
-        <item quantity="one">%s lietotne tiks izlaista, līdz tai būs APK, no kuras tā varēs patched</item>
-        <item quantity="other">%s lietotnes tiks izlaistas, līdz tām būs APK, no kuras tās varēs patched</item>
+        <item quantity="zero">%s lietotnes tiks izlaistas, līdz tām būs APK, no kura tās varēs patchēt</item>
+        <item quantity="one">%s lietotne tiks izlaista, līdz tai būs APK, no kura tā varēs patchēt</item>
+        <item quantity="other">%s lietotnes tiks izlaistas, līdz tām būs APK, no kura tās varēs patchēt</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="zero">%s lietotnes rindā</item>
@@ -186,8 +203,8 @@
     </plurals>
     <plurals name="home_apps_unhide_title">
         <item quantity="zero">Atslēpt %s lietotnes?</item>
-        <item quantity="one">Atraidīt %s lietotni?</item>
-        <item quantity="other">Atraidīt %s lietotnes?</item>
+        <item quantity="one">Atslēpt %s lietotni?</item>
+        <item quantity="other">Atslēpt %s lietotnes?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="zero">%s paslēptas lietotnes</item>
@@ -234,16 +251,23 @@
         <item quantity="one">%s izmaiņa</item>
         <item quantity="other">%s izmaiņas</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="zero">%1$s no %2$s lietotnēm</item>
+        <item quantity="one">%1$s no %2$s lietotnes</item>
+        <item quantity="other">%1$s no %2$s lietotnēm</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="zero">%1$s · %2$d jaunas</item>
         <item quantity="one">%1$s · %2$d jauna</item>
         <item quantity="other">%1$s · %2$d jaunas</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="zero">%s jauni izlaidumi</item>
-        <item quantity="one">%s jauns izlaidums</item>
-        <item quantity="other">%s jauni izlaidumi</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="zero">%1$s jauni izlaidumi kopš %2$s</item>
+        <item quantity="one">%1$s jauns izlaidums kopš %2$s</item>
+        <item quantity="other">%1$s jauni izlaidumi kopš %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="zero">%d saites iespējotas</item>

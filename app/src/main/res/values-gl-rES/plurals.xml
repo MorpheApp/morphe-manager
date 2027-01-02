@@ -5,6 +5,11 @@
         <item quantity="one">%s usuario</item>
         <item quantity="other">%s usuarios</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s apoiador en Open Collective</item>
+        <item quantity="other">%s apoiadores en Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -42,13 +47,18 @@
         <item quantity="one">Engadir %s fonte</item>
         <item quantity="other">Engadir %s fontes</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Fontes de parche para %s aplicación</item>
-        <item quantity="other">Fontes de parche para %s aplicacións</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Non se puido actualizar a fonte %s</item>
+        <item quantity="other">Non se puideron actualizar as fontes %s</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">A fonte %s está oculta para esta aplicación. Selecciona a aplicación na pestana de Aplicacións e abre Fontes de parche para recuperala</item>
         <item quantity="other">As fontes %s están ocultas para esta aplicación. Selecciona a aplicación na pestana de Aplicacións e abre Fontes de parche para recuperalas</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">O parche seleccionado %s está feito para outras versións da aplicación e pode fallar</item>
+        <item quantity="other">Os %s parches seleccionados están feitos para outras versións da aplicación e poden fallar</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s fonte oculta. Toca para mostrar</item>
@@ -56,16 +66,11 @@
     </plurals>
     <plurals name="source_count">
         <item quantity="one">%s Fonte</item>
-        <item quantity="other">
-%s Fontes</item>
+        <item quantity="other">%s Fontes</item>
     </plurals>
     <plurals name="selection_set_count">
         <item quantity="one">%s conxunto</item>
         <item quantity="other">%s conxuntos</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s Paquete</item>
-        <item quantity="other">%s Paquetes</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Executar %s parche</item>
@@ -95,6 +100,14 @@
         <item quantity="one">Desinstalar %s aplicación?</item>
         <item quantity="other">Desinstalar %s aplicacións?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Eliminada %s aplicación</item>
+        <item quantity="other">Eliminadas %s aplicacións</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Eliminar %s aplicación?</item>
+        <item quantity="other">Eliminar %s aplicacións?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplicación lista para parchear</item>
         <item quantity="other">%s aplicacións listas para parchear</item>
@@ -118,7 +131,7 @@
         <item quantity="other">%s aplicacións na cola</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
-        <item quantity="one">%s notificación oculta, toca para mostrare</item>
+        <item quantity="one">%s notificación oculta, toca para mostrar</item>
         <item quantity="other">%s notificacións ocultas, toca para amostralas</item>
     </plurals>
     <plurals name="repatch_available_count">
@@ -190,14 +203,20 @@
         <item quantity="one">%s cambio</item>
         <item quantity="other">%s cambios</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s de %2$s aplicacións</item>
+        <item quantity="other">%1$s de %2$s aplicacións</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d novo</item>
         <item quantity="other">%1$s · %2$d novos</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nova versión</item>
-        <item quantity="other">%s novos lanzamentos</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nova versión dende %2$s</item>
+        <item quantity="other">%1$s novas versións dende %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d enlace activado</item>

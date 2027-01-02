@@ -64,16 +64,16 @@ fun Modifier.edgeFade(
     }
 
 /** [edgeFade] for a row that scrolls sideways, fading whichever end [scrollState] has more past. */
-fun Modifier.horizontalScrollFade(scrollState: ScrollState, length: Dp = EdgeFadeWidth): Modifier =
-    scrollFade(scrollState, length, Orientation.Horizontal)
+fun Modifier.horizontalScrollFade(scrollState: ScrollState): Modifier =
+    scrollFade(scrollState, Orientation.Horizontal)
 
 /** [edgeFade] for a column that scrolls, fading whichever end [scrollState] has more past. */
-fun Modifier.verticalScrollFade(scrollState: ScrollState, length: Dp = EdgeFadeWidth): Modifier =
-    scrollFade(scrollState, length, Orientation.Vertical)
+fun Modifier.verticalScrollFade(scrollState: ScrollState): Modifier =
+    scrollFade(scrollState, Orientation.Vertical)
 
 /** [edgeFade] for a lazy column, fading whichever end [state] has more past. */
-fun Modifier.verticalScrollFade(state: LazyListState, length: Dp = EdgeFadeWidth): Modifier = edgeFade(
-    length = length,
+fun Modifier.verticalScrollFade(state: LazyListState): Modifier = edgeFade(
+    length = EdgeFadeWidth,
     hiddenAtStart = { state.hiddenAtStart() },
     hiddenAtEnd = { state.hiddenAtEnd() },
     orientation = Orientation.Vertical
@@ -104,8 +104,8 @@ private fun LazyListState.hiddenAtEnd(): Float {
 }
 
 /** [edgeFade] for a lazy grid, fading whichever end [state] has more past. */
-fun Modifier.verticalScrollFade(state: LazyGridState, length: Dp = EdgeFadeWidth): Modifier = edgeFade(
-    length = length,
+fun Modifier.verticalScrollFade(state: LazyGridState): Modifier = edgeFade(
+    length = EdgeFadeWidth,
     hiddenAtStart = { state.hiddenAtStart() },
     hiddenAtEnd = { state.hiddenAtEnd() },
     orientation = Orientation.Vertical
@@ -126,8 +126,8 @@ private fun LazyGridState.hiddenAtEnd(): Float {
         .toFloat()
 }
 
-private fun Modifier.scrollFade(scrollState: ScrollState, length: Dp, orientation: Orientation) = edgeFade(
-    length = length,
+private fun Modifier.scrollFade(scrollState: ScrollState, orientation: Orientation) = edgeFade(
+    length = EdgeFadeWidth,
     hiddenAtStart = { scrollState.hiddenAtStart() },
     hiddenAtEnd = { (scrollState.maxValue - scrollState.value).toFloat() },
     orientation = orientation

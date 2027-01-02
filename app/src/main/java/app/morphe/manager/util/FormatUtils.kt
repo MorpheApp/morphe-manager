@@ -181,3 +181,12 @@ fun getRelativeTimeString(timestamp: Long): String {
         DateUtils.FORMAT_ABBREV_RELATIVE
     ).toString()
 }
+
+/**
+ * The text with room for a line to break after each "/" and "." a name goes on past, as a long
+ * address or package name is one word to the layout and would be cut at any letter.
+ */
+fun String.breakable(): String = replace(NAME_JOINT, "$0\u200B")
+
+// Only before a letter, so versions and sizes stay whole
+private val NAME_JOINT = Regex("[/.](?=\\p{L})")

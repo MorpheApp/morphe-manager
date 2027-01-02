@@ -33,6 +33,7 @@ import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.selection.PatchSelectionUtils.applyAvailability
+import app.morphe.manager.domain.selection.PatchSelectionUtils.selectedForOtherVersions
 import app.morphe.manager.domain.selection.SavedPatchConfiguration
 import app.morphe.manager.domain.selection.declaresPackageName
 import app.morphe.manager.patcher.patch.PatchBundleInfo
@@ -48,6 +49,7 @@ import app.morphe.manager.util.Options
 import app.morphe.manager.util.PatchSelection
 import app.morphe.manager.util.UNSPECIFIED_VERSION
 import app.morphe.patcher.patch.ApkArchitecture
+import app.morphe.patcher.patch.InstallerType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -83,7 +85,7 @@ internal suspend fun BatchApkSource.formFactor() = when (this) {
 /**
  * Turns a list of package names into a runnable batch plan.
  *
- * Every decision the interactive flow would raise a dialog for is resolved here into an item
+ * Every decision the interactive flow would ask the user about is resolved here into an item
  * state instead: a missing APK becomes [BatchItemState.NEEDS_APK], an unsupported version
  * becomes [BatchItemState.VERSION_MISMATCH], and an APK signed by someone the bundles do not
  * vouch for becomes [BatchItemState.UNVERIFIED_SIGNATURE]. The queue itself then runs without
@@ -261,7 +263,7 @@ class BatchPlanResolver(
         reresolve(item, attachedFile = file, acceptSignature = false)
 
     /**
-     * Re-resolves an app against the APK the user picked in the availability dialog. Only the
+     * Re-resolves an app against the APK the user picked among those on the device. Only the
      * order of preference changes: the file itself is still discovered the usual way.
      */
     suspend fun useSource(item: BatchPatchItem, preferInstalled: Boolean): BatchPatchItem =
@@ -340,7 +342,7 @@ class BatchPlanResolver(
          * calling that "no patches" would hide both the reason and the buttons that fix it.
          */
         fun blocked(
-            contributing: List<PatchBundleInfo.Scoped> = emptyList(),
+            bundleRefs: List<BatchBundleRef> = emptyList(),
             nothingSelected: Boolean = false
         ) = BatchPatchItem(
             target = target,
@@ -350,7 +352,7 @@ class BatchPlanResolver(
             options = emptyMap(),
             // Nothing is selected only where the defaults leave nothing, which is set up by hand
             selectedByHand = nothingSelected,
-            bundles = contributing.map { it.toRef() },
+            bundles = bundleRefs,
             experimentalVersion = support.isExperimental,
             state = when {
                 versionMismatch -> BatchItemState.VERSION_MISMATCH
@@ -379,15 +381,18 @@ class BatchPlanResolver(
             )
         if (contributing.isEmpty()) return blocked()
 
+        val apkArchitecture = source.apkArchitecture()
+        val bundleRefs = contributing.map { it.toRef(allowIncompatible, installerTypeFor(useMount), apkArchitecture) }
+
         val selection = resolveSelection(
             configurationKey = configurationKey,
             bundles = contributing,
             allowIncompatible = allowIncompatible,
             useMount = useMount,
-            apkArchitecture = source.apkArchitecture()
+            apkArchitecture = apkArchitecture
         )
 
-        if (selection.patches.values.sumOf { it.size } == 0) return blocked(contributing, nothingSelected = true)
+        if (selection.patches.values.sumOf { it.size } == 0) return blocked(bundleRefs, nothingSelected = true)
 
         val savedOptions = resolveOptions(target, configurationKey, contributing, selection.selectedByHand)
 
@@ -403,7 +408,7 @@ class BatchPlanResolver(
             selection = selection.patches,
             options = options,
             selectedByHand = selection.selectedByHand,
-            bundles = contributing.map { it.toRef() },
+            bundles = bundleRefs,
             experimentalVersion = support.isExperimental,
             versionTargets = compatibleVersions.takeUnless { versionMismatch || source.version == UNSPECIFIED_VERSION }
                 .orEmpty(),
@@ -415,7 +420,11 @@ class BatchPlanResolver(
         )
     }
 
-    private fun PatchBundleInfo.Scoped.toRef() = BatchBundleRef(
+    private fun PatchBundleInfo.Scoped.toRef(
+        allowIncompatible: Boolean,
+        installerType: InstallerType,
+        apkArchitecture: ApkArchitecture
+    ) = BatchBundleRef(
         uid = uid,
         name = name,
         version = version,
@@ -423,6 +432,10 @@ class BatchPlanResolver(
         renamingPatchNames = patches
             .filter { it.declaresPackageName }
             .mapTo(mutableSetOf()) { it.name },
+        leftOutPatchNames = patchesLeftOut(allowIncompatible),
+        otherVersionPatchNames = selectedForOtherVersions(patches.map { it to true }) {
+            it.lockState(installerType, apkArchitecture)
+        }.mapTo(mutableSetOf()) { [patch, _] -> patch.name },
         otherBuildPatchNames = otherBuildPatches
     )
 
@@ -473,8 +486,10 @@ class BatchPlanResolver(
         if (!prefs.useExpertMode.get()) return ResolvedSelection(defaults, selectedByHand = false)
 
         // Patches added to a bundle since the last run follow their own default, the same rule
-        // the expert dialog applies when it merges new patches in
-        val saved = savedConfiguration.selection(configurationKey, bundles, installerType, apkArchitecture)
+        // the expert screen applies when it merges new patches in
+        val saved = savedConfiguration.selection(
+            configurationKey, bundles, installerType, apkArchitecture, allowIncompatible
+        )
         if (saved != null && saved.patches.isNotEmpty()) {
             return ResolvedSelection(
                 saved.patches.applyAvailability(installerType, apkArchitecture, patchesByName),

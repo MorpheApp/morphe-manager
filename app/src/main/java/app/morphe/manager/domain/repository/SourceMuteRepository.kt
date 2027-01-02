@@ -9,9 +9,11 @@ import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.data.room.selection.SourceAppList
 import app.morphe.manager.data.room.selection.SourceMuteDao
 import app.morphe.manager.patcher.patch.PatchBundleInfo
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 private const val SQLITE_BIND_LIMIT = 900
 
@@ -41,28 +43,22 @@ class SourceMuteRepository(db: AppDatabase) {
         }
         .distinctUntilChanged()
 
-    /** The sources [packageName] rules out, as a flow of its own for the per-app call sites. */
-    fun mutedFor(packageName: String): Flow<Set<Int>> =
-        mutedSources.map { it[packageName].orEmpty() }.distinctUntilChanged()
-
+    /** The sources [packageName] rules out. */
     suspend fun getMutedFor(packageName: String): Set<Int> = dao.getForPackage(packageName).toSet()
 
     /** Rules every source out for [packageName] except [keepUid], out of [candidates]. */
     suspend fun keepOnly(packageName: String, keepUid: Int, candidates: Set<Int>) =
         dao.replaceForPackage(packageName, candidates - keepUid)
 
-    /** Offers every source to [packageName] again. */
-    suspend fun unmuteAll(packageName: String) = dao.replaceForPackage(packageName, emptySet())
-
-    suspend fun unmute(packageName: String, bundleUid: Int) =
-        dao.clearForPackageAndBundle(packageName, bundleUid)
-
     /**
-     * Keeps every one of [packageNames] from [bundleUid], on top of what is already ruled out. A
-     * source's app list answers this way.
+     * Offers [bundleUid] to every one of [packageNames] again, or keeps it from all of them on top
+     * of what is already ruled out. Finished even when the page asking is left meanwhile, which
+     * would cut a list off half applied.
      */
-    suspend fun muteApps(bundleUid: Int, packageNames: Collection<String>) =
-        dao.addForBundle(bundleUid, packageNames)
+    suspend fun setOffered(bundleUid: Int, packageNames: Collection<String>, offered: Boolean) =
+        withContext(NonCancellable) {
+            if (offered) unmuteApps(bundleUid, packageNames) else dao.addForBundle(bundleUid, packageNames)
+        }
 
     /** Offers [bundleUid] to every one of [packageNames] again. */
     suspend fun unmuteApps(bundleUid: Int, packageNames: Collection<String>) {
@@ -137,11 +133,6 @@ class SourceMuteRepository(db: AppDatabase) {
             current?.copy(knownApps = current.knownApps + knownApps)
                 ?: SourceAppList(bundleUid, knownApps = knownApps.toSet())
         )
-    }
-
-    suspend fun reset() {
-        dao.clear()
-        dao.clearAppLists()
     }
 }
 

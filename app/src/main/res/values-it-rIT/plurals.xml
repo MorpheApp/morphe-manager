@@ -5,6 +5,11 @@
         <item quantity="one">%s utente</item>
         <item quantity="other">%s utenti</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s sostenitore su Open Collective</item>
+        <item quantity="other">%s sostenitori su Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -42,13 +47,18 @@
         <item quantity="one">Aggiungi %s sorgente</item>
         <item quantity="other">Aggiungi %s sorgenti</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Fonti delle modifiche per %s applicazione</item>
-        <item quantity="other">Sorgenti patch per %s app</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">La sorgente %s non è stata aggiornata</item>
+        <item quantity="other">Le sorgenti %s non sono state aggiornate</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s sorgente è nascosta per questa app. Seleziona l\'app nella scheda App e apri Patch sources per ripristinarla</item>
-        <item quantity="other">%s sorgenti sono nascoste per questa app. Seleziona l\'app nella scheda App e apri Patch sources per ripristinarle</item>
+        <item quantity="one">%s sorgente è nascosta per questa app. Seleziona l\'app nella scheda App e apri Sorgenti patch per ripristinarla</item>
+        <item quantity="other">%s sorgenti sono nascoste per questa app. Seleziona l\'app nella scheda App e apri Sorgenti patch per ripristinarle</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">La patch selezionata %s è stata creata per altre versioni dell\'app e potrebbe non funzionare</item>
+        <item quantity="other">Le patch selezionate %s sono state create per altre versioni dell\'app e potrebbero non funzionare</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s sorgente nascosta. Tocca per mostrare</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s set</item>
         <item quantity="other">%s set</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pacchetto</item>
-        <item quantity="other">%s pacchetti</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Eseguita %s modifica</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">Disinstallare %s applicazione?</item>
         <item quantity="other">Disinstallare %s applicazioni?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Eliminata %s app</item>
+        <item quantity="other">Eliminate %s app</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Eliminare %s app?</item>
+        <item quantity="other">Eliminare %s app?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s applicazione pronta per la modifica</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s modifica</item>
         <item quantity="other">%s modifiche</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s di %2$s app</item>
+        <item quantity="other">%1$s di %2$s app</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d nuovo</item>
         <item quantity="other">%1$s · %2$d nuovi</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nuova versione</item>
-        <item quantity="other">%s nuove versioni</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nuova release dal %2$s</item>
+        <item quantity="other">%1$s nuove release dal %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link abilitato</item>

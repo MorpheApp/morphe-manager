@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Yamalanmamış sürüm yüklendi</string>
     <string name="home_app_status_newer_version">%s sürümüne güncelle</string>
     <string name="home_app_status_newer_patches">Yeni yamalar</string>
+    <string name="home_app_status_mount_hidden">Yama uygulamadan gizlendi</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe güncellemesi mevcut</string>
     <string name="home_update_available_subtitle">Yeni sürüm yüklenmeye hazır</string>
+    <string name="home_whats_new_subtitle">Yenilikleri görmek için dokunun</string>
+    <string name="home_manager_update_failed_subtitle">Hatanın ne olduğunu görmek için dokunun</string>
     <string name="home_blocked_source_title">Engellenen yama kaynağı algılandı</string>
     <string name="home_blocked_source_subtitle">İncelemek ve kaldırmak için dokunun</string>
     <string name="home_metadata_errors_title">Bazı yama kaynakları kullanılamıyor</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">İndirmek için dokunun</string>
     <string name="home_repatch_available_subtitle">Yeni yamalar veya uygulama sürümleri</string>
     <string name="home_repatch_available_add_subtitle">Sıraya eklemek için dokunun</string>
+    <string name="home_update_incomplete">Güncelleme tamamlanmadı</string>
     <string name="home_update_error">Güncelleme başarısız</string>
     <string name="home_update_error_subtitle">Kaynaklar güncellenirken bir sorun oluştu</string>
     <string name="home_updating_sources">Kaynaklar güncelleniyor…</string>
@@ -189,14 +193,14 @@
     <string name="sources_management_export_patches_failed">Yamalar dosyası dışa aktarılamadı</string>
     <string name="sources_management_failed_to_open_url">URL açılamadı</string>
     <string name="sources_apps">Uygulamalar</string>
-    <string name="sources_apps_description">İşaretli uygulamalar bu kaynaktan gelir. Bir uygulamayı hariç tutmak veya geri getirmek için üzerine dokunun, yamalarını görmek için kaydırın. Yama uygulamadığınız sürece, hiçbir kaynak tarafından sağlanmayan bir uygulama ana ekrandan kaldırılır</string>
+    <string name="sources_apps_description">İşaretli uygulamalar bu kaynaktan gelir. Kaynağı olmayan bir uygulama, yamalanmadığı sürece ana ekrandan kaldırılır</string>
     <string name="sources_apps_brought">Bu kaynağın getirdiği</string>
     <string name="sources_apps_left_out">Bu kaynaktan hariç tutulanlar</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
     <string name="sources_apps_stays_patched">Yamalı olarak tutuldu</string>
     <!-- Marks an app (not a patch) the source started supporting since its app list was last opened -->
     <string name="sources_apps_new">Yeni</string>
-    <string name="sources_apps_new_apps">Yeni uygulamalar getirin</string>
+    <string name="sources_apps_new_apps">Yeni uygulamaları getir</string>
     <!-- Under the Bring new apps switch in a source's app list, whichever way it is set. "It" is the patch source -->
     <string name="sources_apps_new_apps_description">Sonradan eklenen uygulamalar ana ekranda görünür</string>
     <string name="sources_management_prerelease_toggle">Ön sürüm yamalar</string>
@@ -220,6 +224,7 @@
     <string name="sources_management_metadata_unavailable_hint">En son sürüm kontrol edilemedi. Yüklenen paketle yamalama hala çalışıyor ve bir sonraki güncelleme kontrolü tekrar deneyecek</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Yama paketi indirilemedi. Kaynak URL\'si yanlış olabilir veya dosya mevcut olmayabilir</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Yama paketi indirilemedi. Kaynak URL\'si yanlış olabilir veya dosya mevcut değildir. URL\'yi değiştirmek için dokunun</string>
+    <string name="sources_management_awaits_download_hint">Yama paketi henüz indirilmedi. İndirmek için dokunun</string>
     <string name="sources_management_outdated_manager_badge">Morphe\'yi güncelleyin</string>
     <string name="sources_management_outdated_manager_hint">Bu kaynak, %1$s yama programı için oluşturulmuş, ancak Morphe %2$s, %3$s yama programını içeriyor. Bunu kullanmak için Morphe\'yi güncelleyin</string>
     <string name="sources_management_held_back_badge">Çöktü</string>
@@ -270,7 +275,8 @@
     <string name="sources_signing_key_changed_local">Bu dosya, bu kaynağın önceden kullandığı anahtar ile imzalanmamış. Güvenmek için, kaynağı silin ve dosyayı yeniden ekleyin</string>
     <string name="sources_release_incomplete_named">\'%s\' güncellenmedi çünkü en son sürümünde Morphe\'nin yükleyebileceği herhangi bir yama yok</string>
     <string name="sources_release_incomplete_local">Dosyada Morphe\'nin yükleyebileceği herhangi bir yama yok. Muhtemelen Android desteği olmadan oluşturulmuştur</string>
-    <string name="sources_signing_key_trust_title">Yeni anahtara güvenilsin mi?</string>
+    <string name="sources_signing_key_changed">İmzalama anahtarı değişti</string>
+    <string name="sources_signing_key_missing">Sürüm imzalanmamış</string>
     <string name="sources_signing_key_trust_message">Son sürüm farklı bir anahtar ile imzalı. Ya geliştirici anahtarını değiştirdi ya da bu sürümü başka birisi yayınladı. Yalnızca geliştirici yeni bir anahtar duyurduysa güvenin</string>
     <string name="sources_signing_key_trust_message_unsigned">Son sürüm imzalı değil. Ya geliştirici sürümleri imzalamayı bıraktı ya da bu sürümü başka birisi yayınladı. Yalnızca geliştirici bunu duyurduysa güvenin</string>
     <string name="sources_signing_key_trusted">Güvenilen anahtar</string>
@@ -345,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Bağlantıyı kopyala</string>
     <string name="home_download_instructions_link_copied">Bağlantı kopyalandı</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">%s APK\'sini seçin</string>
     <string name="home_file_picker_prompt_where">Tarayıcılar bunu genellikle İndirilenler klasörüne kaydeder</string>
     <string name="home_file_picker_prompt_open_apk">APK dosyasını aç</string>
     <string name="home_recommended_version">Önerilen sürüm</string>
@@ -389,9 +393,13 @@ APK'nin nereden alınacağını seçin"</string>
     <string name="expert_mode_universal_patches">Evrensel yamalar</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Uyumlu sürümler</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Seçimi kaldır</string>
     <string name="expert_mode_new_patches">Yeni</string>
     <string name="expert_mode_options_customized">Özelleştirilmiş</string>
     <string name="expert_mode_patch_required_by_installer">Seçilen yükleme hedefi için gerekli</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Yine de uygulandı, %s için gerekli</string>
     <string name="expert_mode_patch_unavailable_for_installer">Seçilen yükleme hedefi için kullanılamıyor</string>
     <string name="expert_mode_patch_unavailable_for_architecture">%s için bir APK oluşturulması gerekiyor</string>
     <string name="expert_mode_multiple_sources_warning_title">Birden fazla yama kaynağı seçildi</string>
@@ -411,21 +419,21 @@ APK'nin nereden alınacağını seçin"</string>
 
 En iyi sonuçlar için bu uygulama, &lt;b&gt;tam APK&lt;/b&gt; dosyasını yamalamanızı önerir"</string>
     <string name="home_split_apk_warning_pick_another">Başka bir APK seç</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Başka bir APK indir</string>
     <string name="home_foreign_abi_warning_title">Başka bir cihaz için APK</string>
     <string name="home_foreign_abi_warning_message">"Bu APK yalnızca bu cihazın (&lt;b&gt;%2$s&lt;/b&gt;) çalıştıramayacağı &lt;b&gt;%1$s&lt;/b&gt; için yerel koda sahiptir.
 
 Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için oluşturulmuş bir APK seçin"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Deneysel</string>
     <string name="home_dialog_unsupported_version_experimental_description">Bu sürüm deneysel destek içerir ve kararsız veya eksik olabilir</string>
-    <string name="morphe_experimental_app_version_dialog_title">Deney yapmak ister misiniz? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"&lt;b&gt;%s&lt;/b&gt;'nin bu sürümü erken deneysel desteğe sahiptir.
 
 🔧 Yamalar bu uygulama sürümü için iyileştirilirken tuhaf uygulama davranışlarıyla veya tanımlanmamış hatalarla karşılaşabilirsiniz"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">Desteklenmeyen Sürüm</string>
+    <string name="home_dialog_unsupported_version_dialog_title">Desteklenmeyen sürüm</string>
     <string name="home_dialog_unsupported_version_dialog_description">Bu APK, önerilen uygulama sürümü değil. Devam edilmesi çalışmayan bir uygulamaya neden olabilir</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Yine de devam et</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Uyumlu sürümler:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Uyumlu değil</string>
     <string name="home_version_copy">Sürümü kopyala</string>
     <string name="home_version_copied">Sürüm kopyalandı</string>
@@ -434,8 +442,8 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="home_dialog_unsupported_version_build_mismatch_description">Bu, aynı sürüme ait farklı bir yapıdır. Yamalar belirli bir yapı gerektirir</string>
     <string name="home_dialog_wrong_package_title">Yanlış paket seçildi</string>
     <string name="home_dialog_wrong_package_description">Seçilen APK, yamalamak istediğiniz uygulama için değil</string>
-    <string name="home_dialog_expected_package">Beklenen paket:</string>
-    <string name="home_dialog_selected_package">Seçilen paket:</string>
+    <string name="home_dialog_expected_package">Beklenen paket</string>
+    <string name="home_dialog_selected_package">Seçilen paket</string>
     <string name="home_outdated_patches_dialog_title">Yamalar eskimiş olabilir</string>
     <string name="home_outdated_patches_dialog_message">Daha yeni yamalar mevcut ancak henüz indirilmedi</string>
     <string name="home_outdated_patches_dialog_warning">Eskimiş yamaları kullanmak uygulamanın bozulmasına neden olabilir</string>
@@ -472,11 +480,9 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="adaptive_icon_select_image">Resim seç</string>
     <string name="adaptive_icon_change_image">Resmi değiştir</string>
     <string name="image_load_failed">Bu görsel yüklenemedi</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Başlatıcı simgesi</string>
     <string name="adaptive_icon_gesture_hint">Taşımak için sürükleyin, yeniden boyutlandırmak için kıstırın</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Önizleme</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standart</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -495,11 +501,8 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="adaptive_icon_guide_notification_body">Dosyanın kenar boşluğu ne olursa olsun, görüntünün görünür kısmından kesilir ve diğer durum çubuğu simgeleri gibi boyutlandırılır. Önizlemenin altındaki kaydırıcıyla ayarlayın. Android bunu tek renkte gösterir.</string>
     <string name="adaptive_icon_guide_monochrome_title">Temalı simge</string>
     <string name="adaptive_icon_guide_monochrome_body">Görüntüden, başlatıcı simgesiyle aynı konumda ve boyutta kesilir. Android 13 ve sonrasında, temalı simgeleri açık olan başlatıcılar onu duvar kağıdından renklendirir.</string>
-    <string name="notification_icon_preview">Bildirim</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Özel başlık oluştur</string>
-    <string name="header_creator_light_theme">Açık tema başlığı</string>
-    <string name="header_creator_dark_theme">Koyu tema başlığı</string>
     <string name="header_creator_success">Başlık başarıyla oluşturuldu</string>
     <string name="header_creator_failed">Başlık oluşturulamadı</string>
     <string name="header_creator_guide">Başlık oluşturma rehberi</string>
@@ -515,6 +518,7 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="batch_patch_planning">Sıra hazırlanıyor…</string>
     <string name="batch_patch_preparing_next">Bir sonraki uygulama hazırlanıyor…</string>
     <string name="batch_patch_progress_counter">%1$s/%2$s yamalanıyor</string>
+    <string name="batch_patch_stopped_title">Yamalama durduruldu</string>
     <string name="batch_patch_summary">%1$s yamalandı, %2$s başarısız oldu, %3$s atlandı</string>
     <string name="batch_patch_saved_hint">Yamalanmış APK\'ler kaydedildi. Şimdi veya daha sonra ana ekrandan yükleyin</string>
     <string name="batch_patch_not_kept_hint">Yamalanmış APK\'ler saklanmaz. Bu ekranı kapatmadan önce yükleyin veya dışa aktarın</string>
@@ -558,6 +562,9 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="batch_patch_in_progress">Toplu yamalama zaten çalışıyor</string>
     <string name="batch_patch_nothing_outdated">Her yamalı uygulama güncel</string>
     <string name="batch_queue_add_action">Sıraya ekle</string>
+    <string name="batch_queue_app_added">%s kuyruğa eklendi</string>
+    <string name="batch_queue_app_already_added">%s zaten kuyrukta</string>
+    <string name="batch_queue_finished_unseen">Önce tamamlanan kuyruğu kontrol edin, ardından yeni uygulamalar ekleyin</string>
     <string name="batch_queue_pending_subtitle">Gözden geçirip başlatmak için dokunun</string>
     <string name="batch_queue_clear_title">Kuyruk temizlensin mi?</string>
     <string name="batch_queue_clear_description">Tüm uygulamalar kuyruktan kaldırılacak</string>
@@ -565,13 +572,14 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="batch_queue_keep_description">Siz başlatana kadar kuyruk ana ekranda bekler</string>
     <string name="batch_queue_keep">Koru</string>
     <string name="shortcut_repatch_short">Yeniden yama</string>
-    <string name="shortcut_repatch_long">Güncel olmayan uygulamaları yeniden yama</string>
+    <string name="shortcut_repatch_long">Eski uygulamaları yeniden yamala</string>
     <string name="shortcut_check_updates_short">Güncellemeleri kontrol et</string>
     <string name="shortcut_check_updates_long">Yama güncellemelerini kontrol et</string>
     <!-- Home Screen - App Info Screen -->
     <string name="home_app_info_uninstall_title">Bu uygulama kaldırılsın mı?</string>
     <string name="home_app_info_uninstall_removes_data">Uygulama ve verileri bu cihazdan kaldırılır</string>
     <string name="batch_uninstall_confirm_body">Seçili uygulamalar cihazınızdan kalıcı olarak silinecektir</string>
+    <string name="batch_delete_confirm_body">Bu cihazda hâlâ bulunan uygulamalar, verileriyle birlikte kaldırılır. Kaydedilen yamalı ve orijinal APK\'lar da silinir</string>
     <string name="home_app_info_remove_app_warning">Bu, aşağıdakileri kalıcı olarak silecektir:</string>
     <string name="home_app_info_delete_item_database">Veri tabanı girişi</string>
     <string name="home_app_info_delete_item_patched_apk">Yamalanmış APK dosyası</string>
@@ -603,6 +611,8 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="home_app_info_not_patched_description">Morphe\'nin yamaladığı bir sürüm, yama içermeyen bir sürümle değiştirildi. Yamaları geri getirmek için tekrar yamalayın</string>
     <string name="home_app_info_mount_replaced_description">Başka bir sürüm bağlı uygulamanın yerini aldı, bu nedenle yama artık uygulanmıyor. Geri yükleme, yamalı sürümü geri getirir</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play bağlı uygulamayı güncelledi, bu nedenle yama artık uygulanmıyor. Geri yükleme, yamalı sürümü geri getirir. Google Play\'de bu uygulama için otomatik güncellemeyi kapatın, böylece yamalı kalır</string>
+    <string name="home_app_info_mount_hidden">Uygulama bağlandı ancak bağlamayı görmediği için yamalanmamış olarak çalışıyor. Uygulamayı yeniden başlatın. Eğer bu durum devam ederse, root yöneticinizde uygulama için modül bağlamayı kaldırma veya gizleme seçeneğini kapatın</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Uygulama bağlandı ancak NoMount\'un hariç tutma listesinde olduğu için yamalanmamış olarak açılıyor. Uygulamayı listeden çıkarın ve ardından yeniden başlatın</string>
     <string name="app_links_title">Desteklenen web bağlantıları</string>
     <string name="app_links_description">Android 12 ve sonraki sürümlerde, desteklenen alan adlarına ait bağlantılar, onay verilmediği sürece varsayılan olarak tarayıcınızda açılır</string>
     <string name="app_links_unverified_banner_title">Web bağlantıları doğrulanmadı</string>
@@ -640,6 +650,7 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">%1$s, %2$s olarak ayarlanmışken soruldu. Yama modu yamalamadan sonra değiştirilemez</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Bir uygulama halihazırda yamalanıyor</string>
     <string name="patcher_error_copied">Hata panoya kopyalandı</string>
     <string name="patcher_error_log">Hata günlüğü</string>
     <string name="patcher_error_technical">Teknik ayrıntılar</string>
@@ -698,10 +709,11 @@ Yamalanmış uygulama buraya yüklenmeyecektir. Bunun yerine bu cihaz için olu�
     <string name="patcher_split_step_writing">Birleştirilmiş APK\'ye yazılıyor</string>
     <string name="patcher_split_step_finalizing">Birleştirilmiş APK son haline getiriliyor</string>
     <string name="patcher_conflict_title">Paket çakışması</string>
-    <string name="patcher_conflict_subtitle">Mevcut sürümü kaldırmanız gerekiyor</string>
-    <string name="patcher_conflict_unremovable_subtitle">Mevcut sürüm buradan kaldırılamaz</string>
-    <string name="patcher_conflict_permissions_subtitle">Diğer uygulamalar, uygulamanın beyan ettiği izinlere sahip</string>
-    <string name="patcher_conflict_hint">Yamalanmış uygulama, yüklü sürümden farklı bir sertifika kullanıyor. Kaldırma işlemi, tüm uygulama verilerini silecektir</string>
+    <string name="patcher_conflict_hint">Yüklü uygulama farklı bir anahtarla imzalanmış, bu nedenle Android onu güncelleyemiyor. Önce uygulamayı kaldırın. Bu işlem uygulama verilerini siler</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Yüklü uygulama zaten yamalanmış görünüyor ancak farklı bir imzalama anahtarına sahip. Verilerini korumak için bu anahtarı %1$s kısmından içe aktarın ve tekrar yamalayın. Anahtar olmadan, önce uygulamayı kaldırın. Bu işlem verilerini siler</string>
+    <string name="patcher_conflict_newer_hint">Android, yüklü uygulamayı daha eski bir sürümle değiştiremez. Verileri korumak için aynı veya daha yeni bir sürümü yamalayın veya önce uygulamayı kaldırın</string>
+    <string name="patcher_conflict_key_installed">Yüklü anahtar</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">%s için oluşturuldu, bu nedenle burada başlamayabilir. O cihaza yüklemek için kaydedin</string>
     <string name="patcher_installed_conflict_title">Kaldırma gerekli</string>
@@ -804,6 +816,8 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Yamalayıcı belleği %1$s MB yığın ile tükendi. Bu uygulama seçilen yamalar için çok büyük. Daha az yama kaynağıyla yamalamayı deneyin veya daha az yama seçin</string>
     <string name="install_app_success">Başarıyla yüklendi</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Uygulama yüklendi, ancak Morphe onu yamalı uygulamalarınıza ekleyemedi</string>
     <string name="install_app_fail">Uygulama yüklenemedi: %s</string>
     <string name="install_ignore_signature">Yine de yükle</string>
     <string name="install_ignore_signature_description">Uygulama verilerini korur, ancak yalnızca bir root modülü Android\'in imza doğrulamasını devre dışı bıraktığında çalışır</string>
@@ -858,7 +872,6 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <string name="automatic">Otomatik</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Arka plan animasyonu</string>
-    <string name="settings_appearance_background_description">Uygulama ekranlarının arkasında oynatılan animasyon</string>
     <string name="settings_appearance_background_circles">Daireler</string>
     <string name="settings_appearance_background_rings">Halkalar</string>
     <string name="settings_appearance_background_mesh">Ağ</string>
@@ -899,11 +912,20 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <string name="settings_appearance_color_accents_description">Vurgu rengi yerine her bir uygulamanın ve kaynağın kendi rengini kullanır</string>
     <string name="settings_appearance_outlines">Anahatlar</string>
     <string name="settings_appearance_outlines_description">Kartlar, paneller ve düğmelerin çevresine ince bir kenar çizer</string>
+    <string name="settings_appearance_hide_buttons">Kaydırırken düğmeleri gizle</string>
+    <string name="settings_appearance_hide_buttons_description">Aşağı kaydırdıkça sekmeleri ve ikincil düğmeleri yolun dışına taşır</string>
+    <string name="settings_appearance_glass">Cam stili</string>
     <string name="settings_appearance_blur">Bulanıklık</string>
+    <string name="settings_appearance_glass_solid">Düz</string>
+    <string name="settings_appearance_glass_solid_description">Başlıklar, çubuklar ve paneller altında kaydırılanları gizler</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Buzlu</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Sıvı</string>
+    <string name="settings_appearance_glass_liquid_description">Başlıklar, çubuklar ve paneller altında kaydırılanları bir mercek gibi büker</string>
     <string name="settings_appearance_blur_description">Başlıklar, çubuklar ve paneller altında kaydırılanları bulanıklaştırır</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Uygulama dili</string>
-    <string name="settings_appearance_app_language_current">Mevcut dil</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">İçeriği şuna çevir</string>
     <string name="settings_appearance_translation_language_automatic_description">Uygulama dili veya uygulama İngilizce iken cihaz dili</string>
@@ -911,17 +933,30 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <string name="settings_appearance_translations_info_title">Çeviriler bazı diller için eksik veya tamamlanmamış olabilir</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Arayüz ölçeği</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Ana ekran</string>
-    <string name="settings_appearance_screens">Ekranlar</string>
     <string name="settings_appearance_greeting_phrases">Selamlama cümleleri</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Bir karşılama mesajı gösterir</string>
     <string name="settings_appearance_repatch_notice">Yeniden yama bildirimi</string>
     <string name="settings_appearance_repatch_notice_description">Yamalanmış uygulamalar güncellenebildiğinde bir başlık gösterir</string>
+    <string name="settings_appearance_swipes">Kart kaydırmaları</string>
+    <string name="settings_appearance_swipes_left">Sola kaydır</string>
+    <string name="settings_appearance_swipes_right">Sağa kaydır</string>
+    <string name="home_swipe_none">Yok</string>
+    <string name="home_swipe_switch_page">Sayfayı değiştir</string>
+    <string name="home_swipe_patches_description">Uygulama için mevcut yamaları gösterir</string>
+    <string name="home_swipe_whats_new_description">Yamalanmış bir uygulamanın yama notlarını gösterir</string>
+    <string name="home_swipe_patch_description">Uygulamayı yamalamaya başlar veya zaten yamalanmışsa yeniden oluşturur</string>
+    <string name="home_swipe_queue_description">Uygulamayı, siz başlatana kadar ana ekranda bekleyen toplu işleme sırasına ekler</string>
+    <string name="home_swipe_open_description">Uygulama yüklüyse uygulamayı açar</string>
+    <string name="home_swipe_reinstall_description">Uygulama kaldırıldıktan sonra kaydedilen yamalı APK\'yı yeniden yükler</string>
+    <string name="home_swipe_sources_description">Uygulamayı hangi kaynakların yamalayacağını seçer</string>
+    <string name="home_swipe_hide_description">Kartı ana ekrandan gizler</string>
+    <string name="home_swipe_delete_description">Yamalanmış uygulamayı cihazdan ve Morphe\'den siler</string>
+    <string name="home_swipe_switch_page_description">Kartların yanındaki kaydırma işleminde olduğu gibi sonraki sayfaya geçer</string>
+    <string name="home_swipe_none_description">Yanlışlıkla hiçbir şeyin tetiklenmemesi için kartı sabit tutar</string>
     <string name="settings_appearance_more_apps_card">Daha fazla uygulama kartı</string>
     <string name="settings_appearance_more_apps_card_description">Uygulamaların altında topluluk yamalarına yönlendiren bir kart gösterir</string>
-    <string name="settings_appearance_games_button">Oyunlar düğmesi</string>
-    <string name="settings_appearance_games_button_description">Yama yapılırken ve sonuç ekranında mini oyunlar için bir düğme gösterir</string>
     <string name="settings_appearance_app_card_colors">Kart renkleri</string>
     <string name="settings_appearance_app_card_colors_default">Varsayılan</string>
     <string name="settings_appearance_app_card_colors_default_description">Her uygulama ve kaynağa kendi rengini ver</string>
@@ -939,7 +974,6 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Burada, her bir uygulamanın veya kaynağın kendi rengini kullan; uyum sağlaması için otomatik olarak tonlandırılır.</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Uygulama simgesi</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe\'nin ana ekranınızda ve uygulama çekmecesinde nasıl göründüğü</string>
     <string name="settings_appearance_app_icon_default">Varsayılan</string>
     <string name="settings_appearance_app_icon_light_2">Gökyüzü</string>
     <string name="settings_appearance_app_icon_light_3">Günbatımı</string>
@@ -977,7 +1011,6 @@ Kaldırma işlemi tüm uygulama verilerini kalıcı olarak silecektir"</string>
 Yamalar etkilenmez: yamalama kaynakları listesindeki her kaynak için ön sürüm yamalarını etkinleştirin"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Otomatik güncellemeler</string>
-    <string name="settings_auto_updates_description">Morphe açıldığında güncellemeler için ne yapacağı. Yenilemek için aşağı çekmek her zaman kontrol eder</string>
     <string name="settings_auto_updates_download">Otomatik olarak indir</string>
     <string name="settings_auto_updates_download_description">Morphe açıldığında güncellemeleri kontrol eder ve herhangi bir ağ üzerinden yama güncellemelerini indirir</string>
     <string name="settings_auto_updates_wifi_only">Yalnızca Wi-Fi ile indir</string>
@@ -999,6 +1032,8 @@ Yamalar etkilenmez: yamalama kaynakları listesindeki her kaynak için ön sür�
     <string name="settings_advanced_update_interval_battery_warning">Arka plan kontrolleri; Xiaomi, Huawei, Samsung ve OnePlus gibi arka plan uygulamalarını kısıtlayan cihazlarda düzgün çalışmayabilir</string>
     <string name="settings_advanced_external_batch_patch">Harici tetikleyicilere izin ver</string>
     <string name="settings_advanced_external_batch_patch_description">Otomasyon uygulamalarının toplu yamalama başlamasına izin verir</string>
+    <string name="settings_appearance_games_button">Oyunlar düğmesi</string>
+    <string name="settings_appearance_games_button_description">Yama yapılırken ve sonuç ekranında mini oyunlar için bir düğme gösterir</string>
     <string name="external_batch_patch_title">Toplu yamalamayı başlat?</string>
     <string name="external_batch_patch_description">%s, Morphe\'nin uygulama yamalamasını ve yüklemesini istiyor</string>
     <string name="external_batch_patch_trust_caller">Bu uygulamaya her zaman izin ver</string>
@@ -1055,7 +1090,6 @@ Yamalar etkilenmez: yamalama kaynakları listesindeki her kaynak için ön sür�
     <string name="settings_advanced_patch_options_expert_mode_notice">Uzman modunda yama seçenekleri yama işlemi sırasında kullanılabilir olacaktır</string>
     <string name="settings_advanced_patch_options_loading">Yama seçenekleri yükleniyor…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Yama kaynağı güncellenene kadar bekleyin</string>
-    <string name="settings_advanced_patch_options_load_error">Yama seçenekleri yüklenemedi</string>
     <string name="settings_advanced_patch_options_no_available">Bu yamaya ait hiçbir seçenek yok</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Özel marka</string>
@@ -1152,9 +1186,8 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="installer_status_shizuku_unsupported">Yüklü Shizuku sürümü desteklenmiyor</string>
     <string name="installer_action_open_shizuku">Shizuku\'yu Aç</string>
     <string name="installer_hint_generic">Yükleme başarısız oldu. Tekrar deneyin veya farklı bir yükleyiciye geçin</string>
-    <string name="installer_hint_conflict">Bu paket adıyla başka bir uygulama zaten yüklü. Devam etmeden önce onu kaldırın</string>
     <string name="installer_hint_conflict_system">Bu paket adına sahip bir sistem uygulaması yüklü ve sistem uygulamaları kaldırılamaz. Uygulamayı kendi paket adı altında yamalayın veya root ile bağlayın</string>
-    <string name="installer_hint_conflict_elsewhere">Bu uygulamanın farklı imzalanmış bir kopyası iş profili veya gizli alan gibi başka bir profilde yüklü. Ayrıca verileri saklanarak kaldırılmış bir kopya da olabilir. Devam etmek için o kopyayı kaldırın</string>
+    <string name="installer_hint_conflict_elsewhere">Bu uygulamanın farklı imzalanmış bir kopyası, bu cihazın başka bir kullanıcısı veya iş profili veya özel alan gibi başka bir profil için yüklü. Ayrıca verileri saklanarak kaldırılmış bir kopya da olabilir. Devam etmek için o kopyayı kaldırın</string>
     <string name="installer_hint_conflict_permissions">Bu uygulamalar, bu uygulama ile izinleri paylaşıyor ve farklı imzalanmışlar: %s. Bunları kaldırın veya bu uygulamayı kendi paket adı altında yamalayın</string>
     <string name="installer_hint_conflict_permissions_unremovable">Bu uygulamalar bu uygulama ile izinleri paylaşıyor ve farklı şekilde imzalanmışlar: %s. Bazıları buradan kaldırılamaz, bu nedenle bu uygulamayı kendine ait bir paket adı altında yamalayın</string>
     <string name="installer_confirm_notification_title">Yüklemeyi onaylayın</string>
@@ -1163,9 +1196,10 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="installer_external_launched">%s açılıyor…</string>
     <string name="installer_external_timeout">%s yüklemeyi onaylamadı. Diğer uygulamayı kontrol edin ve tekrar deneyin</string>
     <string name="installer_external_success">%s yüklemenin başarılı olduğunu bildirdi</string>
-    <string name="installer_unavailable_title">%s kullanılamıyor</string>
+    <string name="installer_unavailable_badge">Yükleyici kullanılamıyor</string>
     <string name="installer_unavailable_message">Tercih ettiğiniz yükleyici (%s) şu anda kullanılamıyor. Sorunu çözüp tekrar deneyebilir veya standart yükleyiciyi kullanabilirsiniz</string>
-    <string name="installer_unavailable_shizuku_hint">Shizuku\'nun çalıştığından ve bu uygulama için izin verildiğinden emin olun</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Yüklemeyi tekrar deneyebilirsiniz</string>
     <string name="installer_choose_another">Başka bir yükleyici seç</string>
     <string name="installer_play_store_warning_title">Play Store olarak mı yüklensin?</string>
     <string name="installer_play_store_warning_message">Yamalanan uygulama, Google Play Store\'dan yüklenmiş olarak kaydedilecektir. Bu, Android Auto gibi hizmetlerin uygulamayı bir Play Store uygulaması olarak tanımasına yardımcı olabilir, ancak her uygulama veya cihaz için garanti edilmez. Davranış, Android sürümüne, ROM\'a, cihaz markasına ve uygulamaya özel kontrollere göre değişiklik gösterebilir.</string>
@@ -1199,7 +1233,6 @@ Resim boyutları şu şekilde olmalıdır:
     <string name="installer_shizuku_status_supported">Destekleniyor</string>
     <string name="installer_shizuku_status_running">Çalışıyor</string>
     <string name="installer_shizuku_status_permission">İzin</string>
-    <string name="installer_shizuku_status_mode">Mod</string>
     <string name="installer_shizuku_status_provider">Sağlayıcı</string>
     <string name="installer_shizuku_status_granted">Verildi</string>
     <string name="installer_shizuku_status_missing">Eksik</string>
@@ -1237,16 +1270,24 @@ Ayrıntılar: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">İmzalama anahtarı</string>
     <string name="settings_system_signing_key_description">Yamalanmış uygulamaları imzalayan anahtarı yedekler veya geri yükler</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe tarafından yamalanan her uygulama bu anahtarla imzalanır. Bir kopyasını saklayın: o olmadan, yamalı uygulamalar yalnızca kaldırıldıktan sonra güncellenebilir</string>
     <string name="settings_system_signing_key_missing">Morphe ilk yamanızda bir tane oluşturur</string>
     <string name="settings_system_signing_key_created">%s tarihinde oluşturuldu</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 parmak izi</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">%s tarihinde yedeklendi</string>
+    <string name="settings_system_signing_key_not_copied">Henüz kayıtlı bir kopya yok. Anahtarı dışa aktarın ve güvenli bir yerde saklayın: o olmadan, yamalanmış uygulamalar yalnızca kaldırıldıktan sonra güncellenebilir</string>
+    <string name="settings_system_signing_key_apps">Bu anahtarla imzalandı</string>
+    <string name="settings_system_signing_key_other_apps">Başka bir anahtarla imzalandı</string>
+    <string name="settings_system_signing_key_other_apps_hint">Bu uygulamalar yalnızca imzalandıkları anahtarla güncellenebilir. Söz konusu anahtarı içe aktarın veya verilerini silecek olan uygulamaları önce kaldırın</string>
+    <string name="settings_system_signing_key_replace_title">İmzalama anahtarı değiştirilsin mi?</string>
+    <string name="settings_system_signing_key_replace_message">Mevcut anahtarın kayıtlı bir kopyası yok. Değiştirildiğinde tamamen silinir ve onunla imzalanan uygulamalar yalnızca kaldırıldıktan sonra güncellenebilir. Bir kopya tutmak için önce dışa aktarın</string>
+    <string name="settings_system_signing_key_replace">Değiştir</string>
     <string name="settings_system_backup_appearance_description">Tema, renkler ve dil</string>
     <string name="settings_system_backup_home_description">Gruplar, gizli uygulamalar, sıralama ve anahtarlar</string>
     <string name="settings_system_backup_patching">Yamalama ve yükleme</string>
     <string name="settings_system_backup_patching_description">Yükleyici, patcher ve kaydedilen APK\'ler</string>
     <string name="settings_system_backup_updates_description">Ön sürümler ve güncelleme kontrolleri</string>
-    <string name="settings_system_backup_sources_description">Özel kaynaklar ve GitHub token\'ı</string>
+    <string name="settings_system_backup_sources_description">Özel kaynaklar ve erişim belirteçleri</string>
     <string name="settings_system_backup_patch_selections_description">Her uygulama için seçilen yamalar</string>
     <string name="settings_system_backup_signing_key_note">İmzalama anahtarı ayrı olarak yedeklenir</string>
     <string name="settings_system_import_keystore_dialog_title">Anahtar deposu kimlik bilgilerini girin</string>
@@ -1260,7 +1301,7 @@ Ayrıntılar: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Anahtar deposu dışa aktarılamadı</string>
     <string name="settings_system_show_password_field">Parolayı göster</string>
     <string name="settings_system_hide_password_field">Parolayı gizle</string>
-    <string name="settings_system_morphe_settings">Morphe ayarları</string>
+    <string name="settings_system_settings_backup">Ayarlar yedeği</string>
     <string name="settings_system_import_manager_settings_description">Morphe ayarlarınızı yedekler ve geri yükler</string>
     <string name="settings_system_export_manager_settings_title">Morphe ayarlarını dışa aktar</string>
     <string name="settings_system_export_manager_settings_description">Seçtiğiniz ayarları bir dosyaya kaydeder</string>
@@ -1277,9 +1318,9 @@ Ayrıntılar: %2$s"</string>
     <string name="settings_system_auto_backup_folder_failed">Bu klasör kullanılamadı: %s</string>
     <string name="settings_system_auto_backup_interval">Yedekleme sıklığı</string>
     <string name="settings_system_auto_backup_signing_key">İmza anahtarını dahil et</string>
-    <string name="settings_system_auto_backup_signing_key_description">Yamanmış uygulamaları imzalayan anahtarı, ayarların yanına kaydeder</string>
+    <string name="settings_system_auto_backup_signing_key_description">Yamalanmış uygulamaları imzalayan anahtarı, ayarların yanına kaydeder</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">İmza anahtarı yedeklensin mi?</string>
-    <string name="settings_system_auto_backup_signing_key_warning_message">Bu dosyayı ele geçiren herkes, yamanmış uygulamalarınızın üzerine yüklenecek güncellemeleri imzalayabilir. Klasörü gizli tutun ve yalnızca kendi cihazlarınızla paylaşın</string>
+    <string name="settings_system_auto_backup_signing_key_warning_message">Bu dosyayı ele geçiren herkes, yamalanmış uygulamalarınızın üzerine yüklenecek güncellemeleri imzalayabilir. Klasörü gizli tutun ve yalnızca kendi cihazlarınızla paylaşın</string>
     <string name="settings_system_auto_backup_footer">Bir şeyi değiştirdikten sonra Morphe\'den ayrıldığınızda bir kopya kaydedilir. En yeni %s tutulur</string>
     <string name="settings_system_auto_backup_failed">Son yedekleme kaydedilemedi. Klasörü tekrar seçin</string>
     <string name="settings_system_import_manager_settings_fail">Morphe ayarları içe aktarılamadı: %s</string>
@@ -1448,7 +1489,6 @@ Ayrıntılar: %2$s"</string>
     <string name="contributor_commits_search">GitHub üzerinde commit\'lerini ara</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Destekçiler</string>
-    <string name="supporters_description">Open Collective üzerindeki destekçiler</string>
     <string name="supporters_become">Destekçi olun</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Ve %s kişi daha</string>
@@ -1495,11 +1535,9 @@ Ayrıntılar: %2$s"</string>
     <string name="filter">Filtre</string>
     <string name="group">Grup</string>
     <string name="reset">Sıfırla</string>
-    <string name="reset_all">Tümünü Sıfırla</string>
+    <string name="reset_all">Tümünü sıfırla</string>
     <string name="apply">Uygula</string>
-    <string name="confirm">Onayla</string>
     <string name="warning">Uyarı</string>
-    <string name="error_">Hata</string>
     <string name="failed">Başarısız</string>
     <string name="canceled">İptal edildi</string>
     <string name="ready">Hazır</string>
@@ -1643,10 +1681,10 @@ Ayrıntılar: %2$s"</string>
     <string name="changelog_show_less">Daha az göster</string>
     <string name="no_network_toast">İnternet bağlantısı mevcut değil</string>
     <string name="download_waiting_for_network">Ağ bekleniyor</string>
-    <string name="update_available">Bir güncelleme mevcut</string>
-    <string name="ready_to_install_update">Güncelleme yüklenmeye hazır</string>
     <string name="update_completed">Güncelleme yüklendi</string>
     <string name="install_update_manager_failed">Güncelleme yüklenemedi</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Yüklü olan Morphe farklı bir anahtarla imzalanmış, bu nedenle Android onu güncelleyemiyor. %1$s konumuna yedekleyin, uygulamayı kaldırın ve ardından yeni sürümü %2$s adresinden yükleyin</string>
     <string name="installing_manager_update">Güncelleme yükleniyor…</string>
     <string name="installing_manager_update_hint">Morphe, güncellemeyi tamamlamak için kapanacak</string>
     <string name="downloading_manager_update">Güncelleme indiriliyor…</string>
@@ -1669,6 +1707,7 @@ Ayrıntılar: %2$s"</string>
     <string name="onboarding_signing_key_desc">Yamalı uygulamalarınızı imzalayan anahtarı yedekleyin. Bu olmadan, uygulamalar yalnızca kaldırıldıktan sonra güncellenebilirler</string>
     <string name="onboarding_swipe_title">Kaydırma hareketleri</string>
     <string name="onboarding_swipe_desc">Bir uygulama kartında bulunan yamaları görmek için sağa kaydırın. Kartı ana ekranından gizlemek için sola kaydırın</string>
+    <string name="onboarding_swipe_custom_desc">Hızlı işlemler için bir uygulama kartını kaydırın. Her yönün ne yapacağını Ayarlar\'da, Görünüm altında seçin</string>
     <string name="onboarding_settings_desc">Morphe\'yi özelleştirin: görünüm, gelişmiş seçenekler ve sistem araçları</string>
     <string name="onboarding_sources_patches_desc">Bu kaynaktan mevcut tüm yamaları görmek için dokunun</string>
     <string name="onboarding_sources_version_desc">Bu kaynağın tam sürüm notlarını görmek için sürüme dokunun</string>

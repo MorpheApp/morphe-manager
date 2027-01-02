@@ -11,8 +11,10 @@ import app.morphe.manager.domain.selection.PatchSelectionUtils.hasCustomizedOpti
 import app.morphe.manager.domain.selection.PatchSelectionUtils.hasMissingRequiredOptions
 import app.morphe.manager.domain.selection.PatchSelectionUtils.inSourceOrder
 import app.morphe.manager.domain.selection.PatchSelectionUtils.listedWith
+import app.morphe.manager.domain.selection.PatchSelectionUtils.requiredUnselected
 import app.morphe.manager.domain.selection.PatchSelectionUtils.resetOptionsForPatch
 import app.morphe.manager.domain.selection.PatchSelectionUtils.sanitizeForPatcher
+import app.morphe.manager.domain.selection.PatchSelectionUtils.selectedForOtherVersions
 import app.morphe.manager.domain.selection.PatchSelectionUtils.togglePatch
 import app.morphe.manager.domain.selection.PatchSelectionUtils.updateOption
 import app.morphe.manager.domain.selection.PatchSelectionUtils.validatePatchOptions
@@ -22,12 +24,14 @@ import app.morphe.manager.patcher.patch.CompatiblePackage
 import app.morphe.manager.patcher.patch.Option
 import app.morphe.manager.patcher.patch.PatchBundleInfo
 import app.morphe.manager.patcher.patch.PatchInfo
+import app.morphe.manager.patcher.patch.PatchLockState
 import app.morphe.manager.util.Options
 import app.morphe.patcher.patch.ApkArchitecture
 import app.morphe.patcher.patch.AvailabilityResolver
 import app.morphe.patcher.patch.InstallerType
 import app.morphe.patcher.patch.PatchAvailability
 import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.persistentSetOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
 import kotlin.reflect.typeOf
@@ -87,6 +91,25 @@ class PatchSelectionExtensionsTest {
         ).toPatchSelection()
 
         assertEquals(mapOf(0 to setOf("Patch A", "Patch B")), selection)
+    }
+
+    @Test
+    fun `an unselected patch is listed with the selected patches that depend on it`() {
+        val menu = patch("Menu").copy(dependencies = persistentSetOf("Bar", "Buttons"))
+        val glass = patch("Glass (2)").copy(displayName = "Glass", dependencies = persistentSetOf("Bar"))
+        val unselected = patch("Unselected").copy(dependencies = persistentSetOf("Other"))
+
+        assertEquals(
+            mapOf("Bar" to listOf("Menu", "Glass")),
+            listOf(
+                menu to true,
+                glass to true,
+                unselected to false,
+                patch("Bar") to false,
+                patch("Buttons") to true,
+                patch("Other") to false
+            ).requiredUnselected()
+        )
     }
 
     @Test
@@ -448,6 +471,34 @@ class PatchSelectionExtensionsTest {
         assertEquals(
             listOf(1 to listOf("A" to false, "B" to true)),
             listed.map { [bundle, patches] -> bundle.uid to patches.map { [patch, on] -> patch.name to on } }
+        )
+    }
+
+    @Test
+    fun `only selected patches for other versions are told apart`() {
+        val picked = patchFor("Other picked", setOf("0.9"))
+        val locked = patchFor("Other locked", setOf("0.9"))
+        val bundle = bundleFor(
+            1, patchFor("Current", setOf(LISTED_VERSION)), patchFor("Any", null),
+            picked, locked, patchFor("Other unpicked", setOf("0.9"))
+        )
+        val patches = bundle.patches.map { it to (it.name != "Other unpicked") }
+
+        assertEquals(
+            listOf("Other picked"),
+            bundle.selectedForOtherVersions(patches) {
+                if (it.name == locked.name) PatchLockState.LockedOn else PatchLockState.None
+            }.map { [patch, _] -> patch.name }
+        )
+    }
+
+    @Test
+    fun `a source with nothing for the version tells no patches apart`() {
+        val bundle = bundleFor(1, patchFor("Other", setOf("0.9")))
+
+        assertEquals(
+            emptyList(),
+            bundle.selectedForOtherVersions(bundle.patches.map { it to true }) { PatchLockState.None }
         )
     }
 

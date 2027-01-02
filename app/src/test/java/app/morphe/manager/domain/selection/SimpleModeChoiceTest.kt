@@ -92,13 +92,34 @@ class SimpleModeChoiceTest {
     }
 
     @Test
-    fun `a chosen source is used alone with its incompatible patches too`() {
+    fun `a chosen source is used alone with its patches for the version`() {
         val first = bundle(1, listOf(patch("A")))
         val chosen = bundle(2, compatible = listOf(patch("B")), incompatible = listOf(patch("Other version")))
 
         assertEquals(
-            SimpleChoice.Patches(mapOf(2 to setOf("B", "Other version")), allowIncompatible = true),
+            SimpleChoice.Patches(mapOf(2 to setOf("B")), allowIncompatible = false),
             choose(listOf(first, chosen), chosenUid = 2)
+        )
+    }
+
+    @Test
+    fun `a chosen source with nothing for the version is used with its incompatible patches`() {
+        val first = bundle(1, listOf(patch("A")))
+        val chosen = bundle(2, compatible = emptyList(), incompatible = listOf(patch("Other version")))
+
+        assertEquals(
+            SimpleChoice.Patches(mapOf(2 to setOf("Other version")), allowIncompatible = true),
+            choose(listOf(first, chosen), chosenUid = 2)
+        )
+    }
+
+    @Test
+    fun `a chosen source keeps its incompatible patches in a run that allows them`() {
+        val chosen = bundle(1, compatible = listOf(patch("B")), incompatible = listOf(patch("Other version")))
+
+        assertEquals(
+            SimpleChoice.Patches(mapOf(1 to setOf("B", "Other version")), allowIncompatible = true),
+            choose(listOf(chosen), chosenUid = 1, allowIncompatible = true)
         )
     }
 

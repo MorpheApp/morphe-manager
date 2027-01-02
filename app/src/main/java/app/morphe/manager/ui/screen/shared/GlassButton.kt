@@ -23,15 +23,15 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
 import app.morphe.manager.ui.theme.readableOn
 
 /**
  * Frosted-glass button that pairs an optional [icon] with a [label].
+ *
+ * @param backdrop Content the button floats over and blurs, null for one standing on its own.
  */
 @Composable
 fun GlassButton(
@@ -47,15 +47,12 @@ fun GlassButton(
     contentColor: Color = GlassButtonDefaults.contentColor(selected),
     shape: Shape = Defaults.PillShape,
     borderColor: Color = GlassButtonDefaults.borderColor(selected),
-    iconSize: Dp = GlassButtonDefaults.IconSize,
     height: Dp = Defaults.GlassButtonHeight,
-    horizontalPadding: Dp = GlassButtonDefaults.HorizontalPadding,
-    iconLabelSpacing: Dp = GlassButtonDefaults.IconLabelSpacing,
-    textStyle: TextStyle = GlassButtonDefaults.labelStyle,
     role: Role = Role.Tab,
     hapticFeedback: Boolean = false,
     showLabel: Boolean = selected,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    backdrop: GlassBackdrop? = null
 ) {
     // Force the label on when there's no icon to render, otherwise the pill would collapse
     // to an empty click target
@@ -91,6 +88,7 @@ fun GlassButton(
     val interactionSource = interactionSource ?: remember { MutableInteractionSource() }
     val clickHandler = if (hapticFeedback) rememberHapticClick(onClick) else onClick
     val pressShape = rememberPressShape(interactionSource, shape, enabled)
+    val glassDensity = if (selected) GlassDensity.ACCENT else GlassDensity.CONTROL
 
     Surface(
         onClick = clickHandler,
@@ -99,22 +97,23 @@ fun GlassButton(
             // Mirror the surface shape on the outer modifier so the ripple stays inside
             // the rounded bounds instead of drawing a square
             .clip(pressShape)
+            .then(if (backdrop != null) Modifier.glassFill(containerColor, pressShape, backdrop, glassDensity) else Modifier)
             .semantics {
                 this.role = role
                 if (isSelectable) this.selected = selected
                 accessibleLabel?.let { this.contentDescription = it }
             },
-        color = containerColor,
+        color = if (backdrop != null) Color.Transparent else containerColor,
         contentColor = contentColor,
         shape = pressShape,
-        border = CardBorder.of(borderColor),
+        border = glassBorder(CardBorder.of(borderColor), backdrop),
         interactionSource = interactionSource,
         enabled = enabled
     ) {
         Row(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(horizontal = horizontalPadding),
+                .padding(horizontal = GlassButtonDefaults.HorizontalPadding),
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -126,17 +125,13 @@ fun GlassButton(
                     label = "glass_button_icon"
                 ) { shownIcon ->
                     if (shownIcon == null) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(iconSize),
-                            color = contentColor,
-                            strokeWidth = 2.dp
-                        )
+                        InlineSpinner(size = GlassButtonDefaults.IconSize, color = contentColor)
                     } else {
                         Icon(
                             imageVector = shownIcon,
                             // The node itself carries the accessible label, see accessibleLabel above
                             contentDescription = null,
-                            modifier = Modifier.size(iconSize),
+                            modifier = Modifier.size(GlassButtonDefaults.IconSize),
                             tint = contentColor
                         )
                     }
@@ -149,12 +144,12 @@ fun GlassButton(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (icon != null || showProgress) {
-                        Spacer(modifier = Modifier.width(iconLabelSpacing))
+                        Spacer(modifier = Modifier.width(GlassButtonDefaults.IconLabelSpacing))
                     }
                     // A label that follows a state fades from one value to the next instead of jumping
                     CrossfadeText(
                         text = label,
-                        style = textStyle,
+                        style = GlassButtonDefaults.labelStyle,
                         color = contentColor,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -181,12 +176,12 @@ fun ActionGlassButton(
     enabled: Boolean = true,
     showProgress: Boolean = false,
     contentDescription: String? = null,
-    stateDescription: String? = null,
     shape: Shape = Defaults.PillShape,
     height: Dp = Defaults.GlassButtonHeight,
-    interactionSource: MutableInteractionSource? = null
+    interactionSource: MutableInteractionSource? = null,
+    backdrop: GlassBackdrop? = null
 ) {
-    val colors = tone.colors()
+    val colors = tone.colors(isLiquidGlass(backdrop))
     val loadingLabel = stringResource(R.string.loading)
 
     val label = contentDescription ?: text
@@ -205,9 +200,6 @@ fun ActionGlassButton(
             selected = false,
             onClick = onClick,
             modifier = Modifier.semantics {
-                if (stateDescription != null) {
-                    this.stateDescription = stateDescription
-                }
                 if (showProgress) {
                     liveRegion = LiveRegionMode.Polite
                 }
@@ -224,7 +216,8 @@ fun ActionGlassButton(
             role = Role.Button,
             hapticFeedback = true,
             showLabel = showLabel,
-            interactionSource = interactionSource
+            interactionSource = interactionSource,
+            backdrop = backdrop
         )
     }
 }

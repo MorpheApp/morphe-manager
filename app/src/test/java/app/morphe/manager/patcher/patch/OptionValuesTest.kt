@@ -98,7 +98,7 @@ class OptionValuesTest {
             }
         )
 
-        // The dialog keeps the blank, and the run strips it before the patcher sees it
+        // The screen keeps the blank, and the run strips it before the patcher sees it
         val cleared: Options = mapOf(0 to mapOf("Branding" to mapOf("appName" to "")))
         patches.applyPatchOptions(cleared.sanitizeForPatcher()[0].orEmpty(), TestLogger())
 

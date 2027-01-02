@@ -31,8 +31,8 @@ import org.koin.compose.koinInject
 private const val PREFETCH_BATCH = 50
 
 /**
- * Translation of changelogs and patch descriptions. One for the whole app, so the choice holds in
- * every dialog and across launches.
+ * Translation of changelogs and patch descriptions. One for the whole app, so the choice holds on
+ * every screen and across launches.
  */
 @Stable
 class ContentTranslation(
@@ -194,16 +194,28 @@ fun <T> rememberTranslatedMatcher(
 
 /** Footer action switching translation on and off, or null where there is nothing to translate into. */
 @Composable
-fun translateAction(): DialogAction? {
+fun translateAction(): ButtonAction? {
     val translation: ContentTranslation = koinInject()
     if (!translation.isAvailable) return null
 
-    return DialogAction(
+    return ButtonAction(
         text = stringResource(
             if (translation.isEnabled) R.string.content_show_original else R.string.content_translate
         ),
         onClick = translation::toggle,
         icon = MaterialSymbols.Rounded.Translate,
-        emphasis = DialogActionEmphasis.Outlined
+        emphasis = ButtonEmphasis.Outlined
     )
+}
+
+/**
+ * Footer of a list with [translateAction] as all it offers, or null where there is nothing to
+ * translate or to translate into, which leaves the whole page to the list.
+ *
+ * @param hasContent Whether the list is on screen, rather than a placeholder in its stead.
+ */
+@Composable
+fun translateFooter(hasContent: Boolean): (@Composable () -> Unit)? {
+    val action = translateAction()?.takeIf { hasContent } ?: return null
+    return { FoldsOnScroll { AppButtons(actions = listOf(action)) } }
 }

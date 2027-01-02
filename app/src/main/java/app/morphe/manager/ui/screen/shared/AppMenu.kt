@@ -5,6 +5,7 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -20,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.res.stringResource
@@ -45,6 +47,15 @@ internal fun menuContainerColor() = MaterialTheme.colorScheme.surfaceColorAtElev
 @Composable
 internal fun menuBorder() = CardBorder.of(MaterialTheme.colorScheme.outlineVariant)
 
+/** Fill of a menu or a question, which opens in a window of its own and so can blur the app from anywhere in it. */
+@Composable
+internal fun Modifier.windowGlass(shape: Shape): Modifier =
+    glassFill(menuContainerColor(), shape, LocalAppBackdrop.current, GlassDensity.OVERLAY)
+
+/** Edge of a surface filled with [windowGlass]. */
+@Composable
+internal fun windowGlassBorder(): BorderStroke? = glassBorder(menuBorder(), LocalAppBackdrop.current)
+
 /**
  * Popup menu in the app's own look: a rounded card outlined as the app's cards are, in place of
  * the flat Material sheet. Fill it with [AppDropdownMenuItem]s.
@@ -59,12 +70,12 @@ fun AppDropdownMenu(
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
-        modifier = modifier,
+        modifier = modifier.windowGlass(MenuShape),
         shape = MenuShape,
-        containerColor = menuContainerColor(),
+        containerColor = Color.Transparent,
         tonalElevation = 0.dp,
         shadowElevation = MenuShadowElevation,
-        border = menuBorder(),
+        border = windowGlassBorder(),
         content = content
     )
 }
@@ -79,11 +90,12 @@ fun ExposedDropdownMenuBoxScope.AppExposedDropdownMenu(
     ExposedDropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
+        modifier = Modifier.windowGlass(MenuShape),
         shape = MenuShape,
-        containerColor = menuContainerColor(),
+        containerColor = Color.Transparent,
         tonalElevation = 0.dp,
         shadowElevation = MenuShadowElevation,
-        border = menuBorder(),
+        border = windowGlassBorder(),
         content = content
     )
 }
@@ -94,7 +106,7 @@ fun ExposedDropdownMenuBoxScope.AppExposedDropdownMenu(
  *
  * @param selected Whether this entry is the one in effect.
  * @param trailing Takes the place of the check, for an entry that shows its state another way.
- * @param destructive Whether the entry removes something, which it says in the error color.
+ * @param destructive Whether the entry removes something, which it says in [destructiveColor].
  */
 @Composable
 fun AppDropdownMenuItem(
@@ -107,7 +119,7 @@ fun AppDropdownMenuItem(
     destructive: Boolean = false
 ) {
     val accent = LocalAccent.current ?: MaterialTheme.colorScheme.primary
-    val contentColor = if (destructive) MaterialTheme.colorScheme.error else dialogTextColor()
+    val contentColor = if (destructive) destructiveColor() else MaterialTheme.colorScheme.onSurface
     val interactionSource = remember { MutableInteractionSource() }
 
     DropdownMenuItem(
@@ -135,7 +147,7 @@ fun AppDropdownMenuItem(
  * Button opening what can be done with one row of a list, besides what a tap on the row does, as
  * a menu of [actions] under their full names. One button rather than one per action, so the row
  * keeps its room for what it shows in any language, and a removal takes a step more than a slip of
- * the finger. An action toned [ActionTone.Destructive] is listed in the error color.
+ * the finger. An action toned [ActionTone.Destructive] is listed in [destructiveColor].
  */
 @Composable
 fun RowActionsMenu(actions: List<SelectionAction>, modifier: Modifier = Modifier) {

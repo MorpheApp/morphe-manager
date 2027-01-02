@@ -86,6 +86,9 @@ class Filesystem(
     /** The summaries of the contributors in the language of the app as last fetched, see [peopleCacheFile]. */
     val peopleSummariesCacheFile: File = app.cacheDir.resolve("people-summaries.json")
 
+    /** How the last batch run stands. Not backed up, as the APKs it built are not either. */
+    val batchRunFile: File = app.noBackupFilesDir.resolve("batch-run.json")
+
     /** OkHttp's response cache, which the client rebuilds on demand. */
     val httpCacheDir: File = app.cacheDir.resolve("cache")
 

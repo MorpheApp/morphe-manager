@@ -5,6 +5,11 @@
         <item quantity="one">%s istifadəçi</item>
         <item quantity="other">%s istifadəçi</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">Open Collective-də %s dəstəkçi</item>
+        <item quantity="other">Open Collective-də %s dəstəkçi</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -42,13 +47,18 @@
         <item quantity="one">%s mənbəsini əlavə et</item>
         <item quantity="other">%s mənbəsini əlavə et</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s tətbiq üçün yamaq mənbələri</item>
-        <item quantity="other">%s tətbiq üçün yamaq mənbələri</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s mənbə yenilənə bilmədi</item>
+        <item quantity="other">%s mənbə yenilənə bilmədi</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">​%s mənbə bu tətbiq üçün gizlədilib. Onu geri qaytarmaq üçün Tətbiqlər səhifəsində tətbiqi seçin və Yamaq mənbələrini açın</item>
         <item quantity="other">​%s mənbə bu tətbiq üçün gizlədilib. Onu geri qaytarmaq üçün Tətbiqlər səhifəsində tətbiqi seçin və Yamaq mənbələrini açın</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Seçilmiş %s yama digər tətbiq versiyaları üçün hazırlanıb və işləməyə bilər</item>
+        <item quantity="other">Seçilmiş %s yama digər tətbiq versiyaları üçün hazırlanıb və işləməyə bilər</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s mənbə gizlidir. Göstərmək üçün toxun</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s təyinetmə</item>
         <item quantity="other">%s təyinetmə</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s paket</item>
-        <item quantity="other">%s paket</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s yamaq icra olundu</item>
@@ -91,6 +97,14 @@
         <item quantity="other">%s tətbiq silindi</item>
     </plurals>
     <plurals name="batch_uninstall_confirm_title">
+        <item quantity="one">%s tətbiq silinsin?</item>
+        <item quantity="other">%s tətbiq silinsin?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s tətbiq silindi</item>
+        <item quantity="other">%s tətbiq silindi</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
         <item quantity="one">%s tətbiq silinsin?</item>
         <item quantity="other">%s tətbiq silinsin?</item>
     </plurals>
@@ -189,14 +203,20 @@
         <item quantity="one">%s dəyişiklik</item>
         <item quantity="other">%s dəyişiklik</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s tətbiqdən %1$s-i</item>
+        <item quantity="other">%2$s tətbiqdən %1$s-i</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d yeni</item>
         <item quantity="other">%1$s · %2$d yeni</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s yeni buraxılış</item>
-        <item quantity="other">%s yeni buraxılış</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s versiyadan bəri %1$s yeni buraxılış</item>
+        <item quantity="other">%2$s versiyadan bəri %1$s yeni buraxılış</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link aktivdir</item>

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,7 +38,7 @@ fun PickerButtonRow(
         horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceExtraSmall),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AppDialogOutlinedButton(
+        AppOutlinedButton(
             text = label,
             textSuffix = selectedPath.takeIf { it.isNotBlank() },
             icon = icon,
@@ -51,7 +52,7 @@ fun PickerButtonRow(
                 icon = MaterialSymbols.Rounded.Close,
                 contentDescription = stringResource(R.string.clear),
                 modifier = Modifier.size(40.dp),
-                tint = dialogTextColor().copy(alpha = 0.7f),
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
             )
         }
     }
@@ -59,7 +60,7 @@ fun PickerButtonRow(
 
 /**
  * Dropdown for an option that declares a set of values. Used both while patching and by the
- * simple mode option dialogs, so an option is offered the same way wherever it is edited.
+ * simple mode option screens, so an option is offered the same way wherever it is edited.
  *
  * A value the option declares as null stands for "let the patch decide", so picking it clears
  * the stored value instead of writing a blank the patch would reject as invalid.
@@ -76,7 +77,7 @@ fun DropdownOptionField(
     // Convert presets to String map for dropdown: display name -> value as string
     val dropdownItems = presets.mapValues { it.value?.toString().orEmpty() }
 
-    AppDialogDropdownTextField(
+    AppDropdownTextField(
         value = value,
         onValueChange = { newValue ->
             // The dropdown hands back what is rendered, so the declared value is matched

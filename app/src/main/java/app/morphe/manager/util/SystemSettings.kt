@@ -16,8 +16,8 @@ import android.provider.Settings
 import androidx.annotation.RequiresApi
 import androidx.core.net.toUri
 
-/** Opens the system app info screen for Morphe. */
-fun Context.openAppDetailsSettings() {
+/** Opens the system app info screen of [packageName], Morphe's own unless told otherwise. */
+fun Context.openAppDetailsSettings(packageName: String = this.packageName) {
     startSettings(
         Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null))
     )

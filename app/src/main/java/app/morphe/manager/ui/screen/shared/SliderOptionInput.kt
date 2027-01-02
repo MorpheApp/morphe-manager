@@ -10,8 +10,9 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.RangeSliderState
 import androidx.compose.material3.Slider
@@ -292,29 +293,28 @@ private fun SliderTextInput(
     label: String? = null,
     onCommit: (Float) -> Unit
 ) {
-    var text by remember { mutableStateOf(formatSliderValue(value, isInteger, step)) }
+    val text = rememberTextFieldState(formatSliderValue(value, isInteger, step))
     var focused by remember { mutableStateOf(false) }
-    val parsed = text.toFloatOrNull()
+    val parsed = text.text.toString().toFloatOrNull()
     val isInvalid = parsed == null || parsed < min || parsed > max
 
     LaunchedEffect(value) {
-        if (!focused) text = formatSliderValue(value, isInteger, step)
+        if (!focused) text.setTextAndPlaceCursorAtEnd(formatSliderValue(value, isInteger, step))
     }
 
     fun commit() {
         val snapped = snapSliderValue(parsed ?: value, min, max, step)
-        text = formatSliderValue(snapped, isInteger, step)
+        text.setTextAndPlaceCursorAtEnd(formatSliderValue(snapped, isInteger, step))
         onCommit(snapped)
     }
 
-    AppDialogTextField(
+    AppTextField(
         modifier = modifier.onFocusChanged { state ->
             val wasFocused = focused
             focused = state.isFocused
             if (wasFocused && !state.isFocused) commit()
         },
-        value = text,
-        onValueChange = { text = it },
+        state = text,
         label = label?.let { { Text(it) } },
         placeholder = {
             Text(
@@ -329,6 +329,6 @@ private fun SliderTextInput(
             keyboardType = if (isInteger) KeyboardType.Number else KeyboardType.Decimal,
             imeAction = ImeAction.Done
         ),
-        keyboardActions = KeyboardActions(onDone = { commit() })
+        onDone = ::commit
     )
 }

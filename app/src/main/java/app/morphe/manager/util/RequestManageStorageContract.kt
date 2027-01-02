@@ -18,11 +18,11 @@ import androidx.activity.result.contract.ActivityResultContract
 import androidx.annotation.RequiresApi
 
 @RequiresApi(Build.VERSION_CODES.R)
-class RequestManageStorageContract(private val forceLaunch: Boolean = false) : ActivityResultContract<String, Boolean>() {
+class RequestManageStorageContract : ActivityResultContract<String, Boolean>() {
     override fun createIntent(context: Context, input: String) = context.allFilesAccessSettingsIntent()
 
     override fun getSynchronousResult(context: Context, input: String): SynchronousResult<Boolean>? {
-        return if (!forceLaunch && Environment.isExternalStorageManager()) SynchronousResult(true) else null
+        return if (Environment.isExternalStorageManager()) SynchronousResult(true) else null
     }
 
     override fun parseResult(resultCode: Int, intent: Intent?) = Environment.isExternalStorageManager()

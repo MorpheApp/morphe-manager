@@ -8,6 +8,7 @@ package app.morphe.manager.ui.screen.shared
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.background
@@ -41,18 +42,21 @@ import app.morphe.manager.ui.theme.ThemeTraitsDefaults
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
+/** How far a back gesture draws a docked panel down before it lets go. */
+private val PanelBackSlide = 96.dp
+
 /**
  * Slide-up surface docked over the bottom of a list: a selection panel, a reorder bar, the options
  * the list is arranged by, or a form such as the one sources are added from. It sits on the bottom
  * edge of the screen like a sheet, its content clear of the navigation bar and of the keyboard.
  * Unlike a sheet it leaves the list above it live.
  *
- * Meant for the home screen's footer dock and the [ListDialog] bottom bar, so the surface, blur and
- * enter/exit animations stay the same everywhere one is docked.
+ * Meant for the home screen's footer dock and the bottom bar of a [PageScaffold], so the surface,
+ * blur and enter/exit animations stay the same everywhere one is docked.
  *
  * @param onBack Closes the panel on back or once it is drawn down, which it follows down as it
- * goes. Required so no panel is left to a back handler that cannot animate it, such as the
- * dismissal of the [ListDialog] it is docked to.
+ * goes. Required so no panel is left to a back handler that cannot animate it, such as that of
+ * the page it is docked to.
  */
 @Composable
 fun DockedPanel(
@@ -72,7 +76,12 @@ fun DockedPanel(
             dragOffset.floatValue = 0f
         }
     }
-    PredictiveBackSlideHandler(backProgress, enabled = visible, onBack = onBack)
+    BackGestureHandler(
+        enabled = visible,
+        onDrag = { backProgress.snapTo(it) },
+        onCancel = { backProgress.animateTo(0f) },
+        onBack = onBack
+    )
 
     AnimatedVisibility(
         visible = visible,
@@ -85,11 +94,13 @@ fun DockedPanel(
             modifier = Modifier
                 .fillMaxWidth()
                 .belowStatusBar()
-                .predictiveBackSlide(backProgress)
-                .graphicsLayer { translationY = dragOffset.floatValue }
+                .graphicsLayer {
+                    val drawnBack = FastOutSlowInEasing.transform(backProgress.value) * PanelBackSlide.toPx()
+                    translationY = drawnBack + dragOffset.floatValue
+                }
                 // A surface of its own with an edge of its own, blurring what scrolls under it
-                .glassFill(surface, SheetShape)
-                .sheetBorder(CardBorder.neutral, SheetShape),
+                .glassFill(surface, SheetShape, density = GlassDensity.PANEL, docked = ScreenEdge.BOTTOM)
+                .sheetBorder(glassBorder(CardBorder.neutral), SheetShape),
             shape = SheetShape,
             color = Color.Transparent,
             contentColor = contentColorFor(surface)
@@ -200,31 +211,39 @@ fun <T> rememberWhileVisible(visible: Boolean, value: T): T {
 }
 
 /**
- * Top line of a panel in a [DockedPanel]: what it is about at the
- * start, and its controls, if any, at the end, which are [TitleAction]s so they read like the
- * ones in a dialog's title row.
+ * Top line of a panel in a [DockedPanel]: what it is about at the start, and its controls at the end,
+ * which are [TitleAction]s so they read like the ones in a page's header.
+ *
+ * @param onClose Closes the panel from the last of its controls, named by [closeLabel]. Null where
+ *   the panel stays for as long as its page does.
  */
 @Composable
 fun PanelHeader(
     title: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
+    onClose: (() -> Unit)?,
+    closeLabel: String = stringResource(R.string.close),
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     Row(
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceMedium),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(modifier = Modifier.weight(1f)) { title() }
-        // Outside a dialog nothing sets the text color title actions tint with, so they take the
-        // panel's own
-        CompositionLocalProvider(LocalDialogTextColor provides LocalContentColor.current) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
-                verticalAlignment = Alignment.CenterVertically,
-                content = actions
-            )
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            actions()
+            if (onClose != null) {
+                TitleAction(
+                    icon = MaterialSymbols.Rounded.Close,
+                    contentDescription = closeLabel,
+                    onClick = onClose,
+                    style = TitleActionStyle.Neutral
+                )
+            }
         }
     }
 }
@@ -299,7 +318,6 @@ fun SelectionActionBar(
     val selectAllLabel = stringResource(R.string.select_all)
     val deselectAllLabel = stringResource(R.string.deselect_all)
     val reorderListLabel = stringResource(R.string.reorder_list)
-    val cancelLabel = stringResource(android.R.string.cancel)
     val selectedLabel = stringResource(R.string.state_selected).lowercase()
     val allSelected = totalCount in 1..selectedCount
     val canToggleToDeselect = allSelected && onDeselectAll != null
@@ -329,7 +347,9 @@ fun SelectionActionBar(
                         }
                     }
                 }
-            }
+            },
+            onClose = onCancel,
+            closeLabel = stringResource(android.R.string.cancel)
         ) {
             if (onReorder != null) {
                 TitleAction(
@@ -348,14 +368,6 @@ fun SelectionActionBar(
                 active = canToggleToDeselect,
                 enabled = canToggleToDeselect || selectedCount < totalCount
             )
-            if (onCancel != null) {
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = cancelLabel,
-                    onClick = onCancel,
-                    style = TitleActionStyle.Neutral
-                )
-            }
         }
 
         // The header stays put while rows the panel has no room for scroll under it, as they do

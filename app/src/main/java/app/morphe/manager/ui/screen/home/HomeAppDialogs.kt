@@ -5,38 +5,26 @@
 
 package app.morphe.manager.ui.screen.home
 
-import android.view.HapticFeedbackConstants
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.state.ToggleableState
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.notification.UserMessages
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.viewmodel.SourceAppsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
-import com.composables.icons.materialsymbols.rounded.*
-import org.koin.androidx.compose.koinViewModel
+import com.composables.icons.materialsymbols.rounded.Visibility_off
 import org.koin.compose.koinInject
 
 /**
  * Confirmation dialog asking user whether to hide the app.
  */
 @Composable
-internal fun DialogHostScope.HideAppDialog(
+internal fun HideAppDialog(
     item: HomeAppItem,
     onDismiss: () -> Unit,
     onHide: () -> Unit
@@ -47,7 +35,7 @@ internal fun DialogHostScope.HideAppDialog(
         title = stringResource(R.string.home_app_hide_title),
         description = stringResource(R.string.home_app_hide_message),
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.hide),
                 primaryIcon = MaterialSymbols.Rounded.Visibility_off,
                 onPrimaryClick = onHide,
@@ -69,334 +57,6 @@ internal fun DialogHostScope.HideAppDialog(
                 displayName = item.displayName,
                 subtitle = AppCardLine(stringResource(R.string.home_app_will_be_hidden))
             )
-        }
-    }
-}
-
-/** Asks before [apps] go back to the home screen together, naming each of them. */
-@Composable
-private fun DialogHostScope.UnhideAppsDialog(
-    apps: List<HomeAppItem>,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    ConfirmDialog(
-        title = pluralStringResource(R.plurals.home_apps_unhide_title, apps.size, apps.size.toString()),
-        message = stringResource(R.string.home_apps_unhide_message),
-        primaryText = stringResource(R.string.unhide),
-        isPrimaryDestructive = false,
-        onConfirm = onConfirm,
-        onDismiss = onDismiss,
-        items = apps.map { ConfirmItem(MaterialSymbols.Rounded.Visibility, it.displayName) }
-    )
-}
-
-/**
- * Dialog listing all hidden apps.
- *
- * Swipe gestures (disabled in multi-select mode):
- * - Swipe toward the start → unhide
- * - Swipe toward the end   → patches dialog
- *
- * Long-press enters multi-select; bulk unhide via the selection bar.
- */
-@Composable
-internal fun DialogHostScope.HiddenAppsDialog(
-    hiddenAppItems: List<HomeAppItem>,
-    onUnhide: (String) -> Unit,
-    onUnhideMultiple: (Set<String>) -> Unit = {},
-    onShowPatches: (HomeAppItem) -> Unit,
-    onDismiss: () -> Unit
-) {
-    val messages = koinInject<UserMessages>()
-    val itemSpacing = rememberWindowSize().itemSpacing
-    val isMultiSelectMode = remember { mutableStateOf(false) }
-    val selectedPackages = rememberSelectionState<String>()
-
-    // Sync selection with current item list; exit mode if no items remain
-    LaunchedEffect(hiddenAppItems) {
-        val currentPackages = hiddenAppItems.mapTo(mutableSetOf()) { it.id }
-        selectedPackages.retain { it in currentPackages }
-        if (selectedPackages.isEmpty) isMultiSelectMode.value = false
-    }
-
-    val view = LocalView.current
-    val unhideConfig = rememberUnhideSwipeAction()
-
-    // The apps a bulk unhide waits to be confirmed for
-    val pendingUnhide = remember { mutableStateOf<List<HomeAppItem>?>(null) }
-
-    DialogHost(target = pendingUnhide.value) { apps ->
-        UnhideAppsDialog(
-            apps = apps,
-            onConfirm = messages.confirming(appsShownMessage(apps)) {
-                pendingUnhide.value = null
-                onUnhideMultiple(apps.mapTo(mutableSetOf()) { it.id })
-                isMultiSelectMode.value = false
-                selectedPackages.clear()
-            },
-            onDismiss = { pendingUnhide.value = null }
-        )
-    }
-
-    val accent = MaterialTheme.colorScheme.primary
-    ListDialog(
-        onDismissRequest = onDismiss,
-        dismissOnClickOutside = !isMultiSelectMode.value,
-        header = {
-            ListDialogHeader(
-                decorativeIcon = true,
-                icon = { modifier ->
-                    ListDialogHeaderIcon(icon = MaterialSymbols.Rounded.Visibility_off, color = accent, modifier = modifier)
-                },
-                title = stringResource(R.string.home_app_hidden_apps_title),
-                subtitle = pluralStringResource(
-                    R.plurals.home_category_app_count,
-                    hiddenAppItems.size,
-                    hiddenAppItems.size.toString()
-                ),
-                accentColor = accent,
-                actions = {
-                    // Gives way to the selection bar, which unhides whatever part of the list is picked
-                    AnimatedVisibility(
-                        visible = hiddenAppItems.isNotEmpty() && !isMultiSelectMode.value,
-                        enter = Animations.headerActionEnter,
-                        exit = Animations.headerActionExit
-                    ) {
-                        TitleAction(
-                            icon = MaterialSymbols.Rounded.Visibility,
-                            contentDescription = stringResource(R.string.show_all),
-                            onClick = { pendingUnhide.value = hiddenAppItems },
-                            style = TitleActionStyle.Neutral
-                        )
-                    }
-                }
-            )
-        },
-        footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
-        },
-        bottomBar = if (isMultiSelectMode.value) {
-            {
-                DockedPanel(
-                    visible = true,
-                    onBack = {
-                        isMultiSelectMode.value = false
-                        selectedPackages.clear()
-                    }
-                ) {
-                    SelectionActionBar(
-                        selectedCount = selectedPackages.size,
-                        totalCount = hiddenAppItems.size,
-                        onSelectAll = {
-                            selectedPackages.setAll(hiddenAppItems.map { it.id })
-                        },
-                        onDeselectAll = { selectedPackages.clear() },
-                        actions = listOf(
-                            SelectionAction(
-                                icon = MaterialSymbols.Rounded.Visibility,
-                                label = stringResource(R.string.unhide),
-                                onClick = {
-                                    pendingUnhide.value = hiddenAppItems.filter { selectedPackages.contains(it.id) }
-                                },
-                                tone = ActionTone.Tertiary
-                            )
-                        ),
-                        onCancel = {
-                            isMultiSelectMode.value = false
-                            selectedPackages.clear()
-                        }
-                    )
-                }
-            }
-        } else null
-    ) {
-        DialogLazyList(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(itemSpacing)
-        ) {
-            if (hiddenAppItems.isEmpty()) {
-                item(key = "empty_state") {
-                    EmptyState(
-                        message = stringResource(R.string.home_app_no_hidden),
-                        icon = MaterialSymbols.Rounded.Visibility,
-                        modifier = Modifier.animateItem()
-                    )
-                }
-            }
-
-            items(
-                items = hiddenAppItems,
-                key = { it.id }
-            ) { item ->
-                val isSelected = selectedPackages.contains(item.id)
-                val unhide = unhideReporting(item, onUnhide)
-
-                SelectableCard(
-                    modifier = Modifier.animatedListItem(this),
-                    isSelected = isSelected,
-                    isSelectionMode = isMultiSelectMode.value
-                ) {
-                    SwipeableCardContainer(
-                        start = SwipeAction(unhideConfig, unhide),
-                        end = SwipeAction(rememberPatchesSwipeAction(item.packageName)) { onShowPatches(item) },
-                        enabled = !isMultiSelectMode.value
-                    ) {
-                        AppCardLayout(
-                            gradientColors = item.gradientColors,
-                            onClick = {
-                                if (isMultiSelectMode.value) {
-                                    selectedPackages.toggle(item.id)
-                                } else {
-                                    unhide()
-                                }
-                            },
-                            selected = isSelected.takeIf { isMultiSelectMode.value },
-                            onLongClick = {
-                                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
-                                isMultiSelectMode.value = true
-                                selectedPackages.toggle(item.id)
-                            },
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            AppCardContent(
-                                packageName = item.id,
-                                storePackageName = item.packageName,
-                                packageInfo = item.packageInfo,
-                                displayName = item.displayName,
-                                subtitle = if (isMultiSelectMode.value) null
-                                else AppCardLine(stringResource(R.string.home_app_hidden_apps_hint))
-                            )
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-/**
- * Which sources the selected apps are patched from.
- *
- * Asked of the apps rather than of the sources, which is the way round the question comes up: the
- * user is looking at apps, and several of them usually want the same answer. A source stays on
- * everywhere else - this only decides whether these apps are offered it.
- */
-@Composable
-fun DialogHostScope.AppPatchSourcesDialog(
-    packages: Set<String>,
-    onDismiss: () -> Unit,
-    viewModel: SourceAppsViewModel = koinViewModel()
-) {
-    val messages = koinInject<UserMessages>()
-    val lastSourceMessage = stringResource(R.string.home_app_patch_sources_last)
-
-    val appSources by remember(packages) { viewModel.appSources(packages) }.collectAsStateWithLifecycle(null)
-    val rows = appSources?.rows.orEmpty()
-
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = pluralStringResource(
-            R.plurals.home_app_patch_sources_title,
-            packages.size,
-            packages.size.toString()
-        ),
-        description = stringResource(R.string.home_app_patch_sources_description),
-        footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
-        },
-        scrollable = false
-    ) {
-        DialogLazyList(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(SegmentGap)
-        ) {
-            itemsIndexed(items = rows, key = { _, row -> row.uid }) { index, row ->
-                val segment = ListSegment.of(index, rows.size)
-                val uid = row.uid
-                val held = row.heldFrom
-                val reaches = row.reaches
-                // Worn the way the source list wears it, so a source reads as the same one there
-                val accentColor = row.source?.let { rememberBundleAccent(it) }
-                val state = when (held) {
-                    0 -> ToggleableState.On
-                    reaches -> ToggleableState.Off
-                    else -> ToggleableState.Indeterminate
-                }
-                val isKept = state == ToggleableState.Off
-
-                RadioSelectionCard(
-                    selected = state == ToggleableState.On,
-                    onSelect = {
-                        // Anything but "offered to all of them" is answered by offering it to all
-                        // of them, so one tap always has a result the row can show
-                        if (state == ToggleableState.On) {
-                            val reached = appSources?.appsToKeepFrom(uid).orEmpty()
-                            // Refusing to leave an app with nothing to patch from would otherwise
-                            // read as a checkbox that does nothing
-                            if (reached.isEmpty()) {
-                                messages.show(lastSourceMessage)
-                            }
-                            viewModel.setOffered(uid, reached, offered = false)
-                        } else {
-                            viewModel.setOffered(uid, packages, offered = true)
-                        }
-                    },
-                    role = Role.Checkbox,
-                    leadingContent = { SelectionCheckIndicator(state, accentColor = accentColor) },
-                    accentColor = accentColor,
-                    shape = segment.shape,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .endsBlock(segment.endsBlock)
-                        .animatedListItem(this)
-                ) {
-                    IconTextRow(
-                        modifier = Modifier.weight(1f),
-                        // Drawn the way the source list draws it, so a source is recognized at a glance
-                        leadingContent = row.source?.let { source ->
-                            // Drained the way a source switched off is, as for these apps it is one
-                            { BundleIcon(bundle = source, modifier = Modifier.size(40.dp), enabled = !isKept) }
-                        },
-                        title = row.title,
-                        titleColor = if (isKept) {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
-                        // What the box alone cannot say: that the selected apps disagree, or that a
-                        // source only has patches for some of them, which is what decides how far a
-                        // tap on it reaches. Otherwise, how much the source has for them
-                        description = when {
-                            state == ToggleableState.Indeterminate -> stringResource(
-                                R.string.home_app_patch_sources_mixed,
-                                (reaches - held).toString(),
-                                reaches.toString()
-                            )
-
-                            reaches < packages.size -> stringResource(
-                                R.string.home_app_patch_sources_covers,
-                                reaches.toString(),
-                                packages.size.toString()
-                            )
-
-                            else -> pluralStringResource(
-                                if (row.universalOnly) R.plurals.universal_patch_count else R.plurals.patch_count,
-                                row.patchCount,
-                                row.patchCount.toString()
-                            )
-                        }
-                    )
-                }
-            }
         }
     }
 }

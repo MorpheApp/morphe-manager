@@ -5,6 +5,11 @@
         <item quantity="one">%s वापरकर्ता</item>
         <item quantity="other">%s वापरकर्ते</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">Open Collective वर %s बॅकर</item>
+        <item quantity="other">Open Collective वर %s बॅकर्स</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s कमिट</item>
@@ -42,13 +47,18 @@
         <item quantity="one">स्त्रोत %s जोडा</item>
         <item quantity="other">स्त्रोत %s जोडा</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s ॲपसाठी पॅच स्त्रोत</item>
-        <item quantity="other">%s ॲप्ससाठी पॅच स्त्रोत</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s स्रोत अपडेट करता आला नाही</item>
+        <item quantity="other">%s स्रोत अपडेट करता आले नाहीत</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">या ॲपसाठी %s स्रोत लपवलेला आहे. तो पुन्हा मिळवण्यासाठी Apps टॅबवर ॲप निवडा आणि Patch sources उघडा</item>
         <item quantity="other">या ॲपसाठी %s स्रोत लपवलेले आहेत. ते पुन्हा मिळवण्यासाठी Apps टॅबवर ॲप निवडा आणि Patch sources उघडा</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">निवडलेला %s पॅच इतर ॲप आवृत्तींसाठी बनवला आहे आणि तो अयशस्वी होऊ शकतो</item>
+        <item quantity="other">निवडलेले %s पॅचेस इतर ॲप आवृत्तींसाठी बनवले आहेत आणि ते अयशस्वी होऊ शकतात</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s सोर्स लपवला आहे. पाहण्यासाठी टॅप करा</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s सेट</item>
         <item quantity="other">%s संच</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s संच</item>
-        <item quantity="other">%s अनेक संच</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s सुधारणा पूर्ण केली</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">%s ॲप अनइंस्टॉल करायचे?</item>
         <item quantity="other">%s ॲप्स अनइंस्टॉल करायचे?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s ॲप हटवले</item>
+        <item quantity="other">%s ॲप्स हटवले</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s ॲप हटवायचे?</item>
+        <item quantity="other">%s ॲप्स हटवायचे?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s ॲप पॅच करण्यासाठी तयार आहे</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s बदल</item>
         <item quantity="other">%s बदल</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s ॲपपैकी %1$s</item>
+        <item quantity="other">%2$s ॲप्सपैकी %1$s</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d नवीन</item>
         <item quantity="other">%1$s · %2$d नवीन</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s नवीन रिलीज</item>
-        <item quantity="other">%s नवीन रिलीज</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s पासून %1$s नवीन रिलीज</item>
+        <item quantity="other">%2$s पासून %1$s नवीन रिलीज</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d लिंक सक्षम</item>

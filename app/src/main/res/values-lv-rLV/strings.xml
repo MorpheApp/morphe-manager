@@ -7,14 +7,15 @@
     <string name="home_unpatched_version_installed">Nelabota versija instalēta</string>
     <string name="home_app_status_newer_version">Atjaunināt uz %s</string>
     <string name="home_app_status_newer_patches">Jauni labojumi</string>
+    <string name="home_app_status_mount_hidden">Lapa slēpta no lietotnes</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
     <string name="form_factor_mobile">Tālrunis</string>
-    <string name="form_factor_automotive">Autovietnišana</string>
+    <string name="form_factor_automotive">Automašīna</string>
     <string name="home_no_patches_available">Nav pieejamu labojumu</string>
-    <string name="home_no_patches_for_build">Šīs lietotnes %s buildam nav žiadru patchu</string>
-    <string name="home_no_patches_for_phone_build">Šīs lietotnes tālruņa buildam nav žiadru patchu</string>
+    <string name="home_no_patches_for_build">Šīs lietotnes %s buildam nav patchu</string>
+    <string name="home_no_patches_for_phone_build">Šīs lietotnes tālruņa buildam nav patchu</string>
     <string name="home_app_hide_title">Paslēpt šo lietotni?</string>
     <string name="home_more_apps_title">Vairāk lietotnes</string>
     <string name="home_more_apps_hide_title">Paslēpt šo karti?</string>
@@ -40,28 +41,31 @@
     <!-- Shown under the app a link was opened for -->
     <string name="deep_link_add_source_only_app">Pievienota tikai šī lietotne. Jūs varat pievienot citas lietotnes no avota lietotņu saraksta</string>
     <!-- Shown when the link was opened for the universal patches of a source, which no app is added with -->
-    <string name="deep_link_add_source_only_universal">Pievienoti tikai universālie lappisi. Lietotnes varat pievienot no avota lietotņu saraksta</string>
+    <string name="deep_link_add_source_only_universal">Pievienoti tikai universālie patchi. Lietotnes varat pievienot no avota lietotņu saraksta</string>
     <!-- Asked when the link names an app of a source that is already added -->
     <string name="deep_link_add_source_app_back">Šis avots jau ir pievienots. Pievienot šo lietotni no esošā avota?</string>
     <!-- Asked when a .mpp file opened from a file manager is another version of a local source, %s being its name -->
     <string name="mpp_import_update_message">Šī ir jaunā %s versija. Vai vēlaties to atjaunināt?</string>
     <string name="mpp_import_unreadable">Šo failu nevar izlasīt</string>
-    <string name="incoming_file_not_patch_source">Šis fails nav plākstuma avots</string>
+    <string name="incoming_file_not_patch_source">Šis fails nav patchu avots</string>
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe atjauninājums ir pieejams</string>
     <string name="home_update_available_subtitle">Jauna versija ir gatava instalēšanai</string>
+    <string name="home_whats_new_subtitle">Pieskarieties, lai redzētu, kas ir jauns</string>
+    <string name="home_manager_update_failed_subtitle">Pieskarieties, lai redzētu, kas nogāja greizi</string>
     <string name="home_blocked_source_title">Atrasts bloķēts labojumu avots</string>
     <string name="home_blocked_source_subtitle">Pieskarieties, lai pārskatītu un noņemtu</string>
     <string name="home_metadata_errors_title">Daži labojumu avoti nav pieejami</string>
     <string name="home_metadata_errors_subtitle">Pieskarieties, lai pārskatītu avotus</string>
-    <string name="home_outdated_manager_title">Morphe versija ir novecotējusi</string>
+    <string name="home_outdated_manager_title">Morphe versija ir novecojusi</string>
     <string name="home_outdated_manager_subtitle">Dažiem patchu avotiem nepieciešama jaunāka versija</string>
     <string name="home_held_back_title">Labojumu avots izraisīja Morphe avāriju</string>
     <string name="home_held_back_subtitle">Tas tika izlaists, lai lietotne varētu startēt. Pieskarieties, lai pārskatītu</string>
     <string name="home_source_updates_title">Pieejami lāpījuma atjauninājumi</string>
-    <string name="home_source_updates_subtitle">Krustojiet, lai lejupielādētu tos</string>
+    <string name="home_source_updates_subtitle">Pieskarieties, lai lejupielādētu tos</string>
     <string name="home_repatch_available_subtitle">Jauni patči vai lietotnes versijas</string>
     <string name="home_repatch_available_add_subtitle">Kārsties, lai pievienotu rindai</string>
+    <string name="home_update_incomplete">Atjauninājums nav pabeigts</string>
     <string name="home_update_error">Atjaunināšana neizdevās</string>
     <string name="home_update_error_subtitle">Radās kļūda, atjauninot avotus</string>
     <string name="home_updating_sources">Atjaunina avotus…</string>
@@ -171,7 +175,7 @@
     <string name="home_greeting_new_year_4">Āra ar veco versijām, iekšā ar jaunajām</string>
     <!-- Home Screen - Sources Management -->
     <string name="sources_management_title">Lāpījumu avoti</string>
-    <string name="sources_search">Meklēt avotos un lapašos</string>
+    <string name="sources_search">Meklēt avotos un patchos</string>
     <!-- Which sources the sources page lists, each with what it keeps -->
     <string name="sources_filter_issues">Nepieciešama uzmanība</string>
     <string name="sources_sort_manual_hint">Ilgāk nospiediet avotu, lai mainītu secību</string>
@@ -189,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Lāpīšanas faila eksportēšana neizdevās</string>
     <string name="sources_management_failed_to_open_url">Neizdevās atvērt URL</string>
     <string name="sources_apps">Lietotnes</string>
-    <string name="sources_apps_description">Atzīmētās lietotnes nāk no šī avota. Pieskarieties lietotnei, lai to izslēgtu vai atgrieztu, vai slapjiet, lai redzētu tās patchus. Lietotne pazūd no sākuma ekrāna, ja to vairs nepiedāvā neviens avots, ja vien neesat to patchējis</string>
+    <string name="sources_apps_description">Atzīmētās lietotnes nāk no šī avota. Lietotne bez avota tiek noņemta no sākumekrāna, ja vien tā nav labota</string>
     <string name="sources_apps_brought">Šī avota nodrošinātās</string>
     <string name="sources_apps_left_out">Izlaists no šī avota</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -217,9 +221,10 @@
     <string name="sources_management_source_blocked_badge">Bloķēts</string>
     <string name="sources_management_metadata_unavailable">Metadati nav pieejami</string>
     <string name="sources_management_bundle_missing_badge">Nelejupielādēts</string>
-    <string name="sources_management_metadata_unavailable_hint">Neizdevās pārbaudīt jaunāko izlaidi. Patching ar instalēto pakaupi joprojām darbojas, un nākamā atjauninājumu pārbaude mēģinās vēlreiz</string>
+    <string name="sources_management_metadata_unavailable_hint">Neizdevās pārbaudīt jaunāko izlaidi. Patchēšana ar instalēto patchu pakotni joprojām darbojas, un nākamā atjauninājumu pārbaude mēģinās vēlreiz</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Labojumu pakotni neizdevās lejupielādēt. Avota URL var būt nepareizs vai fails neeksistē</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Patchu pakotni neizdevās lejupielādēt. Avota URL adrese var būt nepareiza vai fails neeksistē. Pieskarieties, lai to mainītu</string>
+    <string name="sources_management_awaits_download_hint">Ielāpu kopa vēl nav lejupielādēta. Pieskarieties, lai to lejupielādētu</string>
     <string name="sources_management_outdated_manager_badge">Atjaunināt Morphe</string>
     <string name="sources_management_outdated_manager_hint">Šis avots ir izveidots labotājam %1$s, taču Morphe %2$s ietver labotāju %3$s. Lai to izmantotu, atjauniniet Morphe</string>
     <string name="sources_management_held_back_badge">Avārija</string>
@@ -258,19 +263,20 @@
     <string name="sources_dialog_choose_apps_description">Izvēlieties, kuras no tās lietotnēm saglabāt, kad avots būs ielādēts</string>
     <!-- Shown before leaving Morphe for the community patches website. The sources listed there are not reviewed by Morphe -->
     <string name="sources_dialog_community_notice_title">Trešo pušu labojumu avoti</string>
-    <string name="sources_dialog_community_notice_message">"Kopienas lapiņu avotus izveido un uztur to autori. Morphe nepārskata un nepārbauda trešo pušu lapiņus un nav atbildīga par to saturu vai par to, ko tie veic jūsu ierīcē"</string>
+    <string name="sources_dialog_community_notice_message">"Kopienas patchu avotus izveido un uztur to autori. Morphe nepārskata un nepārbauda trešo pušu patchus un nav atbildīga par to saturu vai par to, ko tie veic jūsu ierīcē"</string>
     <string name="sources_update_success">Atjauninājums veiksmīgs</string>
     <string name="sources_update_unavailable">Nav pieejams atjauninājums</string>
     <string name="sources_download_fail">Neizdevās lejupielādēt avotus: %s</string>
     <string name="sources_download_fail_named">\'%s\' neizdevās atjaunināt. Pārbaudiet interneta savienojumu un mēģiniet vēlreiz</string>
     <string name="sources_download_endpoint_not_found">\'%s\': labojumu metadati netika atrasti</string>
     <!-- Shown on Android 17 when the Nearby devices permission, which covers the local network, is refused while a source is hosted there -->
-    <string name="sources_local_network_denied">Avotusēktiesi jūsu vietējā tīklā nevar tikt atjaunināti bez atļaujas piekļūt tuvē esošajām ierīcēm</string>
+    <string name="sources_local_network_denied">Avotus jūsu vietējā tīklā nevar atjaunināt bez atļaujas piekļūt tuvumā esošajām ierīcēm</string>
     <string name="sources_signing_key_changed_named">\'%s\' netika atjaunināts, jo tā jaunākā versija nav parakstīta ar iepriekš izmantoto atslēgu</string>
     <string name="sources_signing_key_changed_local">Fails nav parakstīts ar atslēgu, ko šis avots izmantoja iepriekš. Lai uzticētos tam, dzēsiet avotu un pievienojiet failu vēlreiz</string>
     <string name="sources_release_incomplete_named">\'%s\' netika atjaunināts, jo tā jaunākajai izlaidai nav patchu, kurus Morphe var ielādēt</string>
     <string name="sources_release_incomplete_local">Failam nav patchu, kurus Morphe var ielādēt. Visticamāk, tas ir izveidots bez Android atbalsta</string>
-    <string name="sources_signing_key_trust_title">Uzticēties jaunajai atslēgai?</string>
+    <string name="sources_signing_key_changed">Parakstīšanas atslēga ir mainīta</string>
+    <string name="sources_signing_key_missing">Izlaide nav parakstīta</string>
     <string name="sources_signing_key_trust_message">Jaunākā versija ir parakstīta ar citu atslēgu. Iespējams, izstrādātājs ir nomainījis atslēgu vai šo versiju ir publicējis kāds cits. Uzticieties tai tikai tad, ja izstrādātājs ir paziņojis par jaunu atslēgu</string>
     <string name="sources_signing_key_trust_message_unsigned">Jaunākā versija nav parakstīta. Iespējams, izstrādātājs ir pārstājis parakstīt versijas vai šo versiju ir publicējis kāds cits. Uzticieties tai tikai tad, ja izstrādātājs to ir paziņojis</string>
     <string name="sources_signing_key_trusted">Uzticēta atslēga</string>
@@ -292,7 +298,7 @@
     <string name="home_apk_helper_download">Izmantot palīglietotni</string>
     <string name="home_apk_helper_untrusted">Palīgprogramma ir instalēta, bet vēl nav uzticēta, tāpēc tā šeit netiek piedāvāta</string>
     <string name="home_apk_helper_untrusted_action">Pārskatīt palīgus</string>
-    <string name="home_apk_helper_title">Lejupielādēt ar palīglīgo lietotni</string>
+    <string name="home_apk_helper_title">Lejupielādēt ar palīglietotni</string>
     <string name="home_apk_helper_description">Morphe pieprasīs zemāk norādītajai palīglietotnei lejupielādēt oriģinālo APK un atdot failu atpakaļ</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_apk_helper_continue">Atvērt palīgu</string>
@@ -321,8 +327,8 @@
     <string name="home_download_instructions_step1">Nospiediet tālāk esošo pogu \'%s\'</string>
     <string name="home_download_instructions_step2_part1">Ritiniet lejup lapā un nospiediet</string>
     <string name="home_download_instructions_step2_apkcube">Ritiniet lejup mājaslapā, izvēlieties versiju &lt;b&gt;%s&lt;/b&gt; un nospiediet</string>
-    <string name="home_download_instructions_step2_generic">Noskrullējiet uznedeņu uz leju un nospiediet tās lejupielādes pogu</string>
-    <string name="home_download_instructions_step2_variant">Noskrullējiet uznedeņu uz leju un nospiediet augstākā &lt;b&gt;APK varianta&lt;/b&gt; lejupielādes pogu</string>
+    <string name="home_download_instructions_step2_generic">Ritiniet lapu lejup un nospiediet tās lejupielādes pogu</string>
+    <string name="home_download_instructions_step2_variant">Ritiniet lapu lejup un nospiediet augstākā &lt;b&gt;APK varianta&lt;/b&gt; lejupielādes pogu</string>
     <string name="home_download_instructions_step2_search">Atveriet meklēšanas rezultātu no vietnes, kurai uzticaties</string>
     <string name="home_download_instructions_step2_search_note">Morphe nevar garantēt šo tīmekļa vietņu drošību. Izlaiziet tās, kas piedāvā savu lietotņu veikalu APK faila vietā</string>
     <string name="home_download_instructions_step3_search">Šajā tīmekļa vietnē lejupielādējiet versijas &lt;b&gt;%s&lt;/b&gt; APK, nevis jaunāko</string>
@@ -345,14 +351,12 @@
     <string name="home_download_instructions_copy_link">Kopēt saiti</string>
     <string name="home_download_instructions_link_copied">Saite nokopēta</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Atlasiet %s APK</string>
     <string name="home_file_picker_prompt_where">Pārlūkprogrammas parasti to saglabā Lejupielādes mapē</string>
     <string name="home_file_picker_prompt_open_apk">Atvērt APK failu</string>
     <string name="home_recommended_version">Ieteiktā versija</string>
     <string name="home_selected_version">Atlasītā versija</string>
     <string name="home_select_apk_title">Atlasīt APK</string>
-    <string name="home_select_apk_description">"Universālie lāpīumi darbojas ar jebkuru lietotni
+    <string name="home_select_apk_description">"Universālie patchi darbojas ar jebkuru lietotni
 
 Izvēlieties, no kurienes ņemt tās APK"</string>
     <string name="home_use_installed_app">Izmantot instalēto lietotni</string>
@@ -376,7 +380,7 @@ Izvēlieties, no kurienes ņemt tās APK"</string>
     <string name="expert_mode_reset_to_default_done">Ieteiktie labojumi piemēroti</string>
     <string name="expert_mode_selected_count">Izvēlēts %1$s no %2$s</string>
     <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
-    <string name="expert_mode_form_factor">%s izphoneNumberbuildam</string>
+    <string name="expert_mode_form_factor">%s buildam</string>
     <!-- The same for the phone build, named as a common noun rather than by its mark -->
     <string name="expert_mode_form_factor_mobile">Tālruņa buildam</string>
     <string name="expert_mode_saved_selection">Saglabāta atlase</string>
@@ -389,13 +393,17 @@ Izvēlieties, no kurienes ņemt tās APK"</string>
     <string name="expert_mode_universal_patches">Universālie labojumi</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Saderīgas versijas</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Atcelt tos</string>
     <string name="expert_mode_new_patches">Jauni</string>
     <string name="expert_mode_options_customized">Pielāgots</string>
     <string name="expert_mode_patch_required_by_installer">Nepieciešams izvēlētajam instalācijas mērķim</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Tomēr pielietots, nepieciešams %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Nav pieejams izvēlētajam instalācijas mērķim</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Nepieciešams izveidot APK failu %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Atlasīti vairāki labojumu avoti</string>
-    <string name="expert_mode_multiple_sources_warning_conflict">Lapiņi no dažādiem avotiem nav paredzēti kopīgai darbībai un var radīt konfliktu vai sabojāt lietotni</string>
+    <string name="expert_mode_multiple_sources_warning_conflict">Patchi no dažādiem avotiem nav paredzēti kopīgai darbībai un var radīt konfliktu vai sabojāt lietotni</string>
     <!-- Home Screen - Home Sub-Dialogs -->
     <string name="home_invalid_signature_title">Nenovērtēts APK</string>
     <string name="home_invalid_signature_message">APK, kuru izvēlējāties &lt;b&gt;%s&lt;/b&gt; lietotnei, neatbilst gaidītajam parakstīšanas sertifikātam. Tas var būt modificēts vai nākt no neuzticama avota</string>
@@ -411,21 +419,21 @@ Izvēlieties, no kurienes ņemt tās APK"</string>
 
 Lai iegūtu labākos rezultātus, šī lietotne iesaka labot &lt;b&gt;pilnu APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Izvēlieties citu APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Lejupielādēt citu APK</string>
     <string name="home_foreign_abi_warning_title">APK failu citai ierīcei</string>
     <string name="home_foreign_abi_warning_message">"Šim APK failam ir tikai natīvais kods &lt;b&gt;%1$s&lt;/b&gt;, kuru šī ierīce (&lt;b&gt;%2$s&lt;/b&gt;) nevar palaist.
 
 Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu, kas izveidots šai ierīcei"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentāls</string>
     <string name="home_dialog_unsupported_version_experimental_description">Šai versijai ir eksperimentāls atbalsts, un tā var būt nestabila vai nepilnīga</string>
-    <string name="morphe_experimental_app_version_dialog_title">Vai vēlaties eksperimentēt? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Šai &lt;b&gt;%s&lt;/b&gt; versijai ir agrīns eksperimentāls atbalsts.
 
-🔧 Gaidiet dīvainu lietotnes uzvedību vai neatklātus kļūdumus, kamēr lāpīumi tiek pilnveidoti šai lietotnes versijai"</string>
+🔧 Gaidiet dīvainu lietotnes uzvedību vai neatklātas kļūdas, kamēr patchi tiek pilnveidoti šai lietotnes versijai"</string>
     <string name="home_dialog_unsupported_version_dialog_title">Neatbalstīta versija</string>
     <string name="home_dialog_unsupported_version_dialog_description">Šis APK nav ieteicama lietotnes versija. Turpinot, lietotne var kļūt nefunkcionāla</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Turpināt jebkurā gadījumā</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Saderīgas versijas:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Nesaderīgs</string>
     <string name="home_version_copy">Kopēt versiju</string>
     <string name="home_version_copied">Versija nokopēta</string>
@@ -434,8 +442,8 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="home_dialog_unsupported_version_build_mismatch_description">Šis ir cita šīs versijas build. Labojumiem nepieciešams konkrēts build</string>
     <string name="home_dialog_wrong_package_title">Atlasīta nepareiza pakete</string>
     <string name="home_dialog_wrong_package_description">Izvēlētais APK nav paredzēts lietotnei, kuru vēlaties lāpīt</string>
-    <string name="home_dialog_expected_package"> Sagaidītā pakete:</string>
-    <string name="home_dialog_selected_package">Atlasītā pakete:</string>
+    <string name="home_dialog_expected_package">Gaidāmā pakotne</string>
+    <string name="home_dialog_selected_package">Atlasītā pakotne</string>
     <string name="home_outdated_patches_dialog_title">Labojumi var būt novecojuši</string>
     <string name="home_outdated_patches_dialog_message">Pieejami jaunāki lāpījumi, bet tie vēl nav lejupielādēti</string>
     <string name="home_outdated_patches_dialog_warning">Labošana ar novecojušiem labojumiem var izraisīt lietotnes bojājumu</string>
@@ -472,11 +480,9 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="adaptive_icon_select_image">Atlasīt attēlu</string>
     <string name="adaptive_icon_change_image">Mainīt attēlu</string>
     <string name="image_load_failed">Neizdevās ielādēt šo attēlu</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Palaišanas ikona</string>
     <string name="adaptive_icon_gesture_hint">Velciet, lai pārvietotu, saspiediet, lai mainītu izmēru</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Priekšskatījums</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standarts</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -495,11 +501,8 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="adaptive_icon_guide_notification_body">Izgriezts no attēla redzamās daļas un izmērs kā citām statusa joslas ikonām, neatkarīgi no faila malām. Pielāgojiet to ar slaideri zem priekšskatījuma. Android rāda to vienā krāsā.</string>
     <string name="adaptive_icon_guide_monochrome_title">Tēmas ikona</string>
     <string name="adaptive_icon_guide_monochrome_body">Izgrieziet no attēla daļu ar to pašu pozīciju un izmēru kā palaidēja ikona. Android 13 un jaunākās versijās palaidēji, kurās ir iespējas tēmas ikonas, nokrāso to no tapetes.</string>
-    <string name="notification_icon_preview">Paziņojums</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Izveidot pielāgotu galvenu</string>
-    <string name="header_creator_light_theme">Gaišās tēmas galvene</string>
-    <string name="header_creator_dark_theme">Tumšās tēmas galvene</string>
     <string name="header_creator_success">Galvene veiksmīgi izveidota</string>
     <string name="header_creator_failed">Galvenes izveide neizdevās</string>
     <string name="header_creator_guide">Headera izveides rokasgrāmata</string>
@@ -515,6 +518,7 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="batch_patch_planning">Sagatavojam rindu…</string>
     <string name="batch_patch_preparing_next">Sagatavojam nākamo lietotni…</string>
     <string name="batch_patch_progress_counter">Labojam %1$s no %2$s</string>
+    <string name="batch_patch_stopped_title">Patchēšana apturēta</string>
     <string name="batch_patch_summary">%1$s labotas, %2$s neizdevās, %3$s izlaistas</string>
     <string name="batch_patch_saved_hint">Patchētie APK faili ir saglabāti. Instalējiet tos tagad vai vēlāk no sākuma ekrāna</string>
     <string name="batch_patch_not_kept_hint">Patchētie APK faili netiek saglabāti. Instalējiet vai eksportējiet tos pirms šī ekrāna aizvēršanas</string>
@@ -533,10 +537,10 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="batch_patch_auto_download_stopped">Automātiskas APK lejupielādes apturētas</string>
     <string name="batch_patch_auto_download_stop">Apturēt lejupielādes</string>
     <string name="batch_patch_auto_download_kept">APK failu, kas tika lejupielādēts %s, nevarēja izmantot, tāpēc tiek saglabāts iepriekšējais</string>
-    <string name="batch_patch_auto_skip_unverifiable">Nolemta nenolemti automātiski, jo lejupielādētu APK nevar pārbaudīt pret lietotnes parakstu</string>
-    <string name="batch_patch_auto_skip_ignored">Nolemta nenolemti automātiski, jo šī versija tiek ignorēta</string>
-    <string name="batch_patch_auto_skip_stock_newer">Nolemta nenolemti automātiski, jo montēšanai ir nepieciešama oriģinālā lietotne atbalstītajā versijā, bet instalētā ir jaunāka</string>
-    <string name="batch_patch_auto_skip_install_newer">Nolemta nenolemti automātiski, jo šīs ierīces patched lietotne ir jaunāka un Android nevar instalēt vecāku versiju tās vietā</string>
+    <string name="batch_patch_auto_skip_unverifiable">Netiek lejupielādēts automātiski, jo lejupielādētu APK nevar pārbaudīt pret lietotnes parakstu</string>
+    <string name="batch_patch_auto_skip_ignored">Netiek lejupielādēts automātiski, jo šī versija tiek ignorēta</string>
+    <string name="batch_patch_auto_skip_stock_newer">Netiek lejupielādēts automātiski, jo montēšanai ir nepieciešama oriģinālā lietotne atbalstītajā versijā, bet instalētā ir jaunāka</string>
+    <string name="batch_patch_auto_skip_install_newer">Netiek lejupielādēts automātiski, jo šīs ierīces patchētā lietotne ir jaunāka un Android nevar instalēt vecāku versiju tās vietā</string>
     <string name="batch_patch_edit_patches">Izvēlēties labojumus</string>
     <string name="batch_patch_state_no_apk">Nav APK</string>
     <string name="batch_patch_state_no_patches">Nav labojumu</string>
@@ -558,6 +562,9 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="batch_patch_in_progress">Grupas labošana jau darbojas</string>
     <string name="batch_patch_nothing_outdated">Visas patched aplikācijas ir aktualizētas</string>
     <string name="batch_queue_add_action">Pievienot rindai</string>
+    <string name="batch_queue_app_added">%s pievienots rindai</string>
+    <string name="batch_queue_app_already_added">%s jau ir rindā</string>
+    <string name="batch_queue_finished_unseen">Vispirms pārbaudiet pabeigto rindu, pēc tam pievienojiet jaunas lietotnes</string>
     <string name="batch_queue_pending_subtitle">Pieskarieties, lai pārskatītu un sāktu</string>
     <string name="batch_queue_clear_title">Notīrīt rindu?</string>
     <string name="batch_queue_clear_description">Visas lietotnes tiks noņemtas no rindas</string>
@@ -572,6 +579,7 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="home_app_info_uninstall_title">Atinstalēt šo lietotni?</string>
     <string name="home_app_info_uninstall_removes_data">Lietotne un tās dati tiek dzēsti no šīs ierīces</string>
     <string name="batch_uninstall_confirm_body">Izvēlētās lietotnes tiks neatgriezeniski izdzēstas no jūsu ierīces</string>
+    <string name="batch_delete_confirm_body">Lietotnes, kas vēl atrodas šajā ierīcē, tiek atinstalētas kopā ar to datiem. Saglabātie patchētie un oriģinālie APK faili arī tiek dzēsti</string>
     <string name="home_app_info_remove_app_warning">Tas neatgriezeniski izdzēs:</string>
     <string name="home_app_info_delete_item_database">Datubāzes ieraksts</string>
     <string name="home_app_info_delete_item_patched_apk">Lāpīts APK fails</string>
@@ -603,6 +611,8 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="home_app_info_not_patched_description">Versija bez patchiem aizstāja to, ko Morphe bija patchējis. Patchējiet to vēlreiz, lai tos atgūtu</string>
     <string name="home_app_info_mount_replaced_description">Cita versija aizstāja montēto lietotni, tāpēc lāpojums vairs nav spēkā. Atjaunošana atgriezīs lāpoto versiju</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play atjaunināja montēto lietotni, tāpēc lāpojums vairs nav spēkā. Atjaunošana atjaunos lāpoto versiju. Lai tā paliktu lāpota, Google Play izslēdziet šai lietotnei automātisko atjaunināšanu</string>
+    <string name="home_app_info_mount_hidden">Lietotne ir pievienota, taču darbojas bez plāstoja, jo tā neredz pievienojumu. Restartējiet lietotni. Ja situācija nemainās, izslēdziet moduļa atvienošanu vai slēpšanu tai jūsu root pārvaldītājā</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Lietotne ir pievienota, taču atveras bez plāstoja, jo tā atrodas NoMount izslēgšanas sarakstā. Noņemiet to no saraksta un restartējiet lietotni</string>
     <string name="app_links_title">Atbalstītas tīmekļa saites</string>
     <string name="app_links_description">Android 12+ versijās saites uz atbalstītiem domēniem tiek atvērtas jūsu pārlūkā pēc noklusējuma, ja vien tās nav apstiprinātas</string>
     <string name="app_links_unverified_banner_title">Tīmekļa saites nav verificētas</string>
@@ -620,7 +630,7 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="app_links_fix">Labot saites</string>
     <string name="app_links_allow_shizuku">Atļaut Shizuku piekļuvi</string>
     <string name="app_links_shizuku_permission_hint">Atļaujiet Morphe izmantot Shizuku, lai iespējotu šīs saites jūsu vietā</string>
-    <string name="app_links_shizuku_not_running_hint">Kustiniet Shizuku, lai Morphe varētu iespējot šīs saites jūsu vietā</string>
+    <string name="app_links_shizuku_not_running_hint">Palaidiet Shizuku, lai Morphe varētu iespējot šīs saites jūsu vietā</string>
     <string name="configure">Konfigurēt</string>
     <string name="patcher_rename_title">Tiek instalēts klons</string>
     <string name="patcher_rename_description">Labojumi šo lietotni izveidoja ar savu pakotnes nosaukumu, tāpēc tās instalēšana pievieno klonu blakus &lt;b&gt;%s&lt;/b&gt;, nevis atjaunina to</string>
@@ -640,6 +650,7 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Jautājums tika uzdots, kamēr %1$s ir iestatīts uz %2$s. Patcha režīmu pēc patchēšanas nevar mainīt</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Lietotne jau tiek patched</string>
     <string name="patcher_error_copied">Kļūda kopēta starpliktuvē</string>
     <string name="patcher_error_log">Kļūdu žurnāls</string>
     <string name="patcher_error_technical">Tehniskā informācija</string>
@@ -698,10 +709,11 @@ Pārveidotā lietotne šeit netiks instalēta. Tā vietā izvēlieties APK failu
     <string name="patcher_split_step_writing">Raksta apvienoto APK</string>
     <string name="patcher_split_step_finalizing">Pabeidz apvienotā APK izveidi</string>
     <string name="patcher_conflict_title">Paketes konflikts</string>
-    <string name="patcher_conflict_subtitle">Jums nepieciešams atinstalēt esošo versiju</string>
-    <string name="patcher_conflict_unremovable_subtitle">Esošā versija šeit nav izdzēšama</string>
-    <string name="patcher_conflict_permissions_subtitle">Citi lietotnes izmanto tās deklarētās atļaujas</string>
-    <string name="patcher_conflict_hint">Labotā lietotne izmanto citu sertifikātu nekā instalētā versija. Atinstalējot tiks dzēsti visi lietotnes dati</string>
+    <string name="patcher_conflict_hint">Instalētā lietotne ir parakstīta ar citu atslēgu, tāpēc Android nevar to atjaunināt. Vispirms izdzēšiet to. Tas izdzēs tās datus</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Šķiet, ka uzstādīta lietotne jau ir patchēta, taču ar citu parakstīšanas atslēgu. Lai saglabātu tās datus, importējiet šo atslēgu %1$s un veiciet patchu vēlreiz. Bez atslēgas vispirms atinstalējiet lietotni. Tas izdzēs tās datus</string>
+    <string name="patcher_conflict_newer_hint">Android nevar aizstāt uzstādīto lietotni ar vecāku versiju. Lai saglabātu tās datus, veiciet patchu tai pašai vai jaunākai versijai, vai arī vispirms uninstallējiet to</string>
+    <string name="patcher_conflict_key_installed">Uzstādīta atslēga</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Izveidots %s, tāpēc šeit tas var nedarboties. Saglabājiet to, lai instalētu tajā ierīcē</string>
     <string name="patcher_installed_conflict_title">Nepieciešama deinstalācija</string>
@@ -726,7 +738,7 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <string name="patcher_storage_badge_rejected">Neizmantojams</string>
     <string name="batch_patch_option_paths_skipped">Labojumu opciju faili trūkst un tie tiks izlaisti: %1$s</string>
     <string name="patcher_missing_patches_title">Daži labojumi ir pazuduši</string>
-    <string name="patcher_missing_patches_description">Šai lietotnei saglabātā atlase ietver lappisi, kurus neviena iespējotā avota vairs nepiedāvā. Turpinot, lietotne tiks patchēta bez tiem</string>
+    <string name="patcher_missing_patches_description">Šai lietotnei saglabātā atlase ietver patchi, kurus neviena iespējotā avota vairs nepiedāvā. Turpinot, lietotne tiks patchēta bez tiem</string>
     <string name="patcher_missing_patches_label">Vairs netiek piedāvāts</string>
     <string name="patcher_option_paths_gone_title">Trūkst labojumu opciju failu</string>
     <string name="patcher_option_paths_gone_description">Viena vai vairākas labojumu opcijas norāda uz failiem, kas vairs nav pieejami. Noņemiet ceļus, lai labotu bez tiem, vai atjaunojiet failus un mēģiniet vēlreiz</string>
@@ -757,7 +769,7 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <!-- Patcher Screen - Patcher Worker -->
     <string name="patcher_notification_title">Labojums notiek…</string>
     <string name="patcher_notification_text">Pieskarieties, lai atgrieztos lāpītājā</string>
-    <string name="patcher_stop_title">Apturēt lapiņu uzstādīšanu?</string>
+    <string name="patcher_stop_title">Apturēt patchēšanu?</string>
     <string name="patcher_stop_discards">Līdz šim sasniegtais progress tiek atmest, un nekas netiek instalēts</string>
     <!-- Keeps the run going, the way out of a dialog that asks whether to stop it -->
     <string name="patcher_keep_patching">Turpināt patchēšanu</string>
@@ -804,6 +816,8 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcheram izbeidzās atmiņa ar %1$s MB kaudzi. Šī lietotne ir pārāk liela izvēlētajiem patchiem. Mēģiniet veikt patchēšanu ar mazāku patchu avotu skaitu vai izvēlieties mazāk patchu</string>
     <string name="install_app_success">Veiksmīgi instalēts</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Lietotne ir instalēta, taču Morphe nevarēja pievienot to jūsu ielāpotajām lietotnēm</string>
     <string name="install_app_fail">Lietotnes instalēšana neizdevās: %s</string>
     <string name="install_ignore_signature">Installēt jebkurā gadījumā</string>
     <string name="install_ignore_signature_description">Saglabā lietotnes datus, taču tas darbojas tikai tad, ja root modulis deaktivē Android paraksta pārbaudi</string>
@@ -858,7 +872,6 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <string name="automatic">Automātiski</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Fona animācija</string>
-    <string name="settings_appearance_background_description">Animācija, kas atskaņojas aiz lietotnes ekrāniem</string>
     <string name="settings_appearance_background_circles">Apļi</string>
     <string name="settings_appearance_background_rings">Ringi</string>
     <string name="settings_appearance_background_mesh">Režģis</string>
@@ -899,11 +912,20 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <string name="settings_appearance_color_accents_description">Izmanto katras lietotnes un avota krāsu akcenta krāsas vietā</string>
     <string name="settings_appearance_outlines">Kontūras</string>
     <string name="settings_appearance_outlines_description">Zīmē plānu malu ap kartēm, paneļiem un pogām</string>
+    <string name="settings_appearance_hide_buttons">Slēpt pogas skrolējot</string>
+    <string name="settings_appearance_hide_buttons_description">Nohidina cilnes un sekundārās pogas, skrolējot uz leju</string>
+    <string name="settings_appearance_glass">Stikla stils</string>
     <string name="settings_appearance_blur">Izplūme</string>
+    <string name="settings_appearance_glass_solid">Vienkrāsaina</string>
+    <string name="settings_appearance_glass_solid_description">Slēpj to, kas rit zem galvenēm rindām, joslām un paneļiem</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Matē</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Šķidrums</string>
+    <string name="settings_appearance_glass_liquid_description">Izliek to, kas rit zem galvenēm, rindām, joslām un paneļiem, līdzīgi kā lēca</string>
     <string name="settings_appearance_blur_description">Izplūm saturs, kas rit zem galvenajām sadaļām, joslām un paneļiem</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Lietotnes valoda</string>
-    <string name="settings_appearance_app_language_current">Pašreizējā valoda</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Tulkot saturu uz</string>
     <string name="settings_appearance_translation_language_automatic_description">Lietotnes valoda vai ierīces valoda, ja lietotne ir angļu valodā</string>
@@ -911,17 +933,30 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <string name="settings_appearance_translations_info_title">Dažām valodām tulkojumi var būt nepilnīgi vai trūkst</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Saskarnes mērogs</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Sākuma ekrāns</string>
-    <string name="settings_appearance_screens">Ekrāni</string>
     <string name="settings_appearance_greeting_phrases">Sveicienu frāzes</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Rāda sveiciena ziņojumu</string>
     <string name="settings_appearance_repatch_notice">Paziņojums par atkārtotu labošanu</string>
     <string name="settings_appearance_repatch_notice_description">Rāda baneri, ja patchētas lietotnes var atjaunināt</string>
+    <string name="settings_appearance_swipes">Kartes slīdīšana</string>
+    <string name="settings_appearance_swipes_left">Slaucīt pa kreisi</string>
+    <string name="settings_appearance_swipes_right">Slaucīt pa labi</string>
+    <string name="home_swipe_none">Nav</string>
+    <string name="home_swipe_switch_page">Pārslēgt lapu</string>
+    <string name="home_swipe_patches_description">Rāda lietotnei pieejamos patchiem</string>
+    <string name="home_swipe_whats_new_description">Rāda patchētās lietotnes izmaiņu piezīmes</string>
+    <string name="home_swipe_patch_description">Sāk lietotnes patchēšanu vai pārbūvē to, ja tā jau ir patchēta</string>
+    <string name="home_swipe_queue_description">Pievieno lietotni partiju rindā, kas gaida sākuma ekrānā, līdz to sāksiet</string>
+    <string name="home_swipe_open_description">Atver lietotni, ja tā ir instalēta</string>
+    <string name="home_swipe_reinstall_description">Instalē saglabāto patchēto APK vēlreiz pēc tam, kad lietotne tika atinstalēta</string>
+    <string name="home_swipe_sources_description">Izvēlas, kuri avoti patchē lietotni</string>
+    <string name="home_swipe_hide_description">Slēpj karti no sākuma ekrāna</string>
+    <string name="home_swipe_delete_description">Dzēš patchēto lietotni no ierīces un no Morphe</string>
+    <string name="home_swipe_switch_page_description">Pārvērš uz nākamo lapu, līdzīgi kā slaucot blakus kartēm</string>
+    <string name="home_swipe_none_description">Atstāj karti nekustīgu, lai neaktivizētu neko nejauši</string>
     <string name="settings_appearance_more_apps_card">Vairāk lietotnes karte</string>
     <string name="settings_appearance_more_apps_card_description">Rāda karti zem lietotnēm, kas ved uz kopienas patchētām versijām</string>
-    <string name="settings_appearance_games_button">Spēļu poga</string>
-    <string name="settings_appearance_games_button_description">Rāda pogu uz mini-spēlēm patchēšanas laikā un rezultātu ekranā</string>
     <string name="settings_appearance_app_card_colors">Kartes krāsas</string>
     <string name="settings_appearance_app_card_colors_default">Pēc noklusējuma</string>
     <string name="settings_appearance_app_card_colors_default_description">Piešķiriet katrai lietotnei un avotam savu krāsu</string>
@@ -939,7 +974,6 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Šeit lietot katras lietotnes vai avota pašu krāsu, kas automātiski tiek noregulēta, lai tā būtu piemērota</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Lietotnes ikona</string>
-    <string name="settings_appearance_app_icon_selector_description">Kā Morphe izskatās jūsu sākumekrānā un lietotņu sarakstā</string>
     <string name="settings_appearance_app_icon_default">Noklusējums</string>
     <string name="settings_appearance_app_icon_light_2">Debesis</string>
     <string name="settings_appearance_app_icon_light_3">Saulrietumi</string>
@@ -977,7 +1011,6 @@ Atinstalējot tiks neatgriezeniski dzēsti visi lietotnes dati"</string>
 Labojumus tas neietekmē: aktivizējiet pirmizlaiduma labojumus katram avotam labojumu avotu sarakstā"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automātiski atjauninājumi</string>
-    <string name="settings_auto_updates_description">Tas, ko Morphe dara attiecībā uz atjauninājumiem, atverot programmu. Velkot uz leju, lai atsvaidzinātu, vienmēr tiek veikta pārbaude</string>
     <string name="settings_auto_updates_download">Lejupielādēt automātiski</string>
     <string name="settings_auto_updates_download_description">Pārbauda atjauninājumus, kad tiek atvērta Morphe, un lejupielādē lāpījuma atjauninājumus jebkurā tīklā</string>
     <string name="settings_auto_updates_wifi_only">Lejupielādēt tikai caur Wi-Fi</string>
@@ -999,6 +1032,8 @@ Labojumus tas neietekmē: aktivizējiet pirmizlaiduma labojumus katram avotam la
     <string name="settings_advanced_update_interval_battery_warning">Fona pārbaudes var nedarboties uzticamā veidā ierīcēs, kas ierobežo fona lietotnes, piemēram, Xiaomi, Huawei, Samsung un OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Atļaut ārējos palaidējus</string>
     <string name="settings_advanced_external_batch_patch_description">Ļauj automatizācijas lietotnēm sākt grupu patchēšanu</string>
+    <string name="settings_appearance_games_button">Spēļu poga</string>
+    <string name="settings_appearance_games_button_description">Rāda pogu uz mini-spēlēm patchēšanas laikā un rezultātu ekranā</string>
     <string name="external_batch_patch_title">Sākt grupas labošanu?</string>
     <string name="external_batch_patch_description">%s vēlas, lai Morphe labotu un instalētu lietotnes</string>
     <string name="external_batch_patch_trust_caller">Vienmēr atļaut šai lietotnei</string>
@@ -1027,7 +1062,7 @@ Labojumus tas neietekmē: aktivizējiet pirmizlaiduma labojumus katram avotam la
     <string name="settings_advanced_expert_mode_dialog_title">Iespējot ekspertu režīmu?</string>
     <string name="settings_advanced_expert_mode_dialog_message">Ekspertu režīms nodrošina lielāku kontroli pār to, kā tiek lietoti labojumi, taču nepareiza iestatījumu konfigurācija ekspertu režīmā var izraisīt lietotnes nefunkcionēšanu</string>
     <string name="settings_advanced_strip_unused_libs">Optimizēt ierīces arhitektūrai</string>
-    <string name="settings_advanced_strip_unused_libs_description">Noņem nelīdzētās vietējās bibliotēkas un APK sadalījumus no lāpītajām lietotnēm un saglabātajiem oriģināliem</string>
+    <string name="settings_advanced_strip_unused_libs_description">Noņem neizmantotās vietējās bibliotēkas un APK sadalījumus no patchētajām lietotnēm un saglabātajiem oriģināliem</string>
     <!-- Settings - Advanced Tab - Access Token Settings -->
     <string name="settings_advanced_access_tokens">Piekļuves tokeni</string>
     <string name="settings_advanced_github_pat_summary">Atbloķē pull request avotus un privātus repozitorijus</string>
@@ -1055,7 +1090,6 @@ Labojumus tas neietekmē: aktivizējiet pirmizlaiduma labojumus katram avotam la
     <string name="settings_advanced_patch_options_expert_mode_notice">Eksperta režīmā lāpījumu opcijas būs pieejamas lāpīšanas procesa laikā</string>
     <string name="settings_advanced_patch_options_loading">Ielādē lāpījumu opcijas…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Nogaidiet, līdz lāpījumu avots ir atjaunināts</string>
-    <string name="settings_advanced_patch_options_load_error">Neizdevās ielādēt lāpījumu opcijas</string>
     <string name="settings_advanced_patch_options_no_available">Šim lāpījumam nav pieejamu opciju</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Pielāgots zīmols</string>
@@ -1126,10 +1160,10 @@ Attēlu izmēriem jābūt šādiem:
     <string name="settings_advanced_patch_options_hide_shorts_widget_description">Noņem Shorts pogu no palaidēja vidžeta</string>
     <!-- Settings - System Tab - Installer Section -->
     <string name="installer">Instalētājs</string>
-    <string name="installer_settings_title">Piecīrtais instalētājs</string>
+    <string name="installer_settings_title">Noklusējuma instalētājs</string>
     <string name="settings_installation">Instalēšana</string>
     <string name="installer_title">Izvēlieties instalatoru</string>
-    <string name="installer_internal_description">Izmanto Android pakauju instalatoru</string>
+    <string name="installer_internal_description">Izmanto Android pakotņu instalatoru</string>
     <string name="installer_play_store_description">Izmanto sistēmas instalatoru un lūdz iestatīt Google Play Store kā instalācijas avotu</string>
     <string name="installer_root_description">Klusi instalē, izmantojot root</string>
     <string name="installer_root_play_store_description">Klusi instalē, izmantojot root, un iestata Google Play Store kā instalācijas avotu</string>
@@ -1147,25 +1181,25 @@ Attēlu izmēriem jābūt šādiem:
     <string name="mount_stock_restore_failed_message">Android noraidīja saglabāto oriģinālo APK. Instalējiet atbilstošo stock versiju, pēc tam mēģiniet montēt vēlreiz</string>
     <string name="mount_stock_mismatch_message">Instalētā lietotne nav oriģinālā. Izvēlieties oriģinālo APK vai atkārtoti instalējiet rūpnīcas versiju, pēc tam mēģiniet veikt Mount vēlreiz</string>
     <string name="mount_downgrade_title">Instalēt vecāku versiju?</string>
-    <string name="mount_downgrade_message">%1$s %2$s ir instalēts. Šīs lapas montēšana instalē vecāku versiju %3$s tās vietā un saglabā lietotnes datus</string>
+    <string name="mount_downgrade_message">%1$s %2$s ir instalēts. Šī patcha montēšana instalē vecāku versiju %3$s tās vietā un saglabā lietotnes datus</string>
     <string name="mount_downgrade_notice">Jaunākās versijas saglabātie dati var nebūt atverami vecākajā, un lietotne var izslēgties startēšanas laikā, līdz tās dati tiks dzēsti</string>
     <string name="installer_status_shizuku_unsupported">Instalētā Shizuku versija netiek atbalstīta</string>
     <string name="installer_action_open_shizuku">Atvērt Shizuku</string>
     <string name="installer_hint_generic">Instalēšana neizdevās. Mēģiniet vēlreiz vai pārslēdzieties uz citu instalatoru</string>
-    <string name="installer_hint_conflict">Citiem lietotnēm ar šo paketes nosaukumu jau ir instalēta. Pirms turpināšanas atinstalējiet to</string>
-    <string name="installer_hint_conflict_system">Iestālīta sistēmas lietotne ar šo pakaujumu nosaukumu, un sistēmas lietotnes nevar izdzēst. Pielāgojiet to ar savu pakaujumu nosaukumu vai montējiet to ar root tiesībām</string>
-    <string name="installer_hint_conflict_elsewhere">Citā profilā, piemēram, darba profilā vai privātajā telpā, ir instalēta šīs lietotnes kopija ar citu parakstu. Tā var būt arī lietotne, kas izdzēsta, bet kuras dati ir saglabāti. Lai turpinātu, izdzēsiet šo kopiju</string>
+    <string name="installer_hint_conflict_system">Instalēta sistēmas lietotne ar šo pakotnes nosaukumu, un sistēmas lietotnes nevar izdzēst. Patchējiet to ar savu pakotnes nosaukumu vai montējiet to ar root tiesībām</string>
+    <string name="installer_hint_conflict_elsewhere">Šīs lietotnes kopija ar citu parakstu ir uzstādīta kādam citam šīs ierīces lietotājam vai citā profilā, piemēram, darba profilā vai privātajā telpā. Tā var būt arī lietotne, kas ir atinstalēta, bet tās dati ir saglabāti. Lai turpinātu, izdzēsiet šo kopiju</string>
     <string name="installer_hint_conflict_permissions">Šīs lietotnes kopīgo atļaujas ar šo lietotni un tām ir dažādi paraksti: %s. Izdzēsiet tās vai pielāgojiet šo lietotni ar savu pakaujumu nosaukumu</string>
-    <string name="installer_hint_conflict_permissions_unremovable">Šīs lietotnes kopīgo atļaujas ar šo lietotni un tās ir parakstītas atšķirīgi: %s. Dažas no tām šeit nevar atinstalēt, tāpēc pielāgojiet šo lietotni, izmantojot tās pašu pakaujumu nosaukumu</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Šīs lietotnes kopīgo atļaujas ar šo lietotni un tās ir parakstītas atšķirīgi: %s. Dažas no tām šeit nevar atinstalēt, tāpēc patchējiet šo lietotni ar savu pakotnes nosaukumu</string>
     <string name="installer_confirm_notification_title">Apstipriniet instalāciju</string>
     <string name="installer_confirm_notification_text">Pieskarieties, lai pabeigtu labotās lietotnes instalēšanu</string>
     <string name="installer_reopen">Atvērt instalatoru</string>
     <string name="installer_external_launched">Atver %s…</string>
     <string name="installer_external_timeout">%s neapstiprināja instalāciju. Pārbaudiet citu lietotni un mēģiniet vēlreiz</string>
     <string name="installer_external_success">%s ziņoja par veiksmīgu instalāciju</string>
-    <string name="installer_unavailable_title">%s nav pieejams</string>
+    <string name="installer_unavailable_badge">Installer nav pieejams</string>
     <string name="installer_unavailable_message">Jūsu izvēlētā instalatora (%s) pašlaik nav pieejams. Jūs varat novērst problēmu un mēģināt vēlreiz vai tā vietā izmantot standartinstalatoru</string>
-    <string name="installer_unavailable_shizuku_hint">Pārliecinieties, ka Shizuku darbojas un šai lietotnei ir piešķirta atļauja</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Varat mēģināt instalēšanu vēlreiz</string>
     <string name="installer_choose_another">Izvēlēties citu instalatoru</string>
     <string name="installer_play_store_warning_title">Instalēt kā Play Store?</string>
     <string name="installer_play_store_warning_message">Pārveidotā lietotne tiks reģistrēta kā instalēta no Google Play Store. Tas var palīdzēt tādiem pakalpojumiem kā Android Auto atpazīt to kā Play Store lietotni, taču tas nav garantēts katrai lietotnei vai ierīcei. Uzvedība var atšķirties atkarībā no Android versijas, ROM, ierīces zīmola un lietotnes specifiskām pārbaudēm</string>
@@ -1199,7 +1233,6 @@ Attēlu izmēriem jābūt šādiem:
     <string name="installer_shizuku_status_supported">Atbalstīts</string>
     <string name="installer_shizuku_status_running">Darbojas</string>
     <string name="installer_shizuku_status_permission">Atļauja</string>
-    <string name="installer_shizuku_status_mode">Režīms</string>
     <string name="installer_shizuku_status_provider">Nodrošinātājs</string>
     <string name="installer_shizuku_status_granted">Piešķirta</string>
     <string name="installer_shizuku_status_missing">Trūkst</string>
@@ -1211,7 +1244,7 @@ Sīkāk: %2$s"</string>
     <string name="installer_shizuku_error_permission">Trūkst Shizuku atļaujas. Piešķiriet atļauju lietotnei Morphe un mēģiniet vēlreiz</string>
     <string name="installer_shizuku_error_timeout">Shizuku neatgrieza instalēšanas rezultātu. Pārliecinieties, ka tas joprojām darbojas, un mēģiniet vēlreiz</string>
     <string name="installer_shizuku_error_downgrade">Android bloķēja šo darbību, jo tā novedētu pie instalētās lietotnes versijas pazemināšanas</string>
-    <string name="installer_shizuku_error_signature">Android bloķēja šo darbību, jo instalētajai lietotnei ir citādā paraksts</string>
+    <string name="installer_shizuku_error_signature">Android bloķēja šo darbību, jo instalētajai lietotnei ir cits paraksts</string>
     <string name="installer_shizuku_error_invalid_apk">Android nevarēja izlasīt šo APK</string>
     <string name="installer_shizuku_error_user_profile">Sistēma bloķēja šo instalāciju. Xiaomi un līdzīgās ierīcēs izstrādātāja opcijās ieslēdziet \"Instalēt caur USB\". Darba profilā instalācijas var būt ierobežotas politikas dēļ</string>
     <!-- Settings - System Tab - Performance Section -->
@@ -1237,16 +1270,24 @@ Sīkāk: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Paraksta atslēga</string>
     <string name="settings_system_signing_key_description">Izveido rezerves kopiju vai atjauno atslēgu, ar kuru tiek parakstītas patchētās lietotnes</string>
-    <string name="settings_system_signing_key_dialog_description">Katra lietotne, ko Morphe labo, tiek parakstīta ar šo atslēgu. Saglabājiet kopiju: bez tās labotās lietotnes var atjaunināt tikai pēc to atinstalēšanas</string>
     <string name="settings_system_signing_key_missing">Morphe izveidos vienu kopā ar jūsu pirmo labošanu</string>
     <string name="settings_system_signing_key_created">Izveidots %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 pirksta nospiedums</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Rezervkopija izveidota %s</string>
+    <string name="settings_system_signing_key_not_copied">Kopija vēl nav reģistrēta. Eksportējiet atslēgu un glabājiet to drošā vietā: bez tās labotās lietotnes var atjaunināt tikai pēc to atinstalēšanas</string>
+    <string name="settings_system_signing_key_apps">Parakstīts ar šo atslēgu</string>
+    <string name="settings_system_signing_key_other_apps">Parakstīts ar citu atslēgu</string>
+    <string name="settings_system_signing_key_other_apps_hint">Šīs lietotnes var atjaunināt tikai ar atslēgu, ar kuru tās ir parakstītas. Importējiet šo atslēgu vai vispirms atinstalējiet lietotnes, kas izdzēs to datus</string>
+    <string name="settings_system_signing_key_replace_title">Aizstāt parakstīšanas atslēgu?</string>
+    <string name="settings_system_signing_key_replace_message">Pašreizējai atslēgai nav saglabātas kopijas. Tiklīdz tā tiks aizstāta, tā būs pazudusi uz vienreizējiem, un lietotnes, kas ar to ir parakstītas, varēs tikt atjauninātas tikai pēc to atinstalēšanas. Vispirms eksportējiet to, lai saglabātu kopiju</string>
+    <string name="settings_system_signing_key_replace">Aizstāt</string>
     <string name="settings_system_backup_appearance_description">Tēma, krāsas un valoda</string>
     <string name="settings_system_backup_home_description">Grupas, slēptās lietotnes, kārtošana un pārslēdzēji</string>
     <string name="settings_system_backup_patching">Labošana un instalēšana</string>
     <string name="settings_system_backup_patching_description">Instalētājs, labotājs un saglabātie APK</string>
     <string name="settings_system_backup_updates_description">Pirmizlaides un atjauninājumu pārbaudes</string>
-    <string name="settings_system_backup_sources_description">Pielagoti avoti un GitHub tokens</string>
+    <string name="settings_system_backup_sources_description">Pielagoti avoti un piekļuves tokeni</string>
     <string name="settings_system_backup_patch_selections_description">Izvēlētie labojumi katrai lietotnei</string>
     <string name="settings_system_backup_signing_key_note">Parakstīšanas atslēga tiek dublēta atsevišķi</string>
     <string name="settings_system_import_keystore_dialog_title">Ievadiet atslēgu glabātuves pieteikšanās datus</string>
@@ -1260,7 +1301,7 @@ Sīkāk: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Neizdevās eksportēt atslēgu kopu</string>
     <string name="settings_system_show_password_field">Rādīt paroli</string>
     <string name="settings_system_hide_password_field">Paslēpt paroli</string>
-    <string name="settings_system_morphe_settings">Morphe iestatījumi</string>
+    <string name="settings_system_settings_backup">Iestatījumu rezervkopija</string>
     <string name="settings_system_import_manager_settings_description">Veic Morphe iestatījumu kopijas izveidi un atjaunošanu</string>
     <string name="settings_system_export_manager_settings_title">Eksportēt Morphe iestatījumus</string>
     <string name="settings_system_export_manager_settings_description">Saglabā jūsu izvēlētos iestatījumus failā</string>
@@ -1280,7 +1321,7 @@ Sīkāk: %2$s"</string>
     <string name="settings_system_auto_backup_signing_key_description">Saglabā atslēgu, ar kuru tiek parakstītas patched lietotnes, blakus iestatījumiem</string>
     <string name="settings_system_auto_backup_signing_key_warning_title">Izveidot parakstīšanas atslēgas rezervēto kopiju?</string>
     <string name="settings_system_auto_backup_signing_key_warning_message">Ikvienu, kurš iegūs šo failu, var parakstīt atjauninājumus, kas tiks instalēti virs jūsu patched lietotnēm. Turiet mapi privāti un kopīgojiet to tikai ar savām ierīcēm</string>
-    <string name="settings_system_auto_backup_footer">Kopija tiek saglabāta, kad pamējat Morphe pēc kaut kāda mainīšanas. Tiek saglabātas jaunākās %s</string>
+    <string name="settings_system_auto_backup_footer">Kopija tiek saglabāta, kad pametat Morphe pēc kaut kāda mainīšanas. Tiek saglabātas jaunākās %s</string>
     <string name="settings_system_auto_backup_failed">Pēdējo rezervēto kopiju neizdevās saglabāt. Izvēlieties mapi vēlreiz</string>
     <string name="settings_system_import_manager_settings_fail">Neizdevās importēt Morphe iestatījumus: %s</string>
     <string name="settings_system_import_manager_settings_success">Morphe iestatījumi importēti</string>
@@ -1331,19 +1372,19 @@ Sīkāk: %2$s"</string>
     <string name="settings_system_storage_clear_all_confirm">Tiks iztīrīts viss augstāk minētais kešatrakums. Oriģinālās un patched APK tiks saglabātas</string>
     <string name="settings_system_storage_cleared">Atbrīvota %s</string>
     <string name="settings_system_storage_patch_running_warning">Šobrīd darbojas labojums, kas izmanto šos failus. To dzēšana tagad izraisīs kļūdu</string>
-    <string name="settings_system_storage_clear_anyway">Tikt izdzēst jebkurā gadījumā</string>
+    <string name="settings_system_storage_clear_anyway">Dzēst jebkurā gadījumā</string>
     <string name="settings_system_storage_nothing_to_clear">Nav ko notīrīt</string>
-    <string name="settings_system_storage_open_app_info_title">Atvērt Android lietotnes iz glabāšanu</string>
-    <string name="settings_system_storage_open_app_info_description">Atvērt Android lietotnes krātuvi</string>
+    <string name="settings_system_storage_open_app_info_title">Atvērt Android lietotnes krātuvi</string>
+    <string name="settings_system_storage_open_app_info_description">Pārvaldiet vai notīriet visus Morphe datus sistēmas iestatījumos</string>
     <string name="settings_system_save_original_apks_title">Saglabāt oriģinālos APK</string>
-    <string name="settings_system_save_original_apks_description">Atkārtoti izmantojiet oriģinālo APK patched procesam, neizvēloties failu vēlreiz</string>
+    <string name="settings_system_save_original_apks_description">Atkārtoti izmantojiet oriģinālo APK patchēšanas procesam, neizvēloties failu vēlreiz</string>
     <string name="settings_system_save_patched_apks_title">Saglabāt patched APK</string>
-    <string name="settings_system_save_patched_apks_description">Saglabājiet kopiju, lai vēlāk to eksportētu vai pāriestalētu</string>
+    <string name="settings_system_save_patched_apks_description">Saglabājiet kopiju, lai vēlāk to eksportētu vai pārinstalētu</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Lāpītie APK</string>
     <string name="settings_system_patched_apks_empty">Lāpītie APK vēl nav saglabāti</string>
     <string name="settings_system_patched_apks_delete_title">Dzēst lāpīto APK?</string>
-    <string name="settings_system_patched_apks_deleted">Patched APK izdzēsts</string>
+    <string name="settings_system_patched_apks_deleted">Patchētais APK izdzēsts</string>
     <string name="settings_system_patched_apks_delete_all_title">Dzēst visus patched APK?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
     <string name="settings_system_original_apks_title">Oriģināli APK</string>
@@ -1400,9 +1441,9 @@ Sīkāk: %2$s"</string>
     <string name="settings_system_apk_download_helper_open_directly">Tūlīt pat atvērt palīgu</string>
     <string name="settings_system_apk_download_helper_open_directly_description">Izlaiž lejupielādes norādījumus un atver uzticamo palīgu</string>
     <string name="settings_system_apk_download_helper_auto_batch">Automātiski lejupielādēt APK grupās</string>
-    <string name="settings_system_apk_download_helper_auto_batch_description">Pārbauda katru rindā esošu lietotni, lai atrastu jaunāko versiju, ko atbalsta tās lapisi, un lejupielādē to, izmantojot pirmo uzticamo palīgu, ja tā trūkst vai ir novecotēja</string>
+    <string name="settings_system_apk_download_helper_auto_batch_description">Pārbauda katru rindā esošu lietotni, lai atrastu jaunāko versiju, ko atbalsta tās patchi, un lejupielādē to, izmantojot pirmo uzticamo palīgu, ja tā trūkst vai ir novecojusi</string>
     <string name="settings_system_apk_download_helper_auto_unverifiable">Automātiski lejupielādēt nepārbaudītas APK</string>
-    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Tārpēc lejupielādē arī APK, kuru parakstu Morphe nevar pārbaudīt, tāpēc modificētu failu nevarētu atklāt</string>
+    <string name="settings_system_apk_download_helper_auto_unverifiable_description">Lejupielādē arī APK, kuru parakstu Morphe nevar pārbaudīt, tādēļ modificētu failu nevarētu atklāt</string>
     <!-- File Picker -->
     <string name="file_picker_no_files">Šeit nav failu</string>
     <string name="file_picker_read_error">Nevar izlasīt šo katalogu</string>
@@ -1437,7 +1478,7 @@ Sīkāk: %2$s"</string>
     <string name="about_link_donate">Ziedot</string>
     <string name="about_link_website">Tīmekļa vietne</string>
     <string name="about_link_translations">Tulkojumi</string>
-    <string name="contributors">Ieg contributed</string>
+    <string name="contributors">Ieguldītāji</string>
     <!-- Periods the contributors are listed for, picked from a menu in the header -->
     <string name="contributors_all_time">Visu laiku</string>
     <string name="contributors_6_months">6 mēneši</string>
@@ -1448,7 +1489,6 @@ Sīkāk: %2$s"</string>
     <string name="contributor_commits_search">Meklēt viņu izmaiņas GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Atbalstītāji</string>
-    <string name="supporters_description">Atbalstītāji Open Collective</string>
     <string name="supporters_become">Kļuviet par atbalstītāju</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Un vēl %s</string>
@@ -1478,7 +1518,7 @@ Sīkāk: %2$s"</string>
     <!-- Sections the settings page lists, each opening a page of its own. A summary names what the section holds -->
     <string name="settings_section_patcher">Patcheris</string>
     <string name="settings_section_updates">Atjauninājumi</string>
-    <string name="settings_section_patching">Lapiņošana</string>
+    <string name="settings_section_patching">Patchēšana</string>
     <string name="settings_section_appearance_summary">Kā izskatās Morphe</string>
     <string name="settings_section_patch_options_summary">Ar ko vienkāršais režīms patchē lietotnes</string>
     <string name="settings_section_general">Vispārīgi</string>
@@ -1497,9 +1537,7 @@ Sīkāk: %2$s"</string>
     <string name="reset">Atiestatīt</string>
     <string name="reset_all">Atiestatīt visu</string>
     <string name="apply">Pielietot</string>
-    <string name="confirm">Apstiprināt</string>
     <string name="warning">Brīdinājums</string>
-    <string name="error_">Kļūda</string>
     <string name="failed">Neizdevās</string>
     <string name="canceled">Atcelts</string>
     <string name="ready">Gatavs</string>
@@ -1523,7 +1561,7 @@ Sīkāk: %2$s"</string>
     <string name="disable">Atslēgt</string>
     <string name="enable">Iespējot</string>
     <string name="enable_all">Iespējot visu</string>
-    <string name="disable_all">Atspēt visu</string>
+    <string name="disable_all">Atspējot visu</string>
     <string name="trust">Uzticēties</string>
     <string name="loading">Ielādē…</string>
     <string name="creating">Veido...</string>
@@ -1643,10 +1681,10 @@ Sīkāk: %2$s"</string>
     <string name="changelog_show_less">Rādīt mazāk</string>
     <string name="no_network_toast">Interneta pieslēgums nav pieejams</string>
     <string name="download_waiting_for_network">Gaidot tīklu</string>
-    <string name="update_available">Pieejams atjauninājums</string>
-    <string name="ready_to_install_update">Sagatavots atjauninājuma instalēšanai</string>
     <string name="update_completed">Atjauninājums uzstādīts</string>
     <string name="install_update_manager_failed">Atjauninājuma uzstādīšana neizdevās</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Instalētais Morphe ir parakstīts ar citu atslēgu, tāpēc Android nevar to atjaunināt. Izveidojiet kopiju sadaļā %1$s, atinstalējiet to un pēc tam instalējiet jauno versiju no %2$s</string>
     <string name="installing_manager_update">Tiek uzstādīts atjauninājums…</string>
     <string name="installing_manager_update_hint">Morphe tiks aizvērta, lai pabeigtu atjauninājumu</string>
     <string name="downloading_manager_update">Tiek lejupielādāts atjauninājums…</string>
@@ -1666,9 +1704,10 @@ Sīkāk: %2$s"</string>
     <string name="onboarding_sources_desc">Pārvaldiet savus labojumu avotus. Katrs avots nodrošina labojumus, kurus var piemērot jūsu lietotnēm</string>
     <string name="onboarding_other_apps_desc">Patchējiet lietotni, kuras nav sarakstā, no APK faila vai ierīcē instalētas lietotnes</string>
     <string name="onboarding_add_source_desc">Pievienojiet patchu avotu no saites vai patchu paketes faila</string>
-    <string name="onboarding_signing_key_desc">Izveidojiet rezerves kopiju atslēgai, ar kuru tiek parakstītas jūsu patched lietotnes. Bez tās tās var būt iespējams atjaunināt tikai pēc tām neatinstalēšanas</string>
+    <string name="onboarding_signing_key_desc">Izveidojiet rezerves kopiju atslēgai, ar kuru tiek parakstītas jūsu patchētās lietotnes. Bez tās tās var atjaunināt tikai pēc to atinstalēšanas</string>
     <string name="onboarding_swipe_title">Vilkšanas žesti</string>
     <string name="onboarding_swipe_desc">Velciet pa labi pa lietotnes karti, lai apskatītu pieejamos labojumus. Velciet pa kreisi, lai slēptu karti no sākuma ekrāna</string>
+    <string name="onboarding_swipe_custom_desc">Slauciet aplikācijas karti, lai veiktu ātras darbības. Izvēlieties, ko katra virzkārta dara, iestatījumos sadaļā \"Izskats\"</string>
     <string name="onboarding_settings_desc">Pielāgojiet Morphe: izskatu, papildu opcijas un sistēmas rīkus</string>
     <string name="onboarding_sources_patches_desc">Pieskarieties, lai aplūkotu visus šim avotam pieejamos labojumus</string>
     <string name="onboarding_sources_version_desc">Pieskarieties versijai, lai aplūkotu pilnās izmaiņas šim avotam</string>

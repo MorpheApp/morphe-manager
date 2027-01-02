@@ -28,14 +28,14 @@ private class LatestValue<T : Any> {
 
 /**
  * Placement and fade animation for a lazy list row, so a list that filters, folds or reorders
- * settles instead of jumping. Kept next to the transitions below so list and dialog motion
- * stay in step.
+ * settles instead of jumping. Kept next to the transitions below so a list stays in step with what
+ * comes and goes around it. Rows that come as the list opens are there at once, see [LocalRowsFadeIn].
  */
 @Composable
 fun Modifier.animatedListItem(itemScope: LazyItemScope): Modifier = with(itemScope) {
     val resizing = LocalListRowResizing.current?.isActive == true
     this@animatedListItem.animateItem(
-        fadeInSpec = tween(Defaults.ANIMATION_DURATION),
+        fadeInSpec = if (LocalRowsFadeIn.current) tween(Defaults.ANIMATION_DURATION) else null,
         fadeOutSpec = tween(Defaults.ANIMATION_DURATION_SHORT),
         placementSpec = if (resizing) null else Animations.listSpring()
     )
@@ -55,6 +55,12 @@ class ListRowResizing {
 
 /** The [ListRowResizing] of the lazy list a row is in, null outside one. */
 val LocalListRowResizing = staticCompositionLocalOf<ListRowResizing?> { null }
+
+/**
+ * Whether rows fade into the lazy list they are in. Not in a list only just opened, whose rows would
+ * go on coming in after its page has come to rest, see [rememberLoadedTransition].
+ */
+val LocalRowsFadeIn = compositionLocalOf { true }
 
 /** Marks the row this is in as resizing while [resizing] holds, see [ListRowResizing]. */
 @Composable
@@ -76,8 +82,6 @@ fun ListRowResizes(resizing: Boolean) {
 fun ListRowFold(
     visible: Boolean,
     modifier: Modifier = Modifier,
-    enter: EnterTransition = Animations.expandTopFadeIn,
-    exit: ExitTransition = Animations.shrinkTopFadeOut,
     content: @Composable AnimatedVisibilityScope.() -> Unit
 ) {
     val state = remember { MutableTransitionState(visible) }
@@ -87,42 +91,15 @@ fun ListRowFold(
     AnimatedVisibility(
         visibleState = state,
         modifier = modifier,
-        enter = enter,
-        exit = exit,
+        enter = Animations.expandTopFadeIn,
+        exit = Animations.shrinkTopFadeOut,
         content = content
     )
 }
 
-private const val SHARED_AXIS_DURATION = 300
-// The outgoing page fades within the first part, the incoming one over the rest
-private const val SHARED_AXIS_FADE_OUT = 90
-private const val SHARED_AXIS_FADE_IN = SHARED_AXIS_DURATION - SHARED_AXIS_FADE_OUT
-// Shared Z axis: the screen coming in grows from a step below its size when entered and shrinks
-// from a step above it when returned to, while the one leaving goes the other way
-private const val SHARED_AXIS_Z_BELOW = 0.8f
-private const val SHARED_AXIS_Z_ABOVE = 1.1f
-private val SharedAxisScale = tween<Float>(SHARED_AXIS_DURATION, easing = FastOutSlowInEasing)
-
-private val SharedAxisFadeIn =
-    fadeIn(tween(SHARED_AXIS_FADE_IN, delayMillis = SHARED_AXIS_FADE_OUT, easing = LinearOutSlowInEasing))
-private val SharedAxisFadeOut = fadeOut(tween(SHARED_AXIS_FADE_OUT, easing = FastOutLinearInEasing))
-
 /**
- * Material's shared Z axis, for a screen opened deeper than the one it came from: it grows into
- * place as the one it covers swells and fades away, and back runs it in reverse. [forward] is the
- * way into the deeper screen.
- */
-fun sharedAxisZEnter(forward: Boolean): EnterTransition =
-    scaleIn(SharedAxisScale, initialScale = if (forward) SHARED_AXIS_Z_BELOW else SHARED_AXIS_Z_ABOVE) + SharedAxisFadeIn
-
-/** The screen making way in a [sharedAxisZEnter]. */
-fun sharedAxisZExit(forward: Boolean): ExitTransition =
-    scaleOut(SharedAxisScale, targetScale = if (forward) SHARED_AXIS_Z_ABOVE else SHARED_AXIS_Z_BELOW) + SharedAxisFadeOut
-
-/**
- * Shared [EnterTransition] and [ExitTransition] for all AppDialog and ListDialog instances and
- * dialog-level AnimatedVisibility wrappers. Changing these values updates every dialog
- * animation in the app at once.
+ * The [EnterTransition]s and [ExitTransition]s of whatever comes and goes within a page, kept in
+ * one place so each kind of them moves alike across the app.
  */
 object Animations {
     // Helper to avoid repeating tween specifications, also for motion that has to keep pace with these
@@ -134,20 +111,6 @@ object Animations {
     // Base animations used for composition
     val fadeIn = fadeIn(animationSpec = defaultTween())
     val fadeOut = fadeOut(animationSpec = defaultTween())
-
-    // Dialog transitions
-    val dialogEnter = fadeIn + scaleIn(
-        initialScale = Defaults.DIALOG_SCALE,
-        animationSpec = defaultTween(easing = FastOutSlowInEasing)
-    )
-    val dialogExit = fadeOut + scaleOut(
-        targetScale = Defaults.DIALOG_SCALE,
-        animationSpec = defaultTween()
-    )
-
-    // Overlays (no scale needed)
-    val overlayEnter = fadeIn
-    val overlayExit = fadeOut
 
     /**
      * The spring lazy list rows move on, for anything that resizes alongside them.
@@ -183,7 +146,7 @@ object Animations {
     val headerActionEnter = expandHorizontally(spring(stiffness = Spring.StiffnessMediumLow), clip = false) + popEnter
     val headerActionExit = popExit + shrinkHorizontally(defaultTween(), clip = false)
 
-    const val STAGGER_STEP = 40
+    private const val STAGGER_STEP = 40
     private const val STAGGER_MAX_STEPS = 8
 
     /**
@@ -196,13 +159,6 @@ object Animations {
         return fadeIn(tween(Defaults.ANIMATION_DURATION, delay, LinearOutSlowInEasing)) +
             scaleIn(tween(Defaults.ANIMATION_DURATION, delay, LinearOutSlowInEasing), initialScale = 0.8f)
     }
-
-    /**
-     * A page drawn back by the predictive back gesture: it shrinks away under the finger, as
-     * Material has a screen do, revealing the one it returns to.
-     */
-    val predictiveBackExit = scaleOut(tween(SHARED_AXIS_DURATION, easing = FastOutSlowInEasing), targetScale = 0.9f) +
-            fadeOut(tween(SHARED_AXIS_DURATION, easing = FastOutLinearInEasing))
 
     // Spring & custom transitions
     val springSlideUpEnter = slideInVertically(
@@ -253,11 +209,17 @@ object Animations {
         fadeIn(tween(duration)) togetherWith fadeOut(tween(duration))
     }
 
+    // Content swapped at once and in the size it has, for a change that is not to be seen
+    val swapAtOnce: AnimatedContentTransitionScope<*>.() -> ContentTransform = {
+        EnterTransition.None togetherWith ExitTransition.None using null
+    }
+
     // Fade through for content swapped for something unrelated in the same place: the old content
     // is gone before the new one fades in, so the two never show through each other
-    fun fadeThrough(duration: Int = Defaults.ANIMATION_DURATION): AnimatedContentTransitionScope<*>.() -> ContentTransform = {
-        val exitDuration = duration * 2 / 5
-        fadeIn(tween(duration - exitDuration, delayMillis = exitDuration)) togetherWith fadeOut(tween(exitDuration))
+    val fadeThrough: AnimatedContentTransitionScope<*>.() -> ContentTransform = {
+        val exitDuration = Defaults.ANIMATION_DURATION * 2 / 5
+        fadeIn(tween(Defaults.ANIMATION_DURATION - exitDuration, delayMillis = exitDuration)) togetherWith
+                fadeOut(tween(exitDuration))
     }
 
     // Functional helpers
@@ -273,19 +235,22 @@ object Animations {
  * and giving up their places as they start to, so the surrounding rows reshape at once.
  *
  * Between blocks spaced apart it goes in a [FoldingColumn], which folds the gap along with it.
+ *
+ * @param eased Whether to fold at all, or to come and go at once, see [LoadedVisibility].
  */
 @Composable
 fun FoldingVisibility(
     visible: Boolean,
     modifier: Modifier = Modifier,
+    eased: Boolean = true,
     content: @Composable AnimatedVisibilityScope.() -> Unit
 ) {
     if (LocalSegmentRegistry.current == null) {
         AnimatedVisibility(
             visible = visible,
             modifier = modifier,
-            enter = Animations.expandFadeEnter,
-            exit = Animations.shrinkFadeExit,
+            enter = if (eased) Animations.expandFadeEnter else EnterTransition.None,
+            exit = if (eased) Animations.shrinkFadeExit else ExitTransition.None,
             content = content
         )
         return
@@ -294,8 +259,8 @@ fun FoldingVisibility(
     AnimatedVisibility(
         visible = visible,
         modifier = modifier,
-        enter = expandVertically(spec),
-        exit = shrinkVertically(spec)
+        enter = if (eased) expandVertically(spec) else EnterTransition.None,
+        exit = if (eased) shrinkVertically(spec) else ExitTransition.None
     ) {
         val leaving = LocalRowLeaving.current || transition.targetState == EnterExitState.PostExit
         CompositionLocalProvider(LocalRowLeaving provides leaving) { content() }
@@ -307,20 +272,30 @@ fun FoldingVisibility(
  * value it had, rather than going blank first.
  */
 @Composable
-fun <T : Any> FoldingContent(value: T?, modifier: Modifier = Modifier, content: @Composable (T) -> Unit) {
+fun <T : Any> FoldingContent(
+    value: T?,
+    modifier: Modifier = Modifier,
+    eased: Boolean = true,
+    content: @Composable (T) -> Unit
+) {
     val shown = rememberLatest(value)
-    FoldingVisibility(visible = value != null, modifier = modifier) {
+    FoldingVisibility(visible = value != null, modifier = modifier, eased = eased) {
         shown?.let { content(it) }
     }
 }
 
 /** A [FoldingContent] that fades from one value to the next. */
 @Composable
-fun <T : Any> FoldingCrossfade(value: T?, modifier: Modifier = Modifier, content: @Composable (T) -> Unit) {
-    FoldingContent(value = value, modifier = modifier) { shown ->
+fun <T : Any> FoldingCrossfade(
+    value: T?,
+    modifier: Modifier = Modifier,
+    eased: Boolean = true,
+    content: @Composable (T) -> Unit
+) {
+    FoldingContent(value = value, modifier = modifier, eased = eased) { shown ->
         AnimatedContent(
             targetState = shown,
-            transitionSpec = Animations.fadeCrossfade(),
+            transitionSpec = if (eased) Animations.fadeCrossfade() else Animations.swapAtOnce,
             label = "folding_crossfade"
         ) { content(it) }
     }

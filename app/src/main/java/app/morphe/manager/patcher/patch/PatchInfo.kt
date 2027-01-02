@@ -43,7 +43,9 @@ data class PatchInfo(
     /** The name as declared by the bundle, for anything the user reads. */
     val displayName: String = name,
     /** Group declared by the bundle, or null when the bundle does not categorize its patches. */
-    val category: String? = null
+    val category: String? = null,
+    /** Declared names of the patches that are applied together with this one, selected or not. */
+    val dependencies: ImmutableSet<String> = persistentSetOf()
 ) {
     constructor(patch: Patch) : this(
         name = patch.name.orEmpty(),
@@ -108,7 +110,8 @@ data class PatchInfo(
             ?.toImmutableList(),
         options = patch.options.map { [_, option] -> Option(option) }.ifEmpty { null }?.toImmutableList(),
         availabilityResolver = patch.availability,
-        category = patch.category?.takeIf { it.isNotBlank() }
+        category = patch.category?.takeIf { it.isNotBlank() },
+        dependencies = patch.namedDependencies().mapNotNull { it.name }.toImmutableSet()
     )
 
     /**
@@ -228,6 +231,16 @@ data class PatchInfo(
         val kept = entries.filter { it.packageName != packageName || formFactor.isCoveredBy(it.formFactor) }
         return if (kept.size == entries.size) this else copy(compatiblePackages = kept.toImmutableList())
     }
+
+    /** This patch starting out selected where it would be REQUIRED, which leaves it to the user. */
+    fun withoutRequiring(): PatchInfo =
+        availabilityResolver?.let { copy(availabilityResolver = NeverRequired(it)) } ?: this
+}
+
+/** A data class, so patches scoped twice from the same bundle stay equal. */
+private data class NeverRequired(private val declared: AvailabilityResolver) : AvailabilityResolver {
+    override fun resolve(installer: InstallerType, arch: ApkArchitecture) =
+        declared.resolve(installer, arch).let { if (it == PatchAvailability.REQUIRED) PatchAvailability.ENABLED else it }
 }
 
 /**

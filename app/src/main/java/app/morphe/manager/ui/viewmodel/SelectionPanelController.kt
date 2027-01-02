@@ -39,43 +39,6 @@ data class CopiedSelection(
 )
 
 /**
- * A selection being edited before it is used, as the selection panel acts on it. Changes land in
- * the selection held in memory, which reaches the database only once the host's edit is confirmed.
- */
-interface SelectionPanelHost {
-    val panel: SelectionPanelController
-
-    /** Package of the app the sets are kept for. */
-    val setsPackageName: String
-
-    /** Whether there is a selection to restore, the one the editor opened with. */
-    val hasSavedSelection: Boolean
-
-    /** Puts back the selection the editor opened with, every source at once. */
-    fun restoreSaved()
-
-    /** Switches every source to what [set] holds, a source it leaves out left unused. */
-    fun applySet(set: SelectionSetSummary)
-
-    /** Keeps the selection being edited as a set named [name]. */
-    fun saveSet(name: String)
-
-    fun deleteSet(set: SelectionSetSummary)
-
-    /** Names [set] [name], in place of any other set of the app under that name. */
-    fun renameSet(set: SelectionSetSummary, name: String)
-
-    /** Switches [bundleUid] to the patches it recommends for this app. */
-    fun resetToDefault(bundleUid: Int)
-
-    /** Loads what [targetBundleUid] can copy its selection from. */
-    fun loadCopyCandidates(targetBundleUid: Int)
-
-    /** Copies the selection of [candidate] into the source the panel loaded candidates for. */
-    fun applyCopy(candidate: CopySelectionCandidate)
-}
-
-/**
  * State behind the selection panel docked under a patch list: the sets kept for the app and the
  * selections of other apps and sources a source's patches can be copied from. Shared by every
  * screen that edits a selection. It stops at resolving what a set or a copy holds, since where the

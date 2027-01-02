@@ -5,8 +5,6 @@
 
 package app.morphe.manager.ui.screen.home
 
-import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.*
@@ -15,6 +13,7 @@ import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -25,30 +24,27 @@ import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.shared.AppDialogButtonRow
-import app.morphe.manager.ui.screen.shared.Animations
-import app.morphe.manager.ui.screen.shared.CardBorder
+import app.morphe.manager.ui.screen.shared.AppButtonRow
+import app.morphe.manager.ui.screen.shared.AppWindow
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.MainPage
-import app.morphe.manager.ui.screen.shared.Modal
 import app.morphe.manager.ui.screen.shared.PanelHeader
 import app.morphe.manager.ui.screen.shared.PanelSubtitle
 import app.morphe.manager.ui.screen.shared.PanelTitle
 import app.morphe.manager.ui.screen.shared.ProvideBringIntoViewInsets
 import app.morphe.manager.ui.screen.shared.autoMirrored
-import app.morphe.manager.ui.screen.shared.blocksPointerInputBelow
-import app.morphe.manager.ui.screen.shared.glassFill
-import app.morphe.manager.ui.screen.shared.TitleAction
-import app.morphe.manager.ui.screen.shared.TitleActionStyle
-import app.morphe.manager.ui.theme.ThemeTraitsDefaults
+import app.morphe.manager.ui.screen.shared.boundsOnScreen
+import app.morphe.manager.ui.screen.shared.windowGlass
+import app.morphe.manager.ui.screen.shared.windowGlassBorder
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 import kotlin.math.roundToInt
@@ -70,7 +66,7 @@ enum class TourTarget {
 }
 
 /**
- * Where the tour's spotlight targets sit in the window, and what it turns the main screen to.
+ * Where the tour's spotlight targets sit on the screen, and what it turns the main screen to.
  * Handed to the screen only while the tour runs.
  */
 class OnboardingState {
@@ -101,31 +97,33 @@ fun Modifier.tourTarget(target: TourTarget, tour: OnboardingState?): Modifier {
         if (due) requester.bringIntoView()
     }
     return bringIntoViewRequester(requester)
-        .onGloballyPositioned { tour.targetBounds[target] = it.boundsInWindow() }
+        .onGloballyPositioned { tour.targetBounds[target] = it.boundsOnScreen() }
 }
 
 /**
  * Generic full-screen coach-marks overlay.
- * Accepts any list of [StepDef] so it can be reused across different screens and sheets.
+ * Accepts any list of [StepDef] so it can be reused across different screens.
  */
 @Composable
 fun OnboardingShowcase(
     steps: List<StepDef>,
-    onComplete: () -> Unit,
-    onSkip: () -> Unit = onComplete
+    onComplete: () -> Unit
 ) {
     if (steps.isEmpty()) return
-    // Raised over the whole app, which it keeps out of reach of focus, back and touch while it runs
-    Modal(covering = true) {
-        var step by remember { mutableIntStateOf(0) }
+    var step by rememberSaveable { mutableIntStateOf(0) }
 
-        BackHandler {
-            if (step > 0) step -= 1 else onSkip()
-        }
+    AppWindow(
+        onDismissRequest = { if (step > 0) step -= 1 else onComplete() },
+        // Dims the app itself, around what the step points at
+        scrimAlpha = 0f,
+        fades = true
+    ) {
         val stepDef = steps[step]
-        val bounds = stepDef.getBounds()
+        LaunchedEffect(step) { stepDef.onShow?.invoke() }
 
-        LaunchedEffect(step) { steps[step].onShow?.invoke() }
+        // Where this window starts on the screen, which a target is measured on
+        var origin by remember { mutableStateOf(Offset.Zero) }
+        val bounds = stepDef.getBounds()?.translate(-origin)
 
         val pulse = rememberInfiniteTransition(label = "obs_pulse")
         val pulseScale by pulse.animateFloat(
@@ -138,109 +136,95 @@ fun OnboardingShowcase(
             label = "obs_scale"
         )
 
-        // Track the overlay's own position in the window so we can convert window-space
-        // bounds (from boundsInWindow) to canvas-local coordinates. This is needed when
-        // the overlay does not start at the window origin.
-        var selfOffset by remember { mutableStateOf(Offset.Zero) }
+        BoxWithConstraints(
+            modifier = Modifier
+                .fillMaxSize()
+                .onGloballyPositioned { origin = it.positionOnScreen() }
+        ) {
+            val density = LocalDensity.current
+            val screenW = constraints.maxWidth
+            val screenH = constraints.maxHeight
+            // Card shows above the target when the target is in the lower half of the screen
+            val isBottomHalf = bounds != null && bounds.center.y > screenH * 0.5f
 
-        var visible by remember { mutableStateOf(false) }
-        LaunchedEffect(Unit) { visible = true }
+            val navBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+            val statusBarPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
-        AnimatedVisibility(visible = visible, enter = Animations.overlayEnter) {
-            BoxWithConstraints(
-                modifier = Modifier
+            var cardSize by remember { mutableStateOf(IntSize.Zero) }
+
+            val gap = with(density) { 16.dp.roundToPx() }
+            val hPad = with(density) { 24.dp.roundToPx() }
+            val navPx = with(density) { navBarPadding.roundToPx() }
+            val statusPx = with(density) { statusBarPadding.roundToPx() }
+            // Cap card width so it always fits within horizontal padding on any screen width
+            val maxCardWidth = (screenW - 2 * hPad).coerceAtMost(with(density) { 380.dp.roundToPx() })
+            val cw = cardSize.width.takeIf { it > 0 } ?: maxCardWidth
+            val ch = cardSize.height.takeIf { it > 0 } ?: with(density) { 160.dp.roundToPx() }
+
+            val targetX = if (bounds != null) {
+                (bounds.center.x - cw / 2f).roundToInt()
+                    .coerceIn(hPad, (screenW - cw - hPad).coerceAtLeast(hPad))
+            } else (screenW - cw) / 2
+
+            val targetY = if (bounds != null) {
+                if (isBottomHalf)
+                    // Show card just above the spotlight target
+                    (bounds.top - ch - gap).roundToInt()
+                        .coerceAtLeast(statusPx + gap)
+                else
+                    // Show card just below the spotlight target
+                    (bounds.bottom + gap).roundToInt()
+                        .coerceAtMost(screenH - ch - navPx - gap)
+            } else ((screenH - ch) / 2).coerceAtLeast(statusPx)
+
+            val cardOffsetX by animateIntAsState(
+                targetValue = targetX,
+                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                label = "obs_card_x"
+            )
+            val cardOffsetY by animateIntAsState(
+                targetValue = targetY,
+                animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
+                label = "obs_card_y"
+            )
+
+            Canvas(
+                Modifier
                     .fillMaxSize()
-                    .onGloballyPositioned { coords ->
-                        val wb = coords.boundsInWindow()
-                        selfOffset = Offset(wb.left, wb.top)
-                    }
-                    .blocksPointerInputBelow()
+                    .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
             ) {
-                val density = LocalDensity.current
-                val screenW = constraints.maxWidth
-                val screenH = constraints.maxHeight
-                // Card shows above the target when the target is in the lower half of the screen
-                val isBottomHalf = bounds != null && (bounds.center.y - selfOffset.y) > screenH * 0.5f
+                drawRect(Color.Black.copy(alpha = 0.72f))
 
-                val navBarPadding = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
-                val statusBarPadding = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-
-                var cardSize by remember { mutableStateOf(IntSize.Zero) }
-
-                val gap = with(density) { 16.dp.roundToPx() }
-                val hPad = with(density) { 24.dp.roundToPx() }
-                val navPx = with(density) { navBarPadding.roundToPx() }
-                val statusPx = with(density) { statusBarPadding.roundToPx() }
-                // Cap card width so it always fits within horizontal padding on any screen width
-                val maxCardWidth = (screenW - 2 * hPad).coerceAtMost(with(density) { 380.dp.roundToPx() })
-                val cw = cardSize.width.takeIf { it > 0 } ?: maxCardWidth
-                val ch = cardSize.height.takeIf { it > 0 } ?: with(density) { 160.dp.roundToPx() }
-
-                val targetX = if (bounds != null) {
-                    ((bounds.center.x - selfOffset.x) - cw / 2f).roundToInt()
-                        .coerceIn(hPad, (screenW - cw - hPad).coerceAtLeast(hPad))
-                } else (screenW - cw) / 2
-
-                val targetY = if (bounds != null) {
-                    if (isBottomHalf)
-                        // Show card just above the spotlight target
-                        (bounds.top - selfOffset.y - ch - gap).roundToInt()
-                            .coerceAtLeast(statusPx + gap)
-                    else
-                        // Show card just below the spotlight target
-                        (bounds.bottom - selfOffset.y + gap).roundToInt()
-                            .coerceAtMost(screenH - ch - navPx - gap)
-                } else ((screenH - ch) / 2).coerceAtLeast(statusPx)
-
-                val cardOffsetX by animateIntAsState(
-                    targetValue = targetX,
-                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                    label = "obs_card_x"
-                )
-                val cardOffsetY by animateIntAsState(
-                    targetValue = targetY,
-                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-                    label = "obs_card_y"
-                )
-
-                Canvas(
-                    Modifier
-                        .fillMaxSize()
-                        .graphicsLayer(compositingStrategy = CompositingStrategy.Offscreen)
-                ) {
-                    drawRect(Color.Black.copy(alpha = 0.72f))
-
-                    if (bounds != null) {
-                        val pad = 12.dp.toPx()
-                        val cx = bounds.center.x - selfOffset.x
-                        val cy = bounds.center.y - selfOffset.y
-                        val hw = (bounds.width / 2 + pad) * pulseScale
-                        val hh = (bounds.height / 2 + pad) * pulseScale
-                        drawRoundRect(
-                            color = Color.Black,
-                            topLeft = Offset(cx - hw, cy - hh),
-                            size = Size(hw * 2, hh * 2),
-                            cornerRadius = CornerRadius(Defaults.CornerLargeIncreased.toPx()),
-                            blendMode = BlendMode.Clear
-                        )
-                    }
+                if (bounds != null) {
+                    val pad = 12.dp.toPx()
+                    val cx = bounds.center.x
+                    val cy = bounds.center.y
+                    val hw = (bounds.width / 2 + pad) * pulseScale
+                    val hh = (bounds.height / 2 + pad) * pulseScale
+                    drawRoundRect(
+                        color = Color.Black,
+                        topLeft = Offset(cx - hw, cy - hh),
+                        size = Size(hw * 2, hh * 2),
+                        cornerRadius = CornerRadius(Defaults.CornerLargeIncreased.toPx()),
+                        blendMode = BlendMode.Clear
+                    )
                 }
-
-                OnboardingCard(
-                    title = stringResource(stepDef.titleRes),
-                    description = stringResource(stepDef.descRes),
-                    step = step + 1,
-                    totalSteps = steps.size,
-                    onNext = { if (step < steps.size - 1) step++ else onComplete() },
-                    onPrevious = if (step > 0) { { step -= 1 } } else null,
-                    onSkip = onSkip,
-                    modifier = Modifier
-                        .align(Alignment.TopStart)
-                        .offset { IntOffset(cardOffsetX, cardOffsetY) }
-                        .widthIn(max = with(density) { maxCardWidth.toDp() })
-                        .onGloballyPositioned { cardSize = it.size }
-                )
             }
+
+            OnboardingCard(
+                title = stringResource(stepDef.titleRes),
+                description = stringResource(stepDef.descRes),
+                step = step + 1,
+                totalSteps = steps.size,
+                onNext = { if (step < steps.size - 1) step++ else onComplete() },
+                onPrevious = if (step > 0) { { step -= 1 } } else null,
+                onSkip = onComplete,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .offset { IntOffset(cardOffsetX, cardOffsetY) }
+                    .widthIn(max = with(density) { maxCardWidth.toDp() })
+                    .onSizeChanged { cardSize = it }
+            )
         }
     }
 }
@@ -256,19 +240,16 @@ private fun OnboardingCard(
     onSkip: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // Drawn and headed like a selection panel, the other surface that floats over the home screen,
-    // blurring what it covers as one does
-    val surface = ThemeTraitsDefaults.surfaceColor(MaterialTheme.colorScheme.background)
-    val shape = RoundedCornerShape(Defaults.CornerLargeIncreased)
+    // Drawn as a question is, the other card that opens over the page
+    val shape = RoundedCornerShape(Defaults.CornerExtraLarge)
     Surface(
         modifier = modifier
             .widthIn(max = 380.dp)
-            .glassFill(surface, shape),
+            .windowGlass(shape),
         shape = shape,
         color = Color.Transparent,
-        contentColor = contentColorFor(surface),
-        // No shadow, which would show through the glass as one cast under a solid card does not
-        border = CardBorder.neutral
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        border = windowGlassBorder()
     ) {
         Column(modifier = Modifier.padding(bottom = Defaults.SpaceLarge)) {
             PanelHeader(
@@ -277,15 +258,10 @@ private fun OnboardingCard(
                         PanelTitle(text = title)
                         PanelSubtitle(text = stringResource(R.string.onboarding_step_of, step, totalSteps))
                     }
-                }
-            ) {
-                TitleAction(
-                    icon = MaterialSymbols.Rounded.Close,
-                    contentDescription = stringResource(R.string.skip),
-                    onClick = onSkip,
-                    style = TitleActionStyle.Neutral
-                )
-            }
+                },
+                onClose = onSkip,
+                closeLabel = stringResource(R.string.skip)
+            )
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodyMedium,
@@ -295,7 +271,7 @@ private fun OnboardingCard(
             Spacer(Modifier.height(Defaults.SpaceLarge))
             // Footed as the dialogs are, so the card reads as one of them
             val isLast = step == totalSteps
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(if (isLast) R.string.done else R.string.next),
                 onPrimaryClick = onNext,
                 primaryIcon = if (isLast) MaterialSymbols.Rounded.Check else MaterialSymbols.Rounded.Arrow_forward.autoMirrored,

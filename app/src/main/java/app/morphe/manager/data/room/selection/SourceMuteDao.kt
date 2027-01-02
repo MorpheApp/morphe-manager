@@ -35,17 +35,11 @@ abstract class SourceMuteDao {
     @Query("DELETE FROM app_source_mutes WHERE package_name = :packageName")
     protected abstract suspend fun clearForPackage(packageName: String)
 
-    @Query("DELETE FROM app_source_mutes WHERE package_name = :packageName AND patch_bundle = :bundleUid")
-    abstract suspend fun clearForPackageAndBundle(packageName: String, bundleUid: Int)
-
     @Query("DELETE FROM app_source_mutes WHERE patch_bundle = :bundleUid")
     abstract suspend fun clearForBundle(bundleUid: Int)
 
     @Query("DELETE FROM app_source_mutes WHERE patch_bundle = :bundleUid AND package_name IN (:packageNames)")
     abstract suspend fun clearForBundle(bundleUid: Int, packageNames: List<String>)
-
-    @Query("DELETE FROM app_source_mutes")
-    abstract suspend fun clear()
 
     /** Replaces what [packageName] rules out, so the rows always describe one whole decision. */
     @Transaction
@@ -79,9 +73,6 @@ abstract class SourceMuteDao {
         val list = getAppList(bundleUid)?.takeIf { it.unseenApps.isNotEmpty() } ?: return
         upsertAppList(list.copy(unseenApps = emptySet()))
     }
-
-    @Query("DELETE FROM source_app_lists")
-    abstract suspend fun clearAppLists()
 
     /**
      * Keeps the apps each source names for the first time from it, for the sources that leave

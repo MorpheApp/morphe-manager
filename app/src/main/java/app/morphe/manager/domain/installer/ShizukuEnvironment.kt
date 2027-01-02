@@ -58,8 +58,8 @@ class ShizukuEnvironment(private val app: Application) {
         if (isSui) SHIZUKU_PACKAGE else orderedFor(flavor, candidatePackages()).firstOrNull()
 
     /** Opens the provider's own UI. Returns false when nothing installed can be launched. */
-    fun launchManager(flavor: Flavor = flavor()): Boolean {
-        val intent = orderedFor(flavor, candidatePackages())
+    fun launchManager(): Boolean {
+        val intent = orderedFor(flavor(), candidatePackages())
             .firstNotNullOfOrNull { app.packageManager.getLaunchIntentForPackage(it) }
             ?: return false
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

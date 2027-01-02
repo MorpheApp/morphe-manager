@@ -5,6 +5,11 @@
         <item quantity="one">%s usuário</item>
         <item quantity="other">%s usuários</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s apoiador no Open Collective</item>
+        <item quantity="other">%s apoiadores no Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -42,13 +47,18 @@
         <item quantity="one">Adicionar %s fonte</item>
         <item quantity="other">Adicionar %s fontes</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Fontes de modificações para o aplicativo %s</item>
-        <item quantity="other">Fontes de modificações para os aplicativos %s</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Não foi possível atualizar %s fonte</item>
+        <item quantity="other">Não foi possível atualizar %s fontes</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">A fonte %s está oculta para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Fonte de modificações para trazê-la de volta</item>
         <item quantity="other">As fontes %s estão ocultas para este aplicativo. Selecione o aplicativo na guia Aplicativos e abra Fonte de modificações para trazê-las de volta</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s patch selecionado foi feito para outras versões do app e pode falhar</item>
+        <item quantity="other">%s patches selecionados foram feitos para outras versões do app e podem falhar</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s fonte oculta. Toque para exibir</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s coleção</item>
         <item quantity="other">%s coleções</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pacote</item>
-        <item quantity="other">%s pacotes</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Executada %s modificação</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">Desinstalar %s aplicativo?</item>
         <item quantity="other">Desinstalar %s aplicativos?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s app excluído</item>
+        <item quantity="other">%s apps excluídos</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Excluir %s app?</item>
+        <item quantity="other">Excluir %s apps?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplicativo pronto para modificação</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s alteração</item>
         <item quantity="other">%s alterações</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s de %2$s app</item>
+        <item quantity="other">%1$s de %2$s apps</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d novo</item>
         <item quantity="other">%1$s · %2$d novos</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s nova versão</item>
-        <item quantity="other">%s novas versões</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s nova versão desde %2$s</item>
+        <item quantity="other">%1$s novas versões desde %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d link habilitado</item>

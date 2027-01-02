@@ -58,7 +58,11 @@ class PatcherService : Service() {
                 // has no concurrent phases and stops the run for each collection
                 "-Xms${minOf(INITIAL_HEAP_MB, heapLimitMb)}m",
                 // A cap on the code cache, reserved apart from the heap in address space a 32-bit heap needs more
-                "-XX:ReservedCodeCacheSize=${CODE_CACHE_32_BIT_MB}m".takeUnless { Process.is64Bit() }
+                "-XX:ReservedCodeCacheSize=${CODE_CACHE_32_BIT_MB}m".takeUnless { Process.is64Bit() },
+                // Code is compiled for all of a run and little of it goes out of use, so the JVM frees some only
+                // once this cache is nearly full. By default it collects the whole heap each time a further 15%
+                // is used, which took 2 to 3 seconds of patching YouTube on a 4 core phone
+                "-XX:SweeperThreshold=100".takeUnless { Process.is64Bit() }
             ) + launch.options // Last, so a flag the app gives again wins
 
             val jvmPid = startProcess(launch.command + options + launch.mainClass, launch.environment, commands, events)

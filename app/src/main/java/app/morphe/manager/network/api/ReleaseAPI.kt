@@ -22,6 +22,7 @@ import app.morphe.manager.network.utils.APIResponse
 import app.morphe.manager.network.utils.getOrNull
 import app.morphe.manager.network.utils.hasStatus
 import app.morphe.manager.util.*
+import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.bearerAuth
 import io.ktor.client.request.header
 import io.ktor.client.request.url
@@ -179,15 +180,26 @@ class ReleaseAPI(
 
     /**
      * Fetches a source's file, with the token of its host where one reaches it. The token goes
-     * first or only follows a missing file, see [TokenHost.tokenFirst].
+     * first or only follows a missing file, see [TokenHost.tokenFirst]. Each request is sent as
+     * [configure] sets it up.
      */
-    suspend inline fun <reified T> rawFileRequest(url: String): APIResponse<T> {
-        val route = tokens.routeFor(url) ?: return client.request { url(url) }
-        if (route.host.tokenFirst) return tokens.request(route.host, route.url, anonymousUrl = url)
+    suspend inline fun <reified T> rawFileRequest(
+        url: String,
+        noinline configure: HttpRequestBuilder.() -> Unit = {}
+    ): APIResponse<T> {
+        val anonymous: HttpRequestBuilder.() -> Unit = {
+            configure()
+            url(url)
+        }
+        val route = tokens.routeFor(url) ?: return client.request(builder = anonymous)
+        if (route.host.tokenFirst) {
+            return tokens.request(route.host, route.url, anonymousUrl = url, configure = configure)
+        }
 
-        val response: APIResponse<T> = client.request { url(url) }
+        val response: APIResponse<T> = client.request(builder = anonymous)
         if (!response.hasStatus(HttpStatusCode.NotFound)) return response
         return client.request {
+            configure()
             bearerAuth(route.token)
             url(route.url)
         }
@@ -507,7 +519,9 @@ class ReleaseAPI(
      */
     suspend fun fetchChangelogFromUrl(changelogUrl: String, stopAfterFirstStable: Boolean = false): List<ChangelogEntry> {
         Log.d(LOG_TAG, "fetchChangelogFromUrl: $changelogUrl")
-        return parseChangelog(rawFileRequest<String>(changelogUrl), stopAfterFirstStable, changelogUrl)
+        // The copy on disk may be from before the latest release
+        val response = rawFileRequest<String>(changelogUrl) { header("Cache-Control", "no-cache") }
+        return parseChangelog(response, stopAfterFirstStable, changelogUrl)
     }
 
     private suspend fun fetchChangelogFromRepo(

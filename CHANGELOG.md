@@ -1,3 +1,147 @@
+## [2.14.0-dev.10](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.9...v2.14.0-dev.10) (2027-01-02)
+
+### Features
+
+* Clearer page headers and simpler signing key and updates pages ([abdab46](https://github.com/MorpheApp/morphe-manager/commit/abdab4647419361eca254ee60f7830a763ba1ab2))
+* Group appearance settings on pages with a live preview ([d8ae7b2](https://github.com/MorpheApp/morphe-manager/commit/d8ae7b28e7f67a746464b46b0a2dbb864bcd6d7a))
+* Keep the editor and result in sight in icon and header creators ([ab5aa9d](https://github.com/MorpheApp/morphe-manager/commit/ab5aa9d6bf5f51fbdcf06b0d9f929186986ca63e))
+* Live previews on the background, card swipes and app icon pages ([fba46be](https://github.com/MorpheApp/morphe-manager/commit/fba46be59da51c9820ae99863452316c80a393e6))
+* Open the signing key page from settings export and import ([28c0295](https://github.com/MorpheApp/morphe-manager/commit/28c0295c27a8964a884d678bacef16b3a73fc167))
+
+### Bug Fixes
+
+* Do not take a self-updated patch manager for a patched app ([e4a78ee](https://github.com/MorpheApp/morphe-manager/commit/e4a78ee7bbd26defc1e5e0426c63cf23e500204b))
+* Keep a mounted app when the framework restarts before the next boot ([#1760](https://github.com/MorpheApp/morphe-manager/issues/1760)) ([bad648f](https://github.com/MorpheApp/morphe-manager/commit/bad648fa9ace585b1eabe9b5f121b6942b88f341))
+* Let a remote step over previews and move the settings sliders ([d89602f](https://github.com/MorpheApp/morphe-manager/commit/d89602f38af99a5795d3402e65eba4b7978dcf86))
+* Open pages complete, without late animations or header icons ([f702b91](https://github.com/MorpheApp/morphe-manager/commit/f702b910092092122bbc6739c93c9a32259a314d))
+
+## [2.14.0-dev.9](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.8...v2.14.0-dev.9) (2027-01-01)
+
+### Features
+
+* Ask short questions on cards over the page ([4241f95](https://github.com/MorpheApp/morphe-manager/commit/4241f95501142a28fac82b70eb4230502519e118))
+* Hide tabs and closing buttons while scrolling down ([e1b50e2](https://github.com/MorpheApp/morphe-manager/commit/e1b50e2758afe959b5673fe0f417cd09328d2663))
+* Move questions and icons out of headers, center short pages ([8aa937c](https://github.com/MorpheApp/morphe-manager/commit/8aa937c65c14ca429042c879364f008d1f71447f))
+* Open lists, changelogs and settings pages as screens ([0c95e70](https://github.com/MorpheApp/morphe-manager/commit/0c95e70184a09c31dbc27a09e73e6da7f7b966a1))
+* Open pages beside the list on tablets, restore focus on TV ([f586c92](https://github.com/MorpheApp/morphe-manager/commit/f586c924dd84a42921144f5a8767ba728d13f1b6))
+* Open patching steps and install questions as screens ([fa3c763](https://github.com/MorpheApp/morphe-manager/commit/fa3c763a14302b39eca8bdde872dfb4f2cac0d85))
+* Show if the signing key has a copy and which apps it updates ([b9af9c0](https://github.com/MorpheApp/morphe-manager/commit/b9af9c0eb51354df8628968df90fac885c11df25))
+* Show the new version once in the manager update summary ([8d396eb](https://github.com/MorpheApp/morphe-manager/commit/8d396eb9ea39a6957472dd20c09ab273064a1be5))
+* Slide screens aside along with the back gesture ([e235c55](https://github.com/MorpheApp/morphe-manager/commit/e235c55ea7d5619e87315c94233f39ec5777263f))
+
+### Performance Improvements
+
+* Record the baseline profile anew for the new navigation ([5e94cb4](https://github.com/MorpheApp/morphe-manager/commit/5e94cb4796fa055a1149659b14c0b73553e37784))
+
+### Bug Fixes
+
+* Keep disabled apps when patch selections are reset ([84bf9b6](https://github.com/MorpheApp/morphe-manager/commit/84bf9b62ac8b26a572406a28579302a81f4279f2))
+* Keep patched copies in place within a source's group ([c6b3306](https://github.com/MorpheApp/morphe-manager/commit/c6b330606ac648fd8b2a23cd8a1a56404adf09ae))
+* Keep patching when a link opens Morphe, name apps in headers ([8f5caa6](https://github.com/MorpheApp/morphe-manager/commit/8f5caa6817c0b756034167c95f681b0a51c59e08))
+* Keep picked cards in view, stretch list ends without a jerk ([68c932a](https://github.com/MorpheApp/morphe-manager/commit/68c932a7e46ca49d0829a7a6e08d2d76442fa073))
+* Keep the patch source on a result reopened after a restart ([28c3f1c](https://github.com/MorpheApp/morphe-manager/commit/28c3f1cf4e3973ca51e272d26ada7479f554690e))
+* Keep the placeholder until an app's icon is drawn ([a76de58](https://github.com/MorpheApp/morphe-manager/commit/a76de58260294906b7ed5f0ca1dfbb75d991f81a))
+* Open app pages filled, slide back the same way from either edge ([9ab100c](https://github.com/MorpheApp/morphe-manager/commit/9ab100ce5dc6f5498a85c586e984629f2992adca))
+* Open the installer page with its list in place ([421e17e](https://github.com/MorpheApp/morphe-manager/commit/421e17e328bb5682ce53b6f14b61377cabd59d79))
+* Show the app's version at once, stop placeholders flashing ([6bce818](https://github.com/MorpheApp/morphe-manager/commit/6bce8180182cccb3887c2fe6b5d1c8c74463658f))
+* Start sorted lists at the top, restore their place after a search ([2e34210](https://github.com/MorpheApp/morphe-manager/commit/2e342105feb87494aac7d43896e41e848093ff5e))
+* Stop a wrong file crashing key import, wrap long package names ([3e08c09](https://github.com/MorpheApp/morphe-manager/commit/3e08c0944514e88d5be9f6a8ac900357f7dea5a5))
+
+## [2.14.0-dev.8](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.7...v2.14.0-dev.8) (2026-12-31)
+
+### Features
+
+* Warn when a mounted app is hidden from its patch ([#1748](https://github.com/MorpheApp/morphe-manager/issues/1748)) ([7259dbf](https://github.com/MorpheApp/morphe-manager/commit/7259dbf88d446c7413b1c218dcaf039516fffac8))
+
+### Performance Improvements
+
+* Do not collect the heap each time the code cache of a 32-bit JVM grows ([3f9af17](https://github.com/MorpheApp/morphe-manager/commit/3f9af172ac67d0617cb7271261fa1d06c8b91ff0))
+
+### Bug Fixes
+
+* Keep the tab in place while an app card is held mid-swipe ([054df8a](https://github.com/MorpheApp/morphe-manager/commit/054df8afc3c2657379578d452feda96b6bb4e4b7))
+
+## [2.14.0-dev.7](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.6...v2.14.0-dev.7) (2026-12-30)
+
+### Features
+
+* Choose what swiping an app card does in each direction ([b420e82](https://github.com/MorpheApp/morphe-manager/commit/b420e82fd088d102b5e1e347d7753986d3214064))
+* Move the games button to Patcher and tidy up Appearance ([d474437](https://github.com/MorpheApp/morphe-manager/commit/d474437f18cea32ece6e046d7ae2383e597a2ac5))
+
+## [2.14.0-dev.6](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.5...v2.14.0-dev.6) (2026-12-29)
+
+### Features
+
+* Explain why a patched app can't be installed and how to fix it ([427ce0c](https://github.com/MorpheApp/morphe-manager/commit/427ce0c163464ad3862ab478a0197564f06c18f4))
+* Offer the download page when a picked APK doesn't fit ([776d7d4](https://github.com/MorpheApp/morphe-manager/commit/776d7d4ddb302b19baee5f33a049d797b4d82a68))
+* Show every problem with a picked APK in one clear style ([1fa1ed9](https://github.com/MorpheApp/morphe-manager/commit/1fa1ed95e6abc8e733a0133adcfc2e9047d9ea2b))
+* Show installer and source problems in the same clear style ([1d8cd8c](https://github.com/MorpheApp/morphe-manager/commit/1d8cd8c0abf2070a177ee19ce7e5e975ed61acf0))
+* Show loading and headings the same way across the app ([adac610](https://github.com/MorpheApp/morphe-manager/commit/adac6102e72bb6acad1a563437e7ed6c605c5579))
+* Show manager update progress and errors on one screen ([1074d7d](https://github.com/MorpheApp/morphe-manager/commit/1074d7dc8e88792f7b14cfed97c80eb870e1a03d))
+
+### Bug Fixes
+
+* Find new patch releases right away when only checking for updates ([dd67ccd](https://github.com/MorpheApp/morphe-manager/commit/dd67ccd22ebca3ecfe04d64d135af51d9ed65912))
+* Show the changelog of a new patch release right away ([65f5746](https://github.com/MorpheApp/morphe-manager/commit/65f57463c3d773f35f9ceed78d9ea13a4416d2a3))
+* Stop calling sources up to date when they couldn't be checked ([fc4bd0f](https://github.com/MorpheApp/morphe-manager/commit/fc4bd0fe5805967bd8c16da96a03edc4f87e5e4d))
+
+## [2.14.0-dev.5](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.4...v2.14.0-dev.5) (2026-12-29)
+
+### Features
+
+* Add liquid glass style with adjustable blur and draggable tab pill ([4ef7163](https://github.com/MorpheApp/morphe-manager/commit/4ef7163b84511c3dfbdcdc42d054f4e3d4e844f5))
+
+## [2.14.0-dev.4](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.3...v2.14.0-dev.4) (2026-12-29)
+
+### Features
+
+* Show problems in the queue as notices with their actions ([dad4886](https://github.com/MorpheApp/morphe-manager/commit/dad4886ab82cd9f7f7ce18307345b31c96ae88ea))
+* Warn about selected patches made for other app versions ([5601e31](https://github.com/MorpheApp/morphe-manager/commit/5601e31e90b7078c7696981a92759c52f30119d2))
+* Warn in the queue about patches made for other app versions ([2ad50c5](https://github.com/MorpheApp/morphe-manager/commit/2ad50c58814f09f6bf65210f740100b3af5c7189))
+
+### Bug Fixes
+
+* Do not force in required patches made for other app versions ([bc40b71](https://github.com/MorpheApp/morphe-manager/commit/bc40b713852089c1a5a2f399af1772bd86c0ae97))
+* Keep patches for other app versions out of the selection ([592b258](https://github.com/MorpheApp/morphe-manager/commit/592b258775ffd768bceb7abd00f3515d0d8b1c52))
+
+## [2.14.0-dev.3](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.2...v2.14.0-dev.3) (2026-12-28)
+
+### Features
+
+* Blur menus, alerts and messages, and drop the Haze library ([37df8ae](https://github.com/MorpheApp/morphe-manager/commit/37df8ae77c06c491b53c8cf6714e553e016ca84b))
+
+### Performance Improvements
+
+* Keep hidden alert cards ready between page switches ([ef4a959](https://github.com/MorpheApp/morphe-manager/commit/ef4a959dddd96a20fe94346b900dd01a946b3f81))
+* Record the baseline profile again ([947c51f](https://github.com/MorpheApp/morphe-manager/commit/947c51fcf30b9ca37693ad8d90f610f6ee8b3c37))
+
+### Bug Fixes
+
+* Clear the update progress when its last source is removed ([4d840d6](https://github.com/MorpheApp/morphe-manager/commit/4d840d6970e7a2134ffde249a0faf791f6c1e0c9))
+
+## [2.14.0-dev.2](https://github.com/MorpheApp/morphe-manager/compare/v2.14.0-dev.1...v2.14.0-dev.2) (2026-12-28)
+
+### Features
+
+* Delete several patched apps at once from the home screen ([7a5fc32](https://github.com/MorpheApp/morphe-manager/commit/7a5fc321ef000f9b94bcd4ca6c485e40d90198c5))
+* Make the patching log panel black in Pure Black ([c62d0ad](https://github.com/MorpheApp/morphe-manager/commit/c62d0ad68302100f9778bff060c1671b8f0fb238))
+* Redirect with NoMount drivers that bring no CLI ([#1732](https://github.com/MorpheApp/morphe-manager/issues/1732)) ([ebaebdf](https://github.com/MorpheApp/morphe-manager/commit/ebaebdf9c20f449e07d506c03f73eafe9e512d92))
+
+### Bug Fixes
+
+* Fill the screen width when the interface is scaled down ([a5e91b0](https://github.com/MorpheApp/morphe-manager/commit/a5e91b087ea00fe06a53c43432ef4e41d924f94e))
+* Keep the file picker's last folder while an SD card is unavailable ([5257f6a](https://github.com/MorpheApp/morphe-manager/commit/5257f6ab045debf397e2c521f2bef8ef60858c92))
+
+## [2.14.0-dev.1](https://github.com/MorpheApp/morphe-manager/compare/v2.13.0...v2.14.0-dev.1) (2026-12-27)
+
+### Features
+
+* Show when an unselected patch is still applied by others ([43296dc](https://github.com/MorpheApp/morphe-manager/commit/43296dc48ebda66e38f230d0969a47a2df566a73))
+
+### Bug Fixes
+
+* Download a source the user adds on mobile data in Wi-Fi only mode ([99dc7ba](https://github.com/MorpheApp/morphe-manager/commit/99dc7ba02d1a638a46d2f5a909f0c88c3cbef787))
+
 ## [2.13.0](https://github.com/MorpheApp/morphe-manager/compare/v2.12.0...v2.13.0) (2026-12-27)
 
 ### Features

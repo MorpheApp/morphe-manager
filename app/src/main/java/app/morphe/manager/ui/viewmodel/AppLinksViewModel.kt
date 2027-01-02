@@ -13,11 +13,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
 import app.morphe.manager.domain.links.AppLinksManager
+import app.morphe.manager.domain.links.AppLinksStatus
 import app.morphe.manager.domain.links.LinkSelectionAccess
 import app.morphe.manager.notification.UserMessages
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.mapLatest
@@ -25,15 +28,27 @@ import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-/**
- * Changes to which web links an app opens. Applied here rather than in the page asking for them,
- * so closing it does not cut a change to every link off with only some of them switched.
- */
+/** Which of the web links the app installed as [packageName] declares open in it, and what changes that. */
 class AppLinksViewModel(
+    private val packageName: String,
     private val appLinksManager: AppLinksManager,
     private val messages: UserMessages
 ) : ViewModel() {
+    /** Where the links stand, null until read. */
+    val status: StateFlow<AppLinksStatus?>
+        field = MutableStateFlow<AppLinksStatus?>(null)
+
+    init {
+        refresh()
+    }
+
+    /** Reads the links again, as the system screen changes them as well. */
+    fun refresh() {
+        viewModelScope.launch { status.value = appLinksManager.getStatus(packageName) }
+    }
+
     private val accessChecks = MutableSharedFlow<Unit>(
         extraBufferCapacity = 1,
         onBufferOverflow = BufferOverflow.DROP_OLDEST
@@ -61,47 +76,43 @@ class AppLinksViewModel(
         appLinksManager.openShizuku()
     }
 
-    // Keyed by app, as the pages showing them may stand for different ones
-    private var pending by mutableStateOf(emptyMap<String, Set<String>>())
+    /** The domains whose change is still being applied. */
+    var pendingDomains by mutableStateOf(emptySet<String>())
+        private set
 
-    /** The domains of [packageName] whose change is still being applied. */
-    fun pendingDomains(packageName: String): Set<String> = pending[packageName].orEmpty()
-
-    /** Selects or deselects every link of [packageName], [domains] being the ones it changes. */
+    /** Selects or deselects every link, [domains] being the ones it changes. */
     fun setAllSelected(
-        packageName: String,
         domains: Set<String>,
         selected: Boolean,
         @StringRes successMessage: Int,
-        @StringRes failureMessage: Int,
-        onChanged: () -> Unit
-    ) = change(packageName, domains, successMessage, failureMessage, onChanged) {
+        @StringRes failureMessage: Int
+    ) = change(domains, successMessage, failureMessage) {
         appLinksManager.setAllDomainsSelected(packageName, selected)
     }
 
-    fun setSelected(packageName: String, domain: String, selected: Boolean, onChanged: () -> Unit) =
-        change(packageName, setOf(domain), null, R.string.app_links_change_failed, onChanged) {
+    fun setSelected(domain: String, selected: Boolean) =
+        change(setOf(domain), null, R.string.app_links_change_failed) {
             appLinksManager.setDomainsSelected(packageName, listOf(domain), selected)
         }
 
     // Marked before launching, so a second tap in the same frame starts nothing. The rows show the
-    // status read once the change lands rather than what was asked for, which [onChanged] reads
+    // status read once the change lands rather than what was asked for
     private fun change(
-        packageName: String,
         domains: Set<String>,
         @StringRes successMessage: Int?,
         @StringRes failureMessage: Int,
-        onChanged: () -> Unit,
         apply: suspend () -> Boolean
     ) {
-        val current = pendingDomains(packageName)
-        if (domains.isEmpty() || domains.any { it in current }) return
-        pending = pending + (packageName to current + domains)
+        if (domains.isEmpty() || domains.any { it in pendingDomains }) return
+        pendingDomains += domains
         viewModelScope.launch {
-            val success = apply()
-            pending = pending + (packageName to pendingDomains(packageName) - domains)
-            onChanged()
-            (if (success) successMessage else failureMessage)?.let { messages.show(it) }
+            // Leaving the page does not cut a change to every link off with only some of them switched
+            withContext(NonCancellable) {
+                val success = apply()
+                (if (success) successMessage else failureMessage)?.let { messages.show(it) }
+            }
+            status.value = appLinksManager.getStatus(packageName)
+            pendingDomains -= domains
         }
     }
 }

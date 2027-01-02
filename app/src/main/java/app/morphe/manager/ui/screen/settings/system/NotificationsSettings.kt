@@ -16,7 +16,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -24,11 +23,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.core.content.IntentCompat
 import androidx.core.net.toUri
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.ScheduleInterval
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.shared.*
-import app.morphe.manager.ui.screen.settings.SettingsSubpage
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import app.morphe.manager.util.displayName
 import app.morphe.manager.util.openAppNotificationSettings
@@ -71,11 +71,8 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
         val target = pendingRingtoneFor
         pendingRingtoneFor = null
         if (result.resultCode != Activity.RESULT_OK || target == null) return@rememberLauncherForActivityResult
-        val picked: Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            result.data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
-        } else {
-            @Suppress("DEPRECATION")
-            result.data?.getParcelableExtra(RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+        val picked = result.data?.let {
+            IntentCompat.getParcelableExtra(it, RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
         }
         applySound(target, picked?.toString().orEmpty())
     }
@@ -98,7 +95,7 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
         }
     )
 
-    DialogHost(visible = showPermissionDialog) {
+    if (showPermissionDialog) {
         NotificationPermissionDialog(
             onDismissRequest = {
                 settingsViewModel.onNotificationPermissionDismissed()
@@ -111,7 +108,7 @@ fun NotificationsSettings(settingsViewModel: SettingsViewModel = koinViewModel()
         )
     }
 
-    DialogHost(target = showSourcePickerFor) { target ->
+    showSourcePickerFor?.let { target ->
         val currentUri = when (target) {
             SoundKind.Success -> successSoundUri
             SoundKind.Error -> errorSoundUri
@@ -255,7 +252,7 @@ private fun SoundSelectorItem(
 }
 
 @Composable
-private fun DialogHostScope.SoundSourceDialog(
+private fun SoundSourceDialog(
     onDismiss: () -> Unit,
     onPickRingtone: () -> Unit,
     onPickFile: () -> Unit,
@@ -267,11 +264,7 @@ private fun DialogHostScope.SoundSourceDialog(
         title = stringResource(R.string.settings_system_notifications_sound_picker_title),
         // Each source is picked from the list itself, so all that is left here is to leave
         footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(android.R.string.cancel),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
+            DismissFooter(onDismiss = onDismiss, text = stringResource(android.R.string.cancel))
         }
     ) {
         SettingsGroup {
@@ -318,7 +311,7 @@ private fun ringtoneDisplayName(context: Context, uriString: String): String? {
  * and [Manifest.permission.POST_NOTIFICATIONS] has not yet been granted.
  */
 @Composable
-fun DialogHostScope.NotificationPermissionDialog(
+fun NotificationPermissionDialog(
     onDismissRequest: () -> Unit,
     onPermissionResult: (granted: Boolean) -> Unit,
     title: String = stringResource(R.string.notification_permission_dialog_title),
@@ -333,7 +326,7 @@ fun DialogHostScope.NotificationPermissionDialog(
         title = title,
         description = stringResource(R.string.notification_permission_dialog_description),
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.allow),
                 onPrimaryClick = {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -365,18 +358,11 @@ private fun UpdateIntervalSetting(
                 leadingContent = { ThemedIcon(icon = MaterialSymbols.Rounded.Schedule) },
                 title = title
             )
-            OptionGroup(items = ScheduleInterval.entries) { interval, shape, source, itemModifier ->
-                ModernIconOptionCard(
-                    selected = interval == selected,
-                    onClick = { onSelect(interval) },
-                    icon = interval.icon,
-                    label = stringResource(interval.labelResId),
-                    modifier = itemModifier,
-                    compact = true,
-                    shape = shape,
-                    interactionSource = source
-                )
-            }
+            IconOptionGroup(
+                options = ScheduleInterval.entries.map { IconOption(it, it.icon, stringResource(it.labelResId)) },
+                selected = selected,
+                onSelect = onSelect
+            )
         }
     }
 }

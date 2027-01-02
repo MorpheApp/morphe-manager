@@ -49,12 +49,18 @@ import androidx.core.graphics.drawable.toDrawable
 import app.morphe.manager.data.images.PlayStoreIcons
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.AppDataSource
-import coil.compose.AsyncImage
-import coil.compose.AsyncImagePainter
-import coil.compose.rememberAsyncImagePainter
-import coil.decode.DataSource
-import coil.size.Size as CoilSize
-import coil.transform.Transformation
+import coil3.annotation.ExperimentalCoilApi
+import coil3.compose.AsyncImage
+import coil3.compose.AsyncImagePainter
+import coil3.compose.rememberAsyncImagePainter
+import coil3.compose.useExistingImageAsPlaceholder
+import coil3.decode.DataSource
+import coil3.imageLoader
+import coil3.memory.MemoryCache
+import coil3.request.ImageRequest
+import coil3.request.transformations
+import coil3.size.Size as CoilSize
+import coil3.transform.Transformation
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.roundedfilled.*
 import kotlinx.coroutines.Dispatchers
@@ -70,7 +76,7 @@ import org.koin.compose.koinInject
  * installed app → original APK → patched APK → Play Store → fallback
  *
  * A handed in [packageInfo] and one resolved from [packageName] share one code path, so the icon
- * stays on screen when a card gets its info later. [icon] stands in where no source has one.
+ * stays on screen when a card gets its info later.
  *
  * @param storePackageName The name the Play Store knows the app by, where it is not [packageName],
  *   as for a patched app renamed on the way or a clone. Null shows no Play Store icon.
@@ -82,7 +88,6 @@ fun AppIcon(
     packageName: String? = null,
     storePackageName: String? = packageName,
     contentDescription: String?,
-    icon: Drawable? = null,
     preferredSource: AppDataSource = AppDataSource.INSTALLED,
     placeholderGradientColors: List<Color>? = null
 ) {
@@ -90,15 +95,19 @@ fun AppIcon(
     val resolved = rememberResolvedIcon(packageName.takeIf { packageInfo == null }, preferredSource)
     val resolving = packageInfo == null && packageName != null && resolved == null
     val shownInfo = packageInfo ?: resolved?.packageInfo
-    val shownDrawable = resolved?.drawable ?: icon
-    // Same placeholder while loading and when nothing was found, where the caller gives one
+    val shownDrawable = resolved?.drawable
+    // An icon that came along with its page is there soon after it, and would only flash a placeholder
+    val settled = LocalPageSettled.current
+    val cameWithPage = remember { !settled }
+    // The glass icon is that of an app without one, so it never stands in for an icon still loading:
+    // a card coming in for its shimmer would flash it on the way to the icon
     val placeholder: @Composable (loading: Boolean) -> Unit = { loading ->
         when {
+            loading -> AppIconShimmer(delayed = cameWithPage)
             placeholderGradientColors != null -> GlassPlaceholderIcon(
                 gradientColors = placeholderGradientColors,
                 modifier = Modifier.fillMaxSize()
             )
-            loading -> AppIconShimmer()
             else -> FallbackIcon(
                 contentDescription = contentDescription,
                 modifier = Modifier.fillMaxSize()
@@ -110,9 +119,10 @@ fun AppIcon(
         shownInfo != null -> SimpleAppIcon(
             packageInfo = shownInfo,
             contentDescription = contentDescription,
-            modifier = modifier
+            modifier = modifier,
+            fallback = placeholder
         )
-        // No packageInfo but a Drawable, resolved (rare path) or handed in
+        // No packageInfo but a Drawable (rare path)
         shownDrawable != null -> DrawableAppIcon(
             drawable = shownDrawable,
             contentDescription = contentDescription,
@@ -136,10 +146,14 @@ private class ResolvedIcon(val packageInfo: PackageInfo?, val drawable: Drawable
 @Composable
 private fun rememberResolvedIcon(packageName: String?, preferredSource: AppDataSource): ResolvedIcon? {
     val appDataResolver: AppDataResolver = koinInject()
-    return produceState<ResolvedIcon?>(null, packageName, preferredSource) {
-        // Cleared first, so another package never shows the icon of the one before it
-        value = null
-        if (packageName == null) return@produceState
+    // An app looked up before has its icon from the first frame
+    val known = remember(packageName, preferredSource) {
+        packageName?.let { appDataResolver.known(it, preferredSource) }?.packageInfo?.let { ResolvedIcon(it, null) }
+    }
+    return produceState(known, packageName, preferredSource) {
+        // Set first, so another package never shows the icon of the one before it
+        value = known
+        if (packageName == null || known != null) return@produceState
         value = withContext(Dispatchers.IO) {
             val resolvedData = appDataResolver.resolveAppData(packageName, preferredSource)
             // Decoded only without packageInfo, which Coil loads on its own
@@ -154,52 +168,61 @@ private fun rememberResolvedIcon(packageName: String?, preferredSource: AppDataS
 /**
  * Placeholder of an icon still loading. Adaptive icons only paint their inner square, so one
  * filling the whole slot reads as the larger of the two while a fast scroll waits for the real one.
+ *
+ * @param delayed Holds it back until the load lasts, see [rememberLoadLasts].
  */
 @Composable
-private fun AppIconShimmer() {
+private fun AppIconShimmer(delayed: Boolean) {
     ShimmerBox(
-        modifier = Modifier.fillMaxSize(AppIconContentFraction),
+        modifier = Modifier
+            .fillMaxSize(AppIconContentFraction)
+            .then(if (delayed) Modifier.shownOnceLoadLasts() else Modifier),
         shape = AppIconShape
     )
 }
 
 /**
- * Simple icon display when PackageInfo is already available.
+ * Simple icon display when PackageInfo is already available. [fallback] shows while it loads
+ * (loading true) and where the APK it came from cannot be read (loading false).
  */
+@OptIn(ExperimentalCoilApi::class)
 @Composable
-private fun SimpleAppIcon(
+internal fun SimpleAppIcon(
     packageInfo: PackageInfo,
     contentDescription: String?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    fallback: @Composable (loading: Boolean) -> Unit
 ) {
     val context = LocalContext.current
     // Keyed by the APK the info came from as well: an installed app and the copies Morphe keeps
     // for it share a package name and version, yet a patch can have replaced the icon in between
     val cacheKey = "${packageInfo.packageName}:${packageInfo.versionName}:" +
             packageInfo.applicationInfo?.sourceDir
-    // The last icon shown stays up while one from another APK loads
-    var shownKey by remember { mutableStateOf<String?>(null) }
     val request = remember(cacheKey) {
-        coil.request.ImageRequest.Builder(context)
+        ImageRequest.Builder(context)
             .data(packageInfo)
             .memoryCacheKey(cacheKey)
-            .placeholderMemoryCacheKey(shownKey)
+            // The last icon shown stays up while one from another APK loads
+            .useExistingImageAsPlaceholder(true)
             .build()
     }
 
     // Painter rather than the subcomposing variant: subcomposition runs during measurement, and a
     // list of icons pays for it on every measure pass. The loading state is cheap to overlay here
-    val painter = rememberAsyncImagePainter(request, onSuccess = { shownKey = cacheKey })
-    val state = painter.state
+    var state by remember { mutableStateOf<AsyncImagePainter.State>(AsyncImagePainter.State.Empty) }
+    // Collecting the state of the painter instead lags behind it, and the slot stays blank meanwhile
+    val painter = rememberAsyncImagePainter(request, onState = { state = it })
+    // An icon in memory is there by the first frame, so a row scrolled in is spared the fallback
+    val inMemory = remember { context.imageLoader.memoryCache?.get(MemoryCache.Key(cacheKey)) != null }
+    val blank = if (state is AsyncImagePainter.State.Empty) !inMemory else state.painter == null
+    val failed = state is AsyncImagePainter.State.Error
 
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
-        if (state is AsyncImagePainter.State.Loading && state.painter == null) {
-            AppIconShimmer()
-        }
+        if (blank) fallback(!failed)
 
         Image(
             painter = painter,
-            contentDescription = contentDescription,
+            contentDescription = contentDescription.takeUnless { failed },
             modifier = Modifier.fillMaxSize()
         )
     }
@@ -246,17 +269,15 @@ private fun PlayStoreIcon(
 
     val context = LocalContext.current
     val request = remember(packageName) {
-        coil.request.ImageRequest.Builder(context)
+        ImageRequest.Builder(context)
             // Kept on disk by PlayStoreIcons, and drawn icons in Coil's memory cache for the run
             .data(PlayStoreIconData(packageName))
-            // Small enough to keep whole, and loads before the painter is first drawn
-            .size(CoilSize.ORIGINAL)
             .transformations(InstalledIconLook(context.applicationContext))
             .build()
     }
-    val painter = rememberAsyncImagePainter(request)
-    val state = painter.state
-    val fadeIn = rememberIconFadeIn(painter, packageName)
+    val fadeIn = rememberIconFadeIn(packageName)
+    val painter = rememberAsyncImagePainter(request, onState = { fadeIn.state = it })
+    val state = fadeIn.state
 
     Box(modifier = modifier, contentAlignment = Alignment.Center) {
         if (state !is AsyncImagePainter.State.Success || fadeIn.isFading) {
@@ -273,20 +294,23 @@ private fun PlayStoreIcon(
 }
 
 /**
- * Fades an icon in once [painter] has loaded it, over what stands in for it, as
+ * Fades an icon in once its painter has loaded it, over what stands in for it, as
  * [RemoteAvatar] fades in an avatar. An icon Coil had in memory shows at
  * once. Started over for each [key]. Only for icons from the network: one on the device loads so
  * fast that a fade would just keep its placeholder up longer.
  */
 @Composable
-private fun rememberIconFadeIn(painter: AsyncImagePainter, key: Any): IconFadeIn {
-    val fadeIn = remember(painter, key) { IconFadeIn(painter) }
+private fun rememberIconFadeIn(key: Any): IconFadeIn {
+    val fadeIn = remember(key) { IconFadeIn() }
     LaunchedEffect(fadeIn) { fadeIn.run() }
     return fadeIn
 }
 
 @Stable
-private class IconFadeIn(private val painter: AsyncImagePainter) {
+private class IconFadeIn {
+    /** Set by the painter as it changes what it draws, so no frame shows an icon ahead of its fade. */
+    var state: AsyncImagePainter.State by mutableStateOf(AsyncImagePainter.State.Empty)
+
     // Stays at 1 once reached, so later icons in the slot swap rather than fade
     private val progress = Animatable(0f)
 
@@ -296,7 +320,7 @@ private class IconFadeIn(private val painter: AsyncImagePainter) {
      */
     val alpha: Float
         get() {
-            val state = painter.state
+            val state = state
             val loaded = state is AsyncImagePainter.State.Success &&
                     state.result.dataSource != DataSource.MEMORY_CACHE
             return if (loaded) progress.value else 1f
@@ -306,7 +330,7 @@ private class IconFadeIn(private val painter: AsyncImagePainter) {
     val isFading: Boolean by derivedStateOf { alpha < 1f }
 
     suspend fun run() {
-        snapshotFlow { painter.state }.collect { state ->
+        snapshotFlow { state }.collect { state ->
             if (state is AsyncImagePainter.State.Success) {
                 if (state.result.dataSource == DataSource.MEMORY_CACHE) progress.snapTo(1f)
                 else progress.animateTo(1f, tween(Defaults.ANIMATION_DURATION))
@@ -320,7 +344,7 @@ private class IconFadeIn(private val painter: AsyncImagePainter) {
  * system mask, at the size it gives adaptive icons and with the same shadow, in a square of
  * [AppIconPixels].
  */
-private class InstalledIconLook(private val context: Context) : Transformation {
+private class InstalledIconLook(private val context: Context) : Transformation() {
     override val cacheKey: String = "installed_icon_look_$AppIconPixels"
 
     override suspend fun transform(input: Bitmap, size: CoilSize): Bitmap {

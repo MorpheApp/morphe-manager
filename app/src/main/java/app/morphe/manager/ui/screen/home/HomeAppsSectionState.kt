@@ -7,8 +7,8 @@ package app.morphe.manager.ui.screen.home
 
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import app.morphe.manager.ui.model.HomeAppItem
 import app.morphe.manager.ui.screen.shared.CategoryDialogsState
 import app.morphe.manager.ui.screen.shared.SelectionState
@@ -33,13 +33,12 @@ internal class HomeAppsSectionState(
     initialSourceGroupOrder: List<Int>,
     initialCategoryOrder: List<String>,
     hasContent: Boolean,
+    pickedGroup: MutableState<String?>,
 ) {
-    // Selection
-    var isMultiSelectMode by mutableStateOf(false)
-    /** The card the latest pick selected, which the list keeps clear of the selection panel. */
-    var selectedAppRequester by mutableStateOf<BringIntoViewRequester?>(null)
+    // Selection. It is ended by a reorder, which holds on to what was picked
+    var isMultiSelectMode by selectedPackages::isActive
     /** Group the latest card was picked in, which decides the selection's group when an app sits in several. */
-    var pickedGroupKey by mutableStateOf<String?>(null)
+    var pickedGroupKey by pickedGroup
 
     // Reorder
     var isReorderMode by mutableStateOf(false)
@@ -78,12 +77,10 @@ internal class HomeAppsSectionState(
     var isLoading by mutableStateOf(!hasContent)
 
     // Dialogs
-    var showHiddenAppsDialog by mutableStateOf(false)
     var showCommunityNotice by mutableStateOf(false)
-    var showPatchSourcesDialog by mutableStateOf(false)
-    var showBatchUninstallConfirm by mutableStateOf(false)
     val categoryDialogs = CategoryDialogsState()
-    var pendingUninstallItems by mutableStateOf<List<HomeAppItem>>(emptyList())
+    var pendingDeleteItems by mutableStateOf<List<HomeAppItem>?>(null)
+    var pendingHideItem by mutableStateOf<HomeAppItem?>(null)
 
     /** True while any bar owns the footer slot, which the list pads for. */
     val isFooterBarVisible: Boolean
@@ -107,7 +104,6 @@ internal class HomeAppsSectionState(
     fun syncApps(ids: List<String>) {
         val current = ids.toSet()
         selectedPackages.retain { it in current }
-        if (selectedPackages.isEmpty) isMultiSelectMode = false
 
         if (isReorderMode) {
             scopedSourceOrder = scopedSourceOrder?.filter { it in current }
@@ -118,9 +114,7 @@ internal class HomeAppsSectionState(
     }
 
     fun exitMultiSelect() {
-        isMultiSelectMode = false
-        selectedAppRequester = null
-        selectedPackages.clear()
+        selectedPackages.end()
         pickedGroupKey = null
     }
 
@@ -142,16 +136,10 @@ internal class HomeAppsSectionState(
         isCategoryReorderMode = false
     }
 
-    /** Toggles a card, which [requester] brings out from under the selection panel once selected. */
-    fun toggleSelection(packageName: String, requester: BringIntoViewRequester) {
-        selectedAppRequester = requester.takeUnless { selectedPackages.contains(packageName) }
-        selectedPackages.toggle(packageName)
-    }
-
     /** Toggles a card in a grouped view, remembering the group it was picked in. */
-    fun toggleInGroup(packageName: String, groupKey: String, requester: BringIntoViewRequester) {
+    fun toggleInGroup(packageName: String, groupKey: String) {
         pickedGroupKey = groupKey
-        toggleSelection(packageName, requester)
+        selectedPackages.toggle(packageName)
     }
 }
 
@@ -164,7 +152,8 @@ internal fun rememberHomeAppsSectionState(
 ): HomeAppsSectionState {
     val selectedPackages = rememberSelectionState<String>()
     val listState = rememberLazyListState()
-    return remember(selectedPackages, listState) {
+    val pickedGroup = rememberSaveable { mutableStateOf<String?>(null) }
+    return remember(selectedPackages, listState, pickedGroup) {
         HomeAppsSectionState(
             selectedPackages = selectedPackages,
             listState = listState,
@@ -172,6 +161,7 @@ internal fun rememberHomeAppsSectionState(
             initialSourceGroupOrder = initialSourceGroupOrder,
             initialCategoryOrder = initialCategoryOrder,
             hasContent = hasContent,
+            pickedGroup = pickedGroup,
         )
     }
 }

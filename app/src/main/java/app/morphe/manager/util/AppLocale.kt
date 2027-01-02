@@ -20,7 +20,6 @@ import androidx.core.text.layoutDirection
 import app.morphe.manager.BuildConfig
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import java.util.Locale
 
 /**
@@ -51,10 +50,9 @@ object AppLocale {
 
     private lateinit var prefs: SharedPreferences
 
-    private val _selected = MutableStateFlow(SYSTEM)
-
     /** The chosen language as a BCP 47 tag, or [SYSTEM]. */
-    val selected: StateFlow<String> = _selected.asStateFlow()
+    val selected: StateFlow<String>
+        field = MutableStateFlow(SYSTEM)
 
     /** The languages of the device in the order the user prefers them, whichever the app is in. */
     @Volatile
@@ -71,12 +69,12 @@ object AppLocale {
 
         if (appliedBySystem) {
             handToSystem(base)
-            _selected.value = systemChoice(base)
+            selected.value = systemChoice(base)
             return null
         }
 
         val choice = normalize(prefs.getString(KEY_LANGUAGE, null))
-        _selected.value = choice
+        selected.value = choice
         applyDefaultLocale(choice)
         return LocalizedResources(base)
     }
@@ -90,7 +88,7 @@ object AppLocale {
             prefs.edit { putString(KEY_LANGUAGE, choice) }
             applyDefaultLocale(choice)
         }
-        _selected.value = choice
+        selected.value = choice
     }
 
     /**
@@ -99,13 +97,13 @@ object AppLocale {
      */
     fun onConfigurationChanged(context: Context) {
         deviceLocales = readDeviceLocales(context)
-        if (appliedBySystem) _selected.value = systemChoice(context) else applyDefaultLocale(_selected.value)
+        if (appliedBySystem) selected.value = systemChoice(context) else applyDefaultLocale(selected.value)
     }
 
     /** Adds the chosen language to [overrides], a configuration delta for a base context. */
     fun applyTo(overrides: Configuration) {
         if (appliedBySystem) return
-        toLocale(_selected.value)?.let(overrides::setLocale)
+        toLocale(selected.value)?.let(overrides::setLocale)
     }
 
     /**

@@ -47,7 +47,7 @@ The website will guide you to the latest release for your device. No account nee
 3. **Choose your mode:**
     - **Simple mode** - designed for a one-tap experience. Just tap Patch and Morphe handles the rest with sensible defaults. No configuration needed.
     - **Expert mode** - gives you full control. Choose exactly which of the 100+ patches to apply, configure per-patch options (colors, toggles, and more), and fine-tune everything before patching.
-4. **Provide the APK** - Morphe guides you through obtaining the original app file via step-by-step dialogs. The patching itself happens entirely on your device.
+4. **Provide the APK** - Morphe guides you through obtaining the original app file step by step. The patching itself happens entirely on your device.
 5. **Install and enjoy** - once patching is complete, install the result like any normal APK.
 
 Everything happens locally. Morphe never uploads your APKs or personal data anywhere.
@@ -72,14 +72,14 @@ Step-by-step walkthroughs with screenshots, covering patching in both modes, ins
   up front so the run never stops to wait for you
 - A re-patch banner on the home screen when a patch source releases changes for your apps, counting them and queueing them all in one tap
 
-**Patch options** *(Simple mode: available in the Advanced tab; Expert mode: available on the patch selection screen)*
+**Patch options** *(Simple mode: available in the settings; Expert mode: available on the patch selection screen)*
 - Custom app display name, launcher icon, and header logo per app, with built-in creators that generate every density variant for you
 - App theme colors (background color presets)
 - Hide Shorts app shortcut and widget (YouTube)
 - And more, depending on installed patch bundles
 
 **Patch sources**
-- Add any compatible patch bundle via GitHub URL or deep link
+- Add any compatible patch bundle via GitHub, GitLab or Codeberg URL, file, or deep link
 - Per-source pre-release toggle to get early patch access
 - Automatic background update notifications (even when the app is closed)
 - Sort your app list and patch sources however you like (name, install date, and more), and group the sources into your own categories
@@ -114,13 +114,12 @@ Step-by-step walkthroughs with screenshots, covering patching in both modes, ins
 - A short guided tour after your first patch, so you know where everything lives
 
 **Advanced**
-- Import/export your Morphe settings as JSON, with a Replace or Merge choice on import
+- Import/export your Morphe settings as JSON, with a Replace or Merge choice on import, and an optional automatic backup
 - Import/export your signing keystore
 - Manage saved original APKs and patched APKs
 - Manage saved patch selections per app
-- GitHub Personal Access Token support for higher API rate limits
-- Process runtime - run patching in a separate process for better stability, with configurable memory limit
-- Bytecode processing mode - controls how bytecode is processed during patching, affecting patching speed, memory usage, and output APK size
+- GitHub and GitLab access tokens, for private repositories and higher API rate limits
+- Patching runs in a process of its own, in a Java VM Morphe carries itself, which gets far more memory than Android gives an app
 - Built-in file picker as an alternative to the system one, with an option to show hidden files
 - Optional external trigger, so automation apps can queue a batch through an intent, gated by
   a per-app confirmation

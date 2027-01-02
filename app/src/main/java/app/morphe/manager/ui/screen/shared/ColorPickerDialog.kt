@@ -20,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.R
@@ -36,7 +35,6 @@ import com.composables.icons.materialsymbols.rounded.*
  * While it is picked the picker returns [token] instead of a hex value and the manual controls
  * fold away, because there is nothing to pick.
  *
- * @param icon            Marks the choice among the picker's modes.
  * @param previewColor    Color the token currently resolves to, used to seed the manual controls
  *   when the custom color is picked again.
  * @param previewGradient Shown instead of [previewColor] when the token stands for a value that
@@ -47,8 +45,7 @@ data class ColorPickerToggle(
     val description: String,
     val token: String,
     val previewColor: Color,
-    val previewGradient: List<Color> = emptyList(),
-    val icon: ImageVector = MaterialSymbols.Rounded.Apps
+    val previewGradient: List<Color> = emptyList()
 )
 
 /**
@@ -62,7 +59,7 @@ data class ColorPickerToggle(
  *   list where a palette would only be noise.
  */
 @Composable
-fun DialogHostScope.ColorPickerDialog(
+fun ColorPickerDialog(
     title: String,
     currentColor: String,
     onColorSelected: (String) -> Unit,
@@ -108,8 +105,9 @@ fun DialogHostScope.ColorPickerDialog(
     AppDialog(
         onDismissRequest = onDismiss,
         title = title,
+        dismissOnTapBeside = false,
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.save),
                 onPrimaryClick = { onColorSelected(activeToggle?.token ?: hexInput) },
                 secondaryText = stringResource(android.R.string.cancel),
@@ -152,9 +150,8 @@ fun DialogHostScope.ColorPickerDialog(
         }
 
         val hexField: @Composable () -> Unit = {
-            AppDialogTextField(
-                value = hexInput,
-                onValueChange = { input ->
+            AppTextField(
+                state = rememberSyncedTextFieldState(hexInput) { input ->
                     hexInput = input
                     val parsed = input.toColorOrNull()
                     if (parsed != null) {
@@ -199,7 +196,7 @@ fun DialogHostScope.ColorPickerDialog(
                         Text(
                             text = followed.description,
                             style = MaterialTheme.typography.bodyMedium,
-                            color = dialogSecondaryTextColor()
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -209,19 +206,14 @@ fun DialogHostScope.ColorPickerDialog(
         // A custom color or the one the toggle follows, picked the way the settings pick a mode
         val modes: @Composable () -> Unit = {
             if (toggle != null) {
-                val customLabel = stringResource(R.string.custom_color)
-                OptionGroup(items = listOf(false, true)) { follows, shape, source, itemModifier ->
-                    ModernIconOptionCard(
-                        selected = useToggle == follows,
-                        onClick = { useToggle = follows },
-                        icon = if (follows) toggle.icon else MaterialSymbols.Rounded.Colorize,
-                        label = if (follows) toggle.label else customLabel,
-                        modifier = itemModifier,
-                        compact = true,
-                        shape = shape,
-                        interactionSource = source
-                    )
-                }
+                IconOptionGroup(
+                    options = listOf(
+                        IconOption(false, MaterialSymbols.Rounded.Colorize, stringResource(R.string.custom_color)),
+                        IconOption(true, MaterialSymbols.Rounded.Apps, toggle.label)
+                    ),
+                    selected = useToggle,
+                    onSelect = { useToggle = it }
+                )
             }
         }
 

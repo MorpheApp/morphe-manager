@@ -11,7 +11,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.AfterPatching
 import app.morphe.manager.domain.manager.RootPatchMode
-import app.morphe.manager.ui.screen.settings.SettingsSubpage
+import app.morphe.manager.ui.model.navigation.Screen
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
 import com.composables.icons.materialsymbols.MaterialSymbols
@@ -24,7 +25,7 @@ import org.koin.androidx.compose.koinViewModel
  * choice made here is saved at once.
  */
 @Composable
-fun InstallerSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
+fun InstallerSettings(onOpen: (Screen) -> Unit, settingsViewModel: SettingsViewModel = koinViewModel()) {
     val prefs = settingsViewModel.prefs
     val preferredToken = settingsViewModel.preferredInstallerToken()
     val options by settingsViewModel.installerEntries.collectAsStateWithLifecycle()
@@ -42,7 +43,7 @@ fun InstallerSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
 
     var pendingAutoUninstallConfirm by remember { mutableStateOf(false) }
 
-    DialogHost(visible = pendingAutoUninstallConfirm) {
+    if (pendingAutoUninstallConfirm) {
         ConfirmDialog(
             title = stringResource(R.string.settings_auto_uninstall_warning_title),
             message = stringResource(R.string.settings_auto_uninstall_warning_message),
@@ -65,9 +66,7 @@ fun InstallerSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
                 options = options,
                 selected = preferredToken,
                 onSelect = settingsViewModel::confirmInstallerSelection,
-                onOpenShizuku = settingsViewModel::openShizukuApp,
-                shizukuStatus = settingsViewModel.shizukuStatus,
-                onRequestShizukuPermission = settingsViewModel::requestShizukuPermission
+                onOpenShizukuStatus = { onOpen(Screen.ShizukuStatus) }
             )
         }
 
@@ -113,16 +112,16 @@ fun InstallerSettings(settingsViewModel: SettingsViewModel = koinViewModel()) {
                     titleRes = RootPatchMode::titleRes,
                     descriptionRes = RootPatchMode::descriptionRes
                 )
-                FoldingVisibility(visible = rootPatchMode != RootPatchMode.STANDARD && moduleUnmountRisk) {
+                LoadedVisibility(visible = rootPatchMode != RootPatchMode.STANDARD && moduleUnmountRisk) {
                     SettingsFooter(
                         text = stringResource(R.string.root_mount_module_unmount_warning),
                         tone = SemanticTone.Warning
                     )
                 }
                 // The rules are only ignored where an expert run shows the patches
-                FoldingVisibility(visible = !magisk || useExpertMode) {
+                LoadedVisibility(visible = !magisk || useExpertMode) {
                     SettingsGroup {
-                        FoldingVisibility(visible = !magisk) {
+                        LoadedVisibility(visible = !magisk) {
                             SettingsSwitchItem(
                                 checked = noMountOnly,
                                 onToggle = { settingsViewModel.setNoMountOnly(!noMountOnly) },

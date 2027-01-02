@@ -45,7 +45,7 @@ import com.composables.icons.materialsymbols.roundedfilled.*
 
 /**
  * Fill of a plain card, which cards standing for an app or a source take too, leaving their color to
- * the edge and controls, since filled ones read as a wash of color on a colored dialog.
+ * the edge and controls, since filled ones read as a wash of color on a colored page.
  */
 @Composable
 fun cardFill(): Color = ThemeTraitsDefaults.surfaceColor(MaterialTheme.colorScheme.surfaceColorAtElevation(3.dp))
@@ -138,8 +138,7 @@ fun SettingsDivider(
  * Toggle row used as a supplementary switch under a list of options.
  *
  * @param rowModifier  Applied to the inner [Row], use for positioning callbacks.
- * @param isLoading    When true, replaces the switch with a [CircularProgressIndicator].
- * @param accentColor  Color of the card the row sits on, see [ToggleSwitch].
+ * @param isLoading    When true, replaces the switch with an [InlineSpinner].
  */
 @Composable
 fun ToggleRow(
@@ -151,10 +150,7 @@ fun ToggleRow(
     description: String? = null,
     enabled: Boolean = true,
     isLoading: Boolean = false,
-    showDivider: Boolean = true,
-    icon: ImageVector? = null,
-    iconTint: Color = MaterialTheme.colorScheme.primary,
-    accentColor: Color? = LocalAccent.current
+    showDivider: Boolean = true
 ) {
     val enabledLabel = stringResource(R.string.enabled)
     val disabledLabel = stringResource(R.string.disabled)
@@ -180,9 +176,6 @@ fun ToggleRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
         ) {
-            if (icon != null) {
-                ThemedIcon(icon = icon, tint = iconTint)
-            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = title,
@@ -208,13 +201,11 @@ fun ToggleRow(
                     contentAlignment = Alignment.Center
                 ) {
                     if (loading) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(24.dp),
-                            color = usableAppAccent(accentColor) ?: ProgressIndicatorDefaults.circularColor,
-                            strokeWidth = 2.dp
+                        InlineSpinner(
+                            color = usableAppAccent(LocalAccent.current) ?: ProgressIndicatorDefaults.circularColor
                         )
                     } else {
-                        ToggleSwitch(checked = checked, onCheckedChange = null, accentColor = accentColor)
+                        ToggleSwitch(checked = checked, onCheckedChange = null)
                     }
                 }
             }
@@ -247,12 +238,11 @@ fun ThemedIcon(
 @Composable
 fun StatusCirclePlaceholder(
     modifier: Modifier = Modifier,
-    size: Dp = SelectionMarkSize,
     color: Color = MaterialTheme.colorScheme.outlineVariant
 ) {
     Spacer(
         modifier = modifier
-            .size(size)
+            .size(SelectionMarkSize)
             .border(1.5.dp, color, CircleShape)
     )
 }
@@ -264,18 +254,15 @@ fun StatusCirclePlaceholder(
 fun ToggleSwitch(
     checked: Boolean,
     onCheckedChange: ((Boolean) -> Unit)?,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    accentColor: Color? = LocalAccent.current
+    modifier: Modifier = Modifier
 ) {
     // On a card in an app's own color a switch that is on fills with it outright, as an engaged
     // toggle on that app's header does, so the theme's blue does not sit on a card of another hue
-    val accent = usableAppAccent(accentColor)
+    val accent = usableAppAccent(LocalAccent.current)
     Switch(
         checked = checked,
         onCheckedChange = onCheckedChange,
         modifier = modifier,
-        enabled = enabled,
         colors = if (accent == null) {
             SwitchDefaults.colors(checkedIconColor = MaterialTheme.colorScheme.primary)
         } else {
@@ -336,17 +323,14 @@ fun IconTextRow(
     leadingContent: @Composable (() -> Unit)? = null,
     title: String,
     description: String? = null,
-    titleStyle: TextStyle = MaterialTheme.typography.bodyLarge,
-    titleWeight: FontWeight = FontWeight.Medium,
     titleColor: Color = MaterialTheme.colorScheme.onSurface,
-    descriptionStyle: TextStyle = MaterialTheme.typography.bodyMedium,
     descriptionColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-    trailingContent: @Composable (() -> Unit)? = null,
-    spacing: Dp = Defaults.SpaceMedium
+    descriptionStyle: TextStyle = MaterialTheme.typography.bodyMedium,
+    trailingContent: @Composable (() -> Unit)? = null
 ) {
     Row(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing),
+        horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium),
         verticalAlignment = Alignment.CenterVertically
     ) {
         leadingContent?.invoke()
@@ -357,8 +341,8 @@ fun IconTextRow(
         ) {
             Text(
                 text = title,
-                style = titleStyle,
-                fontWeight = titleWeight,
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Medium,
                 color = titleColor
             )
             description?.let {
@@ -421,7 +405,7 @@ fun SettingsItemCard(
 fun ExpandChevron(
     expanded: Boolean,
     modifier: Modifier = Modifier,
-    tint: Color = dialogSecondaryTextColor(),
+    tint: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     announced: Boolean = false
 ) {
     val rotation by animateFloatAsState(
@@ -469,7 +453,6 @@ fun SettingsItem(
     icon: ImageVector? = null,
     leadingContent: @Composable (() -> Unit)? = null,
     subtitle: String? = null,
-    enabled: Boolean = true,
     showBorder: Boolean = false,
     statusContent: @Composable (() -> Unit)? = null,
     trailingContent: @Composable (() -> Unit)? = { ForwardChevronIcon() }
@@ -477,7 +460,6 @@ fun SettingsItem(
     SearchableSetting(listOf(title, subtitle)) {
         SettingsItemCard(
             onClick = onClick,
-            enabled = enabled,
             showBorder = showBorder,
             modifier = modifier
         ) {
@@ -691,9 +673,9 @@ fun InfoStatBox(
     value: String,
     modifier: Modifier = Modifier,
     subtitle: String? = null,
-    containerColor: Color = neutralVeil(),
-    valueColor: Color = MaterialTheme.colorScheme.onSurface
+    containerColor: Color = neutralVeil()
 ) {
+    val valueColor = MaterialTheme.colorScheme.onSurface
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(Defaults.CornerMedium),
@@ -725,10 +707,6 @@ fun InfoStatBox(
 /**
  * What a list or a screen shows while it has nothing in it: an [icon], the [message] and an
  * optional [subtitle] under it, and an [action] that gets the user out of it.
- *
- * @param contentColor Ink of the surface below. Dialogs hand theirs down, a screen passes its own.
- * @param contentPadding Room around it, smaller where it stands in a card beside other cards.
- * @param iconSize Size of [icon], smaller along with [contentPadding] to keep the card in step.
  */
 @Composable
 fun EmptyState(
@@ -736,18 +714,16 @@ fun EmptyState(
     modifier: Modifier = Modifier,
     icon: ImageVector? = MaterialSymbols.Rounded.Folder_off,
     subtitle: String? = null,
-    action: CardAction? = null,
-    contentColor: Color = dialogSecondaryTextColor(),
-    contentPadding: PaddingValues = PaddingValues(Defaults.SpaceExtraExtraLarge),
-    iconSize: Dp = 56.dp
+    action: CardAction? = null
 ) {
+    val contentColor = MaterialTheme.colorScheme.onSurfaceVariant
     Column(
         modifier = modifier
             .fillMaxWidth()
             // Held to a readable width and centered in whatever room a wide screen gives it
             .wrapContentWidth()
             .widthIn(max = Defaults.ContentMaxWidth)
-            .padding(contentPadding),
+            .padding(Defaults.SpaceExtraExtraLarge),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
     ) {
@@ -755,7 +731,7 @@ fun EmptyState(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                modifier = Modifier.size(iconSize),
+                modifier = Modifier.size(56.dp),
                 tint = contentColor.copy(alpha = 0.5f)
             )
         }
@@ -788,3 +764,10 @@ fun EmptyState(
         }
     }
 }
+
+/** [EmptyState] of a search that matches nothing. */
+@Composable
+fun NoSearchResults() = EmptyState(
+    message = stringResource(R.string.search_no_results),
+    icon = MaterialSymbols.Rounded.Search_off
+)

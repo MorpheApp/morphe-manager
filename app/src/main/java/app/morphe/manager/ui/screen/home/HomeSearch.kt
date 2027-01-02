@@ -13,7 +13,6 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -27,12 +26,13 @@ import app.morphe.manager.ui.screen.shared.CardAction
 import app.morphe.manager.ui.screen.shared.Defaults
 import app.morphe.manager.ui.screen.shared.EmptyState
 import app.morphe.manager.ui.screen.shared.GlassCategoryRow
+import app.morphe.manager.ui.screen.shared.SectionTitle
 import app.morphe.manager.ui.screen.shared.autoMirrored
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * Category-style row that opens the hidden-apps dialog.
+ * Category-style row that opens the hidden apps.
  */
 @Composable
 private fun ShowHiddenAppsButton(
@@ -68,14 +68,9 @@ private fun ShowHiddenAppsButton(
 /** Heads a run of search results that are not on the home screen as it is. */
 @Composable
 private fun SearchSectionHeader(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(top = Defaults.SpaceSmall, bottom = Defaults.SpaceExtraSmall)
-    )
+    Box(modifier = modifier) {
+        SectionTitle(text = text, icon = null, parent = null, onClick = null)
+    }
 }
 
 /**
@@ -126,7 +121,6 @@ internal fun LazyListScope.hiddenSearchAndShowHiddenItems(
     searchQuery: String,
     isSearchEmpty: Boolean,
     appActions: HomeAppActions,
-    onShowHiddenApps: () -> Unit,
     onOpenCommunityPatches: () -> Unit,
     keyPrefix: String = ""
 ) {
@@ -143,7 +137,7 @@ internal fun LazyListScope.hiddenSearchAndShowHiddenItems(
                 onUnhide = unhideReporting(item, appActions.onUnhideApp),
                 onAppClick = { appActions.onAppClick(item) },
                 onShowPatches = { appActions.onShowPatches(item) },
-                onUpdate = { appActions.onUpdateApp(item) },
+                onUpdate = { appActions.onPatchApp(item) },
                 modifier = Modifier.animateItem()
             )
         }
@@ -176,7 +170,6 @@ internal fun LazyListScope.hiddenSearchAndShowHiddenItems(
                     label = stringResource(R.string.sources_dialog_community),
                     onClick = onOpenCommunityPatches
                 ),
-                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.animateItem()
             )
         }
@@ -186,7 +179,7 @@ internal fun LazyListScope.hiddenSearchAndShowHiddenItems(
         item(key = "${keyPrefix}show_hidden") {
             ShowHiddenAppsButton(
                 count = hiddenAppItems.size,
-                onClick = onShowHiddenApps,
+                onClick = appActions.onShowHiddenApps,
                 modifier = Modifier.animateItem(
                     fadeInSpec = tween(Defaults.ANIMATION_DURATION),
                     fadeOutSpec = tween(Defaults.ANIMATION_DURATION),

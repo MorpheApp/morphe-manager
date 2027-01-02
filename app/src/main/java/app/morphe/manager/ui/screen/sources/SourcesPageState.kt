@@ -5,7 +5,10 @@
 
 package app.morphe.manager.ui.screen.sources
 
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.manager.Category
 import app.morphe.manager.ui.model.CategoryGroup
@@ -33,15 +36,19 @@ sealed interface SourceReorder {
 @Stable
 class SourcesPageState internal constructor(
     /** The sources picked, by uid. */
-    val selection: SelectionState<Int>
+    val selection: SelectionState<Int>,
+    val listState: LazyListState,
+    addingSource: MutableState<Boolean>,
+    showingIssues: MutableState<Boolean>
 ) {
-    var isAddingSource by mutableStateOf(false)
+    /** Whether the add panel is open. Kept while the picker it opens for files covers the page. */
+    var isAddingSource by addingSource
         private set
 
     var isListOptionsOpen by mutableStateOf(false)
 
-    var isSelecting by mutableStateOf(false)
-        private set
+    val isSelecting: Boolean
+        get() = selection.isActive
 
     var reorder by mutableStateOf<SourceReorder?>(null)
         private set
@@ -57,9 +64,10 @@ class SourcesPageState internal constructor(
 
     /**
      * Whether the list shows only the sources needing attention, for the one visit an alert opened
-     * the page for. Not saved, and dropped once the user leaves the page or picks a filter.
+     * the page for. Kept while a screen the page opened covers it, and dropped once the user turns to
+     * another page or picks a filter.
      */
-    var isShowingIssues by mutableStateOf(false)
+    var isShowingIssues by showingIssues
         private set
 
     /** True while a panel owns the page's lower edge, which the navigation then gives way to. */
@@ -93,14 +101,10 @@ class SourcesPageState internal constructor(
         isAddingSource = false
         isListOptionsOpen = false
         closeCategory()
-        isSelecting = true
-        selection.setAll(listOf(uid))
+        selection.pick(uid)
     }
 
-    fun exitSelection() {
-        isSelecting = false
-        selection.clear()
-    }
+    fun exitSelection() = selection.end()
 
     /** Opens the actions of the [category] long-pressed. */
     fun openCategory(category: Category) {
@@ -147,5 +151,10 @@ class SourcesPageState internal constructor(
 @Composable
 fun rememberSourcesPageState(): SourcesPageState {
     val selection = rememberSelectionState<Int>()
-    return remember(selection) { SourcesPageState(selection) }
+    val listState = rememberLazyListState()
+    val addingSource = rememberSaveable { mutableStateOf(false) }
+    val showingIssues = rememberSaveable { mutableStateOf(false) }
+    return remember(selection, listState, addingSource, showingIssues) {
+        SourcesPageState(selection, listState, addingSource, showingIssues)
+    }
 }

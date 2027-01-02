@@ -12,10 +12,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.settings.SettingsSubpage
+import app.morphe.manager.ui.model.navigation.SettingsSubpage
 import app.morphe.manager.ui.screen.shared.*
 import app.morphe.manager.ui.viewmodel.ApkDownloadHelperApp
 import app.morphe.manager.ui.viewmodel.SettingsViewModel
+import app.morphe.manager.util.breakable
 import app.morphe.manager.util.withVersionPrefix
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -49,7 +50,7 @@ fun ApkDownloadHelpersSettings(
     val autoUnverifiable by settingsViewModel.prefs.autoDownloadUnverifiableApkHelpers.getAsState()
     val unknownInstaller = stringResource(R.string.settings_system_apk_download_helper_installed_by_unknown)
 
-    DialogHost(target = pendingTrust) { helper ->
+    pendingTrust?.let { helper ->
         ConfirmDialog(
             title = stringResource(R.string.settings_system_apk_download_helper_trust_title),
             message = stringResource(R.string.settings_system_apk_download_helper_warning),
@@ -94,7 +95,7 @@ fun ApkDownloadHelpersSettings(
                     // One fact per line, so a long package name never drags the version into a wrap
                     subtitle = listOfNotNull(
                         helper.versionName?.withVersionPrefix(),
-                        helper.packageName,
+                        helper.packageName.breakable(),
                         installedBy
                     ).joinToString("\n")
                 )

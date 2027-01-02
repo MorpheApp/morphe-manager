@@ -5,14 +5,19 @@
         <item quantity="one">%s хэрэглэгч</item>
         <item quantity="other">%s хэрэглэгчид</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">Open Collective-ийн %s дэмжигч</item>
+        <item quantity="other">Open Collective-ийн %s дэмжигчид</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s коммит</item>
         <item quantity="other">+%s коммит</item>
     </plurals>
     <plurals name="patch_count">
-        <item quantity="one">%s нөхцөл</item>
-        <item quantity="other">%s нөхцөл</item>
+        <item quantity="one">%s патч</item>
+        <item quantity="other">%s патч</item>
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s универсал патч</item>
@@ -24,8 +29,8 @@
         <item quantity="other">%s сан</item>
     </plurals>
     <plurals name="option_count">
-        <item quantity="one">%s нөхцөлийн сонголт</item>
-        <item quantity="other">%s нөхцөлийн сонголт</item>
+        <item quantity="one">%s патчийн сонголт</item>
+        <item quantity="other">%s патчийн сонголт</item>
     </plurals>
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <plurals name="file_picker_item_count">
@@ -42,13 +47,18 @@
         <item quantity="one">%s эх сурвалж нэмэх</item>
         <item quantity="other">%s эх сурвалж нэмэх</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%s апп-ын патчийн эх сурвалж</item>
-        <item quantity="other">%s апп-ын патчийн эх сурвалж</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s эх сурвалжийг шинэчилж чадсангүй</item>
+        <item quantity="other">%s эх сурвалжуудыг шинэчилж чадсангүй</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">Энэ апп-ын %s эх сурвалж нуугдсан байна. Apps таб дээр апп-аа сонгоод Patch sources-ийг нээж буцаан сэргээгээрэй</item>
         <item quantity="other">Энэ апп-ын %s эх сурвалж нуугдсан байна. Apps таб дээр апп-аа сонгоод Patch sources-ийг нээж буцаан сэргээгээрэй</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">Сонгосон %s патч нь аппликейшний бусад хувилбарт зориулагдсан тул алдаа гарч болзошгүй</item>
+        <item quantity="other">Сонгосон %s патчууд нь аппликейшний бусад хувилбарт зориулагдсан тул алдаа гарч болзошгүй</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s эх сурвалж нуугдсан. Харахын тулд дарна уу</item>
@@ -59,10 +69,6 @@
         <item quantity="other">%s эх сурвалж</item>
     </plurals>
     <plurals name="selection_set_count">
-        <item quantity="one">%s багц</item>
-        <item quantity="other">%s багц</item>
-    </plurals>
-    <plurals name="package_count">
         <item quantity="one">%s багц</item>
         <item quantity="other">%s багц</item>
     </plurals>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">%s апп-ыг устгах уу?</item>
         <item quantity="other">%s апп-ыг устгах уу?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s аппликейшныг устгалаа</item>
+        <item quantity="other">%s аппликейшныг устгалаа</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s аппликейшныг устгах уу?</item>
+        <item quantity="other">%s аппликейшныг устгах уу?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s апп патлах бэлэн боллоо</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s өөрчлөлт</item>
         <item quantity="other">%s өөрчлөлт</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s апп-ын %1$s нь</item>
+        <item quantity="other">%2$s апп-уудын %1$s нь</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d шинэ</item>
         <item quantity="other">%1$s · %2$d шинэ</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s шинэ хувилбар</item>
-        <item quantity="other">%s шинэ хувилбар</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s-оос хойш %1$s шинэ хувилбар гарсан байна</item>
+        <item quantity="other">%2$s-оос хойш %1$s шинэ хувилбарууд гарсан байна</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d холбоос идэвхжсэн</item>

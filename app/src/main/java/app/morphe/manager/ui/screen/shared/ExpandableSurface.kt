@@ -14,8 +14,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -24,21 +22,19 @@ import com.composables.icons.materialsymbols.rounded.*
 @Composable
 fun ExpandableSurface(
     title: String,
-    content: @Composable () -> Unit,
     modifier: Modifier = Modifier,
-    icon: ImageVector = MaterialSymbols.Rounded.Info,
-    initialExpanded: Boolean = false,
-    headerTint: Color = dialogTextColor()
+    content: @Composable () -> Unit
 ) {
-    var expanded by remember { mutableStateOf(initialExpanded) }
+    var expanded by remember { mutableStateOf(false) }
+    val tint = MaterialTheme.colorScheme.onSurface
     // The header is pressed and focused on the surface's own shape, so either fits its corners
     val shape = RoundedCornerShape(Defaults.CornerMedium)
 
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = shape,
-        color = headerTint.copy(alpha = 0.05f),
-        border = CardBorder.tinted(headerTint)
+        color = tint.copy(alpha = 0.05f),
+        border = CardBorder.tinted(tint)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             // Click target only on the header so expanded content stays independently focusable for screen readers
@@ -56,16 +52,16 @@ fun ExpandableSurface(
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(
-                        imageVector = icon,
+                        imageVector = MaterialSymbols.Rounded.Info,
                         contentDescription = null,
-                        tint = headerTint,
+                        tint = tint,
                         modifier = Modifier.size(Defaults.IconSizeSmall)
                     )
                     Text(
                         text = title,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
-                        color = headerTint
+                        color = tint
                     )
                 }
 

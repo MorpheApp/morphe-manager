@@ -22,10 +22,6 @@ in both.
 Open **Settings → Patch options**. The page lists the options per app, and **Custom
 branding** is under the app you want to customize.
 
-<p align="center">
-  <img src="images/custom-icon/01-simple-patch-options.jpg" width="320" alt="Patch options page with Custom branding for each app" />
-</p>
-
 ### Expert mode
 
 Branding lives with the patches instead. On the patch selection screen, find **Custom
@@ -35,12 +31,12 @@ branding**, make sure the patch is enabled, and tap the settings icon on its car
   <img src="images/custom-icon/02-expert-branding-patch.jpg" width="320" alt="Custom branding patch on the expert patch list" />
 </p>
 
-## The Custom branding dialog
+## The Custom branding page
 
-Both routes open a dialog with the same options. The Expert mode version is shown here.
+Both routes open a page with the same options. The Expert mode version is shown here.
 
 <p align="center">
-  <img src="images/custom-icon/03-branding-dialog.jpg" width="320" alt="Custom branding options dialog" />
+  <img src="images/custom-icon/03-branding-dialog.jpg" width="320" alt="Custom branding options" />
 </p>
 
 - **App name** - the display name shown under the launcher icon and in the app list. Leave
@@ -59,10 +55,10 @@ Both routes open a dialog with the same options. The Expert mode version is show
 - **Instructions** - expands the exact folder layout, file names, and pixel sizes required
   if you prepare the icons manually.
 
-The one difference between the modes is how changes are committed. In Simple mode the dialog
-has **Save** and **Cancel** buttons and nothing is stored until you tap **Save**. In Expert
-mode the values apply as you set them, **Close** simply dismisses the dialog, and **Reset** in
-the header puts the options back to their defaults.
+The one difference between the modes is how changes are committed. In Simple mode nothing is
+stored until you tap **Save**, and going back leaves everything as it was. In Expert mode the
+values apply as you set them, and **Reset** in the header puts the options back to their
+defaults.
 
 ## Preparing your image
 
@@ -84,17 +80,14 @@ layer that the launcher moves and masks independently.
 
 ## Creating the icon
 
-Tap **Create adaptive icon** and the creator opens with three parts: **Launcher icon**, where
-you place the artwork, **Background color**, and a **Preview** of the result.
-
-<p align="center">
-  <img src="images/custom-icon/04-icon-creator-empty.jpg" width="320" alt="Empty adaptive icon creator" />
-</p>
+Tap **Create adaptive icon** and the creator opens with the editor beside a preview of the
+result. Both stay in sight while you go through the settings under them: **Launcher icon**,
+**Background color**, and **Notification icon**.
 
 ### 1. Select the image
 
 **Select image** opens the picker. Choose your transparent PNG, and the editor and the
-previews update immediately. **Change image** swaps it later.
+preview update immediately. **Change image** swaps it later.
 
 ### 2. Position and scale it
 
@@ -102,9 +95,9 @@ previews update immediately. **Change image** swaps it later.
   <img src="images/custom-icon/05-icon-creator-adjusted.jpg" width="320" alt="Adaptive icon creator with an image loaded" />
 </p>
 
-Drag the artwork inside the editor to move it, pinch to zoom, or use the slider below it. The
-reset button next to the slider appears once you change anything and puts position and scale
-back to the defaults.
+Drag the artwork inside the editor to move it, pinch to zoom, or use the slider under
+**Launcher icon**. The reset button next to the slider appears once you change anything and puts
+position and scale back to the defaults.
 
 The outline on the editor is the icon shape of your launcher, and everything outside it is cut
 away. Other launchers use other shapes, so keep the important parts of your artwork inside the
@@ -118,13 +111,14 @@ including the parts the launcher mask crops away.
 
 ### 4. Check the preview
 
-The **Preview** shows the icon the way Android will:
+The small home screen beside the editor shows the icon the way Android will:
 
 - **Standard** - the launcher icon.
 - **Themed** - the version Android 13 and later tints from the wallpaper on launchers with
   themed icons turned on. It follows the same position and scale, so you only adjust once.
-- **Notification** - the icon in the status bar, with its own size slider. Status bar icons
-  are drawn as a flat silhouette in a single color, whatever your colors are.
+- The **notification icon** in the status bar on top, sized with the slider under **Notification
+  icon**. Status bar icons are drawn as a flat silhouette in a single color, whatever your colors
+  are.
 
 ### 5. Create
 
@@ -142,10 +136,6 @@ The creator closes and the path to the generated folder is filled into the icon 
 automatically, so the patch is ready to use. Fill in **App name** as well if you want a
 custom display name.
 
-<p align="center">
-  <img src="images/custom-icon/07-branding-filled.jpg" width="320" alt="Custom branding dialog with the icon folder and app name filled in" />
-</p>
-
 In Simple mode, tap **Save** before leaving. Then patch the app, and the new icon and name
 are applied. To reuse the same icon later, point the folder field at that folder again, the
 files stay where you saved them.
@@ -153,7 +143,7 @@ files stay where you saved them.
 ## Preparing icons manually
 
 If you would rather build the set yourself, **Select folder** accepts any folder with the
-correct layout. Tap **Instructions** in the branding dialog for the authoritative list, the
+correct layout. Tap **Instructions** on the branding page for the authoritative list, the
 short version is:
 
 - `mipmap-mdpi` through `mipmap-xxxhdpi`, each with
@@ -168,7 +158,7 @@ the set portable.
 
 ## Other appearance options
 
-The **Custom branding** dialog is one of several appearance options for the patched app:
+**Custom branding** is one of several appearance options for the patched app:
 
 - **Custom header logo** - sits next to Custom branding in **Patch options**, and replaces
   the logo in the app's header, see [Creating a custom header logo](custom-header-logo.md).

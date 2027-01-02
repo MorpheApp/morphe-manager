@@ -53,12 +53,14 @@
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <!-- Home Screen - Dialog 2: Download Instructions -->
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
     <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
     <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
     <!-- The same for the phone build, named as a common noun rather than by its mark -->
     <!-- Heads the app versions that the patches listed under it are made for -->
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
     <!-- Home Screen - Home Sub-Dialogs -->
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <!-- "Build" here refers to a specific compiled version of the app (versionCode) -->
     <!-- "%1$s" is the free storage and "%2$s" the amount patching needs, both in gigabytes. -->
@@ -68,8 +70,7 @@
     <!-- Badge on a patch option that has to be filled in before patching -->
     <!-- Hint under an image patch option. "%1$s" is the width and "%2$s" the height in pixels -->
     <!-- Adaptive Icon Creator -->
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <!-- Caption under the launcher icon in its own colors -->
     <!-- Caption under the launcher icon recolored by the system theme -->
     <!-- Header Creator -->
@@ -90,6 +91,7 @@
     <!-- Fastest read or write rate reached while patching, in data per second -->
     <!-- Value of "Libraries": the libraries this device cannot use were dropped from the patched APK -->
     <!-- Value of "Libraries": every library was left in the patched APK -->
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <!-- Patcher Screen - Patcher Steps -->
     <!-- Patcher Screen - Patcher Tasks -->
@@ -107,6 +109,7 @@
     <!-- Shown once Morphe is back after it was closed in the middle of patching, for a reason other than low memory. -->
     <!-- "%1$s" is where the setting is, such as "Settings > Patcher > Use embedded VM", built from the names on those screens. -->
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
     <!-- Mini-games -->
     <!-- Short label of the patcher button that opens the mini-games, shared with Cancel and Copy in one row -->
     <!-- Counts a game keeps besides its score, shown above the field -->
@@ -114,10 +117,13 @@
     <!-- Settings - Appearance Tab - Background animation -->
     <!-- %1$s is a holiday background name, such as Halloween. %2$s is a date, such as November 1 -->
     <!-- Settings - Appearance Tab - Theme -->
+    <!-- Glass that blurs what is behind it -->
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
     <!-- Settings - Appearance Tab - Language Selector -->
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <!-- Settings - Appearance Tab - Interface Scale -->
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
+    <string name="home_swipe_none">ឥតមាន</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <!-- %s is the name of the icon picked -->
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
@@ -139,9 +145,11 @@
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Header -->
     <!-- Settings - Advanced Tab - Patch Options Section: Hide Shorts -->
     <!-- Settings - System Tab - Installer Section -->
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
     <!-- Settings - System Tab - Performance Section -->
     <!-- Settings - System Tab - Notifications Section -->
     <!-- Settings - System Tab - Import and Export Section -->
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <!-- Settings - System Tab - Files & Storage Section -->
     <!-- Settings - System Tab - Storage Management screen -->
     <!-- Shown under how much Morphe takes up. "%1$s" is the space still available on the device, already formatted with its unit. "Free" as in unused, not as in free of charge. -->
@@ -171,6 +179,7 @@
     <!-- Label of a footer button beside other buttons, which reads "Translate" until pressed. Keep it as short as "Translate", a longer one moves the buttons onto two rows -->
     <!-- Marks the version of a patch source downloaded to the manager, which patches with it rather than the one an installed app was patched with -->
     <!-- "%s" is the number of changes in the section -->
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
     <!-- Shown while downloading when the server does not report the total size. "%1$s" is the megabytes so far. -->
     <!-- Shown under the download percentage. "%1$s" is the megabytes so far, "%2$s" the total. -->
     <!-- Onboarding coach marks -->

@@ -18,6 +18,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -35,13 +36,15 @@ import org.koin.compose.koinInject
 private val MessageBottomInset = 64.dp
 
 /**
- * [content] with the app's messages shown over its bottom edge, over its dialogs too. The snackbar
- * keeps one place on every screen, just clear of the navigation bar or the keyboard. It sits over
- * whatever bar the screen has there rather than moving with the bars of each, and is only as wide
- * as its text needs.
+ * [content] with the app's messages shown over its bottom edge. The snackbar keeps one place on
+ * every screen, just clear of the navigation bar or the keyboard. It sits over whatever bar the
+ * screen has there rather than moving with the bars of each, and is only as wide as its text needs.
+ *
+ * An [AppDialog] stands over the messages in a window of its own, so what goes wrong while one is
+ * open is told in it.
  *
  * A message only fades as it comes up and as it goes, so it stands still while the screen under
- * it changes.
+ * it changes. It blurs that screen, which the menus opened from it do too, see [LocalAppBackdrop].
  */
 @Composable
 fun MessageHost(
@@ -55,8 +58,12 @@ fun MessageHost(
     }
     val shown by messages.playing.collectAsState()
 
+    val backdrop = rememberGlassBackdrop()
+
     Box(modifier = modifier) {
-        content()
+        CompositionLocalProvider(LocalAppBackdrop provides backdrop) {
+            Box(modifier = Modifier.fillMaxSize().backdropSource(backdrop), content = content)
+        }
         AnimatedContent(
             targetState = shown,
             // Faded only, as the room it takes growing up from the bottom edge would read as a slide
@@ -80,7 +87,7 @@ fun MessageHost(
                 .semantics { liveRegion = LiveRegionMode.Polite }
         ) { message ->
             if (message != null) {
-                key(message) { MessageBubble(message, messages) }
+                key(message) { MessageBubble(message, messages, backdrop) }
             }
         }
     }
@@ -92,7 +99,7 @@ fun MessageHost(
  * width it is offered.
  */
 @Composable
-private fun MessageBubble(message: Message, messages: UserMessages) {
+private fun MessageBubble(message: Message, messages: UserMessages, backdrop: GlassBackdrop) {
     val hasControls = message.action != null || message.long
     // Swiped off either side, as a message on a phone can be, the button staying for whoever does
     // not swipe
@@ -103,8 +110,9 @@ private fun MessageBubble(message: Message, messages: UserMessages) {
     ) {
         Surface(
             // Rounded off whole, as the pill floating over the screens is
+            modifier = Modifier.glassFill(SnackbarDefaults.color, CircleShape, backdrop, GlassDensity.MESSAGE),
             shape = CircleShape,
-            color = SnackbarDefaults.color,
+            color = Color.Transparent,
             contentColor = SnackbarDefaults.contentColor
         ) {
             Row(

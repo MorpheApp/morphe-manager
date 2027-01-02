@@ -16,12 +16,12 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import app.morphe.manager.R
 import app.morphe.manager.domain.apk.AppDataResolver
 import app.morphe.manager.domain.apk.AppDataSource
 import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
-import app.morphe.manager.domain.installer.SessionInstaller
 import app.morphe.manager.domain.manager.AfterPatching
 import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.domain.manager.PreferencesManager
@@ -32,16 +32,15 @@ import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.repository.PatchSelectionRepository
 import app.morphe.manager.domain.repository.SelectionSetRepository
 import app.morphe.manager.domain.repository.SelectionSetSummary
-import app.morphe.manager.domain.repository.SourceMuteRepository
 import app.morphe.manager.domain.repository.displayedOptionValues
 import app.morphe.manager.domain.selection.CopySelectionCandidate
 import app.morphe.manager.patcher.runtime.jvm.JvmInstallation
 import app.morphe.manager.network.api.AccessTokens
-import app.morphe.manager.network.api.TokenHost
 import app.morphe.manager.notification.UpdateNotificationDelivery
 import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.ui.model.CopyTarget
-import app.morphe.manager.ui.model.PatchEntry
+import app.morphe.manager.ui.model.SavedSelection
+import app.morphe.manager.ui.model.SourcePatchEntries
 import app.morphe.manager.ui.model.patchEntries
 import app.morphe.manager.util.ApkDownloadHelperContract
 import kotlinx.coroutines.Dispatchers
@@ -83,12 +82,11 @@ class SettingsViewModel(
     private val rootInstaller: RootInstaller,
     private val selectionRepository: PatchSelectionRepository,
     private val setRepository: SelectionSetRepository,
-    private val sourceMuteRepository: SourceMuteRepository,
     private val optionsRepository: PatchOptionsRepository,
     private val patchBundleRepository: PatchBundleRepository,
     private val appDataResolver: AppDataResolver,
     private val pm: PM,
-    private val tokens: AccessTokens,
+    tokens: AccessTokens,
     private val appContext: Context,
     private val updateDelivery: UpdateNotificationDelivery,
     jvmInstallation: JvmInstallation,
@@ -154,6 +152,10 @@ class SettingsViewModel(
         prefs.autoUpdates.update(mode)
     }
 
+    fun toggleShowGamesButton(current: Boolean) = viewModelScope.launch {
+        prefs.showGamesButton.update(!current)
+    }
+
     /**
      * Turns the external batch patch entry point on or off. Disabling it also forgets every
      * app that was trusted before, so re-enabling starts from a clean allowlist.
@@ -164,10 +166,7 @@ class SettingsViewModel(
         if (!enabled) prefs.externalBatchPatchAllowlist.update(emptySet())
     }
 
-    /**
-     * True for the duration of the current settings session after the user enables expert mode for the first time.
-     * Reset to false when the user disables expert mode again.
-     */
+    /** Turns Expert mode on or off. On, it brings Morphe's own file picker along, unless the user has set that one. */
     fun setExpertMode(enabled: Boolean) = viewModelScope.launch {
         prefs.useExpertMode.update(enabled)
         if (enabled && !prefs.customFilePickerUserConfigured.get()) {
@@ -187,28 +186,6 @@ class SettingsViewModel(
     val accessTokens = tokens.savedTokens
 
     val rejectedTokenHosts = tokens.rejectedHosts
-
-    /** The access tokens dialog while it is open, see [openAccessTokens]. */
-    var accessTokensEditor by mutableStateOf<AccessTokensEditor?>(null)
-        private set
-
-    /** Opens the access tokens dialog on the saved tokens. */
-    fun openAccessTokens() = viewModelScope.launch {
-        accessTokensEditor = AccessTokensEditor(
-            tokens = tokens,
-            prefs = prefs,
-            scope = viewModelScope,
-            saved = tokens.savedTokens.first(),
-            // The token that needs a look is the one to open on
-            initialHost = tokens.rejectedHosts.first().firstOrNull() ?: TokenHost.entries.first(),
-            includeInExport = prefs.includeGitHubPatInExports.get(),
-            onDone = ::closeAccessTokens
-        )
-    }
-
-    fun closeAccessTokens() {
-        accessTokensEditor = null
-    }
 
     fun setAfterPatching(action: AfterPatching) = viewModelScope.launch {
         prefs.afterPatching.update(action)
@@ -236,18 +213,17 @@ class SettingsViewModel(
         prefs.customFilePickerUserConfigured.update(true)
     }
 
-    private val _apkDownloadHelpers = MutableStateFlow(emptyList<ApkDownloadHelperApp>())
-
     /**
      * The APK download helpers installed on the device, one per app. Kept here rather than looked
      * up by each page that lists them, so a page coming back shows them at once instead of growing
      * a row under a scroll it restored, see [refreshApkDownloadHelpers].
      */
-    val apkDownloadHelpers: StateFlow<List<ApkDownloadHelperApp>> = _apkDownloadHelpers.asStateFlow()
+    val apkDownloadHelpers: StateFlow<List<ApkDownloadHelperApp>>
+        field = MutableStateFlow(emptyList<ApkDownloadHelperApp>())
 
     /** Looks the installed helpers up again, as one may have come or gone since the last look. */
     fun refreshApkDownloadHelpers() = viewModelScope.launch {
-        _apkDownloadHelpers.value = withContext(Dispatchers.IO) {
+        apkDownloadHelpers.value = withContext(Dispatchers.IO) {
             ApkDownloadHelperContract.findHelpers(appContext)
                 .distinctBy { it.componentName.packageName }
                 .map { helper ->
@@ -312,7 +288,7 @@ class SettingsViewModel(
      * read. Followed only while something shows them.
      */
     val installerEntries: StateFlow<List<InstallerManager.Entry>> = installerManager.preferredEntries
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), installerManager.knownEntries.orEmpty())
 
     init {
         // Read once ahead of the page listing them, so it opens with its list rather than
@@ -332,15 +308,8 @@ class SettingsViewModel(
         )
     }
 
-    /** What stands between Shizuku and an install, followed while something shows it. */
-    val shizukuStatus: Flow<SessionInstaller.ShizukuStatus> = installerManager.shizukuStatusUpdates
-
     fun parseInstallerToken(preference: String): InstallerManager.Token =
         installerManager.parseToken(preference)
-
-    fun openShizukuApp(): Boolean = installerManager.openShizukuApp()
-
-    fun requestShizukuPermission(): Boolean = installerManager.requestShizukuPermission()
 
     /** Summary flow: packageName → (bundleUid → patchCount) */
     val selectionsSummary: StateFlow<Map<String, Map<Int, Int>>> =
@@ -392,20 +361,17 @@ class SettingsViewModel(
             .map { bundles -> bundles.associate { it.uid to it.name } }
             .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
-    // Which sources an app is kept from is part of how it is configured, so a reset that clears
-    // its selection and options clears that too. Otherwise, an app reset back to the defaults keeps
-    // a narrowing nothing on screen still explains
+    // The apps left out of a source survive every reset here: they shape the home screen, and have
+    // pages of their own to change them on
     fun resetAllSelections() = viewModelScope.launch(Dispatchers.IO) {
         selectionRepository.reset()
         optionsRepository.reset()
-        sourceMuteRepository.reset()
     }
 
     fun resetSelectionsForPackages(packageNames: Collection<String>) = viewModelScope.launch(Dispatchers.IO) {
         packageNames.forEach { packageName ->
             selectionRepository.resetSelectionForPackage(packageName)
             optionsRepository.resetOptionsForPackage(packageName)
-            sourceMuteRepository.unmuteAll(packageName)
         }
     }
 
@@ -413,7 +379,6 @@ class SettingsViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             selectionRepository.resetSelectionForPackageAndBundle(packageName, bundleUid)
             optionsRepository.resetOptionsForPackageAndBundle(packageName, bundleUid)
-            sourceMuteRepository.unmute(packageName, bundleUid)
         }
 
     /** Counts total options across all packages (used by the "reset all" confirmation dialog). */
@@ -428,41 +393,30 @@ class SettingsViewModel(
             optionsRepository.getOptionsCountForBundle(packageName, bundleUid)
         }
 
-    /** What is saved for an app from one source, as a list of it shows it. */
-    class SavedPatches(
-        val bundleUid: Int,
-        /** How many patches are selected, which [entries] can outnumber. */
-        val patchCount: Int,
-        /** The selected patches, then the ones only options are still kept for, dimmed. */
-        val entries: List<PatchEntry>
-    )
-
-    /** What is saved for [packageName] from [bundleUid], empty where nothing is. */
-    suspend fun loadSavedPatches(packageName: String, bundleUid: Int): List<SavedPatches> =
-        withContext(Dispatchers.IO) {
-            listOfNotNull(
+    /** What [selection] holds, source by source, those it holds nothing from left out. */
+    suspend fun loadSavedPatches(selection: SavedSelection): List<SourcePatchEntries> = withContext(Dispatchers.IO) {
+        when (selection) {
+            is SavedSelection.Source -> listOfNotNull(
                 savedPatches(
-                    packageName = packageName,
-                    bundleUid = bundleUid,
-                    patchList = selectionRepository.exportForPackageAndBundle(packageName, bundleUid),
-                    rawOptions = optionsRepository.exportOptionsForBundle(packageName, bundleUid)
+                    packageName = selection.packageName,
+                    bundleUid = selection.bundleUid,
+                    patchList = selectionRepository.exportForPackageAndBundle(selection.packageName, selection.bundleUid),
+                    rawOptions = optionsRepository.exportOptionsForBundle(selection.packageName, selection.bundleUid)
                 )
             )
-        }
 
-    /** What [set] holds, source by source, those it holds nothing from left out. */
-    suspend fun loadSavedPatches(set: SelectionSetSummary): List<SavedPatches> =
-        withContext(Dispatchers.IO) {
-            val stored = setRepository.stored(set.uid) ?: return@withContext emptyList()
-            (stored.patches.keys + stored.options.keys).mapNotNull { bundleUid ->
-                savedPatches(
-                    packageName = stored.packageName,
-                    bundleUid = bundleUid,
-                    patchList = stored.patches[bundleUid].orEmpty(),
-                    rawOptions = stored.options[bundleUid].orEmpty()
-                )
-            }
+            is SavedSelection.Set -> setRepository.stored(selection.uid)?.let { stored ->
+                (stored.patches.keys + stored.options.keys).mapNotNull { bundleUid ->
+                    savedPatches(
+                        packageName = stored.packageName,
+                        bundleUid = bundleUid,
+                        patchList = stored.patches[bundleUid].orEmpty(),
+                        rawOptions = stored.options[bundleUid].orEmpty()
+                    )
+                }
+            }.orEmpty()
         }
+    }
 
     /**
      * [patchList] and [rawOptions] saved from [bundleUid], named as the bundle names them today,
@@ -473,14 +427,17 @@ class SettingsViewModel(
         bundleUid: Int,
         patchList: List<String>,
         rawOptions: Map<String, Map<String, String>>
-    ): SavedPatches? {
+    ): SourcePatchEntries? {
         // Options outlive their patch being deselected, so those are listed too, dimmed as not in effect
         val keys = (patchList + rawOptions.keys).distinct()
         if (keys.isEmpty()) return null
         val selected = patchList.toSet()
         val patchInfos = targetBundlePatchInfos(packageName, bundleUid)
-        return SavedPatches(
-            bundleUid = bundleUid,
+        val source = patchBundleRepository.awaitSnapshot().sources.find { it.uid == bundleUid }
+        return SourcePatchEntries(
+            uid = bundleUid,
+            name = source?.name
+                ?: appContext.getString(R.string.settings_system_patch_selection_source_format, bundleUid.toString()),
             patchCount = patchList.size,
             entries = patchEntries(
                 keys = keys,
@@ -491,8 +448,13 @@ class SettingsViewModel(
         )
     }
 
+    /** What the open [selectionPanel] copies into, see [openCopy]. */
+    var copyTarget by mutableStateOf<CopyTarget?>(null)
+        private set
+
     /** Opens the panel [target] is copied into from, with what it can copy loading. */
     fun openCopy(target: CopyTarget) = viewModelScope.launch {
+        copyTarget = target
         val targetPatchNames = withContext(Dispatchers.IO) {
             targetBundlePatchNames(target.packageName, target.bundleUid)
         }
@@ -535,7 +497,7 @@ class SettingsViewModel(
      * Scoped to the app because that is where duplicate names get their suffix.
      */
     private suspend fun targetBundlePatchInfos(packageName: String, bundleUid: Int): Map<String, PatchInfo> {
-        val info = patchBundleRepository.allBundlesInfoFlow.first()[bundleUid] ?: return emptyMap()
+        val info = patchBundleRepository.awaitSnapshot().info[bundleUid] ?: return emptyMap()
         return info.forPackage(packageName, null).patches.associateBy { it.name }
     }
 }

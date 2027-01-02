@@ -5,13 +5,14 @@
 
 package app.morphe.manager.ui.screen.shared
 
+import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.*
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import app.morphe.manager.R
 import app.morphe.manager.domain.manager.Category
+import app.morphe.manager.ui.model.navigation.Screen
 import app.morphe.manager.ui.viewmodel.CategoryActions
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -25,9 +26,11 @@ class CategoryDialogsState internal constructor() {
 }
 
 /**
- * The dialogs a list's categories are renamed, deleted and filled from, each carried out by [actions].
+ * Asks what is needed to rename, delete or fill the categories of a list, each carried out by
+ * [actions]. Where the selection goes is picked on a page of its own, see [MoveToCategoryScreen].
  *
  * @param nameDescription Says what the name of a category is for.
+ * @param counted Counts items of the list.
  * @param deleteMessage Says where the items of a deleted category go, given the uncategorized bucket.
  * @param selection The items picked in the list, as [actions] know them.
  * @param onSelectionMoved Called once the selection is in another category.
@@ -37,12 +40,13 @@ internal fun <K> CategoryDialogs(
     state: CategoryDialogsState,
     actions: CategoryActions<K>,
     categories: List<Category>,
+    @PluralsRes counted: Int,
     @StringRes nameDescription: Int,
     @StringRes deleteMessage: Int,
     selection: () -> Set<K>,
     onSelectionMoved: () -> Unit
 ) {
-    DialogHost(target = state.renaming) { category ->
+    state.renaming?.let { category ->
         CategoryNameDialog(
             category = category,
             description = nameDescription,
@@ -54,12 +58,10 @@ internal fun <K> CategoryDialogs(
         )
     }
 
-    DialogHost(target = state.deleting) { category ->
+    state.deleting?.let { category ->
         ConfirmDialog(
             title = stringResource(R.string.home_category_delete_title, category.name),
-            message = htmlAnnotatedString(
-                stringResource(deleteMessage, stringResource(R.string.home_category_uncategorized))
-            ),
+            message = htmlStringResource(deleteMessage, stringResource(R.string.home_category_uncategorized)),
             primaryText = stringResource(R.string.delete),
             onDismiss = { state.deleting = null },
             onConfirm = {
@@ -69,37 +71,31 @@ internal fun <K> CategoryDialogs(
         )
     }
 
-    DialogHost(visible = state.isMovingSelection) {
-        fun close() {
+    AskOnScreen(
+        subject = categories.takeIf { state.isMovingSelection },
+        screen = { request, offered ->
+            Screen.MoveToCategory(request, selection().size, counted, offered, nameDescription)
+        },
+        onAnswer = { target ->
             state.isMovingSelection = false
-            onSelectionMoved()
-        }
-        MoveToCategoryDialog(
-            categories = categories,
-            nameDescription = nameDescription,
-            onDismiss = { state.isMovingSelection = false },
-            onSelect = { categoryId ->
-                actions.move(selection(), categoryId)
-                close()
-            },
-            onCreate = { name ->
-                actions.moveToNew(selection(), name)
-                close()
+            if (target != null) {
+                actions.move(selection(), target)
+                onSelectionMoved()
             }
-        )
-    }
+        }
+    )
 }
 
 /** Names a category, a new one when [category] is null. */
 @Composable
-private fun DialogHostScope.CategoryNameDialog(
+internal fun CategoryNameDialog(
     category: Category?,
     @StringRes description: Int,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit
 ) {
-    var name by remember(category?.id) { mutableStateOf(category?.name.orEmpty()) }
-    val trimmed = name.trim()
+    val name = rememberTextFieldState(category?.name.orEmpty())
+    val trimmed = name.text.trim().toString()
 
     TextInputDialog(
         title = stringResource(
@@ -107,8 +103,7 @@ private fun DialogHostScope.CategoryNameDialog(
             else R.string.home_category_rename_title
         ),
         description = stringResource(description),
-        value = name,
-        onValueChange = { name = it },
+        text = name,
         label = stringResource(R.string.home_category_name),
         leadingIcon = MaterialSymbols.Rounded.Category,
         confirmText = stringResource(if (category == null) R.string.add else R.string.rename),
@@ -116,68 +111,4 @@ private fun DialogHostScope.CategoryNameDialog(
         onConfirm = { onConfirm(trimmed) },
         onDismiss = onDismiss
     )
-}
-
-/**
- * Bulk destination picker for the multi-select "move to category" action. Offers the
- * uncategorized bucket, every existing [categories] entry, and an inline "Add category"
- * shortcut that opens [CategoryNameDialog] and hands the name to [onCreate].
- * [onSelect] is called with null to clear the assignment.
- */
-@Composable
-private fun DialogHostScope.MoveToCategoryDialog(
-    categories: List<Category>,
-    @StringRes nameDescription: Int,
-    onDismiss: () -> Unit,
-    onSelect: (String?) -> Unit,
-    onCreate: (String) -> Unit
-) {
-    var showCreateDialog by remember { mutableStateOf(false) }
-
-    DialogHost(visible = showCreateDialog) {
-        CategoryNameDialog(
-            category = null,
-            description = nameDescription,
-            onDismiss = { showCreateDialog = false },
-            onConfirm = { name ->
-                showCreateDialog = false
-                onCreate(name)
-            }
-        )
-    }
-
-    AppDialog(
-        onDismissRequest = onDismiss,
-        title = stringResource(R.string.home_category_move_to),
-        footer = {
-            AppDialogOutlinedButton(
-                text = stringResource(R.string.close),
-                onClick = onDismiss,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-    ) {
-        SettingsGroup {
-            SettingsItem(
-                onClick = { showCreateDialog = true },
-                icon = MaterialSymbols.Rounded.Add,
-                title = stringResource(R.string.home_category_add),
-                trailingContent = null
-            )
-            SettingsItem(
-                onClick = { onSelect(null) },
-                icon = MaterialSymbols.Rounded.Folder_off,
-                title = stringResource(R.string.home_category_uncategorized),
-                trailingContent = null
-            )
-            categories.forEach { category ->
-                SettingsItem(
-                    onClick = { onSelect(category.id) },
-                    icon = MaterialSymbols.Rounded.Folder,
-                    title = category.name,
-                    trailingContent = null
-                )
-            }
-        }
-    }
 }

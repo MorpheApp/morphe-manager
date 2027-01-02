@@ -29,6 +29,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.morphe.manager.ui.theme.*
+import app.morphe.manager.util.breakable
 
 /**
  * Semantic color roles shared by everything that carries a tint: badges, notices and the
@@ -118,10 +119,7 @@ fun StatusBadge(
     contentColor: Color = tone.badgeContent(),
     onClick: (() -> Unit)? = null
 ) {
-    // Add zero-width space so long tokens can break at "/" and "." - cached per text value.
-    val breakableText = remember(text) {
-        text?.replace("/", "/​")?.replace(".", ".​")
-    }
+    val breakableText = remember(text) { text?.breakable() }
 
     val interactionSource = remember { MutableInteractionSource() }
 
@@ -236,11 +234,12 @@ fun CounterBadge(
 @Composable
 fun StatusBadgeRow(
     modifier: Modifier = Modifier,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
     content: @Composable FlowRowScope.() -> Unit
 ) {
     FlowRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(BadgeDefaults.ItemSpacing),
+        horizontalArrangement = Arrangement.spacedBy(BadgeDefaults.ItemSpacing, horizontalAlignment),
         verticalArrangement = Arrangement.spacedBy(BadgeDefaults.ItemSpacing),
         content = content
     )

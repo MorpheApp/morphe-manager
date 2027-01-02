@@ -86,16 +86,15 @@ enum class WordmarkDecoration(@param:DrawableRes val drawable: Int, val anchor: 
 }
 
 /**
- * The Morphe wordmark: the logo's M in its own colors, then the rest of the name in [textColor],
- * so it reads on whatever the theme lays under it. Touched, it sends a wave out from under the
- * finger that runs the M's colors through the name, and tosses what it wears.
+ * The Morphe wordmark: the logo's M in its own colors, then the rest of the name in the color of
+ * text, so it reads on whatever the theme lays under it. Touched, it sends a wave out from under
+ * the finger that runs the M's colors through the name, and tosses what it wears.
  *
  * @param decoration What the mark wears, see [WordmarkDecoration].
  */
 @Composable
 fun MorpheWordmark(
     modifier: Modifier = Modifier,
-    textColor: Color = MaterialTheme.colorScheme.onSurface,
     decoration: WordmarkDecoration? = null
 ) {
     val touch = remember { WordmarkTouch() }
@@ -119,7 +118,7 @@ fun MorpheWordmark(
         Image(
             painter = rememberPlatformPainter(R.drawable.ic_morphe_wordmark_text),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(textColor),
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurface),
             modifier = Modifier
                 .matchParentSize()
                 .touchWave(touch, ::textWaveColor)

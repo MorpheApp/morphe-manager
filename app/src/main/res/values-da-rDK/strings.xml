@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Upatchet version installeret</string>
     <string name="home_app_status_newer_version">Opdater til %s</string>
     <string name="home_app_status_newer_patches">Nye patches</string>
+    <string name="home_app_status_mount_hidden">Patch skjult for appen</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Morphe-opdatering tilgængelig</string>
     <string name="home_update_available_subtitle">Ny version klar til installation</string>
+    <string name="home_whats_new_subtitle">Tryk for at se hvad der er nyt</string>
+    <string name="home_manager_update_failed_subtitle">Tryk for at se hvad der gik galt</string>
     <string name="home_blocked_source_title">Blokeret patchkilde fundet</string>
     <string name="home_blocked_source_subtitle">Tryk for at gennemgå og fjerne</string>
     <string name="home_metadata_errors_title">Nogle patchkilder er ikke tilgængelige</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">Tryk for at downloade dem</string>
     <string name="home_repatch_available_subtitle">Nye patches eller app-versioner</string>
     <string name="home_repatch_available_add_subtitle">Tryk for at tilføje til køen</string>
+    <string name="home_update_incomplete">Opdatering ufuldstændig</string>
     <string name="home_update_error">Opdatering mislykkedes</string>
     <string name="home_update_error_subtitle">Der opstod en fejl under opdatering af kilder</string>
     <string name="home_updating_sources">Opdaterer kilder…</string>
@@ -189,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Kunne ikke eksportere patches-fil</string>
     <string name="sources_management_failed_to_open_url">Kunne ikke åbne URL</string>
     <string name="sources_apps">Apps</string>
-    <string name="sources_apps_description">Markerede apps kommer fra denne kilde. Tryk på en app for at udelade den eller bringe den tilbage, swipe den for at se dens patches. En app uden kilde forlader hjemmeskærmen, medmindre du har patchet den</string>
+    <string name="sources_apps_description">Markerede apps kommer fra denne kilde. En app uden kilde fjernes fra startskærmen, medmindre du har patchet den</string>
     <string name="sources_apps_brought">Leveret af denne kilde</string>
     <string name="sources_apps_left_out">Udeladt fra denne kilde</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -220,6 +224,7 @@
     <string name="sources_management_metadata_unavailable_hint">Den seneste udgivelse kunne ikke kontrolleres. Patchning med den installerede pakke virker stadig, og det næste opdateringstjek prøver igen</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Opdateringspakken kunne ikke hentes. Kilde-URL\'en kan være forkert, eller filen findes ikke</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Patch-pakken kunne ikke downloades. Kilde-URL\'en er muligvis forkert, eller filen findes ikke. Tryk for at ændre den</string>
+    <string name="sources_management_awaits_download_hint">Patch-pakken er endnu ikke downloadet. Tryk for at downloade den</string>
     <string name="sources_management_outdated_manager_badge">Opdater Morphe</string>
     <string name="sources_management_outdated_manager_hint">Denne kilde er bygget til patcher %1$s, men Morphe %2$s indeholder patcher %3$s. Opdater Morphe for at bruge den</string>
     <string name="sources_management_held_back_badge">Crashet</string>
@@ -270,7 +275,8 @@
     <string name="sources_signing_key_changed_local">Filen er ikke underskrevet med den nøgle, denne kilde brugte før. For at stole på den skal du slette kilden og tilføje filen igen</string>
     <string name="sources_release_incomplete_named">\'%s\' blev ikke opdateret, fordi den seneste udgivelse ikke har nogen patches, som Morphe kan indlæse</string>
     <string name="sources_release_incomplete_local">Filen har ingen patches, som Morphe kan indlæse. Den er sandsynligvis bygget uden Android-understøttelse</string>
-    <string name="sources_signing_key_trust_title">Stol på den nye nøgle?</string>
+    <string name="sources_signing_key_changed">Signeringsnøgle er ændret</string>
+    <string name="sources_signing_key_missing">Udgivelse er ikke signeret</string>
     <string name="sources_signing_key_trust_message">Den seneste udgivelse er underskrevet med en anden nøgle. Enten har udvikleren udskiftet deres nøgle, eller også har en anden udgivet denne udgivelse. Stol kun på den, hvis udvikleren har annonceret en ny nøgle</string>
     <string name="sources_signing_key_trust_message_unsigned">Den seneste udgivelse er ikke underskrevet. Enten er udvikleren holdt op med at underskrive udgivelser, eller også har en anden udgivet denne udgivelse. Stol kun på den, hvis udvikleren har annonceret det</string>
     <string name="sources_signing_key_trusted">Betroet nøgle</string>
@@ -345,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopier link</string>
     <string name="home_download_instructions_link_copied">Link kopieret</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Vælg %s APK</string>
     <string name="home_file_picker_prompt_where">Browsere gemmer det normalt i mappen Overførsler</string>
     <string name="home_file_picker_prompt_open_apk">Åbn APK-fil</string>
     <string name="home_recommended_version">Anbefalet version</string>
@@ -389,9 +393,13 @@ Vælg, hvor dens APK skal hentes fra"</string>
     <string name="expert_mode_universal_patches">Universelle patches</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Kompatible versioner</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Fravælg dem</string>
     <string name="expert_mode_new_patches">Ny</string>
     <string name="expert_mode_options_customized">Tilpasset</string>
     <string name="expert_mode_patch_required_by_installer">Nødvendig for det valgte installationsmål</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Anvendt alligevel, kræves af %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Ikke tilgængelig for det valgte installationsmål</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Kræver en APK bygget til %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Flere patchkilder valgt</string>
@@ -411,13 +419,14 @@ Vælg, hvor dens APK skal hentes fra"</string>
 
 For de bedste resultater anbefaler denne app at patche en &lt;b&gt;fuld APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Vælg en anden APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Download en anden APK</string>
     <string name="home_foreign_abi_warning_title">APK til en anden enhed</string>
     <string name="home_foreign_abi_warning_message">"Denne APK har kun nativ kode til &lt;b&gt;%1$s&lt;/b&gt;, som denne enhed (&lt;b&gt;%2$s&lt;/b&gt;) ikke kan køre.
 
 Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denne enhed"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentel</string>
     <string name="home_dialog_unsupported_version_experimental_description">Denne version har eksperimentel understøttelse og kan være ustabil eller ufærdig</string>
-    <string name="morphe_experimental_app_version_dialog_title">Vil du eksperimentere? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Denne version af &lt;b&gt;%s&lt;/b&gt; har tidlig eksperimentel understøttelse.
 
 🔧 Forvent mærkelig app-adfærd eller uidentificerede fejl, mens patchesene bliver finpudset til denne appversion"</string>
@@ -425,7 +434,6 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="home_dialog_unsupported_version_dialog_description">Denne APK er ikke en anbefalet app-version. At fortsætte kan resultere i en ikke-fungerende app</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Fortsæt alligevel</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Kompatible versioner:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Ikke understøttet</string>
     <string name="home_version_copy">Kopiér version</string>
     <string name="home_version_copied">Version kopieret</string>
@@ -434,8 +442,8 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="home_dialog_unsupported_version_build_mismatch_description">Dette er en anden build af den samme version. Patchene kræver en specifik build</string>
     <string name="home_dialog_wrong_package_title">Forkert pakke valgt</string>
     <string name="home_dialog_wrong_package_description">Den valgte APK matcher ikke den app, du tilsigtede at patche</string>
-    <string name="home_dialog_expected_package">Forventet pakke:</string>
-    <string name="home_dialog_selected_package">Valgt pakke:</string>
+    <string name="home_dialog_expected_package">Forventet pakke</string>
+    <string name="home_dialog_selected_package">Valgt pakke</string>
     <string name="home_outdated_patches_dialog_title">Patches kan være forældede</string>
     <string name="home_outdated_patches_dialog_message">Nyere patches er tilgængelige, men er ikke downloadet endnu</string>
     <string name="home_outdated_patches_dialog_warning">At patche med forældede patches kan resultere i en defekt app</string>
@@ -472,11 +480,9 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="adaptive_icon_select_image">Vælg billede</string>
     <string name="adaptive_icon_change_image">Ændre billede</string>
     <string name="image_load_failed">Kunne ikke indlæse dette billede</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Launcher-ikon</string>
     <string name="adaptive_icon_gesture_hint">Træk for at flytte, knib for at ændre størrelsen</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Forhåndsvisning</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -495,11 +501,8 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="adaptive_icon_guide_notification_body">Det klippes fra den synlige del af billedet og får samme størrelse som andre statuslinjeikoner, uanset hvilken margen filen har. Juster det med skyderen under forhåndsvisningen. Android viser det i en enkelt farve.</string>
     <string name="adaptive_icon_guide_monochrome_title">Tematiseret ikon</string>
     <string name="adaptive_icon_guide_monochrome_body">Det klippes fra billedet med samme placering og størrelse som launcher-ikonet. På Android 13 og nyere farver launchere, der har tematiserede ikoner slået til, det ud fra tapetet.</string>
-    <string name="notification_icon_preview">Notifikation</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Opret tilpasset sidehoved</string>
-    <string name="header_creator_light_theme">Lys tema sidehoved</string>
-    <string name="header_creator_dark_theme">Mørk tema sidehoved</string>
     <string name="header_creator_success">Sidehoved oprettet med succes</string>
     <string name="header_creator_failed">Kunne ikke oprette sidehoved</string>
     <string name="header_creator_guide">Guide til header-oprettelse</string>
@@ -515,6 +518,7 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="batch_patch_planning">Forbereder køen…</string>
     <string name="batch_patch_preparing_next">Forbereder den næste app…</string>
     <string name="batch_patch_progress_counter">Patcher %1$s af %2$s</string>
+    <string name="batch_patch_stopped_title">Patchning stopped</string>
     <string name="batch_patch_summary">%1$s patchet, %2$s mislykkedes, %3$s sprunget over</string>
     <string name="batch_patch_saved_hint">Patchede APK\'er er gemt. Installer dem nu eller senere fra startskærmen</string>
     <string name="batch_patch_not_kept_hint">Patchede APK\'er gemmes ikke. Installer eller eksporter dem, før du lukker denne skærm</string>
@@ -558,6 +562,9 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="batch_patch_in_progress">Batch-patchning er allerede i gang</string>
     <string name="batch_patch_nothing_outdated">Alle patchede apps er opdaterede</string>
     <string name="batch_queue_add_action">Tilføj til kø</string>
+    <string name="batch_queue_app_added">%s blev tilføjet til køen</string>
+    <string name="batch_queue_app_already_added">%s er allerede i køen</string>
+    <string name="batch_queue_finished_unseen">Tjek den færdige kø først, og tilføj derefter nye apps</string>
     <string name="batch_queue_pending_subtitle">Tryk for at gennemse og starte</string>
     <string name="batch_queue_clear_title">Ryd køen?</string>
     <string name="batch_queue_clear_description">Alle apps vil blive fjernet fra køen</string>
@@ -572,6 +579,7 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="home_app_info_uninstall_title">Afinstaller denne app?</string>
     <string name="home_app_info_uninstall_removes_data">Appen og dens data fjernes fra denne enhed</string>
     <string name="batch_uninstall_confirm_body">De valgte apps vil blive permanent fjernet fra din enhed</string>
+    <string name="batch_delete_confirm_body">Apps, der stadig er på denne enhed, afinstalleres sammen med deres data. Gemte patchede og originale APK\'er slettes også</string>
     <string name="home_app_info_remove_app_warning">Dette vil permanent slette:</string>
     <string name="home_app_info_delete_item_database">Databaseindtastning</string>
     <string name="home_app_info_delete_item_patched_apk">Patchet APK-fil</string>
@@ -603,6 +611,8 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="home_app_info_not_patched_description">En version uden patches har erstattet den, Morphe patchede. Patch den igen for at bringe dem tilbage</string>
     <string name="home_app_info_mount_replaced_description">En anden version erstattede den monterede app, så patchen ikke længere gælder. Gendannelse sætter den patchede version tilbage</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play opdaterede den monterede app, så patchen ikke længere gælder. Gendannelse sætter den patchede version tilbage. Slå auto-opdatering fra for den i Google Play for at holde den patchet</string>
+    <string name="home_app_info_mount_hidden">Appen er mountet, men kører upatchet, da den ikke ser mountet. Genstart appen. Hvis dette fortsætter, skal du slå afmontering eller skjulning af modulet fra for den i din root-manager</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Appen er mountet, men åbner upatchet, da den er på NoMounts eksklusionsliste. Fjern den fra listen og genstart derefter appen</string>
     <string name="app_links_title">Understøttede weblinks</string>
     <string name="app_links_description">På Android 12+ åbnes links til understøttede domæner som standard i din browser, medmindre de er godkendt</string>
     <string name="app_links_unverified_banner_title">Weblinks ikke verificeret</string>
@@ -640,6 +650,7 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Spurgt mens %1$s er sat til %2$s. Patch-tilstanden kan ikke ændres efter patching</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">En app bliver allerede patchet</string>
     <string name="patcher_error_copied">Fejl kopieret til udklipsholder</string>
     <string name="patcher_error_log">Fejllog</string>
     <string name="patcher_error_technical">Tekniske oplysninger</string>
@@ -698,10 +709,11 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="patcher_split_step_writing">Skrivning af samlet APK</string>
     <string name="patcher_split_step_finalizing">Finalisering af samlet APK</string>
     <string name="patcher_conflict_title">Pakkekonflikt</string>
-    <string name="patcher_conflict_subtitle">Du skal afinstallere den eksisterende version</string>
-    <string name="patcher_conflict_unremovable_subtitle">Den eksisterende version kan ikke afinstalleres herfra</string>
-    <string name="patcher_conflict_permissions_subtitle">Andre apps har de tilladelser, den erklærer</string>
-    <string name="patcher_conflict_hint">Den patchede app bruger et andet certifikat end den installerede version. Afinstallation vil slette alle app-data</string>
+    <string name="patcher_conflict_hint">Den installerede app er signeret med en anden nøgle, så Android kan ikke opdatere den. Afinstaller den først. Dette sletter dens data</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Den installerede app ser allerede ud til at være patchet, men med en anden signeringsnøgle. For at bevare dens data skal du importere den nøgle i %1$s og patche igen. Uden nøglen skal du først afinstallere appen. Dette sletter dens data</string>
+    <string name="patcher_conflict_newer_hint">Android kan ikke erstatte den installerede app med en ældre version. Patch den samme eller en nyere version for at bevare dens data, eller afinstaller den først</string>
+    <string name="patcher_conflict_key_installed">Installeret nøgle</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Bygget til %s, så det starter muligvis ikke her. Gem det for at installere det på den enhed</string>
     <string name="patcher_installed_conflict_title">Afinstallation påkrævet</string>
@@ -726,7 +738,7 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="patcher_storage_badge_rejected">Kan ikke bruges</string>
     <string name="batch_patch_option_paths_skipped">Patch-indstillingsfiler mangler og vil blive sprunget over: %1$s</string>
     <string name="patcher_missing_patches_title">Nogle patches er væk</string>
-    <string name="patcher_missing_patches_description">Den gemte valgmulighed for denne app refererer til patches, som ingen aktiveret kilde længere tilbyder. Hvis du fortsætter, patches appen uden dem</string>
+    <string name="patcher_missing_patches_description">Den gemte valgmulighed for denne app refererer til patches, som ingen aktiveret kilde længere tilbyder. Hvis du fortsætter, patcher appen uden dem</string>
     <string name="patcher_missing_patches_label">Tilbydes ikke længere</string>
     <string name="patcher_option_paths_gone_title">Patch-indstillingsfiler mangler</string>
     <string name="patcher_option_paths_gone_description">En eller flere patch-indstillinger peger på filer, der ikke længere findes. Fjern stierne for at patche uden dem, eller læg filerne tilbage og prøv igen</string>
@@ -804,6 +816,8 @@ Afinstallation sletter permanent alle appdata."</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcheren løb tør for hukommelse med en %1$s MB stor heap. Denne app er for stor til de valgte patches. Prøv at patche med færre patch-kilder, eller vælg færre patches</string>
     <string name="install_app_success">Installeret</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Appen er installeret, men Morphe kunne ikke tilføje den til dine patchede apps</string>
     <string name="install_app_fail">Kunne ikke installere app: %s</string>
     <string name="install_ignore_signature">Installer alligevel</string>
     <string name="install_ignore_signature_description">Bevarer app-dataene, men virker kun, hvis et root-modul deaktiverer Androids signaturverifikation</string>
@@ -858,7 +872,6 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="automatic">Automatisk</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Baggrundsanimation</string>
-    <string name="settings_appearance_background_description">Animationen, der afspilles bag appens skærme</string>
     <string name="settings_appearance_background_circles">Cirkler</string>
     <string name="settings_appearance_background_rings">Ringe</string>
     <string name="settings_appearance_background_mesh">Net</string>
@@ -899,11 +912,20 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="settings_appearance_color_accents_description">Bruger hver apps og kilde farve i stedet for accenten</string>
     <string name="settings_appearance_outlines">Omrids</string>
     <string name="settings_appearance_outlines_description">Tegner en tynd kant omkring kort, paneler og knapper</string>
+    <string name="settings_appearance_hide_buttons">Skjul knapper under rulning</string>
+    <string name="settings_appearance_hide_buttons_description">Flytter faner og sekundære knapper ud af vejen, når du ruller ned</string>
+    <string name="settings_appearance_glass">Glasstil</string>
     <string name="settings_appearance_blur">Sløring</string>
+    <string name="settings_appearance_glass_solid">Solid</string>
+    <string name="settings_appearance_glass_solid_description">Skjuler det, der ruller under overskrifter, bjælker og paneler</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Frostet</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Flydende</string>
+    <string name="settings_appearance_glass_liquid_description">Bøjer det, der ruller under overskrifter, bjælker og paneler som en linse</string>
     <string name="settings_appearance_blur_description">Slører det, der ruller under overskrifter, bjælker og paneler</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">App-sprog</string>
-    <string name="settings_appearance_app_language_current">Nuværende sprog</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Oversæt indhold til</string>
     <string name="settings_appearance_translation_language_automatic_description">App-sprog, eller enhedens sprog, mens appen er på engelsk</string>
@@ -911,17 +933,30 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="settings_appearance_translations_info_title">Oversættelser for visse sprog kan mangle eller være ufærdige</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Interface-skala</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Startskærm</string>
-    <string name="settings_appearance_screens">Skærme</string>
     <string name="settings_appearance_greeting_phrases">Hilsenfraser</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Viser en hilsen</string>
     <string name="settings_appearance_repatch_notice">Meddelelse om gen-patch</string>
     <string name="settings_appearance_repatch_notice_description">Viser et banner, når patchede apps kan opdateres</string>
+    <string name="settings_appearance_swipes">Kort-swipes</string>
+    <string name="settings_appearance_swipes_left">Stryg til venstre</string>
+    <string name="settings_appearance_swipes_right">Stryg til højre</string>
+    <string name="home_swipe_none">Ingen</string>
+    <string name="home_swipe_switch_page">Skift side</string>
+    <string name="home_swipe_patches_description">Viser de tilgængelige patches til appen</string>
+    <string name="home_swipe_whats_new_description">Viser patch-noterne for en patchet app</string>
+    <string name="home_swipe_patch_description">Starter patching af appen, eller genopbygger den, hvis den allerede er patchet</string>
+    <string name="home_swipe_queue_description">Tilføjer appen til batch-køen, som venter på startskærmen, indtil du starter den</string>
+    <string name="home_swipe_open_description">Åbner appen, hvis den er installeret</string>
+    <string name="home_swipe_reinstall_description">Installerer den gemte patchede APK igen efter appen er blevet afinstalleret</string>
+    <string name="home_swipe_sources_description">Vælg hvilke kilder der patcher appen</string>
+    <string name="home_swipe_hide_description">Skjuler kortet fra startskærmen</string>
+    <string name="home_swipe_delete_description">Sletter den patchede app fra enheden og fra Morphe</string>
+    <string name="home_swipe_switch_page_description">Går til næste side, ligesom et swipe ved siden af kortene gør</string>
+    <string name="home_swipe_none_description">Holder kortet stille, så intet aktiveres ved et uheld</string>
     <string name="settings_appearance_more_apps_card">Kort med flere apps</string>
     <string name="settings_appearance_more_apps_card_description">Viser et kort under apps, der fører til community-patches</string>
-    <string name="settings_appearance_games_button">Spil-knap</string>
-    <string name="settings_appearance_games_button_description">Viser en knap til minispillene under patching og på resultatet</string>
     <string name="settings_appearance_app_card_colors">Kortfarver</string>
     <string name="settings_appearance_app_card_colors_default">Standard</string>
     <string name="settings_appearance_app_card_colors_default_description">Giv hver app og kilde sin egen farve</string>
@@ -939,7 +974,6 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Brug hver apps eller kildes egen farve her, automatisk nuanceret for at passe</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Appikon</string>
-    <string name="settings_appearance_app_icon_selector_description">Sådan ser Morphe ud på din startskærm og i app-skuffen</string>
     <string name="settings_appearance_app_icon_default">Standard</string>
     <string name="settings_appearance_app_icon_light_2">Himmel</string>
     <string name="settings_appearance_app_icon_light_3">Solnedgang</string>
@@ -977,7 +1011,6 @@ Afinstallation sletter permanent alle appdata."</string>
 Patcher er ikke påvirket: aktivér præ-release-patcher for hver kilde i patch-kildelisten"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automatiske opdateringer</string>
-    <string name="settings_auto_updates_description">Hvad Morphe gør ved opdateringer, når den åbnes. Træk for at opdatere tjekker altid</string>
     <string name="settings_auto_updates_download">Download automatisk</string>
     <string name="settings_auto_updates_download_description">Tjekker for opdateringer, når Morphe åbnes, og downloader patchopdateringer på ethvert netværk</string>
     <string name="settings_auto_updates_wifi_only">Download kun via Wi-Fi</string>
@@ -999,6 +1032,8 @@ Patcher er ikke påvirket: aktivér præ-release-patcher for hver kilde i patch-
     <string name="settings_advanced_update_interval_battery_warning">Baggrundstjek kører muligvis ikke pålideligt på enheder, der begrænser apps i baggrunden, såsom Xiaomi, Huawei, Samsung og OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Tillad eksterne triggere</string>
     <string name="settings_advanced_external_batch_patch_description">Lader automatiseringsapps starte batchpatchning</string>
+    <string name="settings_appearance_games_button">Spil-knap</string>
+    <string name="settings_appearance_games_button_description">Viser en knap til minispillene under patching og på resultatet</string>
     <string name="external_batch_patch_title">Start batch-patchning?</string>
     <string name="external_batch_patch_description">%s vil have Morphe til at patche og installere apps</string>
     <string name="external_batch_patch_trust_caller">Tillad altid denne app</string>
@@ -1055,7 +1090,6 @@ Patcher er ikke påvirket: aktivér præ-release-patcher for hver kilde i patch-
     <string name="settings_advanced_patch_options_expert_mode_notice">I Eksperttilstand vil patchvalg være tilgængelige under patchprocessen</string>
     <string name="settings_advanced_patch_options_loading">Indlæser patchvalg…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Vent indtil patchkilden er opdateret</string>
-    <string name="settings_advanced_patch_options_load_error">Kunne ikke indlæse patchvalg</string>
     <string name="settings_advanced_patch_options_no_available">Ingen muligheder tilgængelige for denne patch</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Brugerdefineret branding</string>
@@ -1152,9 +1186,8 @@ Billeddimensionerne skal være som følger:
     <string name="installer_status_shizuku_unsupported">Den installerede Shizuku-version er ikke understøttet</string>
     <string name="installer_action_open_shizuku">Åbn Shizuku</string>
     <string name="installer_hint_generic">Installationen mislykkedes. Prøv igen eller skift til en anden installer</string>
-    <string name="installer_hint_conflict">En anden app med dette pakkenavn er allerede installeret. Fjern den før du fortsætter</string>
     <string name="installer_hint_conflict_system">En systemapp med dette pakkenavn er installeret, og systemapps kan ikke afinstalleres. Patch den under et eget pakkenavn, eller mount den med root</string>
-    <string name="installer_hint_conflict_elsewhere">En anden signeret kopi af denne app er installeret i en anden profil, såsom en arbejdsprofil eller et privat område. Det kan også være en, der er afinstalleret, mens dataene er bevaret. Fjern den kopi for at fortsætte</string>
+    <string name="installer_hint_conflict_elsewhere">En anden signeret kopi af denne app er installeret for en anden bruger af denne enhed eller i en anden profil, såsom en arbejdsprofil eller et privat område. Det kan også være en, der er afinstalleret, mens dataene er bevaret. Fjern den kopi for at fortsætte</string>
     <string name="installer_hint_conflict_permissions">Disse apps deler tilladelser med denne app og er signeret forskelligt: %s. Afinstaller dem, eller patch denne app under et eget pakkenavn</string>
     <string name="installer_hint_conflict_permissions_unremovable">Disse apps deler tilladelser med denne app og er signeret forskelligt: %s. Nogle kan ikke afinstalleres herfra, så patch denne app under et eget pakkenavn</string>
     <string name="installer_confirm_notification_title">Bekræft installationen</string>
@@ -1163,9 +1196,10 @@ Billeddimensionerne skal være som følger:
     <string name="installer_external_launched">Åbner %s…</string>
     <string name="installer_external_timeout">%s bekræftede ikke installationen. Tjek den anden app og prøv igen</string>
     <string name="installer_external_success">%s meldte om en succesfuld installation</string>
-    <string name="installer_unavailable_title">%s utilgængelig</string>
+    <string name="installer_unavailable_badge">Installer utilgængelig</string>
     <string name="installer_unavailable_message">Din foretrukne installer (%s) er i øjeblikket utilgængelig. Du kan løse problemet og prøve igen, eller bruge standardinstalleren i stedet</string>
-    <string name="installer_unavailable_shizuku_hint">Sørg for at Shizuku kører og at tilladelse er givet til denne app</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Du kan prøve installationen igen</string>
     <string name="installer_choose_another">Vælg en anden installator</string>
     <string name="installer_play_store_warning_title">Installer som Play Butik?</string>
     <string name="installer_play_store_warning_message">Den patchede app vil blive registreret som installeret fra Google Play Butik. Dette kan hjælpe tjenester som Android Auto med at genkende den som en Play Butik-app, men det er ikke garanteret for hver app eller enhed. Opførslen kan variere afhængigt af Android-version, ROM, enhedsbrand og app-specifikke kontroller.</string>
@@ -1199,7 +1233,6 @@ Billeddimensionerne skal være som følger:
     <string name="installer_shizuku_status_supported">Understøttet</string>
     <string name="installer_shizuku_status_running">Kører</string>
     <string name="installer_shizuku_status_permission">Tilladelse</string>
-    <string name="installer_shizuku_status_mode">Tilstand</string>
     <string name="installer_shizuku_status_provider">Udbyder</string>
     <string name="installer_shizuku_status_granted">Givet</string>
     <string name="installer_shizuku_status_missing">Manglende</string>
@@ -1237,16 +1270,24 @@ Detaljer: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Signeringsnøgle</string>
     <string name="settings_system_signing_key_description">Sikkerhedskopierer eller gendanner nøglen, der signerer patchede apps</string>
-    <string name="settings_system_signing_key_dialog_description">Hver app, som Morphe patcher, er signeret med denne nøgle. Gem en kopi: uden den kan patchede apps kun opdateres efter at have afinstalleret dem.</string>
     <string name="settings_system_signing_key_missing">Morphe opretter en med din første patch.</string>
     <string name="settings_system_signing_key_created">Oprettet %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256-fingeraftryk</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Sikkerhedskopi oprettet %s</string>
+    <string name="settings_system_signing_key_not_copied">Ingen kopi registreret endnu. Eksporter nøglen og opbevar den sikkert: uden den kan patchede apps kun opdateres efter at være blevet afinstalleret</string>
+    <string name="settings_system_signing_key_apps">Signeret med denne nøgle</string>
+    <string name="settings_system_signing_key_other_apps">Signeret med en anden nøgle</string>
+    <string name="settings_system_signing_key_other_apps_hint">Disse apps kan kun opdateres med den nøgle, de er signeret med. Importer den nøgle, eller afinstaller appsene først, hvilket sletter deres data</string>
+    <string name="settings_system_signing_key_replace_title">Erstat signeringsnøglen?</string>
+    <string name="settings_system_signing_key_replace_message">Den nuværende nøgle har ingen kopi registreret. Når den er erstattet, er den væk for altid, og apps signeret med den kan kun opdateres efter at have afinstalleret dem. Eksporter den først for at beholde en kopi</string>
+    <string name="settings_system_signing_key_replace">Erstat</string>
     <string name="settings_system_backup_appearance_description">Tema, farver og sprog</string>
     <string name="settings_system_backup_home_description">Grupper, skjulte apps, sortering og til/fra-knapper</string>
     <string name="settings_system_backup_patching">Patching og installation</string>
     <string name="settings_system_backup_patching_description">Installer, patcher og gemte APK\'er</string>
     <string name="settings_system_backup_updates_description">Præ-udgivelser og opdateringstjek</string>
-    <string name="settings_system_backup_sources_description">Brugerdefinerede kilder og GitHub-token</string>
+    <string name="settings_system_backup_sources_description">Brugerdefinerede kilder og adgangstokens</string>
     <string name="settings_system_backup_patch_selections_description">Valgte patches for hver app</string>
     <string name="settings_system_backup_signing_key_note">Signeringsnøglen sikkerhedskopieres separat.</string>
     <string name="settings_system_import_keystore_dialog_title">Indtast keystore legitimationsoplysninger</string>
@@ -1260,7 +1301,7 @@ Detaljer: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Fejl under eksport af nøglelager</string>
     <string name="settings_system_show_password_field">Vis adgangskode</string>
     <string name="settings_system_hide_password_field">Skjul adgangskode</string>
-    <string name="settings_system_morphe_settings">Morphe-indstillinger</string>
+    <string name="settings_system_settings_backup">Sikkerhedskopiering af indstillinger</string>
     <string name="settings_system_import_manager_settings_description">Sikkerhedskopierer og gendanner dine Morphe-indstillinger</string>
     <string name="settings_system_export_manager_settings_title">Eksporter Morphe-indstillinger</string>
     <string name="settings_system_export_manager_settings_description">Gemmer de indstillinger, du vælger, til en fil</string>
@@ -1430,7 +1471,7 @@ Detaljer: %2$s"</string>
     <string name="settings_about_section_help">Hjælp</string>
     <string name="credits_prior_development">Tidligere udvikling</string>
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The patched apps say "Patches" in the same place -->
-    <string name="about_component">Administrator</string>
+    <string name="about_component">Manager</string>
     <string name="about_update_available">Opdatering tilgængelig: %s</string>
     <string name="about_up_to_date">Opdateret</string>
     <string name="about_links">Officielle links</string>
@@ -1448,7 +1489,6 @@ Detaljer: %2$s"</string>
     <string name="contributor_commits_search">Søg efter deres commits på GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Støtter</string>
-    <string name="supporters_description">Backere på Open Collective</string>
     <string name="supporters_become">Bliv støtte</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Og %s flere</string>
@@ -1497,9 +1537,7 @@ Detaljer: %2$s"</string>
     <string name="reset">Nulstil</string>
     <string name="reset_all">Nulstil alt</string>
     <string name="apply">Anvend</string>
-    <string name="confirm">Bekræft</string>
     <string name="warning">Advarsel</string>
-    <string name="error_">Fejl</string>
     <string name="failed">Mislykkedes</string>
     <string name="canceled">Annulleret</string>
     <string name="ready">Klar</string>
@@ -1643,10 +1681,10 @@ Detaljer: %2$s"</string>
     <string name="changelog_show_less">Vis mindre</string>
     <string name="no_network_toast">Ingen internetforbindelse tilgængelig</string>
     <string name="download_waiting_for_network">Venter på netværk</string>
-    <string name="update_available">En opdatering er tilgængelig</string>
-    <string name="ready_to_install_update">Klar til at installere opdatering</string>
     <string name="update_completed">Opdatering installeret</string>
     <string name="install_update_manager_failed">Kunne ikke installere opdatering</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Den installerede Morphe er signeret med en anden nøgle, så Android kan ikke opdatere den. Tag en sikkerhedskopi i %1$s, afinstaller den og installer derefter den nye version fra %2$s</string>
     <string name="installing_manager_update">Installerer opdatering…</string>
     <string name="installing_manager_update_hint">Morphe lukkes for at fuldføre opdateringen</string>
     <string name="downloading_manager_update">Downloader opdatering…</string>
@@ -1669,6 +1707,7 @@ Detaljer: %2$s"</string>
     <string name="onboarding_signing_key_desc">Sikkerhedskopier nøglen, der signerer dine patchede apps. Uden den kan de kun opdateres efter afinstallation</string>
     <string name="onboarding_swipe_title">Swipe-gestusser</string>
     <string name="onboarding_swipe_desc">Stryg til højre på et app-kort for at se de tilgængelige patches. Stryg til venstre for at skjule kortet fra startskærmen</string>
+    <string name="onboarding_swipe_custom_desc">Swipe et app-kort for hurtige handlinger. Vælg hvad hver retning gør i Indstillinger, under Udseende</string>
     <string name="onboarding_settings_desc">Tilpas Morphe: udseende, avancerede indstillinger og systemværktøjer</string>
     <string name="onboarding_sources_patches_desc">Tryk for at se alle patches, der er tilgængelige fra denne kilde</string>
     <string name="onboarding_sources_version_desc">Tryk på versionen for at se den fulde ændringslog for denne kilde</string>

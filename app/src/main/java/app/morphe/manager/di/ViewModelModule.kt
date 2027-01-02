@@ -24,17 +24,18 @@ import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModelOf(::MainViewModel)
-    viewModel {
+    viewModel { [navigator: Navigator] ->
         // The parts of the home screen live as long as its view model, which closes their scope
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
         val apps = get<HomeApps> { parametersOf(scope) }
         val versionCatalog = get<AppVersionCatalog>()
         HomeViewModel(
             scope = scope,
+            navigator = navigator,
             apps = apps,
-            sources = get { parametersOf(scope, apps) },
+            sources = get { parametersOf(scope, navigator, apps) },
             sourceList = get { parametersOf(scope) },
-            patchFlow = get { parametersOf(scope, versionCatalog.loadedVersions) },
+            patchFlow = get { parametersOf(scope, navigator, versionCatalog.loadedVersions) },
             app = androidApplication(),
             messages = get(),
             patchBundleRepository = get(),
@@ -50,17 +51,30 @@ val viewModelModule = module {
     }
     viewModelOf(::ThemeSettingsViewModel)
     viewModelOf(::SettingsViewModel)
+    viewModelOf(::AccessTokensViewModel)
     viewModelOf(::PatcherViewModel)
     viewModelOf(::BatchPatcherViewModel)
+    viewModelOf(::InstalledAppsViewModel)
     viewModelOf(::InstallViewModel)
+    viewModelOf(::InstallerChoiceViewModel)
+    viewModelOf(::ShizukuViewModel)
     viewModelOf(::UpdateViewModel)
     viewModelOf(::ImportExportViewModel)
+    viewModelOf(::AppSigningKeyViewModel)
     viewModelOf(::AboutViewModel)
     viewModelOf(::InstalledAppInfoViewModel)
     viewModelOf(::PatchOptionsViewModel)
     viewModelOf(::StorageManagementViewModel)
     viewModelOf(::SourceAppsViewModel)
+    viewModelOf(::SourcePatchesViewModel)
+    viewModelOf(::LinkedSourceViewModel)
+    viewModelOf(::SourceFileViewModel)
+    viewModelOf(::AppPatchSourcesViewModel)
+    viewModelOf(::AppliedPatchesViewModel)
+    viewModelOf(::ChangelogViewModel)
     viewModelOf(::AppLinksViewModel)
+    viewModelOf(::IconCreatorViewModel)
+    viewModelOf(::HeaderCreatorViewModel)
     viewModelOf(::PatchedApksViewModel)
     viewModelOf(::OriginalApksViewModel)
     // One of its own for each screen that edits a selection, as it holds that screen's panel

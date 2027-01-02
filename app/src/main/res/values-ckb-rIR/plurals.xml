@@ -5,6 +5,11 @@
         <item quantity="one">%s بەکارهێنەر</item>
         <item quantity="other">%s بەکارهێنەر</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s پاڵپشتی لە Open Collective</item>
+        <item quantity="other">%s پاڵپشتی لە Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s کۆمیت</item>
@@ -42,13 +47,18 @@
         <item quantity="one">زیادکردنی %s سەرچاوە</item>
         <item quantity="other">زیادکردنی %s سەرچاوە</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">سەرچاوەکانی پین بۆ %s ئەپ</item>
-        <item quantity="other">سەرچاوەکانی پین بۆ %s ئەپ</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">سۆرسی %s نەتوانرا نوێبکرێتەوە</item>
+        <item quantity="other">سۆرسەکانی %s نەتوانرا نوێبکرێنەوە</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">سورسەکانی %s بۆ ئەم ئەپە شاردراونەتەوە. ئەپەکە لە بەشی Apps هەڵبژێرە و Patch sources بکەرەوە بۆ ئەوەی بیگەڕێنیتەوە</item>
         <item quantity="other">سورسەکانی %s بۆ ئەم ئەپە شاردراونەتەوە. ئەپەکە لە بەشی Apps هەڵبژێرە و Patch sources بکەرەوە بۆ ئەوەی بیگەڕێنیتەوە</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">پاتچی هەڵبژێردراوی %s بۆ وەشانەکانی تری ئەپەکە دروستکراوە و ڕەنگە سەرکەوتوو نەبێت</item>
+        <item quantity="other">پاتچە هەڵبژێردراوەکانی %s بۆ وەشانەکانی تری ئەپەکە دروستکراون و ڕەنگە سەرکەوتوو نەبن</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">سەرچاوەی %s شاردراوەتەوە. کلیک بکە بۆ پیشاندانی</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s دان هەڵبژێردراوە</item>
         <item quantity="other">%s کۆمەڵ</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s پاکەت</item>
-        <item quantity="other">%s پاکەتەکان</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s پینەی بنبڕکراو</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">سڕینەوەی بەرنامەی %s؟</item>
         <item quantity="other">سڕینەوەی %s بەرنامە؟</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s ئەپ سڕایەوە</item>
+        <item quantity="other">%s ئەپ سڕایەوە</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s ئەپ بسڕیتەوە؟</item>
+        <item quantity="other">%s ئەپ بسڕیتەوە؟</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s بەرنامە ئامادەیە بۆ پاتچ کردن</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s گۆڕانکاری</item>
         <item quantity="other">%s گۆڕانکاری</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s لە %2$s ئەپی</item>
+        <item quantity="other">%1$s لە %2$s ئەپ</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d نوێ</item>
         <item quantity="other">%1$s · %2$d نوێ</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s بڵاوکراوەی نوێ</item>
-        <item quantity="other">%s بڵاوکراوەی نوێ</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s بڵاوکراوەی نوێ لە %2$s وە</item>
+        <item quantity="other">%1$s بڵاوکراوەی نوێ لە %2$s وەرە</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d لینک چاڵاککراوە</item>

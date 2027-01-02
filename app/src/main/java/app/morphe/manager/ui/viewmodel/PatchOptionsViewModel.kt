@@ -5,9 +5,6 @@
 
 package app.morphe.manager.ui.viewmodel
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager
@@ -16,194 +13,62 @@ import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager.Companio
 import app.morphe.manager.domain.manager.PatchOptionsPreferencesManager.Companion.PATCH_HIDE_SHORTS
 import app.morphe.manager.domain.repository.PatchBundleRepository
 import app.morphe.manager.patcher.patch.ExplicitOptionKind
+import app.morphe.manager.patcher.patch.PatchInfo
 import app.morphe.manager.util.KnownApps
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-/**
- * Managing patch options dynamically loaded from bundle repository.
- */
+/** The options simple mode patches apps with, as the default source declares them and as they are set. */
 class PatchOptionsViewModel(
-    private val bundleRepository: PatchBundleRepository,
+    bundleRepository: PatchBundleRepository,
     val patchOptionsPrefs: PatchOptionsPreferencesManager
 ) : ViewModel() {
-    companion object {
-        // Patch names to show options for
-        private val ALLOWED_PATCHES = setOf(
-            PATCH_CUSTOM_BRANDING,
-            PATCH_CHANGE_HEADER,
-            PATCH_HIDE_SHORTS
-        )
-    }
-
-    /** Package name for which the Custom Branding dialog is open, or null when closed. */
-    var showBrandingDialogFor: String? by mutableStateOf(null)
-        private set
-
-    /** Package name for which the Custom Header dialog is open, or null when closed. */
-    var showHeaderDialogFor: String? by mutableStateOf(null)
-        private set
-
-    fun openBrandingDialog(packageName: String) { showBrandingDialogFor = packageName }
-    fun openHeaderDialog(packageName: String) { showHeaderDialogFor = packageName }
-    fun dismissBrandingDialog() { showBrandingDialogFor = null }
-    fun dismissHeaderDialog() { showHeaderDialogFor = null }
-
-    // State for loading
-    var isLoading by mutableStateOf(true)
-        private set
-
-    var loadError by mutableStateOf<String?>(null)
-        private set
-
-    // Patch options state
-    private val _youtubePatches = MutableStateFlow<List<PatchOptionInfo>>(emptyList())
-    val youtubePatches: StateFlow<List<PatchOptionInfo>> = _youtubePatches.asStateFlow()
-
-    private val _youtubeMusicPatches = MutableStateFlow<List<PatchOptionInfo>>(emptyList())
-    val youtubeMusicPatches: StateFlow<List<PatchOptionInfo>> = _youtubeMusicPatches.asStateFlow()
-
-    init {
-        loadPatchOptions()
-    }
-
-    fun refresh() {
-        loadPatchOptions()
-    }
-
-    private fun loadPatchOptions() {
-        viewModelScope.launch {
-            isLoading = true
-            loadError = null
-
-            try {
-                val bundleInfo = bundleRepository.enabledBundlesInfoFlow.first()
-                val defaultBundle = bundleInfo[PatchBundleRepository.DEFAULT_SOURCE_UID]
-
-                if (defaultBundle == null) {
-                    loadError = "No patch bundle available"
-                    isLoading = false
-                    return@launch
-                }
-
-                val youtubeOptions = mutableListOf<PatchOptionInfo>()
-                val youtubeMusicOptions = mutableListOf<PatchOptionInfo>()
-
-                defaultBundle.patches.forEach { patch ->
-                    // Only process allowed patches
-                    if (patch.displayName !in ALLOWED_PATCHES) return@forEach
-
-                    // Check which apps this patch is compatible with
-                    val isForYouTube = patch.names(KnownApps.YOUTUBE)
-                    val isForYouTubeMusic = patch.names(KnownApps.YOUTUBE_MUSIC)
-                    if (!isForYouTube && !isForYouTubeMusic) return@forEach
-
-                    val options = patch.options?.map { option ->
-                        OptionInfo(
-                            key = option.key,
-                            title = option.title,
-                            description = option.description,
-                            required = option.required,
-                            explicitKind = option.explicitKind,
-                            presets = option.presets
-                        )
-                    } ?: emptyList()
-
-                    val patchOptionInfo = PatchOptionInfo(
-                        patchName = patch.name,
-                        options = options
-                    )
-
-                    if (isForYouTube) youtubeOptions.add(patchOptionInfo)
-                    if (isForYouTubeMusic) youtubeMusicOptions.add(patchOptionInfo)
-                }
-
-                _youtubePatches.value = youtubeOptions
-                _youtubeMusicPatches.value = youtubeMusicOptions
-
-            } catch (e: Exception) {
-                loadError = e.message ?: "Failed to load patch options"
-            } finally {
-                isLoading = false
+    /** What can be set for each app, see [patchOptionsByApp]. Null until the sources are first read. */
+    val options: StateFlow<Map<String, AppPatchOptions>?> = bundleRepository.snapshot
+        .map { sources ->
+            sources?.let {
+                patchOptionsByApp(it.enabledInfo[PatchBundleRepository.DEFAULT_SOURCE_UID]?.patches.orEmpty())
             }
         }
-    }
-
-    /**
-     * Returns the patch list for the given package name.
-     */
-    private fun patchesForPackage(packageName: String): List<PatchOptionInfo> = when (packageName) {
-        KnownApps.YOUTUBE -> _youtubePatches.value
-        KnownApps.YOUTUBE_MUSIC -> _youtubeMusicPatches.value
-        else -> emptyList()
-    }
-
-    /** Get Custom branding patch options for a specific package. */
-    fun getBrandingOptions(packageName: String): PatchOptionInfo? =
-        patchesForPackage(packageName).find { it.patchName == PATCH_CUSTOM_BRANDING }
-
-    /** Get Change header patch options. */
-    fun getHeaderOptions(packageName: String): PatchOptionInfo? =
-        patchesForPackage(packageName).find { it.patchName == PATCH_CHANGE_HEADER }
-
-    /**
-     * Get Hide Shorts components patch options (YouTube only).
-     */
-    fun getHideShortsOptions(): PatchOptionInfo? =
-        _youtubePatches.value.find { it.patchName == PATCH_HIDE_SHORTS }
-
-    /** Check if a patch has specific option. */
-    fun hasOption(patchInfo: PatchOptionInfo?, optionKey: String): Boolean {
-        return patchInfo?.options?.any { it.key == optionKey } == true
-    }
-
-    /** Get specific option from patch. */
-    fun getOption(patchInfo: PatchOptionInfo?, optionKey: String): OptionInfo? {
-        return patchInfo?.options?.find { it.key == optionKey }
-    }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Persists custom branding values atomically and calls [onDone] when finished. */
     fun saveCustomBranding(
-        prefs: PatchOptionsPreferencesManager,
         packageName: String,
         appName: String,
         iconPath: String,
         appIconStyle: String,
         onDone: () -> Unit
     ) = viewModelScope.launch {
-        prefs.edit {
-            prefs.customAppName(packageName).value   = appName
-            prefs.customIconPath(packageName).value  = iconPath
-            prefs.appIconStyle(packageName).value    = appIconStyle
+        patchOptionsPrefs.edit {
+            patchOptionsPrefs.customAppName(packageName).value = appName
+            patchOptionsPrefs.customIconPath(packageName).value = iconPath
+            patchOptionsPrefs.appIconStyle(packageName).value = appIconStyle
         }
         onDone()
     }
 
     /** Persists the custom header path and calls [onDone] when finished. */
-    fun saveCustomHeader(
-        prefs: PatchOptionsPreferencesManager,
-        packageName: String,
-        headerPath: String,
-        onDone: () -> Unit
-    ) = viewModelScope.launch {
-        prefs.customHeaderPath(packageName).update(headerPath)
+    fun saveCustomHeader(packageName: String, headerPath: String, onDone: () -> Unit) = viewModelScope.launch {
+        patchOptionsPrefs.customHeaderPath(packageName).update(headerPath)
         onDone()
     }
 
-    fun toggleHideShortsAppShortcut(prefs: PatchOptionsPreferencesManager, current: Boolean) =
-        viewModelScope.launch { prefs.hideShortsAppShortcut.update(!current) }
+    fun toggleHideShortsAppShortcut(current: Boolean) =
+        viewModelScope.launch { patchOptionsPrefs.hideShortsAppShortcut.update(!current) }
 
-    fun toggleHideShortsWidget(prefs: PatchOptionsPreferencesManager, current: Boolean) =
-        viewModelScope.launch { prefs.hideShortsWidget.update(!current) }
+    fun toggleHideShortsWidget(current: Boolean) =
+        viewModelScope.launch { patchOptionsPrefs.hideShortsWidget.update(!current) }
 }
 
-/** Data class representing a patch with its options */
-data class PatchOptionInfo(
-    val patchName: String,
-    val options: List<OptionInfo>
+/** The options of each patch of one app that is set in the settings, null for a patch the source lacks. */
+data class AppPatchOptions(
+    val branding: List<OptionInfo>? = null,
+    val header: List<OptionInfo>? = null,
+    val hideShorts: List<OptionInfo>? = null
 )
 
 /** Data class representing a single option within a patch. */
@@ -216,3 +81,32 @@ data class OptionInfo(
     /** Values the option declares, as display name to value. Null when it accepts free input. */
     val presets: Map<String, Any?>? = null
 )
+
+/** The option declared as [key], if any. */
+fun List<OptionInfo>?.option(key: String): OptionInfo? = this?.find { it.key == key }
+
+/** What [patches] offer to set for each app the settings cover, those they offer nothing for left out. */
+internal fun patchOptionsByApp(patches: List<PatchInfo>): Map<String, AppPatchOptions> =
+    listOf(KnownApps.YOUTUBE, KnownApps.YOUTUBE_MUSIC)
+        .associateWith { packageName ->
+            fun optionsOf(patchName: String) = patches
+                .find { it.name == patchName && it.names(packageName) }
+                ?.let { patch ->
+                    patch.options.orEmpty().map { option ->
+                        OptionInfo(
+                            key = option.key,
+                            title = option.title,
+                            description = option.description,
+                            required = option.required,
+                            explicitKind = option.explicitKind,
+                            presets = option.presets
+                        )
+                    }
+                }
+            AppPatchOptions(
+                branding = optionsOf(PATCH_CUSTOM_BRANDING),
+                header = optionsOf(PATCH_CHANGE_HEADER),
+                hideShorts = optionsOf(PATCH_HIDE_SHORTS)
+            )
+        }
+        .filterValues { it != AppPatchOptions() }

@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">ติดตั้งเวอร์ชันที่ไม่ได้รับการแพตช์แล้ว</string>
     <string name="home_app_status_newer_version">อัปเดตเป็น %s</string>
     <string name="home_app_status_newer_patches">แพตช์ใหม่</string>
+    <string name="home_app_status_mount_hidden">ซ่อน Patch จากแอป</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ทีวี</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">มีการอัปเดต Morphe พร้อมใช้งาน</string>
     <string name="home_update_available_subtitle">มีเวอร์ชันใหม่พร้อมติดตั้ง</string>
+    <string name="home_whats_new_subtitle">แตะเพื่อดูว่ามีอะไรใหม่</string>
+    <string name="home_manager_update_failed_subtitle">แตะเพื่อดูว่าเกิดข้อผิดพลาดอะไร</string>
     <string name="home_blocked_source_title">ตรวจพบแหล่งแพตช์ที่ถูกบล็อก</string>
     <string name="home_blocked_source_subtitle">แตะเพื่อตรวจสอบและนำออก</string>
     <string name="home_metadata_errors_title">บางแหล่งแพตช์ไม่สามารถใช้งานได้</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">แตะเพื่อดาวน์โหลด</string>
     <string name="home_repatch_available_subtitle">แพตช์ใหม่หรือเวอร์ชันใหม่ของแอป</string>
     <string name="home_repatch_available_add_subtitle">แตะเพื่อเพิ่มลงในคิว</string>
+    <string name="home_update_incomplete">การอัปเดตไม่สมบูรณ์</string>
     <string name="home_update_error">การอัปเดตล้มเหลว</string>
     <string name="home_update_error_subtitle">เกิดข้อผิดพลาดขณะอัปเดตแหล่งที่มา</string>
     <string name="home_updating_sources">กำลังอัปเดตแหล่งที่มา…</string>
@@ -189,7 +193,7 @@
     <string name="sources_management_export_patches_failed">ไม่สามารถส่งออกไฟล์แพตช์ได้</string>
     <string name="sources_management_failed_to_open_url">ไม่สามารถเปิด URL ได้</string>
     <string name="sources_apps">แอป</string>
-    <string name="sources_apps_description">แอปที่ถูกเลือกมาจากแหล่งที่มานี้ แตะที่แอปเพื่อนำออกหรือนำกลับมา และปัดเพื่อดูแพตช์ของแอปนั้น แอปที่ไม่มีแหล่งที่มาจะถูกนำออกจากหน้าจอหลัก เว้นแต่คุณจะทำการแพตช์แอปนั้นไว้</string>
+    <string name="sources_apps_description">แอปที่ทำเครื่องหมายไว้มาจากแหล่งที่มานี้ แอปที่ไม่มีแหล่งที่มาจะถูกนำออกจากหน้าจอหลัก เว้นแต่คุณจะทำการแพตช์แอปนั้น</string>
     <string name="sources_apps_brought">นำมาโดยแหล่งข้อมูลนี้</string>
     <string name="sources_apps_left_out">ไม่รวมอยู่ในแหล่งข้อมูลนี้</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -220,6 +224,7 @@
     <string name="sources_management_metadata_unavailable_hint">ไม่สามารถตรวจสอบรุ่นล่าสุดได้ การแพตช์ด้วยชุดติดตั้งที่ติดตั้งไว้แล้วยังคงใช้งานได้ และจะลองตรวจสอบการอัปเดตอีกครั้งในครั้งถัดไป</string>
     <string name="sources_management_metadata_unavailable_hint_missing">ไม่สามารถดาวน์โหลดชุดแพตช์ได้ URL แหล่งที่มาอาจไม่ถูกต้อง หรือไฟล์ไม่มีอยู่</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">ไม่สามารถดาวน์โหลดชุดแพตช์ได้ URL แหล่งที่มาอาจไม่ถูกต้อง หรือไฟล์ไม่มีอยู่ แตะเพื่อเปลี่ยน</string>
+    <string name="sources_management_awaits_download_hint">ยังไม่ได้ดาวน์โหลดชุดแพตช์ แตะเพื่อดาวน์โหลด</string>
     <string name="sources_management_outdated_manager_badge">อัปเดต Morphe</string>
     <string name="sources_management_outdated_manager_hint">แหล่งที่มานี้สร้างขึ้นสำหรับตัวแพตช์ %1$s แต่ Morphe %2$s มีตัวแพตช์ %3$s อัปเดต Morphe เพื่อใช้งาน</string>
     <string name="sources_management_held_back_badge">ขัดข้อง</string>
@@ -270,7 +275,8 @@
     <string name="sources_signing_key_changed_local">ไฟล์นี้ไม่ได้ลงนามด้วยคีย์ที่แหล่งที่มานี้เคยใช้ก่อนหน้านี้ หากต้องการเชื่อถือไฟล์นี้ ให้ลบแหล่งที่มาแล้วเพิ่มไฟล์อีกครั้ง</string>
     <string name="sources_release_incomplete_named">\'%s\' ไม่ได้รับการอัปเดตเนื่องจากรุ่นล่าสุดไม่มีแพตช์ที่ Morphe สามารถโหลดได้</string>
     <string name="sources_release_incomplete_local">ไฟล์นี้ไม่มีแพตช์ที่ Morphe สามารถโหลดได้ ซึ่งน่าจะเป็นเพราะถูกสร้างขึ้นโดยไม่รองรับ Android</string>
-    <string name="sources_signing_key_trust_title">เชื่อถือคีย์ใหม่หรือไม่?</string>
+    <string name="sources_signing_key_changed">คีย์การลงนามเปลี่ยนไป</string>
+    <string name="sources_signing_key_missing">เวอร์ชันนี้ไม่มีการลงนาม</string>
     <string name="sources_signing_key_trust_message">เวอร์ชันล่าสุดถูกลงนามด้วยคีย์ที่แตกต่างกัน อาจเป็นเพราะนักพัฒนาเปลี่ยนคีย์ของตนเอง หรือมีผู้อื่นเผยแพร่เวอร์ชันนี้ ให้เชื่อถือก็ต่อเมื่อนักพัฒนาได้ประกาศคีย์ใหม่เท่านั้น</string>
     <string name="sources_signing_key_trust_message_unsigned">เวอร์ชันล่าสุดไม่ได้มีการลงนาม อาจเป็นเพราะนักพัฒนาเลิกการลงนามเวอร์ชัน หรือมีผู้อื่นเผยแพร่เวอร์ชันนี้ ให้เชื่อถือก็ต่อเมื่อนักพัฒนาได้ประกาศแจ้งไว้เท่านั้น</string>
     <string name="sources_signing_key_trusted">คีย์ที่เชื่อถือได้</string>
@@ -345,8 +351,6 @@
     <string name="home_download_instructions_copy_link">คัดลอกลิงก์</string>
     <string name="home_download_instructions_link_copied">คัดลอกลิงก์แล้ว</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">เลือก APK ของ %s</string>
     <string name="home_file_picker_prompt_where">โดยปกติเบราว์เซอร์จะบันทึกไฟล์ไว้ในโฟลเดอร์ Download</string>
     <string name="home_file_picker_prompt_open_apk">เปิดไฟล์ APK</string>
     <string name="home_recommended_version">เวอร์ชันแนะนำ</string>
@@ -389,9 +393,13 @@
     <string name="expert_mode_universal_patches">แพตช์สากล</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">เวอร์ชันที่รองรับ</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">ยกเลิกการเลือกรายการเหล่านี้</string>
     <string name="expert_mode_new_patches">ใหม่</string>
     <string name="expert_mode_options_customized">กำหนดเอง</string>
     <string name="expert_mode_patch_required_by_installer">จำเป็นสำหรับเป้าหมายการติดตั้งที่เลือก</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">ใช้งานต่อไปอยู่ดี ต้องใช้โดย %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">ใช้ไม่ได้กับเป้าหมายการติดตั้งที่เลือก</string>
     <string name="expert_mode_patch_unavailable_for_architecture">ต้องการ APK ที่สร้างขึ้นสำหรับ %s</string>
     <string name="expert_mode_multiple_sources_warning_title">หลายแหล่งที่มาแพตช์ถูกเลือก</string>
@@ -411,13 +419,14 @@
 
 สำหรับผลลัพธ์ที่ดีที่สุด แอปนี้ขอแนะนำให้แพตช์ &lt;b&gt;APK เต็ม&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">เลือก APK อื่น</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">ดาวน์โหลด APK อื่น</string>
     <string name="home_foreign_abi_warning_title">APK สำหรับอุปกรณ์อื่น</string>
     <string name="home_foreign_abi_warning_message">"APK นี้มีโค้ดเนทีฟสำหรับ &lt;b&gt;%1$s&lt;/b&gt; เท่านั้น ซึ่งอุปกรณ์นี้ (&lt;b&gt;%2$s&lt;/b&gt;) ไม่สามารถรันได้
 
 แอปที่แพตช์แล้วจะไม่สามารถติดตั้งที่นี่ได้ โปรดเลือก APK ที่สร้างขึ้นสำหรับอุปกรณ์นี้แทน"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ทดลอง</string>
     <string name="home_dialog_unsupported_version_experimental_description">รุ่นนี้มีการรองรับแบบทดลองและอาจไม่เสถียรหรือไม่สมบูรณ์</string>
-    <string name="morphe_experimental_app_version_dialog_title">คุณต้องการทดลองไหม? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"เวอร์ชันนี้ของ &lt;b&gt;%s&lt;/b&gt; มีการรองรับแบบทดลองในระยะเริ่มต้น
 
 🔧 โปรดคาดว่าแอปจะทำงานแปลกๆ หรือมีข้อผิดพลาดที่ไม่สามารถระบุได้ ในขณะที่แพตช์ถูกปรับปรุงสำหรับแอปเวอร์ชันนี้"</string>
@@ -425,7 +434,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">ไฟล์ APK นี้ไม่ใช่เวอร์ชันแอปที่แนะนำ หากดำเนินต่อไปอาจจะใช้งานไม่ได้</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">ดำเนินต่อไป</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">เวอร์ชันที่เข้ากันได้:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">ไม่รองรับ</string>
     <string name="home_version_copy">คัดลอกเวอร์ชัน</string>
     <string name="home_version_copied">คัดลอกเวอร์ชันแล้ว</string>
@@ -434,8 +442,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">นี่เป็นบิลด์ที่แตกต่างของเวอร์ชันเดียวกัน แพตช์ต้องการบิลด์ที่เฉพาะเจาะจง</string>
     <string name="home_dialog_wrong_package_title">แพ็กเกจที่เลือกไม่ถูกต้อง</string>
     <string name="home_dialog_wrong_package_description">ไฟล์ APK ที่เลือกไว้ ไม่ใช่แอปพลิเคชันที่คุณต้องการแพตช์</string>
-    <string name="home_dialog_expected_package">แพ็กเกจที่คาดหวัง:</string>
-    <string name="home_dialog_selected_package">แพ็คเกจที่เลือก:</string>
+    <string name="home_dialog_expected_package">แพ็กเกจที่คาดหวัง</string>
+    <string name="home_dialog_selected_package">แพ็คเกจที่เลือก</string>
     <string name="home_outdated_patches_dialog_title">แพตช์อาจล้าสมัย</string>
     <string name="home_outdated_patches_dialog_message">มีแพตช์ที่ใหม่กว่าแต่ยังไม่ได้ดาวน์โหลด</string>
     <string name="home_outdated_patches_dialog_warning">การแพตช์ด้วยแพตช์ที่ล้าสมัยอาจทำให้แอปใช้งานไม่ได้</string>
@@ -472,11 +480,9 @@
     <string name="adaptive_icon_select_image">เลือกภาพ</string>
     <string name="adaptive_icon_change_image">เปลี่ยนภาพ</string>
     <string name="image_load_failed">ไม่สามารถโหลดรูปภาพนี้ได้</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">ไอคอนตัวเรียกใช้</string>
     <string name="adaptive_icon_gesture_hint">ลากเพื่อย้าย บีบเพื่อปรับขนาด</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">ตัวอย่าง</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">มาตรฐาน</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -495,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">ตัดจากส่วนที่มองเห็นได้ของภาพ และปรับขนาดให้เหมือนไอคอนแถบสถานะอื่นๆ ไม่ว่าไฟล์จะมีระยะขอบเท่าใด ปรับได้ด้วยแถบเลื่อนใต้ตัวอย่าง Android จะแสดงเป็นสีเดียว</string>
     <string name="adaptive_icon_guide_monochrome_title">ไอคอนตามธีม</string>
     <string name="adaptive_icon_guide_monochrome_body">ตัดจากภาพโดยใช้ตำแหน่งและขนาดเดียวกันกับไอคอนของตัวเรียกใช้แอป บน Android 13 ขึ้นไป ตัวเรียกใช้แอปที่เปิดใช้ไอคอนตามธีมจะระบายสีจากวอลเปเปอร์</string>
-    <string name="notification_icon_preview">การแจ้งเตือน</string>
     <!-- Header Creator -->
     <string name="header_creator_create">สร้างเฮดเดอร์กำหนดเอง</string>
-    <string name="header_creator_light_theme">เฮดเดอร์ธีมสว่าง</string>
-    <string name="header_creator_dark_theme">เฮดเดอร์ธีมมืด</string>
     <string name="header_creator_success">สร้างเฮดเดอร์สำเร็จ</string>
     <string name="header_creator_failed">ไม่สามารถสร้างเฮดเดอร์ได้</string>
     <string name="header_creator_guide">คำแนะนำในการสร้างเฮดเดอร์</string>
@@ -515,6 +518,7 @@
     <string name="batch_patch_planning">กำลังเตรียมคิว…</string>
     <string name="batch_patch_preparing_next">กำลังเตรียมแอปถัดไป…</string>
     <string name="batch_patch_progress_counter">กำลังแพตช์ %1$s จาก %2$s</string>
+    <string name="batch_patch_stopped_title">หยุดการแพตช์แล้ว</string>
     <string name="batch_patch_summary">%1$s ถูกแพตช์, %2$s ล้มเหลว, %3$s ถูกข้าม</string>
     <string name="batch_patch_saved_hint">บันทึก APK ที่แพตช์แล้วแล้ว ติดตั้งตอนนี้หรือภายหลังได้จากหน้าจอหลัก</string>
     <string name="batch_patch_not_kept_hint">จะไม่มีการเก็บ APK ที่แพตช์แล้ว โปรดติดตั้งหรือส่งออกก่อนปิดหน้าจอนี้</string>
@@ -558,6 +562,9 @@
     <string name="batch_patch_in_progress">กำลังแพตช์กลุ่มอยู่แล้ว</string>
     <string name="batch_patch_nothing_outdated">แอปที่แพตช์ทั้งหมดเป็นเวอร์ชันล่าสุดแล้ว</string>
     <string name="batch_queue_add_action">เพิ่มลงในคิว</string>
+    <string name="batch_queue_app_added">เพิ่ม %s ลงในคิวแล้ว</string>
+    <string name="batch_queue_app_already_added">%s อยู่ในคิวแล้ว</string>
+    <string name="batch_queue_finished_unseen">ตรวจสอบคิวที่เสร็จสิ้นก่อน จากนั้นจึงเพิ่มแอปใหม่</string>
     <string name="batch_queue_pending_subtitle">แตะเพื่อตรวจสอบและเริ่ม</string>
     <string name="batch_queue_clear_title">ล้างคิว?</string>
     <string name="batch_queue_clear_description">แอปทั้งหมดจะถูกนำออกจากคิว</string>
@@ -572,6 +579,7 @@
     <string name="home_app_info_uninstall_title">ถอนการติดตั้งแอปนี้หรือไม่?</string>
     <string name="home_app_info_uninstall_removes_data">แอปและข้อมูลจะถูกลบออกจากอุปกรณ์นี้</string>
     <string name="batch_uninstall_confirm_body">แอปที่เลือกจะถูกลบออกจากอุปกรณ์ของคุณอย่างถาวร</string>
+    <string name="batch_delete_confirm_body">แอปที่ยังคงอยู่ในอุปกรณ์นี้จะถูกถอนการติดตั้งพร้อมกับข้อมูลของแอป และ APK ต้นฉบับและ APK ที่แพตช์แล้วซึ่งบันทึกไว้จะถูกลบออกด้วยเช่นกัน</string>
     <string name="home_app_info_remove_app_warning">การดำเนินการนี้จะลบถาวร:</string>
     <string name="home_app_info_delete_item_database">บันทึกฐานข้อมูล</string>
     <string name="home_app_info_delete_item_patched_apk">ไฟล์ APK ที่แพตช์แล้ว</string>
@@ -585,7 +593,7 @@
     <string name="home_app_info_original_package_name">ชื่อแพ็กเกจดังเดิม</string>
     <string name="home_app_info_applied_patches">แพตช์ที่ถูกใช้งาน</string>
     <string name="home_app_info_patch_source_used">แหล่งที่มาแพตช์ที่ใช้</string>
-    <string name="home_app_info_install_type_custom_installer">ตัวกรองติดตั้งกำหนดเอง</string>
+    <string name="home_app_info_install_type_custom_installer">ตัวติดตั้งกำหนดเอง</string>
     <string name="home_app_info_install_type_system_installer">ตัวติดตั้งของระบบ</string>
     <string name="home_app_info_install_type_play_store">ติดตั้งจาก Play Store</string>
     <string name="home_app_info_install_type_root">ติดตั้งแบบ Root</string>
@@ -603,6 +611,8 @@
     <string name="home_app_info_not_patched_description">เวอร์ชันที่ไม่มีแพตช์ได้เข้ามาแทนที่เวอร์ชันที่ Morphe แพตช์ไว้ ให้แพตช์อีกครั้งเพื่อนำสิ่งเหล่านั้นกลับมา</string>
     <string name="home_app_info_mount_replaced_description">แอปเวอร์ชันอื่นแทนที่แอปที่เมานต์แล้ว แพตช์จึงใช้ไม่ได้อีกต่อไป การคืนค่าจะนำเวอร์ชันที่แพตช์แล้วกลับมา</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play อัปเดตแอปที่เมานต์แล้ว แพตช์จึงใช้ไม่ได้อีกต่อไป การคืนค่าจะนำเวอร์ชันที่แพตช์แล้วกลับมา ปิดการอัปเดตอัตโนมัติสำหรับแอปนั้นใน Google Play เพื่อให้ยังคงแพตช์ไว้</string>
+    <string name="home_app_info_mount_hidden">แอปถูก mount แล้ว แต่ทำงานโดยไม่มี patch เนื่องจากแอปไม่เห็นการ mount ให้รีสตาร์ทแอป หากปัญหายังคงอยู่ ให้ปิดการยกเลิกการ mount โมดูลหรือการซ่อนสำหรับแอปนี้ในตัวจัดการ root ของคุณ</string>
+    <string name="home_app_info_mount_hidden_by_nomount">แอปถูก mount แล้ว แต่เปิดขึ้นมาโดยไม่มี patch เนื่องจากอยู่ในรายการยกเว้นของ NoMount ให้ลบแอปออกจากรายการ จากนั้นรีสตาร์ทแอป</string>
     <string name="app_links_title">ลิงก์เว็บที่รองรับ</string>
     <string name="app_links_description">บน Android 12+ ลิงก์ไปยังโดเมนที่รองรับจะเปิดในเบราว์เซอร์ของคุณโดยค่าเริ่มต้น เว้นแต่จะได้รับการอนุมัติ</string>
     <string name="app_links_unverified_banner_title">ลิงก์เว็บที่ไม่ได้รับการยืนยัน</string>
@@ -640,6 +650,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">ถามในขณะที่ %1$s ถูกตั้งค่าเป็น %2$s โหมดแพตช์ไม่สามารถเปลี่ยนแปลงได้หลังการแพตช์</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">กำลังทำการแพตช์แอปพลิเคชันอยู่</string>
     <string name="patcher_error_copied">คัดลอกข้อผิดพลาดไปยังคลิปบอร์ดแล้ว</string>
     <string name="patcher_error_log">บันทึกข้อผิดพลาด</string>
     <string name="patcher_error_technical">รายละเอียดทางเทคนิค</string>
@@ -698,10 +709,11 @@
     <string name="patcher_split_step_writing">กำลังเขียนไฟล์ APK ที่รวมแล้ว</string>
     <string name="patcher_split_step_finalizing">กำลังสรุปผลไฟล์ APK ที่รวมแล้ว</string>
     <string name="patcher_conflict_title">ข้อขัดแย้งของแพ็กเกจ</string>
-    <string name="patcher_conflict_subtitle">คุณต้องถอนการติดตั้งเวอร์ชันที่มีอยู่ออกก่อน</string>
-    <string name="patcher_conflict_unremovable_subtitle">ไม่สามารถถอนการติดตั้งเวอร์ชันที่มีอยู่จากที่นี่ได้</string>
-    <string name="patcher_conflict_permissions_subtitle">แอปอื่นถือครองการอนุญาตที่แอปนี้ประกาศไว้</string>
-    <string name="patcher_conflict_hint">แอปที่ปรับแก้แล้วใช้ใบรับรองที่แตกต่างจากเวอร์ชันที่ติดตั้ง การถอนการติดตั้งจะลบข้อมูลแอปทั้งหมด</string>
+    <string name="patcher_conflict_hint">แอปที่ติดตั้งไว้ถูกลงนามด้วยคีย์ที่แตกต่างกัน ดังนั้น Android จึงไม่สามารถอัปเดตได้ โปรดถอนการติดตั้งก่อน ซึ่งการดำเนินการนี้จะลบข้อมูลของแอป</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">ดูเหมือนว่าแอปที่ติดตั้งไว้จะถูกแพตช์แล้ว แต่ใช้คีย์การลงนามที่แตกต่างกัน หากต้องการรักษาข้อมูลไว้ ให้นำเข้าคีย์นั้นใน %1$s แล้วแพตช์อีกครั้ง หากไม่มีคีย์ ให้ถอนการติดตั้งแอปก่อน ซึ่งการดำเนินการนี้จะลบข้อมูลของแอป</string>
+    <string name="patcher_conflict_newer_hint">Android ไม่สามารถแทนที่แอปที่ติดตั้งไว้ด้วยเวอร์ชันที่เก่ากว่าได้ โปรดแพตช์เวอร์ชันเดียวกันหรือเวอร์ชันที่ใหม่กว่าเพื่อรักษาข้อมูลไว้ หรือถอนการติดตั้งก่อน</string>
+    <string name="patcher_conflict_key_installed">คีย์ที่ติดตั้งแล้ว</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">สร้างขึ้นสำหรับ %s ดังนั้นอาจไม่สามารถเริ่มทำงานที่นี่ได้ ให้บันทึกเพื่อติดตั้งในอุปกรณ์นั้น</string>
     <string name="patcher_installed_conflict_title">ต้องถอนการติดตั้ง</string>
@@ -804,6 +816,8 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">ตัวแพตช์ทำงานล้มเหลวเนื่องจากหน่วยความจำหมดโดยมีฮีปขนาด %1$s MB แอปนี้มีขนาดใหญ่เกินไปสำหรับแพตช์ที่เลือก ลองแพตช์โดยใช้แหล่งแพตช์น้อยลง หรือเลือกแพตช์ให้น้อยลง</string>
     <string name="install_app_success">ติดตั้งสำเร็จแล้ว</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">แอปได้รับการติดตั้งแล้ว แต่ Morphe ไม่สามารถเพิ่มแอปไปยังรายการแอปที่ปรับแต่งแล้วของคุณได้</string>
     <string name="install_app_fail">ไม่สามารถติดตั้งแอปได้: %s</string>
     <string name="install_ignore_signature">ติดตั้งต่อไป</string>
     <string name="install_ignore_signature_description">เก็บข้อมูลแอป แต่จะใช้งานได้ก็ต่อเมื่อโมดูลรูทปิดใช้งานการตรวจสอบลายเซ็นของ Android</string>
@@ -858,7 +872,6 @@
     <string name="automatic">อัตโนมัติ</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ภาพเคลื่อนไหวพื้นหลัง</string>
-    <string name="settings_appearance_background_description">แอนิเมชันที่เล่นอยู่เบื้องหลังหน้าจอต่างๆ ของแอป</string>
     <string name="settings_appearance_background_circles">วงกลม</string>
     <string name="settings_appearance_background_rings">วงแหวน</string>
     <string name="settings_appearance_background_mesh">ตาข่าย</string>
@@ -899,11 +912,20 @@
     <string name="settings_appearance_color_accents_description">ใช้สีของแต่ละแอปและแหล่งที่มาแทนสีเน้น</string>
     <string name="settings_appearance_outlines">โครงร่าง</string>
     <string name="settings_appearance_outlines_description">วาดเส้นขอบบาง ๆ รอบการ์ด แผง และปุ่ม</string>
+    <string name="settings_appearance_hide_buttons">ซ่อนปุ่มขณะเลื่อน</string>
+    <string name="settings_appearance_hide_buttons_description">ย้ายแท็บและปุ่มรองออกไปให้พ้นทางขณะที่คุณเลื่อนลง</string>
+    <string name="settings_appearance_glass">สไตล์แบบกระจก</string>
     <string name="settings_appearance_blur">เบลอ</string>
+    <string name="settings_appearance_glass_solid">ทึบแสง</string>
+    <string name="settings_appearance_glass_solid_description">ซ่อนสิ่งที่เลื่อนอยู่ใต้ส่วนหัว แถบ และแผงควบคุม</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">ฝ้า</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">ของเหลว</string>
+    <string name="settings_appearance_glass_liquid_description">หักเหสิ่งที่เลื่อนอยู่ใต้ส่วนหัว แถบ และแผงควบคุมเหมือนเลนส์</string>
     <string name="settings_appearance_blur_description">เบลอส่วนที่เลื่อนอยู่ใต้ส่วนหัว แถบ และแผง</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">ภาษาของแอป</string>
-    <string name="settings_appearance_app_language_current">ภาษาที่ใช้อยู่</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">แปลเนื้อหาเป็น</string>
     <string name="settings_appearance_translation_language_automatic_description">ภาษาของแอป หรือภาษาของอุปกรณ์ในขณะที่แอปเป็นภาษาอังกฤษ</string>
@@ -911,17 +933,30 @@
     <string name="settings_appearance_translations_info_title">อาจมีคำแปลสำหรับบางภาษาขาดหายไปหรือไม่สมบูรณ์</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">ขนาดอินเทอร์เฟซ</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">หน้าจอหลัก</string>
-    <string name="settings_appearance_screens">หน้าจอ</string>
     <string name="settings_appearance_greeting_phrases">วลีทักทาย</string>
     <string name="settings_appearance_greeting_phrases_subtitle">แสดงข้อความทักทาย</string>
     <string name="settings_appearance_repatch_notice">ประกาศการแพตช์ซ้ำ</string>
     <string name="settings_appearance_repatch_notice_description">แสดงแบนเนอร์เมื่อแอปที่แพตช์แล้วสามารถอัปเดตได้</string>
+    <string name="settings_appearance_swipes">การปัดการ์ด</string>
+    <string name="settings_appearance_swipes_left">ปัดซ้าย</string>
+    <string name="settings_appearance_swipes_right">ปัดขวา</string>
+    <string name="home_swipe_none">ไม่มี</string>
+    <string name="home_swipe_switch_page">เปลี่ยนหน้า</string>
+    <string name="home_swipe_patches_description">แสดงแพตซ์ที่มีให้สำหรับแอปพลิเคชัน</string>
+    <string name="home_swipe_whats_new_description">แสดงบันทึกการเปลี่ยนแปลงของแอปที่ได้รับการแพตซ์</string>
+    <string name="home_swipe_patch_description">เริ่มการแพตซ์แอป หรือสร้างใหม่หากแอปได้รับการแพตซ์แล้ว</string>
+    <string name="home_swipe_queue_description">เพิ่มแอปในคิวการทำงานแบบกลุ่ม ซึ่งจะรออยู่ที่หน้าจอหลักจนกว่าคุณจะเริ่มใช้งาน</string>
+    <string name="home_swipe_open_description">เปิดแอปหากมีการติดตั้งไว้</string>
+    <string name="home_swipe_reinstall_description">ติดตั้ง APK ที่แพตซ์และบันทึกไว้ซ้ำอีกครั้งหลังจากแอปถูกถอนการติดตั้ง</string>
+    <string name="home_swipe_sources_description">เลือกแหล่งที่มาที่ใช้แพตช์แอป</string>
+    <string name="home_swipe_hide_description">ซ่อนการ์ดจากหน้าจอหลัก</string>
+    <string name="home_swipe_delete_description">ลบแอปที่แพตช์แล้วออกจากอุปกรณ์และจาก Morphe</string>
+    <string name="home_swipe_switch_page_description">เปลี่ยนไปยังหน้าถัดไป เช่นเดียวกับการปัดข้างการ์ด</string>
+    <string name="home_swipe_none_description">ให้การ์ดคงอยู่กับที่ เพื่อไม่ให้มีการเรียกใช้งานโดยไม่ตั้งใจ</string>
     <string name="settings_appearance_more_apps_card">การ์ดแอปเพิ่มเติม</string>
     <string name="settings_appearance_more_apps_card_description">แสดงการ์ดใต้แอปที่นำไปสู่แพตช์ชุมชน</string>
-    <string name="settings_appearance_games_button">ปุ่มเกม</string>
-    <string name="settings_appearance_games_button_description">แสดงปุ่มไปยังมินิเกมขณะกำลังแพตช์และในหน้าผลลัพธ์</string>
     <string name="settings_appearance_app_card_colors">สีการ์ด</string>
     <string name="settings_appearance_app_card_colors_default">ค่าเริ่มต้น</string>
     <string name="settings_appearance_app_card_colors_default_description">กำหนดสีเฉพาะให้สำหรับแต่ละแอปและแหล่งที่มา</string>
@@ -939,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">ใช้สีของแต่ละแอปหรือแหล่งที่มา โดยจะปรับเฉดสีให้เหมาะสมโดยอัตโนมัติ</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">ไอคอนแอป</string>
-    <string name="settings_appearance_app_icon_selector_description">หน้าตาของ Morphe บนหน้าจอหลักและในลิ้นชักแอป</string>
     <string name="settings_appearance_app_icon_default">ค่าเริ่มต้น</string>
     <string name="settings_appearance_app_icon_light_2">สีฟ้า</string>
     <string name="settings_appearance_app_icon_light_3">สีพระอาทิตย์ตก</string>
@@ -977,7 +1011,6 @@
 แพตช์ไม่ได้รับผลกระทบ: เปิดใช้งานแพตช์ก่อนเผยแพร่สำหรับแต่ละแหล่งที่มาในรายการแหล่งที่มาของแพตช์"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">อัปเดตอัตโนมัติ</string>
-    <string name="settings_auto_updates_description">สิ่งที่ Morphe ทำเกี่ยวกับการอัปเดตเมื่อเปิดแอป การดึงเพื่อรีเฟรชจะทำการตรวจสอบเสมอ</string>
     <string name="settings_auto_updates_download">ดาวน์โหลดอัตโนมัติ</string>
     <string name="settings_auto_updates_download_description">ตรวจสอบการอัปเดตเมื่อเปิด Morphe และดาวน์โหลดอัปเดตแพตช์ผ่านเครือข่ายใดก็ได้</string>
     <string name="settings_auto_updates_wifi_only">ดาวน์โหลดผ่าน Wi-Fi เท่านั้น</string>
@@ -999,6 +1032,8 @@
     <string name="settings_advanced_update_interval_battery_warning">การตรวจสอบเบื้องหลังอาจทำงานได้ไม่เสถียรบนอุปกรณ์ที่จำกัดแอปพื้นหลัง เช่น Xiaomi, Huawei, Samsung และ OnePlus</string>
     <string name="settings_advanced_external_batch_patch">อนุญาตให้ทริกเกอร์ภายนอก</string>
     <string name="settings_advanced_external_batch_patch_description">อนุญาตให้แอปอัตโนมัติเริ่มการแพตช์แบบกลุ่ม</string>
+    <string name="settings_appearance_games_button">ปุ่มเกม</string>
+    <string name="settings_appearance_games_button_description">แสดงปุ่มไปยังมินิเกมขณะกำลังแพตช์และในหน้าผลลัพธ์</string>
     <string name="external_batch_patch_title">เริ่มแพตช์กลุ่ม?</string>
     <string name="external_batch_patch_description">%s ต้องการให้ Morphe แพตช์และติดตั้งแอป</string>
     <string name="external_batch_patch_trust_caller">อนุญาตแอปนี้เสมอ</string>
@@ -1055,7 +1090,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">ในการตั้งค่าแบบเชี่ยวชาญจะมีตัวเลือกแพตช์ในระหว่างกระบวนการแพตช์</string>
     <string name="settings_advanced_patch_options_loading">กำลังโหลด...</string>
     <string name="settings_advanced_patch_options_waiting_for_source">รอให้แหล่งแพตช์อัปเดตเสร็จก่อน</string>
-    <string name="settings_advanced_patch_options_load_error">ไม่สามารถโหลดตัวเลือกแพตช์ได้</string>
     <string name="settings_advanced_patch_options_no_available">ไม่มีตัวเลือกแพตช์ให้เลือก</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">แบรนด์แบบกำหนดเอง</string>
@@ -1152,9 +1186,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">รุ่น Shizuku ที่ติดตั้งไม่ได้รับการรองรับ</string>
     <string name="installer_action_open_shizuku">เปิด Shizuku</string>
     <string name="installer_hint_generic">การติดตั้งล้มเหลว ลองอีกครั้งหรือเปลี่ยนไปใช้ตัวติดตั้งอื่น</string>
-    <string name="installer_hint_conflict">มีแอปที่มีชื่อแพ็คเกจเดียวกันติดตั้งอยู่แล้ว. ลบแอปนั้นก่อนดำเนินการต่อไป</string>
     <string name="installer_hint_conflict_system">มีการติดตั้งแอปของระบบที่มีชื่อแพ็กเกจนี้อยู่ และแอปของระบบไม่สามารถถอนการติดตั้งได้ ให้แพตช์โดยใช้ชื่อแพ็กเกจของตัวเอง หรือเมานต์ด้วยรูท</string>
-    <string name="installer_hint_conflict_elsewhere">มีการติดตั้งสำเนาของแอปนี้ที่ลงลายเซ็นต่างกันในโปรไฟล์อื่น เช่น โปรไฟล์งาน หรือพื้นที่ส่วนตัว หรืออาจเป็นสำเนาที่ถูกถอนการติดตั้งแต่ยังเก็บข้อมูลไว้ ให้ลบสำเนานั้นเพื่อดำเนินการต่อ</string>
+    <string name="installer_hint_conflict_elsewhere">มีการติดตั้งสำเนาของแอปนี้ที่ลงนามแตกต่างกันสำหรับผู้ใช้อื่นของอุปกรณ์นี้หรือในโปรไฟล์อื่น เช่น โปรไฟล์งานหรือพื้นที่ส่วนตัว หรืออาจเป็นแอปที่ถูกถอนการติดตั้งแต่ยังคงข้อมูลไว้ โปรดลบสำเนาดังกล่าวเพื่อดำเนินการต่อ</string>
     <string name="installer_hint_conflict_permissions">แอปเหล่านี้ใช้การอนุญาตร่วมกับแอปนี้และมีการลงลายเซ็นต่างกัน: %s ให้ถอนการติดตั้งแอปเหล่านั้น หรือแพตช์แอปนี้โดยใช้ชื่อแพ็กเกจของตัวเอง</string>
     <string name="installer_hint_conflict_permissions_unremovable">แอปเหล่านี้ใช้การอนุญาตร่วมกับแอปนี้และมีการลงนามที่แตกต่างกัน: %s บางแอปไม่สามารถถอนการติดตั้งจากที่นี่ได้ ดังนั้นโปรดแพตช์แอปนี้ภายใต้ชื่อแพ็กเกจของตัวเอง</string>
     <string name="installer_confirm_notification_title">ยืนยันการติดตั้ง</string>
@@ -1163,9 +1196,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">กำลังเปิด %s…</string>
     <string name="installer_external_timeout">%s ไม่ได้ยืนยันการติดตั้ง โปรดตรวจสอบแอปอื่นและลองอีกครั้ง</string>
     <string name="installer_external_success">%s รายงานว่าการติดตั้งสำเร็จ</string>
-    <string name="installer_unavailable_title">%s ไม่พร้อมใช้งาน</string>
+    <string name="installer_unavailable_badge">ไม่พบตัวติดตั้ง</string>
     <string name="installer_unavailable_message">ตัวติดตั้งที่คุณชอบ (%s) ไม่พร้อมใช้งานในขณะนี้. คุณสามารถแก้ไขปัญหาและลองอีกครั้งหรือใช้ตัวติดตั้งมาตรฐานแทน</string>
-    <string name="installer_unavailable_shizuku_hint">ให้แน่ใจว่า Shizuku กำลังทำงานและให้สิทธิ์แก่แอปนี้</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">คุณสามารถลองติดตั้งใหม่อีกครั้งได้</string>
     <string name="installer_choose_another">เลือกตัวติดตั้งอื่น</string>
     <string name="installer_play_store_warning_title">ติดตั้งเป็น Play Store หรือไม่?</string>
     <string name="installer_play_store_warning_message">แอปที่แพตช์แล้วจะถูกบันทึกว่าติดตั้งจาก Google Play Store ซึ่งจะช่วยให้บริการต่างๆ เช่น Android Auto จดจำว่าเป็นแอปจาก Play Store ได้ แต่ไม่รับประกันสำหรับแอปหรืออุปกรณ์ทุกเครื่อง พฤติกรรมอาจแตกต่างกันไปตามเวอร์ชัน Android, ROM, แบรนด์อุปกรณ์ และการตรวจสอบเฉพาะแอป</string>
@@ -1199,7 +1233,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">รองรับ</string>
     <string name="installer_shizuku_status_running">กำลังทำงาน</string>
     <string name="installer_shizuku_status_permission">สิทธิ์</string>
-    <string name="installer_shizuku_status_mode">โหมด</string>
     <string name="installer_shizuku_status_provider">ผู้ให้บริการ</string>
     <string name="installer_shizuku_status_granted">ได้รับอนุญาต</string>
     <string name="installer_shizuku_status_missing">ขาดหายไป</string>
@@ -1237,16 +1270,24 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">คีย์เซ็นชื่อ</string>
     <string name="settings_system_signing_key_description">สำรองหรือเรียกคืนคีย์ที่ใช้เซ็นแอปที่แพตช์</string>
-    <string name="settings_system_signing_key_dialog_description">แอปทุกตัวที่ Morphe แพตช์จะเซ็นชื่อด้วยคีย์นี้ เก็บสำเนาไว้ เพราะหากไม่มีคีย์นี้ แอปที่แพตช์แล้วจะอัปเดตได้ก็ต่อเมื่อถอนการติดตั้งออกก่อนเท่านั้น</string>
     <string name="settings_system_signing_key_missing">Morphe จะสร้างคีย์ขึ้นมาเมื่อคุณแพตช์ครั้งแรก</string>
     <string name="settings_system_signing_key_created">สร้างเมื่อ %s</string>
     <string name="settings_system_signing_key_fingerprint">ลายนิ้วมือ SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">สำรองข้อมูลแล้วเมื่อ %s</string>
+    <string name="settings_system_signing_key_not_copied">ยังไม่มีสำเนาในบันทึก ให้ส่งออกคีย์และเก็บรักษาไว้ให้ปลอดภัย หากไม่มีคีย์นี้ แอปที่แพตช์แล้วจะอัปเดตได้หลังจากถอนการติดตั้งเท่านั้น</string>
+    <string name="settings_system_signing_key_apps">ลงชื่อด้วยคีย์นี้</string>
+    <string name="settings_system_signing_key_other_apps">ลงชื่อด้วยคีย์อื่น</string>
+    <string name="settings_system_signing_key_other_apps_hint">แอปเหล่านี้สามารถอัปเดตได้ด้วยคีย์ที่ใช้ลงชื่อเท่านั้น ให้นำเข้าคีย์นั้น หรือถอนการติดตั้งแอปก่อน ซึ่งจะทำให้ข้อมูลของแอปถูกลบออก</string>
+    <string name="settings_system_signing_key_replace_title">เปลี่ยนคีย์ที่ใช้ลงชื่อหรือไม่?</string>
+    <string name="settings_system_signing_key_replace_message">คีย์ปัจจุบันไม่มีสำเนาบันทึกไว้ เมื่อเปลี่ยนแล้ว คีย์นี้จะหายไปอย่างถาวร และแอปที่ลงชื่อด้วยคีย์นี้จะอัปเดตได้หลังจากถอนการติดตั้งเท่านั้น โปรดส่งออกคีย์ก่อนเพื่อเก็บสำเนาไว้</string>
+    <string name="settings_system_signing_key_replace">เปลี่ยน</string>
     <string name="settings_system_backup_appearance_description">ธีม สี และภาษา</string>
     <string name="settings_system_backup_home_description">กลุ่ม แอปที่ซ่อน การเรียงลำดับ และสวิตช์</string>
     <string name="settings_system_backup_patching">การแพตช์และการติดตั้ง</string>
     <string name="settings_system_backup_patching_description">ตัวติดตั้ง ตัวแพตช์ และ APK ที่บันทึกไว้</string>
     <string name="settings_system_backup_updates_description">เวอร์ชันก่อนเผยแพร่และการตรวจสอบอัปเดต</string>
-    <string name="settings_system_backup_sources_description">แหล่งที่มาแบบกำหนดเองและโทเค็น GitHub</string>
+    <string name="settings_system_backup_sources_description">แหล่งข้อมูลที่กำหนดเองและโทเค็นการเข้าถึง</string>
     <string name="settings_system_backup_patch_selections_description">แพตช์ที่เลือกไว้สำหรับทุกแอป</string>
     <string name="settings_system_backup_signing_key_note">คีย์เซ็นชื่อถูกสำรองไว้แยกต่างหาก</string>
     <string name="settings_system_import_keystore_dialog_title">ป้อนข้อมูลรับรองของคีย์สโตร์</string>
@@ -1260,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">ไม่สามารถส่งออกคีย์สโตร์ได้</string>
     <string name="settings_system_show_password_field">แสดงรหัสผ่าน</string>
     <string name="settings_system_hide_password_field">ซ่อนรหัสผ่าน</string>
-    <string name="settings_system_morphe_settings">การตั้งค่า Morphe</string>
+    <string name="settings_system_settings_backup">สำรองข้อมูลการตั้งค่า</string>
     <string name="settings_system_import_manager_settings_description">สำรองและกู้คืนการตั้งค่า Morphe ของคุณ</string>
     <string name="settings_system_export_manager_settings_title">ส่งออกการตั้งค่า Morphe</string>
     <string name="settings_system_export_manager_settings_description">บันทึกการตั้งค่าที่คุณเลือกไปยังไฟล์</string>
@@ -1448,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">ค้นหาการ commit ของพวกเขาบน GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">ผู้ให้การสนับสนุน</string>
-    <string name="supporters_description">ผู้สนับสนุนบน Open Collective</string>
     <string name="supporters_become">ร่วมเป็นผู้สนับสนุน</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">และอีก %s คน</string>
@@ -1497,9 +1537,7 @@ morphe_header_custom_dark.png
     <string name="reset">รีเซ็ต</string>
     <string name="reset_all">รีเซ็ตทั้งหมด</string>
     <string name="apply">นำไปใช้</string>
-    <string name="confirm">ยืนยัน</string>
     <string name="warning">คำเตือน</string>
-    <string name="error_">ข้อผิดพลาด</string>
     <string name="failed">ล้มเหลว</string>
     <string name="canceled">ยกเลิกแล้ว</string>
     <string name="ready">พร้อม</string>
@@ -1643,10 +1681,10 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">แสดงน้อยลง</string>
     <string name="no_network_toast">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="download_waiting_for_network">กำลังรอเครือข่าย</string>
-    <string name="update_available">มีอัปเดตพร้อมใช้งาน</string>
-    <string name="ready_to_install_update">พร้อมติดตั้งอัปเดต</string>
     <string name="update_completed">ติดตั้งอัปเดตแล้ว</string>
     <string name="install_update_manager_failed">ไม่สามารถติดตั้งอัปเดตได้</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Morphe ที่ติดตั้งอยู่ถูกลงนามด้วยคีย์ที่แตกต่างกัน ดังนั้น Android จึงไม่สามารถอัปเดตได้ โปรดสำรองข้อมูลไว้ใน %1$s ถอนการติดตั้ง จากนั้นจึงติดตั้งเวอร์ชันใหม่จาก %2$s</string>
     <string name="installing_manager_update">กำลังติดตั้งอัปเดต…</string>
     <string name="installing_manager_update_hint">Morphe จะปิดเพื่อเสร็จสิ้นการอัปเดต</string>
     <string name="downloading_manager_update">กำลังดาวน์โหลดอัปเดต…</string>
@@ -1669,6 +1707,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">สำรองคีย์ที่ใช้เซ็นชื่อแอปที่ถูกแพตช์ของคุณ หากไม่มีคีย์นี้ แอปเหล่านั้นจะอัปเดตได้เฉพาะหลังจากถอนการติดตั้งเท่านั้น</string>
     <string name="onboarding_swipe_title">ท่าทางสัมผัส</string>
     <string name="onboarding_swipe_desc">ปัดไปทางขวาบนการ์ดแอปเพื่อดูแพตช์ที่มีอยู่ ปัดไปทางซ้ายเพื่อซ่อนการ์ดออกจากหน้าจอหลัก</string>
+    <string name="onboarding_swipe_custom_desc">ปัดการ์ดแอปเพื่อดำเนินการด่วน เลือกสิ่งที่แต่ละทิศทางจะทำได้ในการตั้งค่า ภายใต้รูปลักษณ์</string>
     <string name="onboarding_settings_desc">ปรับแต่ง Morphe: รูปลักษณ์ ตัวเลือกขั้นสูง และเครื่องมือระบบ</string>
     <string name="onboarding_sources_patches_desc">แตะเพื่อดูแพตช์ทั้งหมดจากแหล่งนี้</string>
     <string name="onboarding_sources_version_desc">แตะที่เวอร์ชันเพื่อดูบันทึกการเปลี่ยนแปลงทั้งหมดสำหรับแหล่งนี้</string>

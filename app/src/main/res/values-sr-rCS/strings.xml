@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Instalirana je nezakrpana verzija</string>
     <string name="home_app_status_newer_version">Ažuriraj na %s</string>
     <string name="home_app_status_newer_patches">Nove zakrpe</string>
+    <string name="home_app_status_mount_hidden">Patch sakriven od aplikacije</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">TV</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Dostupno ažuriranje za Morphe</string>
     <string name="home_update_available_subtitle">Novu verziju možete instalirati</string>
+    <string name="home_whats_new_subtitle">Dodirnite da vidite šta je novo</string>
+    <string name="home_manager_update_failed_subtitle">Dodirnite da vidite šta nije uspelo</string>
     <string name="home_blocked_source_title">Detektovan blokiran izvor zakrpe</string>
     <string name="home_blocked_source_subtitle">Dodirnite da biste pregledali i uklonili</string>
     <string name="home_metadata_errors_title">Neki izvori zakrpe nisu dostupni</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">Dodirnite da biste ih preuzeli</string>
     <string name="home_repatch_available_subtitle">Novi zakrpljivači ili verzije aplikacija</string>
     <string name="home_repatch_available_add_subtitle">Dodirnite da dodate u red</string>
+    <string name="home_update_incomplete">Ažuriranje nije završeno</string>
     <string name="home_update_error">Ažuriranje nije uspelo</string>
     <string name="home_update_error_subtitle">Došlo je do greške prilikom ažuriranja izvora</string>
     <string name="home_updating_sources">Ažuriranje izvora…</string>
@@ -189,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Izvoz datoteke zakrpa nije uspeo</string>
     <string name="sources_management_failed_to_open_url">Otvaranje URL-a nije uspelo</string>
     <string name="sources_apps">Aplikacije</string>
-    <string name="sources_apps_description">Aplikacije sa oznakom potiču iz ovog izvora. Dodirnite aplikaciju da je isključite ili vratite, prevucite je da vidite njene zakrpe. Aplikacija se sklanja sa početnog ekrana čim je nijedan izvor ne donosi, osim ako ste je zakrpili</string>
+    <string name="sources_apps_description">Označene aplikacije dolaze iz ovog izvora. Aplikacija bez izvora napušta početni ekran, osim ako je niste zakrpiili</string>
     <string name="sources_apps_brought">Donesene iz ovog izvora</string>
     <string name="sources_apps_left_out">Izostavljene iz ovog izvora</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -220,6 +224,7 @@
     <string name="sources_management_metadata_unavailable_hint">Nije bilo moguće proveriti najnovije izdanje. Zakrpljivanje pomoću instaliranog paketa i dalje radi, a sledeća provera ažuriranja će pokušati ponovo</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Paket zakrpa nije uspeo da se preuzme. URL adresa izvora može biti netačna ili datoteka ne postoji.</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Paket zakrpa nije mogao biti preuzet. Izvorni URL je možda neispravan ili datoteka ne postoji. Dodirnite da biste ga promenili</string>
+    <string name="sources_management_awaits_download_hint">Paket zakrpa još nije preuzet. Dodirnite da biste ga preuzeli</string>
     <string name="sources_management_outdated_manager_badge">Ažuriraj Morphe</string>
     <string name="sources_management_outdated_manager_hint">Ovaj izvor je napravljen za patcher %1$s, ali Morphe %2$s uključuje patcher %3$s. Ažuriraj Morphe da bi ga koristio</string>
     <string name="sources_management_held_back_badge">Srušio se</string>
@@ -270,7 +275,8 @@
     <string name="sources_signing_key_changed_local">Datoteka nije potpisana ključem koji je ovaj izvor ranije koristio. Da biste joj verovali, obrišite izvor i ponovo dodajte datoteku</string>
     <string name="sources_release_incomplete_named">\'%s\' nije ažuriran jer njegovo najnovije izdanje nema zakrpe koje Morphe može da učita</string>
     <string name="sources_release_incomplete_local">Datoteka nema zakrpe koje Morphe može da učita. Verovatno je napravljena bez podrške za Android</string>
-    <string name="sources_signing_key_trust_title">Verujete li novom ključu?</string>
+    <string name="sources_signing_key_changed">Ključ za potpisivanje je promenjen</string>
+    <string name="sources_signing_key_missing">Izdanje nije potpisano</string>
     <string name="sources_signing_key_trust_message">Najnovije izdanje je potpisano drugačijim ključem. Ili je programer zamenio svoj ključ, ili je neko drugi objavio ovo izdanje. Verujte mu samo ako je programer najavio novi ključ</string>
     <string name="sources_signing_key_trust_message_unsigned">Najnovije izdanje nije potpisano. Ili je programer prestao da potpisuje izdanja, ili je neko drugi objavio ovo izdanje. Verujte mu samo ako je programer to najavio</string>
     <string name="sources_signing_key_trusted">Poverljiv ključ</string>
@@ -280,7 +286,7 @@
     <string name="sources_patch_expert_badge_tooltip">Uključite %1$s da biste ručno uključili ovu zakrpu</string>
     <!-- Home Screen - Dialog 1: APK Availability -->
     <string name="home_apk_availability_title">Potrebna pomoć pri pronalaženju APK-a?</string>
-    <string name="home_apk_availability_dialog_simple">Da biste patchovali &lt;b&gt;%s&lt;/b&gt;, potrebna je nepatirana APK verzija:</string>
+    <string name="home_apk_availability_dialog_simple">Da biste zakrpili &lt;b&gt;%s&lt;/b&gt;, potrebna je nezakrpljena APK verzija:</string>
     <string name="home_apk_availability_dialog_expert">Da biste zakrpili &lt;b&gt;%s&lt;/b&gt;, potrebne su nezakrpljene APK verzije:</string>
     <string name="home_apk_availability_recommended_label">Preporučeno</string>
     <string name="home_apk_availability_unpatched_label">Nezakrpljeno</string>
@@ -316,7 +322,7 @@
     <string name="home_apk_no_compatible_versions_title">Nije podržano na ovom uređaju</string>
     <string name="home_apk_no_compatible_versions_message">&lt;b&gt;%1$s&lt;/b&gt; nema podržanih verzija za Android %2$s (API %3$s). Sve deklarisane verzije zahtevaju noviju verziju Androida</string>
     <!-- Home Screen - Dialog 2: Download Instructions -->
-    <string name="home_download_instructions_title">Preuzmi originalnu APK</string>
+    <string name="home_download_instructions_title">Preuzmi originalni APK</string>
     <string name="home_download_instructions_finding">Pronalaženje stranice za preuzimanje…</string>
     <string name="home_download_instructions_step1">Pritisnite dugme \'%s\' ispod</string>
     <string name="home_download_instructions_step2_part1">Pomerite se nadole na veb-stranici i pritisnite</string>
@@ -345,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Kopiraj link</string>
     <string name="home_download_instructions_link_copied">Link kopiran</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Izaberite %s APK</string>
     <string name="home_file_picker_prompt_where">Pretraživači ga obično čuvaju u folder Preuzimanja</string>
     <string name="home_file_picker_prompt_open_apk">Otvori APK datoteku</string>
     <string name="home_recommended_version">Preporučena verzija</string>
@@ -368,7 +372,7 @@ Izaberite odakle da se preuzme njen APK"</string>
     <string name="home_invalid_apk_io_error">Nije uspelo otvaranje datoteke. Molimo pokušajte ponovo</string>
     <string name="home_external_apk_expert_mode_required">Ova funkcionalnost je dostupna samo u režimu stručnjaka.</string>
     <!-- Home Screen - Dialog 4: Expert Mode Dialog -->
-    <string name="expert_mode_search">Pretraži patchove</string>
+    <string name="expert_mode_search">Pretraži zakrpe</string>
     <string name="expert_mode_enable_all_universal_pending">Dodirnite ponovo za univerzalne zakrpe</string>
     <string name="expert_mode_universal_all_warning_title">Omogući sve univerzalne zakrpe?</string>
     <string name="expert_mode_universal_all_warning_message">Univerzalne zakrpe nisu testirane zajedno. Omogućavanje svih odjednom može izazvati sukobe, neuspešno zakrpljivanje ili padove.</string>
@@ -389,9 +393,13 @@ Izaberite odakle da se preuzme njen APK"</string>
     <string name="expert_mode_universal_patches">Univerzalne zakrpe </string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Kompatibilne verzije</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Ponovo ih odznačite</string>
     <string name="expert_mode_new_patches">Novo</string>
     <string name="expert_mode_options_customized">Prilagođen</string>
     <string name="expert_mode_patch_required_by_installer">Potrebno za izabrani cilj instalacije</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Ipak primenjeno, zahteva %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Nije dostupno za izabrani cilj instalacije</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Potreban je APK napravljen za %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Izabrali ste zakrpe iz više izvora</string>
@@ -411,13 +419,14 @@ Izaberite odakle da se preuzme njen APK"</string>
 
 Za najbolje rezultate, ova aplikacija preporučuje zakrpljivanje &lt;b&gt;celog APK-a&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Izaberite neki drugi APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Preuzmite drugi APK</string>
     <string name="home_foreign_abi_warning_title">APK za drugi uređaj</string>
     <string name="home_foreign_abi_warning_message">"Ovaj APK ima nativni kod samo za &lt;b&gt;%1$s&lt;/b&gt;, koji ovaj uređaj (&lt;b&gt;%2$s&lt;/b&gt;) ne može pokrenuti.
 
 Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK napravljen za ovaj uređaj"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Eksperimentalno</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ova verzija ima eksperimentalnu podršku i može biti nestabilna ili nepotpuna</string>
-    <string name="morphe_experimental_app_version_dialog_title">Da li želite da eksperimentišete? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Ova verzija &lt;b&gt;%s&lt;/b&gt; ima ranu eksperimentalnu podršku.
 
 🔧 Očekujte neobično ponašanje aplikacije ili neidentifikovane bagove dok se zakrpe usavršavaju za ovu verziju aplikacije"</string>
@@ -425,7 +434,6 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="home_dialog_unsupported_version_dialog_description">Ova verzija APK-a nije preporučena. Nastavljanje može dovesti do nefunkcionalne aplikacije</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Ipak nastavi</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Kompatibilne verzije:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Nepodržano</string>
     <string name="home_version_copy">Kopiraj verziju</string>
     <string name="home_version_copied">Verzija je kopirana</string>
@@ -434,8 +442,8 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="home_dialog_unsupported_version_build_mismatch_description">Ovo je drugačiji build iste verzije. Zakrpe zahtevaju specifičan build</string>
     <string name="home_dialog_wrong_package_title">Pogrešan paket je izabran</string>
     <string name="home_dialog_wrong_package_description">Odabrani APK nije za aplikaciju koju ste željeli patchirati</string>
-    <string name="home_dialog_expected_package">Očekivan paket:</string>
-    <string name="home_dialog_selected_package">Izabrani paket:</string>
+    <string name="home_dialog_expected_package">Očekivani paket</string>
+    <string name="home_dialog_selected_package">Izabrani paket</string>
     <string name="home_outdated_patches_dialog_title">Patch-ovi mogu biti zastareli</string>
     <string name="home_outdated_patches_dialog_message">Dostupne su novije zakrpe, ali još uvek nisu preuzete</string>
     <string name="home_outdated_patches_dialog_warning">Zakrpljivanje zastarelim zakrpama može dovesti do neispravne aplikacije</string>
@@ -472,11 +480,9 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="adaptive_icon_select_image">Izaberi sliku</string>
     <string name="adaptive_icon_change_image">Promeni sliku</string>
     <string name="image_load_failed">Ne mogu da učitam ovu sliku</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Ikona pokretača</string>
     <string name="adaptive_icon_gesture_hint">Prevucite da pomerite, štipnite da promenite veličinu</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Pregled</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standardna</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -495,13 +501,10 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="adaptive_icon_guide_notification_body">Izrezuje se iz vidljivog dela slike i ima veličinu poput ostalih ikonica statusne trake, bez obzira na marginu koju datoteka ima. Podesite je klizačem ispod pregleda. Android je prikazuje u jednoj boji.</string>
     <string name="adaptive_icon_guide_monochrome_title">Tematska ikonica</string>
     <string name="adaptive_icon_guide_monochrome_body">Izrezuje se iz slike sa istim položajem i veličinom kao ikonica pokretača. Na Androidu 13 i novijim verzijama, pokretači sa uključenim tematskim ikonicama boje ih prema pozadini.</string>
-    <string name="notification_icon_preview">Obaveštenje</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Napravi prilagođeno zaglavlje</string>
-    <string name="header_creator_light_theme">Glavna tema za svetlo</string>
-    <string name="header_creator_dark_theme">Glavna tema za tamno</string>
-    <string name="header_creator_success">Glavna tema uspešno kreirana</string>
-    <string name="header_creator_failed">Neuspešno kreiranje glavne teme</string>
+    <string name="header_creator_success">Zaglavlje uspešno kreirano</string>
+    <string name="header_creator_failed">Neuspešno kreiranje zaglavlja</string>
     <string name="header_creator_guide">Uputstvo za kreiranje zaglavlja</string>
     <string name="header_creator_guide_image_title">Zahtevi za sliku</string>
     <string name="header_creator_guide_image_body">PNG sa transparentnom pozadinom se stapa sa trakom aplikacije. Margine oko loga u datoteci se zanemaruju, pa počinje od veličine i položaja podrazumevanog loga.</string>
@@ -515,6 +518,7 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="batch_patch_planning">Priprema reda…</string>
     <string name="batch_patch_preparing_next">Priprema sledeće aplikacije…</string>
     <string name="batch_patch_progress_counter">Zakrpljivanje %1$s od %2$s</string>
+    <string name="batch_patch_stopped_title">Zakrpljivanje je zaustavljeno</string>
     <string name="batch_patch_summary">%1$s popravljeno, %2$s neuspešno, %3$s preskočeno</string>
     <string name="batch_patch_saved_hint">Patchirani APK-ovi su sačuvani. Instalirajte ih sada ili kasnije sa početnog ekrana</string>
     <string name="batch_patch_not_kept_hint">Patchirani APK-ovi se ne čuvaju. Instalirajte ih ili izvezite pre zatvaranja ovog ekrana</string>
@@ -558,6 +562,9 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="batch_patch_in_progress">Masovno zakrpljivanje je već u toku</string>
     <string name="batch_patch_nothing_outdated">Sve zakrpljene aplikacije su ažurirane</string>
     <string name="batch_queue_add_action">Dodaj u red čekanja</string>
+    <string name="batch_queue_app_added">%s je dodat u red</string>
+    <string name="batch_queue_app_already_added">%s je već u redu</string>
+    <string name="batch_queue_finished_unseen">Prvo proverite završeni red, a zatim dodajte nove aplikacije</string>
     <string name="batch_queue_pending_subtitle">Dodirni za pregled i početak</string>
     <string name="batch_queue_clear_title">Očistiti red čekanja?</string>
     <string name="batch_queue_clear_description">Sve aplikacije će biti uklonjene iz reda čekanja</string>
@@ -572,6 +579,7 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="home_app_info_uninstall_title">Deinstalirati ovu aplikaciju?</string>
     <string name="home_app_info_uninstall_removes_data">Aplikacija i njeni podaci biće uklonjeni sa ovog uređaja</string>
     <string name="batch_uninstall_confirm_body">Izabrane aplikacije biće trajno uklonjene sa tvog uređaja</string>
+    <string name="batch_delete_confirm_body">Aplikacije koje su još uvek na ovom uređaju biće deinstalirane zajedno sa svojim podacima. Sačuvani modifikovani i originalni APK-ovi će takođe biti obrisani</string>
     <string name="home_app_info_remove_app_warning">Ovo će trajno obrisati:</string>
     <string name="home_app_info_delete_item_database">Unos u bazu podataka</string>
     <string name="home_app_info_delete_item_patched_apk">Patchiran fajl APK</string>
@@ -603,6 +611,8 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="home_app_info_not_patched_description">Verzija bez zakrpa je zamenila onu koju je Morphe zakrpio. Zakrpite je ponovo kako biste ih vratili</string>
     <string name="home_app_info_mount_replaced_description">Druga verzija je zamenila montiranu aplikaciju, tako da zakrpa više ne važi. Vraćanje vraća zakrpljenu verziju</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play je ažurirao montiranu aplikaciju, tako da zakrpa više ne važi. Vraćanje vraća zakrpljenu verziju. Isključite automatsko ažuriranje za nju u Google Play-u da bi ostala zakrpljena</string>
+    <string name="home_app_info_mount_hidden">Aplikacija je montirana, ali se pokreće bez patch-a jer ne vidi mount. Ponovo pokrenite aplikaciju. Ako ovo potraje, isključite odmontiranje modula ili skrivanje za nju u vašem root menadžeru</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Aplikacija je montirana, ali se otvara bez patch-a jer se nalazi na NoMount listi izuzetaka. Uklonite je sa liste, a zatim ponovo pokrenite aplikaciju</string>
     <string name="app_links_title">Podržani veb linkovi</string>
     <string name="app_links_description">Na Androidu 12+, linkovi ka podržanim domenima se podrazumevano otvaraju u vašem pregledaču, osim ako su odobreni</string>
     <string name="app_links_unverified_banner_title">Veb linkovi nisu verifikovani</string>
@@ -640,6 +650,7 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Pitano dok je %1$s postavljeno na %2$s. Režim zakrpljivanja se ne može promeniti nakon zakrpljivanja</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Aplikacija se već krpi</string>
     <string name="patcher_error_copied">Greška je kopirana u međuspremnik</string>
     <string name="patcher_error_log">Dnevnik grešaka</string>
     <string name="patcher_error_technical">Tehničke informacije</string>
@@ -698,10 +709,11 @@ Zakrpljena aplikacija neće biti instalirana ovde. Umesto toga, izaberite APK na
     <string name="patcher_split_step_writing">Upis spojenog APK-a</string>
     <string name="patcher_split_step_finalizing">Završetak spojenog APK-a</string>
     <string name="patcher_conflict_title">Konflikt paketa</string>
-    <string name="patcher_conflict_subtitle">Morate deinstalirati postojeću verziju</string>
-    <string name="patcher_conflict_unremovable_subtitle">Postojeća verzija se ne može deinstalirati odavde</string>
-    <string name="patcher_conflict_permissions_subtitle">Druge aplikacije poseduju dozvole koje ona deklariše</string>
-    <string name="patcher_conflict_hint">Popravljena aplikacija koristi drugačiji sertifikat od instalirane verzije. Deinstalacija će obrisati sve podatke aplikacije.</string>
+    <string name="patcher_conflict_hint">Instalirana aplikacija je potpisana drugim ključem, pa Android ne može da je ažurira. Prvo je deinstalirajte. Ovo će obrisati njene podatke</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Instalirana aplikacija izgleda kao da je već zakrpljena, ali sa drugačijim ključem za potpisivanje. Da biste sačuvali njene podatke, uvezite taj ključ u %1$s i zakrplite ponovo. Bez ključa, prvo deinstalirajte aplikaciju. To će obrisati njene podatke</string>
+    <string name="patcher_conflict_newer_hint">Android ne može zameniti instaliranu aplikaciju starijom verzijom. Zakrplite istu ili noviju verziju da biste sačuvali njene podatke, ili je prvo deinstalirajte</string>
+    <string name="patcher_conflict_key_installed">Instaliran ključ</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Napravljeno za %s, tako da možda neće raditi ovde. Sačuvajte ga kako biste ga instalirali na tom uređaju</string>
     <string name="patcher_installed_conflict_title">Potrebno je deinstalirati</string>
@@ -717,7 +729,7 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <string name="patcher_incompatible_patcher_title">Ažuriranje je potrebno</string>
     <string name="patcher_incompatible_patcher_description">Izvor &lt;b&gt;%1$s&lt;/b&gt; zahteva patcher &lt;b&gt;%2$s&lt;/b&gt; ili noviji. Ažurirajte Morphe da biste ga koristili</string>
     <string name="patcher_storage_permission_description_api30">Jedna ili više opcija patch-a pokazuju na putanje koje Morphe ne može da čita. Dajte dozvolu za skladište i dodirnite dugme, a zatim će se patching automatski pokrenuti</string>
-    <string name="patcher_storage_permission_description_legacy">Jedan ili više opcija za patching ukazuju na putove koje ne mogu biti pristupili. Ažurirajte putove u opcijama za patching i pokušajte ponovo</string>
+    <string name="patcher_storage_permission_description_legacy">Jedna ili više opcija za zakrpljivanje ukazuje na putanje kojima ne može da se pristupi. Ažurirajte putanje u opcijama za zakrpljivanje i pokušajte ponovo</string>
     <string name="patcher_storage_permission_grant">Dajte dozvolu za pohranu</string>
     <string name="patcher_storage_permission_denied_warning">Dozvola za pohranu je odbijena. Dopustite ovu putanju da biste je koristili ili premestite fajlove u privatni direktorijum aplikacije</string>
     <string name="patcher_storage_permission_open_settings">Otvori postavke pohrane</string>
@@ -733,7 +745,7 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <string name="patcher_option_paths_rejected_title">Datoteke opcija zakrpe se ne mogu koristiti</string>
     <string name="patcher_option_paths_rejected_description">Jedna ili više opcija zakrpe ukazuju na datoteke koje nedostaju ili nemaju ono što zakrpa zahteva. Uklonite putanje kako biste izvršili zakrpu bez njih, ili popravite datoteke prema uputstvima opcije i pokušajte ponovo</string>
     <string name="patcher_option_paths_clear">Ukloni putanje i nastavi</string>
-    <string name="patcher_storage_permission_hint">Savet: Premestite fajlove u /Android/data/app.morphe.manager/files/ - ne potrebne su dodatne dopuštenja</string>
+    <string name="patcher_storage_permission_hint">Savet: Premestite fajlove u /Android/data/app.morphe.manager/files/ - nisu potrebne dodatne dozvole</string>
     <!-- Patcher Screen - Patcher Steps -->
     <string name="patcher_step_group_preparing">Priprema</string>
     <string name="patcher_step_load_patches">Učitavanje zakrpa</string>
@@ -804,6 +816,8 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Zakrpljivaču je ponestalo memorije sa heap-om od %1$s MB. Ova aplikacija je prevelika za odabrane zakrpe. Pokušajte da zakrpite sa manje izvora zakrpa ili odaberite manje zakrpa</string>
     <string name="install_app_success">Uspešno instalirano</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Aplikacija je instalirana, ali Morphe nije mogao da je doda u vaše zakrpljene aplikacije</string>
     <string name="install_app_fail">Nije uspelo instaliranje aplikacije: %s</string>
     <string name="install_ignore_signature">Ipak instaliraj</string>
     <string name="install_ignore_signature_description">Čuva podatke aplikacije, ali funkcioniše samo ako root modul onemogući verifikaciju potpisa Androida</string>
@@ -858,7 +872,6 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <string name="automatic">Automatski</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animacija pozadine</string>
-    <string name="settings_appearance_background_description">Animacija koja se prikazuje iza ekrana aplikacije</string>
     <string name="settings_appearance_background_circles">Krugovi</string>
     <string name="settings_appearance_background_rings">Zvona</string>
     <string name="settings_appearance_background_mesh">Mreža</string>
@@ -874,7 +887,7 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_background_random">Nasumično</string>
     <string name="settings_appearance_background_random_interval_launch">Pokretanje</string>
     <string name="settings_appearance_background_random_interval_daily">Dnevno</string>
-    <string name="settings_appearance_background_random_interval_3days">Svaki 3 dana</string>
+    <string name="settings_appearance_background_random_interval_3days">Svakih 3 dana</string>
     <string name="settings_appearance_parallax_effect">Paralaksni efekat</string>
     <string name="settings_appearance_parallax_effect_description">Glatko pomeranje pozadine pri naginjanju uređaja</string>
     <string name="settings_appearance_seasonal_themes">Sezonske teme</string>
@@ -899,11 +912,20 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_color_accents_description">Koristi boje svake aplikacije i izvora umesto akcenta</string>
     <string name="settings_appearance_outlines">Ivice</string>
     <string name="settings_appearance_outlines_description">Crta tanku ivicu oko kartica, panela i dugmića</string>
+    <string name="settings_appearance_hide_buttons">Sakrij dugmad tokom skrolovanja</string>
+    <string name="settings_appearance_hide_buttons_description">Pomera kartice i sekundarna dugmad sa puta dok skrolujete nadole</string>
+    <string name="settings_appearance_glass">Stakleni stil</string>
     <string name="settings_appearance_blur">Zamagljenost</string>
+    <string name="settings_appearance_glass_solid">Čvrsto</string>
+    <string name="settings_appearance_glass_solid_description">Sakriva ono što se pomera ispod zaglavlja, traka i panela</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Mat</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Tečno</string>
+    <string name="settings_appearance_glass_liquid_description">Iskrivljuje ono što se pomera ispod zaglavlja, traka i panela kao sočivo</string>
     <string name="settings_appearance_blur_description">Zamagljuje ono što se pomera ispod zaglavlja, traka i panela</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Jezik aplikacije</string>
-    <string name="settings_appearance_app_language_current">Trenutni jezik</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Prevedi sadržaj na</string>
     <string name="settings_appearance_translation_language_automatic_description">Jezik aplikacije, ili jezik uređaja dok je aplikacija na engleskom</string>
@@ -911,17 +933,30 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_translations_info_title">Prevodi za neke jezike mogu biti nepotpuni ili nedostajati</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Razmera interfejsa</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Početni ekran</string>
-    <string name="settings_appearance_screens">Ekrani</string>
     <string name="settings_appearance_greeting_phrases">Pozdravne poruke</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Prikazuje pozdravnu poruku</string>
     <string name="settings_appearance_repatch_notice">Obaveštenje o ponovnom zakrpavanju</string>
     <string name="settings_appearance_repatch_notice_description">Prikazuje baner kada se zakrpljene aplikacije mogu ponovo zakrpiti</string>
+    <string name="settings_appearance_swipes">Prevlačenje kartica</string>
+    <string name="settings_appearance_swipes_left">Prevuci levo</string>
+    <string name="settings_appearance_swipes_right">Prevuci desno</string>
+    <string name="home_swipe_none">Bez</string>
+    <string name="home_swipe_switch_page">Promeni stranicu</string>
+    <string name="home_swipe_patches_description">Prikazuje dostupne zakrpe za aplikaciju</string>
+    <string name="home_swipe_whats_new_description">Prikazuje beleške o zakrpi za zakrpljenu aplikaciju</string>
+    <string name="home_swipe_patch_description">Započinje zakrpljivanje aplikacije, ili je ponovo pravi ako je već zakrpljena</string>
+    <string name="home_swipe_queue_description">Dodaje aplikaciju u red za grupnu obradu, koji čeka na početnom ekranu dok ga ne pokrenete</string>
+    <string name="home_swipe_open_description">Otvara aplikaciju ako je instalirana</string>
+    <string name="home_swipe_reinstall_description">Ponovo instalira sačuvani zakrpljeni APK nakon što je aplikacija bila deinstalirana</string>
+    <string name="home_swipe_sources_description">Bira koji izvori zakrpljuju aplikaciju</string>
+    <string name="home_swipe_hide_description">Sakriva karticu sa početnog ekrana</string>
+    <string name="home_swipe_delete_description">Briše modifikovanu aplikaciju sa uređaja i iz Morphe</string>
+    <string name="home_swipe_switch_page_description">Prebacuje na sledeću stranicu, kao što to radi prevlačenje pored kartica</string>
+    <string name="home_swipe_none_description">Drži karticu mirnom, tako da se ništa ne aktivira slučajno</string>
     <string name="settings_appearance_more_apps_card">Kartica \"Više aplikacija\"</string>
     <string name="settings_appearance_more_apps_card_description">Prikazuje karticu ispod aplikacija koja vodi do zakrpa zajednice</string>
-    <string name="settings_appearance_games_button">Dugme „Igre”</string>
-    <string name="settings_appearance_games_button_description">Prikazuje dugme za mini-igre tokom instalacije zakrpa i na rezultatu</string>
     <string name="settings_appearance_app_card_colors">Boje kartica</string>
     <string name="settings_appearance_app_card_colors_default">Podrazumevana</string>
     <string name="settings_appearance_app_card_colors_default_description">Dodelite svakoj aplikaciji i izvoru sopstvenu boju</string>
@@ -939,7 +974,6 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Ovde koristite sopstvenu boju svake aplikacije ili izvora, automatski nijansiranu kako bi odgovarala</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Ikonica aplikacije</string>
-    <string name="settings_appearance_app_icon_selector_description">Kako Morphe izgleda na vašem početnom ekranu i u fioci aplikacija</string>
     <string name="settings_appearance_app_icon_default">Podrazumevana</string>
     <string name="settings_appearance_app_icon_light_2">Nebesno</string>
     <string name="settings_appearance_app_icon_light_3">Zalazni</string>
@@ -977,7 +1011,6 @@ Deinstalacija će trajno obrisati sve podatke aplikacije"</string>
 Zakrpe nisu pogođene: omogućite zakrpe predizdanja za svaki izvor na listi izvora zakrpa"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automatska ažuriranja</string>
-    <string name="settings_auto_updates_description">Šta Morphe radi povodom ažuriranja prilikom otvaranja. Povlačenje za osvežavanje uvek proverava</string>
     <string name="settings_auto_updates_download">Preuzmi automatski</string>
     <string name="settings_auto_updates_download_description">Proverava ažuriranja kada se Morphe otvori i preuzima ažuriranja zakrpa putem bilo koje mreže</string>
     <string name="settings_auto_updates_wifi_only">Preuzimaj samo putem Wi-Fi mreže</string>
@@ -999,6 +1032,8 @@ Zakrpe nisu pogođene: omogućite zakrpe predizdanja za svaki izvor na listi izv
     <string name="settings_advanced_update_interval_battery_warning">Provere u pozadini možda neće raditi pouzdano na uređajima koji ograničavaju aplikacije u pozadini, kao što su Xiaomi, Huawei, Samsung i OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Dozvoli eksterne okidače</string>
     <string name="settings_advanced_external_batch_patch_description">Omogućava automatizovanim aplikacijama da pokreću grupno zakrpljivanje</string>
+    <string name="settings_appearance_games_button">Dugme „Igre”</string>
+    <string name="settings_appearance_games_button_description">Prikazuje dugme za mini-igre tokom instalacije zakrpa i na rezultatu</string>
     <string name="external_batch_patch_title">Pokreni masovno zakrpljivanje?</string>
     <string name="external_batch_patch_description">%s želi da Morphe zakrpi i instalira aplikacije</string>
     <string name="external_batch_patch_trust_caller">Uvek dozvoli ovu aplikaciju</string>
@@ -1055,7 +1090,6 @@ Zakrpe nisu pogođene: omogućite zakrpe predizdanja za svaki izvor na listi izv
     <string name="settings_advanced_patch_options_expert_mode_notice">U naprednom načinu opcije patchiranja će biti dostupne tokom procesa patchiranja</string>
     <string name="settings_advanced_patch_options_loading">Učitavanje opcija patchiranja…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Čekajte dok se patch izvor ne ažurira</string>
-    <string name="settings_advanced_patch_options_load_error">Nije uspelo učitavanje opcija zakrpe</string>
     <string name="settings_advanced_patch_options_no_available">Nema dostupnih opcija za ovu zakrpu</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Prilagođeno brendiranje</string>
@@ -1152,20 +1186,20 @@ Dimenzije slika moraju biti sledeće:
     <string name="installer_status_shizuku_unsupported">Instalirana verzija Shizuku nije podržana</string>
     <string name="installer_action_open_shizuku">Otvori Shizuku</string>
     <string name="installer_hint_generic">Instalacija nije uspjela. Pokušajte ponovo ili prebacite na različitog instalera</string>
-    <string name="installer_hint_conflict">Druga aplikacija sa istim imenom paketa je već instalirana. Deinstalirajte je prije nastavka</string>
     <string name="installer_hint_conflict_system">Sistemska aplikacija sa ovim imenom paketa je instalirana, a sistemske aplikacije se ne mogu deinstalirati. Patch-ujte je pod sopstvenim imenom paketa ili je montirajte pomoću root-a</string>
-    <string name="installer_hint_conflict_elsewhere">Kopija ove aplikacije sa drugačijim potpisom je instalirana u drugom profilu, kao što je poslovni profil ili privatni prostor. Može biti i jedna koja je deinstalirana, ali su njeni podaci zadržani. Uklonite tu kopiju da biste nastavili</string>
+    <string name="installer_hint_conflict_elsewhere">Kopija ove aplikacije sa drugačijim potpisom je instalirana za drugog korisnika ovog uređaja ili u drugom profilu, kao što je poslovni profil ili privatni prostor. To takođe može biti aplikacija koja je deinstalirana uz zadržavanje podataka. Uklonite tu kopiju da biste nastavili</string>
     <string name="installer_hint_conflict_permissions">Ove aplikacije dele dozvole sa ovom aplikacijom i imaju drugačiji potpis: %s. Deinstalirajte ih ili patch-ujte ovu aplikaciju pod sopstvenim imenom paketa</string>
-    <string name="installer_hint_conflict_permissions_unremovable">Ove aplikacije dele dozvole sa ovom aplikacijom i imaju različite potpise: %s. Neke se ne mogu deinstalirati odavde, pa patched-ujte ovu aplikaciju pod sopstvenim nazivom paketa</string>
+    <string name="installer_hint_conflict_permissions_unremovable">Ove aplikacije dele dozvole sa ovom aplikacijom i imaju različite potpise: %s. Neke se ne mogu deinstalirati odavde, pa zakrpite ovu aplikaciju pod sopstvenim nazivom paketa</string>
     <string name="installer_confirm_notification_title">Potvrdite instalaciju</string>
     <string name="installer_confirm_notification_text">Dodirnite da biste završili instalaciju zakrpljene aplikacije.</string>
     <string name="installer_reopen">Otvori instalater</string>
     <string name="installer_external_launched">Otvaranje %s…</string>
     <string name="installer_external_timeout">%s nije potvrdio instalaciju. Proverite drugu aplikaciju i pokušajte ponovo</string>
     <string name="installer_external_success">%s je prijavio uspešnu instalaciju</string>
-    <string name="installer_unavailable_title">%s nedostupan</string>
+    <string name="installer_unavailable_badge">Instalater nije dostupan</string>
     <string name="installer_unavailable_message">Vaš preferirani instalera (%s) je trenutno nedostupan. Moguće je ispraviti problem i pokušati ponovo ili koristiti standardni instalera</string>
-    <string name="installer_unavailable_shizuku_hint">Uvjerite se da je Shizuku pokrenut i da je dozvola dodijeljena ovoj aplikaciji</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Možete ponoviti instalaciju</string>
     <string name="installer_choose_another">Izaberite drugi instalater</string>
     <string name="installer_play_store_warning_title">Instalirati kao Play Store?</string>
     <string name="installer_play_store_warning_message">Zakrpljena aplikacija će biti zabeležena kao instalirana iz Google Play Store-a. Ovo može pomoći uslugama kao što je Android Auto da je prepoznaju kao Play Store aplikaciju, ali to nije zagarantovano za svaku aplikaciju ili uređaj. Ponašanje može varirati u zavisnosti od verzije Androida, ROM-a, marke uređaja i specifičnih provera aplikacije</string>
@@ -1199,7 +1233,6 @@ Dimenzije slika moraju biti sledeće:
     <string name="installer_shizuku_status_supported">Podržan</string>
     <string name="installer_shizuku_status_running">Radi</string>
     <string name="installer_shizuku_status_permission">Dozvola</string>
-    <string name="installer_shizuku_status_mode">Mod</string>
     <string name="installer_shizuku_status_provider">Pružalac</string>
     <string name="installer_shizuku_status_granted">Odobreno</string>
     <string name="installer_shizuku_status_missing">Nedostaje</string>
@@ -1237,30 +1270,38 @@ Detalji: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Ključ za potpisivanje</string>
     <string name="settings_system_signing_key_description">Pravi rezervne kopije ili vraća ključ koji potpisuje zakrpljene aplikacije</string>
-    <string name="settings_system_signing_key_dialog_description">Svaka aplikacija koju Morphe zakrpi potpisana je ovim ključem. Sačuvajte kopiju: bez njega, zakrpljene aplikacije se mogu ažurirati samo nakon deinstalacije.</string>
     <string name="settings_system_signing_key_missing">Morphe ga kreira pri vašoj prvoj zakrpi.</string>
     <string name="settings_system_signing_key_created">Kreirano %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 otisak</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Rezervisano %s</string>
+    <string name="settings_system_signing_key_not_copied">Još uvek nema kopije u evidenciji. Izvezite ključ i čuvajte ga na sigurnom: bez njega, zakrpljene aplikacije se mogu ažurirati samo nakon njihovog deinstaliranja</string>
+    <string name="settings_system_signing_key_apps">Potpisano ovim ključem</string>
+    <string name="settings_system_signing_key_other_apps">Potpisano drugim ključem</string>
+    <string name="settings_system_signing_key_other_apps_hint">Ove aplikacije se mogu ažurirati samo ključem kojim su potpisane. Uvezite taj ključ ili prvo deinstalirajte aplikacije, čime će se izbrisati njihovi podaci</string>
+    <string name="settings_system_signing_key_replace_title">Zameniti ključ za potpisivanje?</string>
+    <string name="settings_system_signing_key_replace_message">Trenutni ključ nema sačuvanu kopiju. Nakon zamene, on će biti trajno uklonjen, a aplikacije potpisane njime može se ažurirati tek nakon deinstalacije. Prvo ga izvezite kako biste sačuvali kopiju</string>
+    <string name="settings_system_signing_key_replace">Zameni</string>
     <string name="settings_system_backup_appearance_description">Tema, boje i jezik</string>
     <string name="settings_system_backup_home_description">Grupe, skrivene aplikacije, sortiranje i prekidači</string>
     <string name="settings_system_backup_patching">Zakrpljivanje i instaliranje</string>
     <string name="settings_system_backup_patching_description">Instalater, zakrpljivač i sačuvani APK-ovi</string>
     <string name="settings_system_backup_updates_description">Preliminarne verzije i provere ažuriranja</string>
-    <string name="settings_system_backup_sources_description">Prilagođeni izvori i GitHub token</string>
+    <string name="settings_system_backup_sources_description">Prilagođeni izvori i pristupni tokeni</string>
     <string name="settings_system_backup_patch_selections_description">Izabrane zakrpe za svaku aplikaciju</string>
     <string name="settings_system_backup_signing_key_note">Rezervna kopija ključa za potpisivanje pravi se posebno.</string>
     <string name="settings_system_import_keystore_dialog_title">Unesite akreditive keystore-a</string>
-    <string name="settings_system_import_keystore_dialog_description">Morate unijeti podacima o keystore-u za njegovo uvođenje</string>
+    <string name="settings_system_import_keystore_dialog_description">Moraćete da unesete akreditive skladišta ključeva da biste ga uvezli</string>
     <string name="settings_system_import_keystore_dialog_alias_field">Korisničko ime (alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">Lozinka </string>
     <string name="settings_system_import_keystore_wrong_credentials">Netačni akreditivi za keystore</string>
-    <string name="settings_system_import_keystore_success">Kejtore uvezeno</string>
+    <string name="settings_system_import_keystore_success">Keystore uvezen</string>
     <string name="settings_system_import_keystore_failed">Uvoz keystore-a nije uspeo</string>
     <string name="settings_system_export_keystore_success">Keystore izvezen</string>
     <string name="settings_system_export_keystore_failed">Nije uspelo izvozivanje skladišta ključeva</string>
     <string name="settings_system_show_password_field">Prikaži lozinku</string>
     <string name="settings_system_hide_password_field">Sakrij lozinku</string>
-    <string name="settings_system_morphe_settings">Morphe podešavanja</string>
+    <string name="settings_system_settings_backup">Rezervna kopija podešavanja</string>
     <string name="settings_system_import_manager_settings_description">Pravi backup i vraća vaše podešavanje aplikacije Morphe</string>
     <string name="settings_system_export_manager_settings_title">Izvoz podešavanja Morphea</string>
     <string name="settings_system_export_manager_settings_description">Čuva podešavanja koja odaberete u datoteku</string>
@@ -1289,7 +1330,7 @@ Detalji: %2$s"</string>
     <string name="settings_system_import_selections_mode_title">Uvoz izbora paketa</string>
     <string name="settings_system_import_selections_mode_description">Izaberite kako da se primene uvezeni izbori i opcije zakrpe</string>
     <string name="import_mode_replace_title">Zameni postojeće</string>
-    <string name="import_mode_replace_description">Tačno uporedi sa rezervnom kopijom. Stavke koje nedostaju u rezervnoj kopiji biće uklonjene</string>
+    <string name="import_mode_replace_description">Tačno odgovara rezervnoj kopiji. Stavke koje nedostaju u rezervnoj kopiji biće uklonjene</string>
     <string name="import_mode_merge_title">Spoji sa postojećim</string>
     <string name="import_mode_merge_description">Dodaj nedostajuće stavke iz rezervne kopije. Postojeće stavke ostaju nepromenjene</string>
     <string name="settings_system_export_manager_settings_fail">Nije uspelo izvoženje podešavanja Morphe-a: %s</string>
@@ -1315,7 +1356,7 @@ Detalji: %2$s"</string>
     <string name="settings_system_storage_free">%1$s slobodno</string>
     <string name="settings_system_storage_saved_apks">Sačuvani APK-ovi</string>
     <string name="settings_system_storage_caches">Keš memorije</string>
-    <string name="settings_system_storage_keystore_title">Keš ključeva za potpisivanje</string>
+    <string name="settings_system_storage_keystore_title">Skladište ključeva za potpisivanje</string>
     <string name="settings_system_storage_app_data_title">Podaci aplikacije</string>
     <string name="settings_system_storage_patch_bundles_title">Paketi zakrpa</string>
     <string name="settings_system_storage_http_cache_title">Keš mreže</string>
@@ -1342,7 +1383,7 @@ Detalji: %2$s"</string>
     <!-- Settings - System Tab - Storage Management - Patched APKs Management -->
     <string name="settings_system_patched_apks_title">Zakrpljeni APK-ovi</string>
     <string name="settings_system_patched_apks_empty">Još nema sačuvanih zakrpljenih APK-ova</string>
-    <string name="settings_system_patched_apks_delete_title">Da li zaista želite da obrišete ovaj patcheirani APK?</string>
+    <string name="settings_system_patched_apks_delete_title">Obrisati zakrpljeni APK?</string>
     <string name="settings_system_patched_apks_deleted">Zakrpljeni APK je obrisan</string>
     <string name="settings_system_patched_apks_delete_all_title">Brisati sve popravljene APK-ove?</string>
     <!-- Settings - System Tab - Storage Management - Original APKs Management -->
@@ -1448,12 +1489,11 @@ Detalji: %2$s"</string>
     <string name="contributor_commits_search">Pretražite njihove commit-ove na GitHub-u</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Podrška</string>
-    <string name="supporters_description">Prisutni na Open Collective</string>
     <string name="supporters_become">Postanite podržavač</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">I još %s osoba</string>
     <string name="people_unavailable">Nije moguće učitati listu</string>
-    <string name="opensource_licenses">Open-source licence</string>
+    <string name="opensource_licenses">Licence otvorenog koda</string>
     <string name="opensource_licenses_description">Knjižnice na kojima je Morphe izgrađen</string>
     <string name="opensource_licenses_search">Pretraži biblioteke i licence</string>
     <!-- Easter egg offered after seven taps on the version in the About dialog -->
@@ -1495,11 +1535,9 @@ Detalji: %2$s"</string>
     <string name="filter">Filter</string>
     <string name="group">Grupa</string>
     <string name="reset">Poništi</string>
-    <string name="reset_all">Poništi sve</string>
+    <string name="reset_all">Resetuj sve</string>
     <string name="apply">Primeni</string>
-    <string name="confirm">Potvrdi</string>
     <string name="warning">Upozorenje</string>
-    <string name="error_">Greška</string>
     <string name="failed">Neuspešno</string>
     <string name="canceled">Otkaženo</string>
     <string name="ready">Spreman</string>
@@ -1643,10 +1681,10 @@ Detalji: %2$s"</string>
     <string name="changelog_show_less">Prikaži manje</string>
     <string name="no_network_toast">Nema dostupne mrežne veze</string>
     <string name="download_waiting_for_network">Čekanje mreže</string>
-    <string name="update_available">Dostupno je ažuriranje</string>
-    <string name="ready_to_install_update">Spremno za instaliranje ažuriranja</string>
     <string name="update_completed">Ažuriranje instalirano</string>
     <string name="install_update_manager_failed">Neuspešno instaliranje ažuriranja</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Instalirani Morphe je potpisan različitim ključem, pa Android ne može da ga ažurira. Napravite rezervnu kopiju u %1$s, deinstalirajte ga, a zatim instalirajte novu verziju sa %2$s</string>
     <string name="installing_manager_update">Instaliranje ažuriranja…</string>
     <string name="installing_manager_update_hint">Morphe će se zatvoriti da bi završio ažuriranje</string>
     <string name="downloading_manager_update">Preuzimanje ažuriranja…</string>
@@ -1669,6 +1707,7 @@ Detalji: %2$s"</string>
     <string name="onboarding_signing_key_desc">Napravi rezervnu kopiju ključa kojim potpisuješ zakrpljene aplikacije. Bez njega, one se mogu ažurirati samo nakon deinstalacije</string>
     <string name="onboarding_swipe_title">Gestovi prevlačenja</string>
     <string name="onboarding_swipe_desc">Prevučite prstom udesno na kartici aplikacije da biste videli dostupne zakrpe. Prevučite prstom ulevo da biste sakrili karticu sa početnog ekrana.</string>
+    <string name="onboarding_swipe_custom_desc">Prevucite karticu aplikacije za brze akcije. Izaberite šta svaki smer radi u Podešavanjima, pod Izgledom</string>
     <string name="onboarding_settings_desc">Prilagodite Morphe: izgled, napredne opcije i sistemske alate.</string>
     <string name="onboarding_sources_patches_desc">Dodirnite da biste videli sve zakrpe dostupne iz ovog izvora.</string>
     <string name="onboarding_sources_version_desc">Dodirnite verziju da biste videli kompletan spisak izmena za ovaj izvor.</string>

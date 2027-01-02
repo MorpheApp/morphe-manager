@@ -5,9 +5,14 @@
         <item quantity="one">%s потребител</item>
         <item quantity="other">%s потребители</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s спонсор в Open Collective</item>
+        <item quantity="other">%s спонсора в Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
-        <item quantity="one">+%s коммит</item>
+        <item quantity="one">+%s комит</item>
         <item quantity="other">+%s комита</item>
     </plurals>
     <plurals name="patch_count">
@@ -20,8 +25,8 @@
     </plurals>
     <!-- Subtitle of the open-source licenses page: how many libraries it lists -->
     <plurals name="library_count">
-        <item quantity="one">Библиотеката <b>%s</b></item>
-        <item quantity="other">Библиотеки <b>%s</b></item>
+        <item quantity="one">Библиотеката %s</item>
+        <item quantity="other">Библиотеки %s</item>
     </plurals>
     <plurals name="option_count">
         <item quantity="one">%s пач опция</item>
@@ -42,13 +47,18 @@
         <item quantity="one">Добавете %s източник</item>
         <item quantity="other">Добавете %s източника</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Източници на кръпки за %s приложение</item>
-        <item quantity="other">Източници на кръпки за %s приложения</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Източникът %s не можа да бъде актуализиран</item>
+        <item quantity="other">Източниците %s не можаха да бъдат актуализирани</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">Източникът %s е скрит за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Поправяне на източници\", за да го върнете</item>
-        <item quantity="other">Източниците %s са скрити за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Поправяне на източници\", за да ги върнете</item>
+        <item quantity="one">Източникът %s е скрит за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Източници на пачове\", за да го върнете</item>
+        <item quantity="other">Източниците %s са скрити за това приложение. Изберете приложението на раздела \"Приложения\" и отворете \"Източници на пачове\", за да ги върнете</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s избран пач е създаден за други версии на приложението и може да не работи</item>
+        <item quantity="other">%s избрани патча са създадени за други версии на приложението и могат да не работят</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s източник е скрит. Докоснете, за да се покаже</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s комплект</item>
         <item quantity="other">%s комплекта</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s пакет</item>
-        <item quantity="other">%s пакети</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Изпълнен %s пач</item>
@@ -94,6 +100,14 @@
         <item quantity="one">Деинсталиране на %s приложение?</item>
         <item quantity="other">Деинсталиране на %s приложения?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Изтрито %s приложение</item>
+        <item quantity="other">Изтрити %s приложения</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Да се изтрие ли %s приложение?</item>
+        <item quantity="other">Да се изтрият ли %s приложения?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s приложение е готово за поправяне</item>
         <item quantity="other">%s приложения са готови за поправяне</item>
@@ -117,7 +131,7 @@
         <item quantity="other">%s приложения в опашката</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
-        <item quantity="one">%s скрита известие, докоснете, за да я покажете</item>
+        <item quantity="one">%s скрито известие, докоснете, за да го покажете</item>
         <item quantity="other">%s скрити известия, докоснете, за да ги покажете</item>
     </plurals>
     <plurals name="repatch_available_count">
@@ -142,12 +156,12 @@
         <item quantity="other">%s инсталирани източници</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
-        <item quantity="one">%s скриин</item>
-        <item quantity="other">%s скриине</item>
+        <item quantity="one">%s скрито приложение</item>
+        <item quantity="other">%s скрити приложения</item>
     </plurals>
     <plurals name="home_apps_shown_count">
-        <item quantity="one">%s скриен</item>
-        <item quantity="other">%s скриени</item>
+        <item quantity="one">%s показано приложение</item>
+        <item quantity="other">%s показани приложения</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
         <item quantity="one">Покажи пак %s приложение?</item>
@@ -163,7 +177,7 @@
     </plurals>
     <plurals name="expert_mode_selected_count">
         <item quantity="one">%s избран</item>
-        <item quantity="other">%s избран</item>
+        <item quantity="other">%s избрани</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
         <item quantity="one">Копиран е %s пач от избрания пакет</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s промяна</item>
         <item quantity="other">%s промени</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s от %2$s приложения</item>
+        <item quantity="other">%1$s от %2$s приложения</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d ново</item>
         <item quantity="other">%1$s · %2$d нови</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s нова версия</item>
-        <item quantity="other">%s нови версии</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s нова версия от %2$s</item>
+        <item quantity="other">%1$s нови версии от %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d връзка е активирана</item>

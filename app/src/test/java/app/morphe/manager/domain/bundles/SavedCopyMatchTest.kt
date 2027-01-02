@@ -12,7 +12,7 @@ import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-/** The APK dialog leads with the saved copy only when it is what the user would go looking for. */
+/** The APK screen leads with the saved copy only when it is what the user would go looking for. */
 class SavedCopyMatchTest {
 
     @Test

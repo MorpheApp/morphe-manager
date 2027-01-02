@@ -25,31 +25,27 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import app.morphe.manager.R
-import kotlinx.coroutines.delay
-import kotlin.time.Duration.Companion.milliseconds
 
-/** How long a [PulsingLogoIndicator] asked to wait holds back, longer than a load read from disk. */
-private val APPEAR_DELAY = 300.milliseconds
+/** Size of a [PulsingLogoIndicator] in a panel or a section, where a page's own would push the rest away. */
+val CompactLogoSize = 96.dp
+
+/** Size of the logo where it has the screen to itself. */
+val FullLogoSize = 180.dp
 
 /**
  * Branded loading animation that pulses the Morphe logo icon.
  * Use instead of [androidx.compose.material3.CircularProgressIndicator] for in-app loading states.
  *
- * @param delayed Holds the logo back briefly, so a load that finishes at once never flashes it
+ * @param delayed Holds the logo back until the load lasts, see [rememberLoadLasts].
  */
 @Composable
 fun PulsingLogoIndicator(
     modifier: Modifier = Modifier,
-    size: Dp = 180.dp,
+    size: Dp = FullLogoSize,
     contentDescription: String? = null,
     delayed: Boolean = false
 ) {
-    var appeared by remember { mutableStateOf(!delayed) }
-    if (!appeared) {
-        LaunchedEffect(Unit) {
-            delay(APPEAR_DELAY)
-            appeared = true
-        }
+    if (delayed && !rememberLoadLasts()) {
         Spacer(modifier.size(size))
         return
     }
@@ -95,8 +91,8 @@ fun PulsingLogoIndicator(
 }
 
 /**
- * [PulsingLogoIndicator] with a centered caption below the logo, describing the operation running
- * behind a full-screen overlay. [subtitle] names what it runs on and [counter] how far along it is.
+ * [PulsingLogoIndicator] with a centered caption below the logo, describing the operation under way.
+ * [subtitle] names what it runs on and [counter] how far along it is.
  */
 @Composable
 fun PulsingLogoWithCaption(
@@ -104,7 +100,7 @@ fun PulsingLogoWithCaption(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     counter: String? = null,
-    size: Dp = 180.dp,
+    size: Dp = FullLogoSize,
     spacing: Dp = 20.dp
 ) {
     Column(

@@ -15,7 +15,7 @@ import kotlin.test.assertEquals
 
 /**
  * The rule the queue merges a saved selection with by, which decides what a plan patches with
- * without ever asking. It has to answer exactly as the expert dialog does, or the same app comes
+ * without ever asking. It has to answer exactly as the expert screen does, or the same app comes
  * out of the queue patched differently than it would have been from the home screen.
  */
 class SelectionMergeTest {
@@ -67,7 +67,7 @@ class SelectionMergeTest {
 }
 
 /**
- * Bringing a saved selection up to date with the patches added since. The expert dialog and the
+ * Bringing a saved selection up to date with the patches added since. The expert screen and the
  * queue both resolve a selection through this, so a source that contributes nothing to a run has
  * to come out of it the same way in either.
  */
@@ -83,14 +83,18 @@ class MergeNewlyAddedTest {
         options = null
     )
 
-    private fun bundle(uid: Int, vararg patches: PatchInfo) = PatchBundleInfo.Scoped(
+    private fun bundle(
+        uid: Int,
+        vararg patches: PatchInfo,
+        incompatible: List<PatchInfo> = emptyList()
+    ) = PatchBundleInfo.Scoped(
         name = "Source $uid",
         version = null,
         uid = uid,
         enabled = true,
-        patches = patches.toList(),
-        compatible = emptyList(),
-        incompatible = emptyList(),
+        patches = patches.toList() + incompatible,
+        compatible = patches.toList(),
+        incompatible = incompatible,
         universal = emptyList()
     )
 
@@ -99,8 +103,9 @@ class MergeNewlyAddedTest {
     private fun merge(
         bundles: List<PatchBundleInfo.Scoped>,
         validated: PatchSelection,
-        known: Map<Int, Set<String>?> = mapOf(1 to setOf("Old"))
-    ) = mergeNewlyAdded(bundles, validated, { known[it] }, installer, architecture)
+        known: Map<Int, Set<String>?> = mapOf(1 to setOf("Old")),
+        allowIncompatible: Boolean = false
+    ) = mergeNewlyAdded(bundles, validated, { known[it] }, installer, architecture, allowIncompatible)
 
     @Test
     fun `a patch added since the selection was saved joins it`() {
@@ -108,6 +113,30 @@ class MergeNewlyAddedTest {
             mapOf(1 to setOf("Old", "New")),
             merge(listOf(source), mapOf(1 to setOf("Old")))
         )
+    }
+
+    @Test
+    fun `an added patch for another app version joins only a run that reaches it`() {
+        val split = bundle(
+            1,
+            patch("Old", include = true),
+            incompatible = listOf(patch("Other version", include = true))
+        )
+        val saved = mapOf(1 to setOf("Old"))
+
+        assertEquals(saved, merge(listOf(split), saved))
+        assertEquals(
+            mapOf(1 to setOf("Old", "Other version")),
+            merge(listOf(split), saved, allowIncompatible = true)
+        )
+    }
+
+    @Test
+    fun `a saved patch for another app version stays selected`() {
+        val split = bundle(1, patch("Old", include = true), incompatible = listOf(patch("Picked", include = true)))
+        val saved = mapOf(1 to setOf("Old", "Picked"))
+
+        assertEquals(saved, merge(listOf(split), saved, known = saved))
     }
 
     @Test
@@ -143,7 +172,7 @@ class MergeNewlyAddedTest {
 
     @Test
     fun `a source the run leaves out keeps the selection made from it`() {
-        // What the expert dialog relies on to offer a hidden source back with its patches intact
+        // What the expert screen relies on to offer a hidden source back with its patches intact
         assertEquals(
             mapOf(2 to setOf("Kept")),
             merge(bundles = emptyList(), validated = mapOf(2 to setOf("Kept")))
@@ -250,8 +279,34 @@ class PatchesToKeepTest {
     }
 }
 
+/** What a run records as seen, which decides whether a patch reads as new to the next one. */
+class PatchesSeenTest {
+    private val carried = setOf("Any version", "Other version")
+
+    private fun seen(
+        selected: Set<String> = setOf("Any version"),
+        known: Set<String>? = null,
+        savedUnseen: Boolean = false
+    ) = patchesSeen(carried, leftOut = setOf("Other version"), selected, known, savedUnseen)
+
+    @Test
+    fun `a patch the run left out waits for its version`() = assertEquals(setOf("Any version"), seen())
+
+    @Test
+    fun `a patch left out stays seen once it was, or was picked by hand`() {
+        assertEquals(carried, seen(known = carried))
+        assertEquals(carried, seen(selected = carried))
+    }
+
+    @Test
+    fun `everything counts as seen where nothing was taken or no snapshot was kept`() {
+        assertEquals(carried, seen(selected = emptySet()))
+        assertEquals(carried, seen(savedUnseen = true))
+    }
+}
+
 /**
- * What the expert dialog marks as new and lists as no longer offered. Both lean on the seen-patch
+ * What the expert screen marks as new and lists as no longer offered. Both lean on the seen-patch
  * snapshot, so a patch the user turned off is not new and one long gone is not dropped twice.
  */
 class PatchChangesTest {
@@ -269,7 +324,7 @@ class PatchChangesTest {
         uid = uid,
         enabled = true,
         patches = names.map(::patch),
-        compatible = emptyList(),
+        compatible = names.map(::patch),
         incompatible = emptyList(),
         universal = emptyList()
     )
@@ -282,7 +337,7 @@ class PatchChangesTest {
         val validated = saved.mapValues { [uid, names] ->
             names intersect bundles.first { it.uid == uid }.patches.mapTo(mutableSetOf()) { it.name }
         }
-        return patchChangesSince(bundles, saved, validated) { known[it] }
+        return patchChangesSince(bundles, saved, validated, { known[it] }, allowIncompatible = false)
     }
 
     @Test
@@ -317,6 +372,21 @@ class PatchChangesTest {
                 bundles = listOf(bundle(1, "New name")),
                 saved = mapOf(1 to setOf("Old name")),
                 known = mapOf(1 to setOf("Old name"))
+            )
+        )
+    }
+
+    @Test
+    fun `an added patch for another app version is not marked as new`() {
+        val other = patch("Other version")
+        val source = bundle(1, "Kept").let { it.copy(patches = it.patches + other, incompatible = listOf(other)) }
+
+        assertEquals(
+            PatchChanges(),
+            changes(
+                bundles = listOf(source),
+                saved = mapOf(1 to setOf("Kept")),
+                known = mapOf(1 to setOf("Kept"))
             )
         )
     }

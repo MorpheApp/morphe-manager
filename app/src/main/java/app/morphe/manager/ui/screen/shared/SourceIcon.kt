@@ -30,6 +30,7 @@ import app.morphe.manager.R
 import app.morphe.manager.domain.bundles.BundleSourceType
 import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.avatarUrls
+import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.awaitsDownload
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.isMorpheSource
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -40,27 +41,18 @@ private const val BUNDLE_GLYPH_FRACTION = 0.55f
 /** How far a switched off source's icon fades back. */
 internal const val DISABLED_SOURCE_ALPHA = 0.7f
 
-/**
- * Badge naming where a source comes from: bundled with the manager, a link, or a file.
- *
- * @param accentColor Color of the card the badge sits on, the surrounding one by default, see
- *   [LocalAccent]. Null for the neutral badge.
- */
+/** Badge naming where a source comes from: bundled with the manager, a link, or a file. */
 @Composable
-fun BundleTypeBadge(
-    type: BundleSourceType,
-    modifier: Modifier = Modifier,
-    accentColor: Color? = LocalAccent.current
-) {
+fun BundleTypeBadge(type: BundleSourceType, modifier: Modifier = Modifier) {
     val text = when (type) {
         BundleSourceType.PreInstalled -> stringResource(R.string.sources_dialog_preinstalled)
         BundleSourceType.Remote -> stringResource(R.string.sources_dialog_remote)
         BundleSourceType.Local -> stringResource(R.string.sources_dialog_local)
     }
-    AppAccentBadge(text = text, modifier = modifier, accentColor = accentColor)
+    AppAccentBadge(text = text, modifier = modifier)
 }
 
-/** Icon a source's origin goes by, shared by the dialog adding a source and the card listing it. */
+/** Icon a source's origin goes by, shared by the panel adding a source and the card listing it. */
 val BundleSourceType.icon: ImageVector
     get() = when (this) {
         BundleSourceType.PreInstalled -> MaterialSymbols.Rounded.Verified
@@ -83,7 +75,7 @@ fun BundleIcon(
     val isMorpheSource = bundle.isMorpheSource
     val hasMetadataError = metadataFetchError != null
     val hasBundleError = bundle.state is PatchBundleSource.State.Failed
-    val isMissing = bundle.state is PatchBundleSource.State.Missing
+    val isMissing = bundle.state is PatchBundleSource.State.Missing && !bundle.awaitsDownload(metadataFetchError)
 
     // Kept apart from the card under it, which a source's problem fills with the same container
     val animatedColor by animateColorAsState(

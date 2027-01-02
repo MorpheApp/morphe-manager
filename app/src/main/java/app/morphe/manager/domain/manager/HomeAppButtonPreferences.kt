@@ -15,7 +15,6 @@ import app.morphe.manager.util.enumByNameOrNull
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.serialization.Serializable
 
@@ -72,34 +71,35 @@ class HomeAppButtonPreferences(context: Context) {
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    private val _hiddenPackages = MutableStateFlow(loadHiddenPackages())
-    val hiddenPackages: StateFlow<Set<String>> = _hiddenPackages.asStateFlow()
+    val hiddenPackages: StateFlow<Set<String>>
+        field = MutableStateFlow(loadHiddenPackages())
 
-    private val _customOrder = MutableStateFlow(loadCustomOrder())
-    val customOrder: StateFlow<List<String>> = _customOrder.asStateFlow()
+    val customOrder: StateFlow<List<String>>
+        field = MutableStateFlow(loadCustomOrder())
 
-    private val _sourceOrders = MutableStateFlow(loadSourceOrders())
-    val sourceOrders: StateFlow<Map<Int, List<String>>> = _sourceOrders.asStateFlow()
+    /** Ids of the cards in each source's group, as the user arranged them. */
+    val sourceOrders: StateFlow<Map<Int, List<String>>>
+        field = MutableStateFlow(loadSourceOrders())
 
-    private val _sortMode = MutableStateFlow(loadSortMode())
-    val sortMode: StateFlow<HomeAppSortMode> = _sortMode.asStateFlow()
+    val sortMode: StateFlow<HomeAppSortMode>
+        field = MutableStateFlow(loadSortMode())
 
     /**
      * Name of the status filter last picked for the home list, kept as a raw name since the
      * filter itself lives with the UI. Left out of [exportState], so a restored backup never
      * opens on a trimmed list.
      */
-    private val _filterMode = MutableStateFlow(prefs.getString(KEY_FILTER_MODE, null))
-    val filterMode: StateFlow<String?> = _filterMode.asStateFlow()
+    val filterMode: StateFlow<String?>
+        field = MutableStateFlow(prefs.getString(KEY_FILTER_MODE, null))
 
     /** The user's own categories, whose items are the ids of the app cards. */
     val categories = CategoryStore(prefs)
 
-    private val _categoryViewMode = MutableStateFlow(loadCategoryViewMode())
-    val categoryViewMode: StateFlow<HomeAppCategoryViewMode> = _categoryViewMode.asStateFlow()
+    val categoryViewMode: StateFlow<HomeAppCategoryViewMode>
+        field = MutableStateFlow(loadCategoryViewMode())
 
-    private val _expandedSourceGroups = MutableStateFlow(loadExpandedSourceGroups())
-    val expandedSourceGroups: StateFlow<Set<Int>> = _expandedSourceGroups.asStateFlow()
+    val expandedSourceGroups: StateFlow<Set<Int>>
+        field = MutableStateFlow(loadExpandedSourceGroups())
 
     /**
      * The supported version each app was told to stop offering, keyed by the package the sources
@@ -132,10 +132,10 @@ class HomeAppButtonPreferences(context: Context) {
         return prefs.getString(KEY_SOURCE_ORDERS, null).persistedLines()
             .mapNotNull { parts ->
                 val uid = parts.getOrNull(0)?.toIntOrNull() ?: return@mapNotNull null
-                val packageNames = parts.drop(1)
+                val cardIds = parts.drop(1)
                     .filter { it.isNotBlank() }
                     .distinct()
-                if (packageNames.isEmpty()) null else uid to packageNames
+                if (cardIds.isEmpty()) null else uid to cardIds
             }
             .toMap()
     }
@@ -151,13 +151,13 @@ class HomeAppButtonPreferences(context: Context) {
     }
 
     fun hide(packageName: String) {
-        val current = _hiddenPackages.value.toMutableSet()
+        val current = hiddenPackages.value.toMutableSet()
         current.add(packageName)
         saveHiddenPackages(current)
     }
 
     fun unhide(packageName: String) {
-        val current = _hiddenPackages.value.toMutableSet()
+        val current = hiddenPackages.value.toMutableSet()
         current.remove(packageName)
         saveHiddenPackages(current)
     }
@@ -183,13 +183,13 @@ class HomeAppButtonPreferences(context: Context) {
      * one value is held for a package, so whatever comes after it is offered as usual.
      */
     private inner class IgnoredPerPackage(private val key: String) {
-        private val _values = MutableStateFlow(load())
-        val values: StateFlow<Map<String, String>> = _values.asStateFlow()
+        val values: StateFlow<Map<String, String>>
+            field = MutableStateFlow(load())
 
         fun ignore(packageName: String, value: String) =
-            save(_values.value + (packageName.sanitizePersistedField() to value.sanitizePersistedField()))
+            save(values.value + (packageName.sanitizePersistedField() to value.sanitizePersistedField()))
 
-        fun stopIgnoring(packageName: String) = save(_values.value - packageName)
+        fun stopIgnoring(packageName: String) = save(values.value - packageName)
 
         private fun load(): Map<String, String> {
             return prefs.getString(key, null).persistedLines()
@@ -210,7 +210,7 @@ class HomeAppButtonPreferences(context: Context) {
                     }
                 )
             }
-            _values.value = values
+            this.values.value = values
         }
     }
 
@@ -219,8 +219,8 @@ class HomeAppButtonPreferences(context: Context) {
             putString(KEY_CUSTOM_ORDER, packageNames.joinToString("\n"))
             putString(KEY_SORT_MODE, HomeAppSortMode.MANUAL.name)
         }
-        _customOrder.value = packageNames
-        _sortMode.value = HomeAppSortMode.MANUAL
+        customOrder.value = packageNames
+        sortMode.value = HomeAppSortMode.MANUAL
     }
 
     fun resetOrder() {
@@ -228,30 +228,30 @@ class HomeAppButtonPreferences(context: Context) {
             remove(KEY_CUSTOM_ORDER)
             putString(KEY_SORT_MODE, HomeAppSortMode.MANUAL.name)
         }
-        _customOrder.value = emptyList()
-        _sortMode.value = HomeAppSortMode.MANUAL
+        customOrder.value = emptyList()
+        sortMode.value = HomeAppSortMode.MANUAL
     }
 
-    fun saveSourceOrder(sourceUid: Int, packageNames: List<String>) {
-        val current = _sourceOrders.value.toMutableMap()
-        val cleanPackageNames = packageNames.filter { it.isNotBlank() }.distinct()
-        if (cleanPackageNames.isEmpty()) {
+    fun saveSourceOrder(sourceUid: Int, cardIds: List<String>) {
+        val current = sourceOrders.value.toMutableMap()
+        val cleanCardIds = cardIds.filter { it.isNotBlank() }.distinct()
+        if (cleanCardIds.isEmpty()) {
             current.remove(sourceUid)
         } else {
-            current[sourceUid] = cleanPackageNames
+            current[sourceUid] = cleanCardIds
         }
         saveSourceOrders(current)
     }
 
     fun resetSourceOrder(sourceUid: Int) {
-        val current = _sourceOrders.value.toMutableMap()
+        val current = sourceOrders.value.toMutableMap()
         current.remove(sourceUid)
         saveSourceOrders(current)
     }
 
     fun setSortMode(mode: HomeAppSortMode) {
         prefs.edit { putString(KEY_SORT_MODE, mode.name) }
-        _sortMode.value = mode
+        sortMode.value = mode
     }
 
     /** Persist the home list filter by its enum [name], or drop it when [name] is null. */
@@ -259,12 +259,12 @@ class HomeAppButtonPreferences(context: Context) {
         prefs.edit {
             if (name == null) remove(KEY_FILTER_MODE) else putString(KEY_FILTER_MODE, name)
         }
-        _filterMode.value = name
+        filterMode.value = name
     }
 
     fun setCategoryViewMode(mode: HomeAppCategoryViewMode) {
         prefs.edit { putString(KEY_CATEGORY_VIEW_MODE, mode.name) }
-        _categoryViewMode.value = mode
+        categoryViewMode.value = mode
     }
 
     /**
@@ -273,7 +273,7 @@ class HomeAppButtonPreferences(context: Context) {
      */
     fun toggleSourceGroupCollapsed(sourceUid: Int) {
         if (sourceUid == DEFAULT_SOURCE_UID) return
-        val current = _expandedSourceGroups.value.toMutableSet()
+        val current = expandedSourceGroups.value.toMutableSet()
         if (!current.add(sourceUid)) {
             current.remove(sourceUid)
         }
@@ -284,13 +284,13 @@ class HomeAppButtonPreferences(context: Context) {
     fun exportState(): HomeAppButtonSnapshot {
         val category = categories.state.value
         return HomeAppButtonSnapshot(
-            hiddenPackages = _hiddenPackages.value,
-            customOrder = _customOrder.value,
-            sortMode = _sortMode.value.name,
+            hiddenPackages = hiddenPackages.value,
+            customOrder = customOrder.value,
+            sortMode = sortMode.value.name,
             categories = category.categories,
             assignments = category.assignments,
             uncategorizedCollapsed = category.uncategorizedCollapsed,
-            categoryViewMode = _categoryViewMode.value.name
+            categoryViewMode = categoryViewMode.value.name
         )
     }
 
@@ -305,10 +305,10 @@ class HomeAppButtonPreferences(context: Context) {
             snapshot.sortMode?.let { putString(KEY_SORT_MODE, it) }
             snapshot.categoryViewMode?.let { putString(KEY_CATEGORY_VIEW_MODE, it) }
         }
-        snapshot.hiddenPackages?.let { _hiddenPackages.value = it }
-        snapshot.customOrder?.let { _customOrder.value = it }
-        snapshot.sortMode?.let { _sortMode.value = HomeAppSortMode.fromPreference(it) }
-        snapshot.categoryViewMode?.let { _categoryViewMode.value = HomeAppCategoryViewMode.fromPreference(it) }
+        snapshot.hiddenPackages?.let { hiddenPackages.value = it }
+        snapshot.customOrder?.let { customOrder.value = it }
+        snapshot.sortMode?.let { sortMode.value = HomeAppSortMode.fromPreference(it) }
+        snapshot.categoryViewMode?.let { categoryViewMode.value = HomeAppCategoryViewMode.fromPreference(it) }
 
         val current = categories.state.value
         categories.replace(
@@ -324,7 +324,7 @@ class HomeAppButtonPreferences(context: Context) {
         prefs.edit {
             putStringSet(KEY_HIDDEN, packages)
         }
-        _hiddenPackages.value = packages
+        hiddenPackages.value = packages
     }
 
     private fun loadCategoryViewMode(): HomeAppCategoryViewMode =
@@ -341,12 +341,12 @@ class HomeAppButtonPreferences(context: Context) {
         prefs.edit {
             putStringSet(KEY_EXPANDED_SOURCE_GROUPS, cleanSourceUids.mapTo(mutableSetOf()) { it.toString() })
         }
-        _expandedSourceGroups.value = cleanSourceUids
+        expandedSourceGroups.value = cleanSourceUids
     }
 
     private fun saveSourceOrders(sourceOrders: Map<Int, List<String>>) {
         val cleanSourceOrders = sourceOrders
-            .mapValues { [_, packageNames] -> packageNames.filter { it.isNotBlank() }.distinct() }
+            .mapValues { [_, cardIds] -> cardIds.filter { it.isNotBlank() }.distinct() }
             .filterValues { it.isNotEmpty() }
         prefs.edit {
             if (cleanSourceOrders.isEmpty()) {
@@ -354,15 +354,15 @@ class HomeAppButtonPreferences(context: Context) {
             } else {
                 putString(
                     KEY_SOURCE_ORDERS,
-                    cleanSourceOrders.entries.joinToString("\n") { [uid, packageNames] ->
-                        persistedLine(uid.toString(), *packageNames.map { it.sanitizePersistedField() }.toTypedArray())
+                    cleanSourceOrders.entries.joinToString("\n") { [uid, cardIds] ->
+                        persistedLine(uid.toString(), *cardIds.map { it.sanitizePersistedField() }.toTypedArray())
                     }
                 )
             }
             putString(KEY_SORT_MODE, HomeAppSortMode.MANUAL.name)
         }
-        _sourceOrders.value = cleanSourceOrders
-        _sortMode.value = HomeAppSortMode.MANUAL
+        this.sourceOrders.value = cleanSourceOrders
+        sortMode.value = HomeAppSortMode.MANUAL
     }
 
     companion object {

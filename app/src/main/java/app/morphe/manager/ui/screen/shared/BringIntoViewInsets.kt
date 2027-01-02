@@ -5,7 +5,6 @@
 
 package app.morphe.manager.ui.screen.shared
 
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.runtime.Composable
@@ -26,7 +25,6 @@ import androidx.compose.ui.unit.dp
  * the list's own sets them aside: a dialog over it with [WithoutBringIntoViewInsets], a text field's
  * line with [TextFieldLine].
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun ProvideBringIntoViewInsets(
     top: Dp,
@@ -53,7 +51,6 @@ fun ProvideBringIntoViewInsets(
  * Leaves the insets of [ProvideBringIntoViewInsets] out of what scrolls within [content], which is
  * not the list they belong to, such as a dialog over the list.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun WithoutBringIntoViewInsets(content: @Composable () -> Unit) {
     val spec = LocalBringIntoViewSpec.current
@@ -67,7 +64,6 @@ fun WithoutBringIntoViewInsets(content: @Composable () -> Unit) {
  * already there, and hand what it could not scroll on to what scrolls around it: a pager would take
  * that and turn to the page beside. The insets of a list the field sits in go with it.
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TextFieldLine(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalBringIntoViewSpec provides StayPutBringIntoViewSpec, content = content)

@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">ຕິດຕັ້ງເວີຊັນທີ່ບໍ່ໄດ້ປັບແກ້ໄຂ</string>
     <string name="home_app_status_newer_version">ອັບເດດເປັນ %s</string>
     <string name="home_app_status_newer_patches">ແພັດຊ໌ໃໝ່</string>
+    <string name="home_app_status_mount_hidden">Patch ຖືກເຊື່ອງໄວ້ຈາກແອັບ</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ທີວີ</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">ມີອັບເດດ Morphe</string>
     <string name="home_update_available_subtitle">ມີເວີຊັນໃໝ່ພ້ອມຕິດຕັ້ງ</string>
+    <string name="home_whats_new_subtitle">ແຕະເພື່ອເບິ່ງສິ່ງໃໝ່ໆ</string>
+    <string name="home_manager_update_failed_subtitle">ແຕະເພື່ອເບິ່ງວ່າເກີດຂໍ້ຜິດພາດຫຍັງ</string>
     <string name="home_blocked_source_title">ພົບແຫຼ່ງຊຸດແພດທີ່ຖືກບລັອກ</string>
     <string name="home_blocked_source_subtitle">ແຕະເພື່ອກວດສອບ ແລະລຶບອອກ</string>
     <string name="home_metadata_errors_title">ບາງແຫຼ່ງຊຸດແພດບໍ່ສາມາດໃຊ້ໄດ້</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">ແຕະເພື່ອດາວໂຫລດ</string>
     <string name="home_repatch_available_subtitle">ແພັດໃໝ່ ຫຼື ເວີຊັນຂອງແອັບໃໝ່</string>
     <string name="home_repatch_available_add_subtitle">ແຕະເພື່ອເພີ່ມເຂົ້າໃນຄິວ</string>
+    <string name="home_update_incomplete">ການອັບເດດບໍ່ສຳເລັດ</string>
     <string name="home_update_error">ອັບເດດລົ້ມເຫຼວ</string>
     <string name="home_update_error_subtitle">ມີບາງຢ່າງຜິດພາດໃນຂະນະອັບເດດແຫຼ່ງຂໍ້ມູນ</string>
     <string name="home_updating_sources">ກຳລັງອັບເດດແຫຼ່ງຂໍ້ມູນ…</string>
@@ -77,7 +81,7 @@
     <string name="list_sort_name_asc">ຊື່ (A–Z)</string>
     <string name="list_sort_name_desc">ຊື່ (Z–A)</string>
     <string name="home_app_filter_all">ທັງໝົດ</string>
-    <string name="home_app_filter_not_patched">ບໍ່ໄດ້ປັດຊ້ອນ</string>
+    <string name="home_app_filter_not_patched">ຍັງບໍ່ໄດ້ Patch</string>
     <string name="home_app_filter_installed_not_patched">ຕິດຕັ້ງແລ້ວ, ແຕ່ບໍ່ໄດ້ປັບປຸງ</string>
     <string name="home_app_filter_clones">ຕົວໂຄລນ</string>
     <string name="home_app_grouping_none">ບໍ່ມີ</string>
@@ -189,7 +193,7 @@
     <string name="sources_management_export_patches_failed">ສົ່ງອອກໄຟລ໌ patches ບໍ່ສຳເລັດ</string>
     <string name="sources_management_failed_to_open_url">ເປີດ URL ລົ້ມເຫຼວ</string>
     <string name="sources_apps">ແອັບ</string>
-    <string name="sources_apps_description">ແອັບທີ່ຖືກໝາຍແມ່ນມາຈາກແຫຼ່ງນີ້. ແຕະແອັບເພື່ອເອົາມັນອອກ ຫຼື ນຳມັນກັບຄືນມາ, ປັດມັນເພື່ອເບິ່ງການປັບປຸງຂອງມັນ. ແອັບທີ່ບໍ່ມີແຫຼ່ງທີ່ມາຈະອອກຈາກໜ້າຈໍຫຼັກ, ຍົກເວັ້ນວ່າທ່ານໄດ້ປັບປຸງມັນ</string>
+    <string name="sources_apps_description">ແອັບທີ່ຖືກໝາຍແມ່ນມາຈາກແຫຼ່ງນີ້. ແອັບທີ່ບໍ່ມີແຫຼ່ງທີ່ມາມັນຈະຫາຍໄປຈາກໜ້າຈໍຫຼັກ, ນອກຈາກວ່າທ່ານຈະ patch ມັນ</string>
     <string name="sources_apps_brought">ນຳເຂົ້າມາໂດຍແຫຼ່ງຂໍ້ມູນນີ້</string>
     <string name="sources_apps_left_out">ຖືກຍົກເວັ້ນອອກຈາກແຫຼ່ງຂໍ້ມູນນີ້</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -220,6 +224,7 @@
     <string name="sources_management_metadata_unavailable_hint">ບໍ່ສາມາດກວດສອບເວີຊັນຫຼ້າສຸດໄດ້. ການປັບປຸງດ້ວຍຊຸດທີ່ຕິດຕັ້ງໄວ້ຍັງຄົງໃຊ້ງານໄດ້, ແລະ ການກວດສອບການອັບເດດຄັ້ງຕໍ່ໄປຈະພະຍາຍາມອີກຄັ້ງ</string>
     <string name="sources_management_metadata_unavailable_hint_missing">ບໍ່ສາມາດດາວໂຫຼດຊຸດແພດໄດ້. URL ແຫຼ່ງຂໍ້ມູນອາດບໍ່ຖືກຕ້ອງ ຫຼືໄຟລ໌ບໍ່ມີຢູ່</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">ບໍ່ສາມາດດາວໂຫຼດຊຸດແພັດໄດ້. URL ຕົ້ນທາງອາດຈະບໍ່ຖືກຕ້ອງ ຫຼື ໄຟລ໌ບໍ່ມີຢູ່. ແຕະເພື່ອປ່ຽນມັນ</string>
+    <string name="sources_management_awaits_download_hint">ຊຸດ patch ຍັງບໍ່ໄດ້ຖືກດາວໂຫຼດ. ແຕະເພື່ອດາວໂຫຼດ</string>
     <string name="sources_management_outdated_manager_badge">ອັບເດດ Morphe</string>
     <string name="sources_management_outdated_manager_hint">ແຫຼ່ງນີ້ຖືກສ້າງມາສຳລັບ patcher %1$s, ແຕ່ Morphe %2$s ປະກອບມີ patcher %3$s. ກະລຸນາອັບເດດ Morphe ເພື່ອໃຊ້ງານ</string>
     <string name="sources_management_held_back_badge">ຢຸດເຮັດວຽກ</string>
@@ -270,7 +275,8 @@
     <string name="sources_signing_key_changed_local">ໄຟລ໌ບໍ່ໄດ້ຖືກລົງນາມດ້ວຍຄີທີ່ແຫຼ່ງນີ້ເຄີຍໃຊ້ມາກ່ອນ. ເພື່ອໃຫ້ຄວາມໄວ້ວາງໃຈມັນ, ໃຫ້ລຶບແຫຼ່ງອອກ ແລະ ເພີ່ມໄຟລ໌ອີກຄັ້ງ</string>
     <string name="sources_release_incomplete_named">\'%s\' ບໍ່ໄດ້ຖືກອັບເດດ ເພາະວ່າເວີຊັນຫຼ້າສຸດຂອງມັນບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້</string>
     <string name="sources_release_incomplete_local">ໄຟລ໌ນີ້ບໍ່ມີ patch ທີ່ Morphe ສາມາດໂຫຼດໄດ້. ມັນອາດຈະຖືກສ້າງຂຶ້ນໂດຍບໍ່ມີການຮອງຮັບ Android</string>
-    <string name="sources_signing_key_trust_title">ເຊື່ອໝັ້ນຄີໃໝ່ຫຼືບໍ່?</string>
+    <string name="sources_signing_key_changed">ຄີລົງລາຍມືໄດ້ປ່ຽນແປງ</string>
+    <string name="sources_signing_key_missing">ເວີຊັນປ່ອຍບໍ່ໄດ້ລົງລາຍມື</string>
     <string name="sources_signing_key_trust_message">ເວີຊັນຫຼ້າສຸດຖືກລົງນາມດ້ວຍຄີທີ່ແຕກຕ່າງ. ບໍ່ວ່າຈະເປັນເພາະຜູ້ພັດທະນາໄດ້ປ່ຽນຄີຂອງພວກເຂົາ ຫຼື ມີບາງຄົນເຜີຍແຜ່ເວີຊັນນີ້. ໃຫ້ເຊື່ອໝັ້ນມັນສະເພາະໃນກໍລະນີທີ່ຜູ້ພັດທະນາໄດ້ແຈ້ງຄີໃໝ່ເທົ່ານັ້ນ</string>
     <string name="sources_signing_key_trust_message_unsigned">ເວີຊັນຫຼ້າສຸດບໍ່ໄດ້ຖືກລົງນາມ. ບໍ່ວ່າຈະເປັນເພາະຜູ້ພັດທະນາຢຸດການລົງນາມໃນເວີຊັນຕ່າງໆ ຫຼື ມີບາງຄົນເຜີຍແຜ່ເວີຊັນນີ້. ໃຫ້ເຊື່ອໝັ້ນມັນສະເພາະໃນກໍລະນີທີ່ຜູ້ພັດທະນາໄດ້ແຈ້ງໃຫ້ຊາບເທົ່ານັ້ນ</string>
     <string name="sources_signing_key_trusted">ຄີທີ່ເຊື່ອໝັ້ນໄດ້</string>
@@ -345,8 +351,6 @@
     <string name="home_download_instructions_copy_link">ຄັດລອກລິ້ງ</string>
     <string name="home_download_instructions_link_copied">ຄັດລອກລິ້ງແລ້ວ</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">ເລືອກ APK ຂອງ %s</string>
     <string name="home_file_picker_prompt_where">ປົກກະຕິແລ້ວ ເບົາເຊີຈະບັນທຶກມັນໄວ້ໃນໂຟນເດີ Download</string>
     <string name="home_file_picker_prompt_open_apk">ເປີດໄຟລ໌ APK</string>
     <string name="home_recommended_version">ເວີຊັນທີ່ແນະນຳ</string>
@@ -376,9 +380,9 @@
     <string name="expert_mode_reset_to_default_done">ນຳໃຊ້ຊຸດແພດທີ່ແນະນຳແລ້ວ</string>
     <string name="expert_mode_selected_count">ເລືອກແລ້ວ %1$s ຈາກ %2$s</string>
     <!-- Which build of an app with builds for several devices the patches are for, such as TV or Wear OS -->
-    <string name="expert_mode_form_factor">ສຳລັບບਿਲ୍ %s</string>
+    <string name="expert_mode_form_factor">ສຳລັບເວີຊັນ %s</string>
     <!-- The same for the phone build, named as a common noun rather than by its mark -->
-    <string name="expert_mode_form_factor_mobile">ສຳລັບບਿਲ୍ໂທລະສັບ</string>
+    <string name="expert_mode_form_factor_mobile">ສຳລັບເວີຊັນໂທລະສັບ</string>
     <string name="expert_mode_saved_selection">ການເລືອກທີ່ບັນທຶກໄວ້</string>
     <string name="expert_mode_restore_saved_done">ກູ້ຄືນການເລືອກທີ່ບັນທຶກໄວ້ແລ້ວ</string>
     <string name="expert_mode_copy_from_bundle_no_patches">ບໍ່ມີ patch ທີ່ກົງກັນໃນ bundle ນີ້</string>
@@ -389,9 +393,13 @@
     <string name="expert_mode_universal_patches">ຊຸດແພດສາກົນ</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">ເວີຊັນທີ່ເຂົ້າກັນໄດ້</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">ຍົກເລີກການເລືອກພວກມັນ</string>
     <string name="expert_mode_new_patches">ໃໝ່</string>
     <string name="expert_mode_options_customized">ປັບແຕ່ງແລ້ວ</string>
     <string name="expert_mode_patch_required_by_installer">ຈຳເປັນສຳລັບເປົ້າໝາຍການຕິດຕັ້ງທີ່ເລືອກ</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">ນຳໃຊ້ຢ່າງໃດກໍຕາມ, ຕ້ອງການໂດຍ %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">ບໍ່ມີໃຫ້ໃຊ້ສຳລັບເປົ້າໝາຍການຕິດຕັ້ງທີ່ເລືອກ</string>
     <string name="expert_mode_patch_unavailable_for_architecture">ຕ້ອງມີ APK ທີ່ສ້າງຂຶ້ນສຳລັບ %s</string>
     <string name="expert_mode_multiple_sources_warning_title">ເລືອກຫຼາຍແຫຼ່ງຊຸດແພດ</string>
@@ -411,21 +419,21 @@
 
 ສຳລັບຜົນລັບທີ່ດີທີ່ສຸດ, ແອັບນີ້ແນະນຳໃຫ້ແພດ &lt;b&gt;APK ເຕັມ&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">ເລືອກ APK ອື່ນ</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">ດາວໂຫຼດ APK ອື່ນ</string>
     <string name="home_foreign_abi_warning_title">APK ສຳລັບອຸປະກອນອື່ນ</string>
     <string name="home_foreign_abi_warning_message">"APK ນີ້ມີພຽງແຕ່ native code ສຳລັບ &lt;b&gt;%1$s&lt;/b&gt;, ເຊິ່ງອຸປະກອນນີ້ (&lt;b&gt;%2$s&lt;/b&gt;) ບໍ່ສາມາດໃຊ້ງານໄດ້.
 
 ແອັບທີ່ຖືກ patch ຈະບໍ່ສາມາດຕິດຕັ້ງໄດ້ທີ່ນີ້. ກະລຸນາເລືອກ APK ທີ່ສ້າງຂຶ້ນສຳລັບອຸປະກອນນີ້ແທນ"</string>
     <string name="home_dialog_unsupported_version_experimental_label">ທົດລອງ</string>
     <string name="home_dialog_unsupported_version_experimental_description">ເວີຊັນນີ້ມີການຮອງຮັບແບບທົດລອງ ແລະອາດບໍ່ຄົງທີ່ ຫຼືບໍ່ສົມບູນ</string>
-    <string name="morphe_experimental_app_version_dialog_title">ທ່ານຕ້ອງການທົດລອງບໍ? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"ເວີຊັນນີ້ຂອງ &lt;b&gt;%s&lt;/b&gt; ມີການຮອງຮັບແບບທົດລອງໃນໄລຍະເລີ່ມຕົ້ນ.
 
 🔧 ອາດຈະມີການເຮັດວຽກຂອງແອັບທີ່ຜິດປົກກະຕິ ຫຼື ບັກທີ່ຍັງບໍ່ທັນຮູ້ສາເຫດ ໃນຂະນະທີ່ກຳລັງປັບປຸງ patch ໃຫ້ເໝາະສົມກັບເວີຊັນຂອງແອັບນີ້"</string>
-    <string name="home_dialog_unsupported_version_dialog_title">ເວີຊັນບໍ່ຮອງຮັບ</string>
+    <string name="home_dialog_unsupported_version_dialog_title">ເວີຊັນທີ່ບໍ່ຮອງຮັບ</string>
     <string name="home_dialog_unsupported_version_dialog_description">APK ນີ້ບໍ່ແມ່ນເວີຊັນແອັບທີ່ແນະນຳ. ການດຳເນີນການຕໍ່ໄປອາດເຮັດໃຫ້ແອັບໃຊ້ບໍ່ໄດ້</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">ດຳເນີນການຕໍ່ໄປ</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">ເວີຊັນທີ່ເຂົ້າກັນໄດ້:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">ບໍ່ຮອງຮັບ</string>
     <string name="home_version_copy">ຄັດລອກເວີຊັນ</string>
     <string name="home_version_copied">ຄັດລອກເວີຊັນແລ້ວ</string>
@@ -434,8 +442,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">ນີ້ແມ່ນບິວດ໌ທີ່ແຕກຕ່າງຂອງເວີຊັນດຽວກັນ. ຊຸດແພດຕ້ອງການບິວດ໌ສະເພາະ</string>
     <string name="home_dialog_wrong_package_title">ເລືອກແພັກເກັດຜິດ</string>
     <string name="home_dialog_wrong_package_description">APK ທີ່ເລືອກບໍ່ແມ່ນສຳລັບແອັບພລິເຄຊັນທີ່ທ່ານຕັ້ງໃຈຈະແພດ</string>
-    <string name="home_dialog_expected_package">ແພັກເກັດທີ່ຄາດຫວັງ:</string>
-    <string name="home_dialog_selected_package">ແພັກເກັດທີ່ເລືອກ:</string>
+    <string name="home_dialog_expected_package">ແພັກເກດທີ່ຄາດໄວ້</string>
+    <string name="home_dialog_selected_package">ແພັກເກດທີ່ເລືອກ</string>
     <string name="home_outdated_patches_dialog_title">ຊຸດແພດອາດລ້າສະໄໝ</string>
     <string name="home_outdated_patches_dialog_message">ມີ Patch ທີ່ໃໝ່ກວ່າ ແຕ່ຍັງບໍ່ທັນໄດ້ດາວໂຫລດ</string>
     <string name="home_outdated_patches_dialog_warning">ການແພດດ້ວຍຊຸດແພດທີ່ລ້າສະໄໝອາດເຮັດໃຫ້ແອັບເສຍຫາຍ</string>
@@ -472,11 +480,9 @@
     <string name="adaptive_icon_select_image">ເລືອກຮູບພາບ</string>
     <string name="adaptive_icon_change_image">ປ່ຽນຮູບພາບ</string>
     <string name="image_load_failed">ບໍ່ສາມາດໂຫຼດຮູບພາບນີ້ໄດ້</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">ໄອຄອນ Launcher</string>
     <string name="adaptive_icon_gesture_hint">ລາກເພື່ອຍ້າຍ, ບີບເພື່ອປ່ຽນຂະໜາດ</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">ຕົວຢ່າງ</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">ມາດຕະຖານ</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -495,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">ຕັດຈາກສ່ວນທີ່ເຫັນຂອງຮູບພາບ ແລະ ປັບຂະໜາດໃຫ້ຄືກັບໄອຄອນແຖບສະຖານະອື່ນໆ, ບໍ່ວ່າໄຟລ໌ຈະມີຂອບເຂດເທົ່າໃດກໍຕາມ. ປັບມັນດ້ວຍແຖບເລື່ອນພາຍໃຕ້ການເບິ່ງຕົວຢ່າງ. Android ຈະສະແດງມັນເປັນສີດຽວ.</string>
     <string name="adaptive_icon_guide_monochrome_title">ໄອຄອນຕາມຮູບແບບ</string>
     <string name="adaptive_icon_guide_monochrome_body">ຕັດຈາກຮູບພາບທີ່ມີຕຳແໜ່ງ ແລະ ຂະໜາດດຽວກັນກັບໄອຄອນ Launcher. ໃນ Android 13 ແລະ ເວີຊັນທີ່ໃໝ່ກວ່າ, Launcher ທີ່ເປີດໃຊ້ໄອຄອນຕາມຮູບແບບ ຈະປ່ຽນສີຂອງມັນຕາມວໍລເປເປີ.</string>
-    <string name="notification_icon_preview">ການແຈ້ງເຕືອນ</string>
     <!-- Header Creator -->
     <string name="header_creator_create">ສ້າງສ່ວນຫົວທີ່ກຳນົດເອງ</string>
-    <string name="header_creator_light_theme">ສ່ວນຫົວຊຸດຮູບແບບສະຫວ່າງ</string>
-    <string name="header_creator_dark_theme">ສ່ວນຫົວຊຸດຮູບແບບມືດ</string>
     <string name="header_creator_success">ສ້າງສ່ວນຫົວສຳເລັດ</string>
     <string name="header_creator_failed">ສ້າງສ່ວນຫົວລົ້ມເຫຼວ</string>
     <string name="header_creator_guide">ຄູ່ມືການສ້າງສ່ວນຫົວ</string>
@@ -515,6 +518,7 @@
     <string name="batch_patch_planning">ກຳລັງກຽມຄິວ…</string>
     <string name="batch_patch_preparing_next">ກຳລັງກຽມແອັບຖັດໄປ…</string>
     <string name="batch_patch_progress_counter">ກຳລັງປັບປຸງ %1$s ຈາກ %2$s</string>
+    <string name="batch_patch_stopped_title">ຢຸດການ patch ແລ້ວ</string>
     <string name="batch_patch_summary">ແພັດຊ໌ແລ້ວ %1$s, ຜິດພາດ %2$s, ຂ້າມ %3$s</string>
     <string name="batch_patch_saved_hint">ບັນທຶກ APK ທີ່ແປງແລ້ວ. ຕິດຕັ້ງພວກມັນຕອນນີ້ ຫຼື ພາຍຫຼັງຈາກໜ້າຈໍຫຼັກ</string>
     <string name="batch_patch_not_kept_hint">APK ທີ່ແປງແລ້ວຈະບໍ່ຖືກເກັບໄວ້. ກະລຸນາຕິດຕັ້ງ ຫຼື ສົ່ງອອກພວກມັນກ່ອນປິດໜ້າຈໍນີ້</string>
@@ -558,6 +562,9 @@
     <string name="batch_patch_in_progress">ການ patch ແບບກຸ່ມກຳລັງດຳເນີນການຢູ່</string>
     <string name="batch_patch_nothing_outdated">ທຸກແອັບທີ່ patch ແລ້ວແມ່ນເປັນເວີຊັນຫຼ້າສຸດ</string>
     <string name="batch_queue_add_action">ເພີ່ມເຂົ້າໃນຄິວ</string>
+    <string name="batch_queue_app_added">%s ຖືກເພີ່ມເຂົ້າໃນຄິວແລ້ວ</string>
+    <string name="batch_queue_app_already_added">%s ຢູ່ໃນຄິວແລ້ວ</string>
+    <string name="batch_queue_finished_unseen">ກວດສອບຄິວທີ່ສຳເລັດກ່ອນ, ຈາກນັ້ນຈຶ່ງເພີ່ມແອັບໃໝ່</string>
     <string name="batch_queue_pending_subtitle">ແຕະເພື່ອທົບທວນ ແລະ ເລີ່ມຕົ້ນ</string>
     <string name="batch_queue_clear_title">ລ້າງຄິວບໍ?</string>
     <string name="batch_queue_clear_description">ແອັບທັງໝົດຈະຖືກລຶບອອກຈາກຄິວ</string>
@@ -572,6 +579,7 @@
     <string name="home_app_info_uninstall_title">ຖອນການຕິດຕັ້ງແອັບນີ້ບໍ່?</string>
     <string name="home_app_info_uninstall_removes_data">ແອັບ ແລະ ຂໍ້ມູນຂອງມັນຈະຖືກລຶບອອກຈາກອຸປະກອນນີ້</string>
     <string name="batch_uninstall_confirm_body">ແອັບທີ່ຖືກເລືອກຈະຖືກລຶບອອກຈາກອຸປະກອນຂອງທ່ານຢ່າງຖາວອນ</string>
+    <string name="batch_delete_confirm_body">ແອັບທີ່ຍັງຢູ່ໃນອຸປະກອນນີ້ຈະຖືກຖອນການຕິດຕັ້ງພ້ອມກັບຂໍ້ມູນຂອງພວກມັນ. ໄຟລ໌ APK ຕົ້ນສະບັບ ແລະ ໄຟລ໌ທີ່ຖືກ patch ທີ່ບັນທຶກໄວ້ກໍ່ຈະຖືກລຶບອອກເຊັ່ນກັນ</string>
     <string name="home_app_info_remove_app_warning">ອັນນີ້ຈະລຶບຖາວອນ:</string>
     <string name="home_app_info_delete_item_database">ລາຍການໃນຖານຂໍ້ມູນ</string>
     <string name="home_app_info_delete_item_patched_apk">ໄຟລ໌ APK ທີ່ແພດແລ້ວ</string>
@@ -603,6 +611,8 @@
     <string name="home_app_info_not_patched_description">ເວີຊັນທີ່ບໍ່ມີ Patch ໄດ້ເຂົ້າມາແທນທີ່ເວີຊັນທີ່ Morphe ໄດ້ Patch ໄວ້. ກະລຸນາ Patch ອີກຄັ້ງເພື່ອເອົາພວກມັນກັບຄືນມາ</string>
     <string name="home_app_info_mount_replaced_description">ເວີຊັນອື່ນໄດ້ປ່ຽນແທນແອັບທີ່ຖືກ Mount ໄວ້, ດັ່ງນັ້ນການປັບປຸງຈຶ່ງບໍ່ມີຜົນອີກຕໍ່ໄປ. ການ Restore ຈະນຳເອົາເວີຊັນທີ່ປັບປຸງແລ້ວກັບຄືນມາ</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play ໄດ້ອັບເດດແອັບທີ່ຖືກ Mount ໄວ້, ດັ່ງນັ້ນການປັບປຸງຈຶ່ງບໍ່ມີຜົນອີກຕໍ່ໄປ. ການ Restore ຈະນຳເອົາເວີຊັນທີ່ປັບປຸງແລ້ວກັບຄືນມາ. ໃຫ້ປິດການອັບເດດອັດຕະໂນມັດສຳລັບແອັບນີ້ໃນ Google Play ເພື່ອຮັກສາການປັບປຸງໄວ້</string>
+    <string name="home_app_info_mount_hidden">ແອັບຖືກ mount ແລ້ວ ແຕ່ເຮັດວຽກໂດຍບໍ່ມີ patch, ເນື່ອງຈາກວ່າມັນບໍ່ເຫັນ mount. ໃຫ້ເລີ່ມການເຮັດວຽກຂອງແອັບໃໝ່. ຖ້າບັນຫານີ້ຍັງຄົງຢູ່, ໃຫ້ປິດການ unmounting ໂມດູນ ຫຼື ການເຊື່ອງສຳລັບແອັບນີ້ໃນ root manager ຂອງທ່ານ</string>
+    <string name="home_app_info_mount_hidden_by_nomount">ແອັບຖືກ mount ແລ້ວ ແຕ່ເປີດຂຶ້ນມາໂດຍບໍ່ມີ patch, ເນື່ອງຈາກວ່າມັນຢູ່ໃນລາຍການຍົກເວັ້ນຂອງ NoMount. ໃຫ້ເອົາມັນອອກຈາກລາຍການ, ຈາກນັ້ນເລີ່ມການເຮັດວຽກຂອງແອັບໃໝ່</string>
     <string name="app_links_title">ລິ້ງເວັບໄຊທີ່ຮອງຮັບ</string>
     <string name="app_links_description">ໃນ Android 12+, ລິ້ງທີ່ໄປຫາໂດເມນທີ່ຮອງຮັບຈະເປີດໃນບຣາວເຊີຂອງທ່ານໂດຍເລີ່ມຕົ້ນ ນອກຈາກຈະໄດ້ຮັບການອະນຸມັດ</string>
     <string name="app_links_unverified_banner_title">ລິ້ງເວັບບໍ່ໄດ້ຮັບການຢືນຢັນ</string>
@@ -640,6 +650,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">ຖືກຖາມໃນຂະນະທີ່ %1$s ຖືກຕັ້ງຄ່າເປັນ %2$s. ໂໝດການແພັດບໍ່ສາມາດປ່ຽນແປງໄດ້ຫຼັງຈາກການແພັດ</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">ແອັບກຳລັງຖືກປັບປຸງແລ້ວ</string>
     <string name="patcher_error_copied">ສຳເນົາຂໍ້ຜິດພາດໃສ່ຄລິບບອດແລ້ວ</string>
     <string name="patcher_error_log">ບັນທຶກຂໍ້ຜິດພາດ</string>
     <string name="patcher_error_technical">ລາຍລະອຽດດ້ານເຕັກນິກ</string>
@@ -698,10 +709,11 @@
     <string name="patcher_split_step_writing">ກຳລັງຂຽນ APK ທີ່ຮວມແລ້ວ</string>
     <string name="patcher_split_step_finalizing">ກຳລັງສຳເລັດ APK ທີ່ຮວມແລ້ວ</string>
     <string name="patcher_conflict_title">ຊຸດແພັກເກັດຂັດກັນ</string>
-    <string name="patcher_conflict_subtitle">ທ່ານຕ້ອງຖອນການຕິດຕັ້ງເວີຊັນທີ່ມີຢູ່ກ່ອນ</string>
-    <string name="patcher_conflict_unremovable_subtitle">ເວີຊັນທີ່ມີຢູ່ບໍ່ສາມາດຖອນການຕິດຕັ້ງຈາກທີ່ນີ້ໄດ້</string>
-    <string name="patcher_conflict_permissions_subtitle">ແອັບອື່ນໆຖືຄອງການອະນຸຍາດທີ່ມັນປະກາດໄວ້</string>
-    <string name="patcher_conflict_hint">ແອັບທີ່ແພດແລ້ວໃຊ້ໃບຮັບຮອງທີ່ແຕກຕ່າງຈາກເວີຊັນທີ່ຕິດຕັ້ງໄວ້. ການຖອນການຕິດຕັ້ງຈະລຶບຂໍ້ມູນແອັບທັງໝົດ</string>
+    <string name="patcher_conflict_hint">ແອັບທີ່ຕິດຕັ້ງຖືກລົງລາຍມືດ້ວຍຄີທີ່ແຕກຕ່າງ, ດັ່ງນັ້ນ Android ຈຶ່ງບໍ່ສາມາດອັບເດດໄດ້. ກະລຸນາຖອນການຕິດຕັ້ງກ່ອນ. ການເຮັດແບບນີ້ຈະລຶບຂໍ້ມູນຂອງແອັບ</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">ແອັບທີ່ຕິດຕັ້ງແລ້ວເບິ່ງຄືວ່າມີການ patch ແລ້ວ, ແຕ່ດ້ວຍຄີການເຊັນທີ່ແຕກຕ່າງກັນ. ເພື່ອຮັກສາຂໍ້ມູນຂອງມັນ, ໃຫ້ນຳເຂົ້າຄີນັ້ນໃນ %1$s ແລະ patch ອີກຄັ້ງ. ຫາກບໍ່ມີຄີ, ໃຫ້ຖອນການຕິດຕັ້ງແອັບກ່ອນ. ການເຮັດແບບນີ້ຈະລຶບຂໍ້ມູນຂອງມັນອອກ</string>
+    <string name="patcher_conflict_newer_hint">Android ບໍ່ສາມາດປ່ຽນແທນແອັບທີ່ຕິດຕັ້ງແລ້ວດ້ວຍເວີຊັນທີ່ເກົ່າກວ່າໄດ້. ໃຫ້ patch ເວີຊັນດຽວກັນ ຫຼື ເວີຊັນທີ່ໃໝ່ກວ່າເພື່ອຮັກສາຂໍ້ມູນຂອງມັນ, ຫຼື ຖອນການຕິດຕັ້ງມັນກ່ອນ</string>
+    <string name="patcher_conflict_key_installed">ຄີທີ່ຕິດຕັ້ງແລ້ວ</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">ຖືກສ້າງຂຶ້ນສຳລັບ %s, ດັ່ງນັ້ນມັນອາດຈະບໍ່ສາມາດເລີ່ມເຮັດວຽກໄດ້ທີ່ນີ້. ບັນທຶກມັນໄວ້ເພື່ອຕິດຕັ້ງໃນອຸປະກອນນັ້ນ</string>
     <string name="patcher_installed_conflict_title">ຕ້ອງຖອນການຕິດຕັ້ງ</string>
@@ -804,6 +816,8 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Patcher ໝົດໜ່ວຍຄວາມຈຳດ້ວຍ heap %1$s MB. ແອັບນີ້ມີຂະໜາດໃຫຍ່ເກີນໄປສຳລັບ patch ທີ່ເລືອກ. ລອງ patch ດ້ວຍແຫຼ່ງ patch ທີ່ໜ້ອຍລົງ, ຫຼື ເລືອກ patch ໃຫ້ໜ້ອຍລົງ</string>
     <string name="install_app_success">ຕິດຕັ້ງສຳເລັດ</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">ແອັບຖືກຕິດຕັ້ງແລ້ວ ແຕ່ Morphe ບໍ່ສາມາດເພີ່ມມັນເຂົ້າໃນແອັບທີ່ຖືກ patch ຂອງທ່ານໄດ້</string>
     <string name="install_app_fail">ຕິດຕັ້ງແອັບລົ້ມເຫຼວ: %s</string>
     <string name="install_ignore_signature">ຕິດຕັ້ງຕໍ່ໄປ</string>
     <string name="install_ignore_signature_description">ຮັກສາຂໍ້ມູນແອັບໄວ້, ແຕ່ຈະເຮັດວຽກໄດ້ກໍ່ຕໍ່ເມື່ອ root module ປິດການກວດສອບລາຍເຊັນຂອງ Android</string>
@@ -858,7 +872,6 @@
     <string name="automatic">ອັດຕະໂນມັດ</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ພາບເຄື່ອນໄຫວພື້ນຫຼັງ</string>
-    <string name="settings_appearance_background_description">ແອນິເມຊັນທີ່ຫຼິ້ນຢູ່ເບື້ອງຫຼັງຂອງໜ້າຈໍແອັບ</string>
     <string name="settings_appearance_background_circles">ວົງກົມ</string>
     <string name="settings_appearance_background_rings">ວົງແຫວນ</string>
     <string name="settings_appearance_background_mesh">ຕາຂ່າຍ</string>
@@ -899,11 +912,20 @@
     <string name="settings_appearance_color_accents_description">ໃຊ້ສີຂອງແຕ່ລະແອັບ ແລະ ແຫຼ່ງທີ່ມາ ແທນທີ່ສີເນັ້ນ</string>
     <string name="settings_appearance_outlines">ເສັ້ນຂອບ</string>
     <string name="settings_appearance_outlines_description">ແຕ້ມເສັ້ນຂອບບາງໆ ອ້ອມຮອບບັດ, ແຜງຄວບຄຸມ ແລະ ປຸ່ມ</string>
+    <string name="settings_appearance_hide_buttons">ເຊື່ອງປຸ່ມໃນຂະນະທີ່ເລື່ອນ</string>
+    <string name="settings_appearance_hide_buttons_description">ຍ້າຍແຖບ ແລະ ປຸ່ມສຳຮອງອອກທາງຂ້າງໃນຂະນະທີ່ທ່ານເລື່ອນລົງ</string>
+    <string name="settings_appearance_glass">ຮູບແບບແກ້ວ</string>
     <string name="settings_appearance_blur">ເບລີ</string>
+    <string name="settings_appearance_glass_solid">ທຶບ</string>
+    <string name="settings_appearance_glass_solid_description">ປິດບັງສິ່ງທີ່ເລື່ອນຢູ່ພາຍໃຕ້ຫົວຂໍ້, ແຖບ ແລະ ແຜງຄວບຄຸມ</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">ຝ້າ</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">ຂອງແຫຼວ</string>
+    <string name="settings_appearance_glass_liquid_description">ດັດສິ່ງທີ່ເລື່ອນຢູ່ພາຍໃຕ້ຫົວຂໍ້, ແຖບ ແລະ ແຜງຄວບຄຸມ ຄືກັບເລນ</string>
     <string name="settings_appearance_blur_description">ເຮັດໃຫ້ສ່ວນທີ່ເລື່ອນລົງລຸ່ມຫົວຂໍ້, ແຖບ ແລະ ແຜງຄວບຄຸມ ມີຄວາມເບລີ</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">ພາສາຂອງແອັບ</string>
-    <string name="settings_appearance_app_language_current">ພາສາປັດຈຸບັນ</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">ແປເນື້ອຫາເປັນ</string>
     <string name="settings_appearance_translation_language_automatic_description">ພາສາຂອງແອັບ, ຫຼື ພາສາຂອງອຸປະກອນ ໃນຂະນະທີ່ແອັບເປັນພາສາອັງກິດ</string>
@@ -911,17 +933,30 @@
     <string name="settings_appearance_translations_info_title">ຄຳແປສຳລັບບາງພາສາອາດຂາດຫາຍ ຫຼືບໍ່ຄົບຖ້ວນ</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">ຂະໜາດຂອງອິນເຕີເຟສ</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">ໜ້າຫຼັກ</string>
-    <string name="settings_appearance_screens">ໜ້າຈໍ</string>
     <string name="settings_appearance_greeting_phrases">ປະໂຫຍກທັກທາຍ</string>
     <string name="settings_appearance_greeting_phrases_subtitle">ສະແດງຂໍ້ຄວາມທັກທາຍ</string>
     <string name="settings_appearance_repatch_notice">ແຈ້ງເຕືອນການແພັດຊ໌ຄືນ</string>
     <string name="settings_appearance_repatch_notice_description">ສະແດງແບນເນີເມື່ອແອັບທີ່ຖືກແພັດສາມາດອັບເດດໄດ້</string>
+    <string name="settings_appearance_swipes">ການປັດບັດ</string>
+    <string name="settings_appearance_swipes_left">ປັດໄປທາງຊ້າຍ</string>
+    <string name="settings_appearance_swipes_right">ປັດໄປທາງຂວາ</string>
+    <string name="home_swipe_none">ບໍ່ມີ</string>
+    <string name="home_swipe_switch_page">ປ່ຽນໜ້າ</string>
+    <string name="home_swipe_patches_description">ສະແດງ patch ທີ່ມີໃຫ້ສຳລັບແອັບ</string>
+    <string name="home_swipe_whats_new_description">ສະແດງບັນທຶກການ patch ຂອງແອັບທີ່ຖືກ patch ແລ້ວ</string>
+    <string name="home_swipe_patch_description">ເລີ່ມການ patch ແອັບ, ຫຼື ສ້າງມັນໃໝ່ຖ້າມັນຖືກ patch ແລ້ວ</string>
+    <string name="home_swipe_queue_description">ເພີ່ມແອັບເຂົ້າໃນຄິວລວມ, ເຊິ່ງຈະລໍຖ້າຢູ່ໜ້າຈໍຫຼັກຈົນກວ່າທ່ານຈະເລີ່ມມັນ</string>
+    <string name="home_swipe_open_description">ເປີດແອັບຖ້າມັນຖືກຕິດຕັ້ງໄວ້</string>
+    <string name="home_swipe_reinstall_description">ຕິດຕັ້ງ APK ທີ່ຖືກ patch ແລະ ບັນທຶກໄວ້ຄືນໃໝ່ ຫຼັງຈາກທີ່ແອັບຖືກຖອນການຕິດຕັ້ງ</string>
+    <string name="home_swipe_sources_description">ເລືອກແຫຼ່ງທີ່ຈະ patch ແອັບ</string>
+    <string name="home_swipe_hide_description">ເຊື່ອງບັດຈາກໜ້າຈໍຫຼັກ</string>
+    <string name="home_swipe_delete_description">ລຶບແອັບທີ່ patched ອອກຈາກອຸປະກອນ ແລະ ຈາກ Morphe</string>
+    <string name="home_swipe_switch_page_description">ປ່ຽນໄປໜ້າຖັດໄປ, ຄືກັບການປັດຂ້າງບັດ</string>
+    <string name="home_swipe_none_description">ໃຫ້ບັດຢູ່ກັບທີ່, ເພື່ອບໍ່ໃຫ້ມີຫຍັງຖືກກະຕຸ້ນໂດຍບັງເອີນ</string>
     <string name="settings_appearance_more_apps_card">ບັດແອັບເພີ່ມເຕີມ</string>
     <string name="settings_appearance_more_apps_card_description">ສະແດງບັດຢູ່ກຸ່ມແອັບ ເຊິ່ງຈະນຳໄປສູ່ການປັບປຸງຈາກຊຸມຊົນ</string>
-    <string name="settings_appearance_games_button">ປຸ່ມເກມ</string>
-    <string name="settings_appearance_games_button_description">ສະແດງປຸ່ມໄປຫາເກມຍ່ອຍໃນຂະນະທີ່ກຳລັງແປັດ ແລະ ໃນໜ້າຜົນລັດ</string>
     <string name="settings_appearance_app_card_colors">ສີຂອງບັດ</string>
     <string name="settings_appearance_app_card_colors_default">ຄ່າເລີ່ມຕົ້ນ</string>
     <string name="settings_appearance_app_card_colors_default_description">ກຳນົດສີໃຫ້ແຕ່ລະແອັບ ແລະ ແຫຼ່ງທີ່ມາຂອງຕົນເອງ</string>
@@ -939,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">ໃຊ້ສີຂອງແຕ່ລະແອັບ ຫຼື ແຫຼ່ງທີ່ມາຢູ່ທີ່ນີ້, ໂດຍຈະປັບສີໃຫ້ເໝາະສົມໂດຍອັດຕະໂນມັດ</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">ໄອຄອນແອັບ</string>
-    <string name="settings_appearance_app_icon_selector_description">ຮູບລັກສະນະຂອງ Morphe ຢູ່ໜ້າຈໍຫຼັກ ແລະ ໃນລີ້ນແອັບຂອງທ່ານ</string>
     <string name="settings_appearance_app_icon_default">ຄ່າເລີ່ມຕົ້ນ</string>
     <string name="settings_appearance_app_icon_light_2">ທ້ອງຟ້າ</string>
     <string name="settings_appearance_app_icon_light_3">ຕາເວັນຕົກ</string>
@@ -977,7 +1011,6 @@
 Patch ຈະບໍ່ໄດ້ຮັບຜົນກະທົບ: ໃຫ້ເປີດໃຊ້ pre-release patches ສຳລັບແຕ່ລະແຫຼ່ງຂໍ້ມູນໃນລາຍຊື່ແຫຼ່ງຂໍ້ມູນ patch"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">ອັບເດດອັດຕະໂນມັດ</string>
-    <string name="settings_auto_updates_description">ສິ່ງທີ່ Morphe ເຮັດກ່ຽວກັບການອັບເດດເມື່ອເປີດແອັບ. ການດຶງລົງເພື່ອຣີເຟຣຊຈະກວດສອບສະເໝີ</string>
     <string name="settings_auto_updates_download">ດາວໂຫລດອັດຕະໂນມັດ</string>
     <string name="settings_auto_updates_download_description">ກວດສອບການອັບເດດເມື່ອເປີດ Morphe ແລະ ດາວໂຫລດການອັບເດດ patch ຜ່ານທຸກເຄືອຂ່າຍ</string>
     <string name="settings_auto_updates_wifi_only">ດາວໂຫລດຜ່ານ Wi-Fi ເທົ່ານັ້ນ</string>
@@ -999,6 +1032,8 @@ Patch ຈະບໍ່ໄດ້ຮັບຜົນກະທົບ: ໃຫ້ເປ
     <string name="settings_advanced_update_interval_battery_warning">ການກວດສອບເບື້ອງຫຼັງອາດຈະເຮັດວຽກບໍ່ໄດ້ຢ່າງໝັ້ນຄົງໃນອຸປະກອນທີ່ຈຳກັດແອັບເບື້ອງຫຼັງ ເຊັ່ນ Xiaomi, Huawei, Samsung ແລະ OnePlus</string>
     <string name="settings_advanced_external_batch_patch">ອະນຸຍາດໃຫ້ມີຕົວກະຕຸ້ນພາຍນອກ</string>
     <string name="settings_advanced_external_batch_patch_description">ອະນຸຍາດໃຫ້ແອັບອັດຕະໂນມັດເລີ່ມການປັບແກ້ແບບກຸ່ມ</string>
+    <string name="settings_appearance_games_button">ປຸ່ມເກມ</string>
+    <string name="settings_appearance_games_button_description">ສະແດງປຸ່ມໄປຫາເກມຍ່ອຍໃນຂະນະທີ່ກຳລັງ patch ແລະ ໃນໜ້າຜົນລັດ</string>
     <string name="external_batch_patch_title">ເລີ່ມຕົ້ນການແພັດແບບກຸ່ມບໍ?</string>
     <string name="external_batch_patch_description">%s ຕ້ອງການໃຫ້ Morphe ແພັດ ແລະ ຕິດຕັ້ງແອັບ</string>
     <string name="external_batch_patch_trust_caller">ອະນຸຍາດແອັບນີ້ສະເໝີ</string>
@@ -1055,7 +1090,6 @@ Patch ຈະບໍ່ໄດ້ຮັບຜົນກະທົບ: ໃຫ້ເປ
     <string name="settings_advanced_patch_options_expert_mode_notice">ໃນໂໝດຜູ້ຊ່ຽວຊານ, ຕົວເລືອກຊຸດແພດຈະມີໃຫ້ໃນລະຫວ່າງຂະບວນການແພດ</string>
     <string name="settings_advanced_patch_options_loading">ກຳລັງໂຫຼດຕົວເລືອກຊຸດແພດ…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">ລໍຖ້າຈົນກ່ວາແຫຼ່ງຊຸດແພດຈະຖືກອັບເດດ</string>
-    <string name="settings_advanced_patch_options_load_error">ໂຫຼດຕົວເລືອກຊຸດແພດລົ້ມເຫຼວ</string>
     <string name="settings_advanced_patch_options_no_available">ບໍ່ມີຕົວເລືອກສຳລັບຊຸດແພດນີ້</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">ການສ້າງຍີ່ຫໍ້ແບບກຳນົດເອງ</string>
@@ -1152,9 +1186,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">ເວີຊັນ Shizuku ທີ່ຕິດຕັ້ງໄວ້ບໍ່ຮອງຮັບ</string>
     <string name="installer_action_open_shizuku">ເປີດ Shizuku</string>
     <string name="installer_hint_generic">ການຕິດຕັ້ງລົ້ມເຫຼວ. ລອງໃໝ່ ຫຼືປ່ຽນໄປໃຊ້ຕົວຕິດຕັ້ງອື່ນ</string>
-    <string name="installer_hint_conflict">ມີແອັບອື່ນທີ່ມີຊື່ແພັກເກັດນີ້ຕິດຕັ້ງຢູ່ແລ້ວ. ຖອນການຕິດຕັ້ງມັນກ່ອນສືບຕໍ່</string>
     <string name="installer_hint_conflict_system">ແອັບລະບົບທີ່ມີຊື່ແພັກເກດນີ້ຖືກຕິດຕັ້ງຢູ່, ແລະ ແອັບລະບົບບໍ່ສາມາດຖອນການຕິດຕັ້ງໄດ້. ໃຫ້ Patch ມັນພາຍໃຕ້ຊື່ແພັກເກດຂອງມັນເອງ, ຫຼື mount ມັນດ້ວຍ root</string>
-    <string name="installer_hint_conflict_elsewhere">ສຳເນົາຂອງແອັບນີ້ທີ່ຖືກເຊັນແຕກຕ່າງກັນຖືກຕິດຕັ້ງຢູ່ໃນໂປຣໄຟລ໌ອື່ນ, ເຊັ່ນ ໂປຣໄຟລ໌ວຽກ ຫຼື ພື້ນທີ່ສ່ວນຕົວ. ມັນອາດຈະເປັນອັນທີ່ຖືກຖອນການຕິດຕັ້ງໂດຍທີ່ຍັງເກັບຂໍ້ມູນໄວ້. ໃຫ້ລຶບສຳເນົານັ້ນເພື່ອດຳເນີນການຕໍ່</string>
+    <string name="installer_hint_conflict_elsewhere">ສຳເນົາຂອງແອັບນີ້ທີ່ເຊັນແຕກຕ່າງກັນຖືກຕິດຕັ້ງໄວ້ສຳລັບຜູ້ໃຊ້ອື່ນຂອງອຸປະກອນນີ້ ຫຼື ໃນໂປຣໄຟລ໌ອື່ນ, ເຊັ່ນ ໂປຣໄຟລ໌ວຽກ ຫຼື ພື້ນທີ່ສ່ວນຕົວ. ມັນອາດຈະເປັນອັນທີ່ຖືກຖອນການຕິດຕັ້ງໂດຍທີ່ຍັງຮັກສາຂໍ້ມູນໄວ້. ໃຫ້ລຶບສຳເນົານັ້ນອອກເພື່ອດຳເນີນການຕໍ່</string>
     <string name="installer_hint_conflict_permissions">ແອັບເຫຼົ່ານີ້ໃຊ້ການອະນຸຍາດຮ່ວມກັບແອັບນີ້ ແລະ ຖືກເຊັນແຕກຕ່າງກັນ: %s. ໃຫ້ຖອນການຕິດຕັ້ງພວກມັນ, ຫຼື patch ແອັບນີ້ພາຍໃຕ້ຊື່ແພັກເກດຂອງມັນເອງ</string>
     <string name="installer_hint_conflict_permissions_unremovable">ແອັບເຫຼົ່ານີ້ໃຊ້ການອະນຸຍາດຮ່ວມກັບແອັບນີ້ ແລະ ຖືກເຊັນດ້ວຍວິທີທີ່ແຕກຕ່າງກັນ: %s. ບາງແອັບບໍ່ສາມາດຖອນການຕິດຕັ້ງຈາກທີ່ນີ້ໄດ້, ດັ່ງນັ້ນຈົ່ງ patch ແອັບນີ້ພາຍໃຕ້ຊື່ package ຂອງມັນເອງ</string>
     <string name="installer_confirm_notification_title">ຢືນຢັນການຕິດຕັ້ງ</string>
@@ -1163,9 +1196,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">ກຳລັງເປີດ %s…</string>
     <string name="installer_external_timeout">%s ບໍ່ໄດ້ຢືນຢັນການຕິດຕັ້ງ. ກວດເບິ່ງແອັບອື່ນແລ້ວລອງໃໝ່</string>
     <string name="installer_external_success">%s ລາຍງານວ່າຕິດຕັ້ງສຳເລັດ</string>
-    <string name="installer_unavailable_title">%s ບໍ່ສາມາດໃຊ້ໄດ້</string>
+    <string name="installer_unavailable_badge">ຕົວຕິດຕັ້ງບໍ່ພ້ອມໃຊ້ງານ</string>
     <string name="installer_unavailable_message">ຕົວຕິດຕັ້ງທີ່ທ່ານຕ້ອງການ (%s) ບໍ່ສາມາດໃຊ້ໄດ້ໃນຕອນນີ້. ທ່ານສາມາດແກ້ໄຂບັນຫາແລ້ວລອງໃໝ່, ຫຼືໃຊ້ຕົວຕິດຕັ້ງມາດຕະຖານແທນ</string>
-    <string name="installer_unavailable_shizuku_hint">ໃຫ້ແນ່ໃຈວ່າ Shizuku ກຳລັງເຮັດວຽກ ແລະໄດ້ອະນຸຍາດສິດໃຫ້ແອັບນີ້</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">ທ່ານສາມາດລອງຕິດຕັ້ງຄືນໃໝ່ໄດ້</string>
     <string name="installer_choose_another">ເລືອກຕົວຕິດຕັ້ງອື່ນ</string>
     <string name="installer_play_store_warning_title">ຕິດຕັ້ງເປັນ Play Store ບໍ?</string>
     <string name="installer_play_store_warning_message">ແອັບທີ່ແພດແລ້ວຈະຖືກບັນທຶກວ່າຕິດຕັ້ງຈາກ Google Play Store. ອັນນີ້ອາດຊ່ວຍໃຫ້ບໍລິການຢ່າງ Android Auto ຮັບຮູ້ວ່າມັນເປັນແອັບ Play Store, ແຕ່ບໍ່ຮັບປະກັນສຳລັບທຸກແອັບ ຫຼືທຸກອຸປະກອນ. ພຶດຕິກຳອາດແຕກຕ່າງກັນໄປຕາມເວີຊັນ Android, ROM, ຍີ່ຫໍ້ອຸປະກອນ, ແລະການກວດສອບສະເພາະຂອງແອັບ</string>
@@ -1199,7 +1233,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">ຮອງຮັບ</string>
     <string name="installer_shizuku_status_running">ກຳລັງເຮັດວຽກ</string>
     <string name="installer_shizuku_status_permission">ການອະນຸຍາດ</string>
-    <string name="installer_shizuku_status_mode">ໂໝດ</string>
     <string name="installer_shizuku_status_provider">ຜູ້ໃຫ້ບໍລິການ</string>
     <string name="installer_shizuku_status_granted">ອະນຸຍາດແລ້ວ</string>
     <string name="installer_shizuku_status_missing">ຂາດຫາຍ</string>
@@ -1237,20 +1270,28 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">ຄີລາຍເຊັນ</string>
     <string name="settings_system_signing_key_description">ສຳຮອງ ຫຼື ຟື້ນຟູຄີທີ່ໃຊ້ເຊັນແອັບທີ່ຖືກ patched</string>
-    <string name="settings_system_signing_key_dialog_description">ທຸກແອັບທີ່ Morphe patch ແມ່ນຖືກລົງລາຍເຊັນດ້ວຍຄີນີ້. ກະລຸນາເກັບສຳເນົາໄວ້: ຖ້າບໍ່ມີມັນ, ແອັບທີ່ຖືກ patch ຈະສາມາດອັບເດດໄດ້ຫຼັງຈາກຖອນການຕິດຕັ້ງເທົ່ານັ້ນ</string>
     <string name="settings_system_signing_key_missing">Morphe ຈະສ້າງຄີນີ້ຂຶ້ນໃນການ patch ຄັ້ງທຳອິດຂອງທ່ານ</string>
     <string name="settings_system_signing_key_created">ສ້າງເມື່ອ %s</string>
     <string name="settings_system_signing_key_fingerprint">ລາຍເຊັນນິ້ວມື SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">ສຳຮອງຂໍ້ມູນແລ້ວ %s</string>
+    <string name="settings_system_signing_key_not_copied">ຍັງບໍ່ມີສຳເນົາໃນບັນທຶກ. ໃຫ້ສົ່ງອອກ key ແລະ ເກັບຮັກສາມັນໄວ້ໃຫ້ປອດໄພ: ຖ້າບໍ່ມີມັນ, ແອັບທີ່ຖືກ patch ຈະສາມາດອັບເດດໄດ້ຫຼັງຈາກຖອນການຕິດຕັ້ງເທົ່ານັ້ນ</string>
+    <string name="settings_system_signing_key_apps">ລົງນາມດ້ວຍຄີນີ້</string>
+    <string name="settings_system_signing_key_other_apps">ລົງນາມດ້ວຍຄີອື່ນ</string>
+    <string name="settings_system_signing_key_other_apps_hint">ແອັບເຫຼົ່ານີ້ສາມາດອັບເດດໄດ້ດ້ວຍຄີທີ່ພວກມັນຖືກລົງນາມໄວ້ເທົ່ານັ້ນ. ໃຫ້ນຳເຂົ້າຄີນັ້ນ, ຫຼື ຖອນການຕິດຕັ້ງແອັບກ່ອນ, ເຊິ່ງຈະລຶບຂໍ້ມູນຂອງພວກມັນອອກ</string>
+    <string name="settings_system_signing_key_replace_title">ປ່ຽນຄີລົງນາມບໍ?</string>
+    <string name="settings_system_signing_key_replace_message">ຄີປັດຈຸບັນບໍ່ມີສຳເນົາບັນທຶກໄວ້. ເມື່ອປ່ຽນແລ້ວ, ມັນຈະຫາຍໄປຕະຫຼອດການ, ແລະ ແອັບທີ່ລົງນາມດ້ວຍຄີນີ້ຈະສາມາດອັບເດດໄດ້ຫຼັງຈາກຖອນການຕິດຕັ້ງພວກມັນເທົ່ານັ້ນ. ໃຫ້ສົ່ງອອກກ່ອນເພື່ອເກັບສຳເນົາໄວ້</string>
+    <string name="settings_system_signing_key_replace">ປ່ຽນ</string>
     <string name="settings_system_backup_appearance_description">ຮູບແບບ, ສີ ແລະ ພາສາ</string>
     <string name="settings_system_backup_home_description">ກຸ່ມ, ແອັບທີ່ຖືກເຊື່ອງ, ການຈັດລຽງ ແລະ ປຸ່ມປັບປ່ຽນ</string>
     <string name="settings_system_backup_patching">ການປັບປຸງ ແລະ ການຕິດຕັ້ງ</string>
     <string name="settings_system_backup_patching_description">ຕົວຕິດຕັ້ງ, ຕົວປັບປຸງ ແລະ APK ທີ່ບັນທຶກໄວ້</string>
     <string name="settings_system_backup_updates_description">ເວີຊັນກ່ອນປ່ອຍຕົວຈິງ ແລະ ການກວດສອບການອັບເດດ</string>
-    <string name="settings_system_backup_sources_description">ແຫຼ່ງຂໍ້ມູນທີ່ກຳນົດເອງ ແລະ ໂທເຄັນ GitHub</string>
+    <string name="settings_system_backup_sources_description">ແຫຼ່ງຂໍ້ມູນທີ່ກຳນົດເອງ ແລະ ໂທເຄັນການເຂົ້າເຖິງ</string>
     <string name="settings_system_backup_patch_selections_description">ການເລືອກປັບປຸງສຳລັບທຸກແອັບ</string>
     <string name="settings_system_backup_signing_key_note">ຄີເຊັນໄດ້ຖືກສຳຮອງຂໍ້ມູນໄວ້ຕ່າງຫາກ</string>
     <string name="settings_system_import_keystore_dialog_title">ປ້ອນຂໍ້ມູນປະຈຳຕົວ keystore</string>
-    <string name="settings_system_import_keystore_dialog_description">ທ່ານຈະຕ້ອງປ້ອນຂໍ້ມູນປະຈຳຕົວຂອງ keystore ເພື່ອນຳເຂົ້າມັນ</string>
+    <string name="settings_system_import_keystore_dialog_description">ທ່ານຈຳເປັນຕ້ອງປ້ອນຂໍ້ມູນຢັ້ງຢືນຕົວຕົນຂອງ keystore ເພື່ອນຳເຂົ້າມັນ</string>
     <string name="settings_system_import_keystore_dialog_alias_field">ຊື່ຜູ້ໃຊ້ (Alias)</string>
     <string name="settings_system_import_keystore_dialog_password_field">ລະຫັດຜ່ານ</string>
     <string name="settings_system_import_keystore_wrong_credentials">ຂໍ້ມູນປະຈຳຕົວ keystore ບໍ່ຖືກຕ້ອງ</string>
@@ -1260,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">ສົ່ງອອກ keystore ລົ້ມເຫຼວ</string>
     <string name="settings_system_show_password_field">ສະແດງລະຫັດຜ່ານ</string>
     <string name="settings_system_hide_password_field">ເຊື່ອງລະຫັດຜ່ານ</string>
-    <string name="settings_system_morphe_settings">ການຕັ້ງຄ່າ Morphe</string>
+    <string name="settings_system_settings_backup">ສຳຮອງຂໍ້ມູນການຕັ້ງຄ່າ</string>
     <string name="settings_system_import_manager_settings_description">ສຳຮອງ ແລະກູ້ຄືນການຕັ້ງຄ່າ Morphe ຂອງທ່ານ</string>
     <string name="settings_system_export_manager_settings_title">ສົ່ງອອກການຕັ້ງຄ່າ Morphe</string>
     <string name="settings_system_export_manager_settings_description">ບັນທຶກການຕັ້ງຄ່າທີ່ທ່ານເລືອກລົງໃນໄຟລ໌</string>
@@ -1448,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">ຄົ້ນຫາການຄອມມິດຂອງພວກເຂົາໃນ GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">ຜູ້ສະໜັບສະໜູນ</string>
-    <string name="supporters_description">ຜູ້ສະໜັບສະໜູນໃນ Open Collective</string>
     <string name="supporters_become">ກາຍເປັນຜູ້ສະໜັບສະໜູນ</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">ແລະ ອີກ %s ຄົນ</string>
@@ -1497,9 +1537,7 @@ morphe_header_custom_dark.png
     <string name="reset">ຣີເຊັດ</string>
     <string name="reset_all">ຣີເຊັດທັງໝົດ</string>
     <string name="apply">ນຳໃຊ້</string>
-    <string name="confirm">ຢືນຢັນ</string>
     <string name="warning">ຄຳເຕືອນ</string>
-    <string name="error_">ຂໍ້ຜິດພາດ</string>
     <string name="failed">ລົ້ມເຫຼວ</string>
     <string name="canceled">ຍົກເລີກແລ້ວ</string>
     <string name="ready">ພ້ອມແລ້ວ</string>
@@ -1643,10 +1681,10 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">ສະແດງໜ້ອຍລົງ</string>
     <string name="no_network_toast">ບໍ່ມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ</string>
     <string name="download_waiting_for_network">ກຳລັງລໍຖ້າເຄືອຂ່າຍ</string>
-    <string name="update_available">ມີອັບເດດພ້ອມໃຊ້</string>
-    <string name="ready_to_install_update">ພ້ອມຕິດຕັ້ງອັບເດດ</string>
     <string name="update_completed">ຕິດຕັ້ງອັບເດດແລ້ວ</string>
     <string name="install_update_manager_failed">ຕິດຕັ້ງອັບເດດລົ້ມເຫຼວ</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Morphe ທີ່ຕິດຕັ້ງໄວ້ຖືກເຊັນດ້ວຍຄີທີ່ແຕກຕ່າງກັນ, ດັ່ງນັ້ນ Android ຈຶ່ງບໍ່ສາມາດອັບເດດໄດ້. ໃຫ້ສຳຮອງຂໍ້ມູນໄວ້ໃນ %1$s, ຖອນການຕິດຕັ້ງ, ຈາກນັ້ນຕິດຕັ້ງເວີຊັນໃໝ່ຈາກ %2$s</string>
     <string name="installing_manager_update">ກຳລັງຕິດຕັ້ງອັບເດດ…</string>
     <string name="installing_manager_update_hint">Morphe ຈະປິດລົງເພື່ອໃຫ້ການອັບເດດສຳເລັດ</string>
     <string name="downloading_manager_update">ກຳລັງດາວໂຫຼດອັບເດດ…</string>
@@ -1669,6 +1707,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">ສຳຮອງຂໍ້ມູນກຸນແຈທີ່ໃຊ້ເຊັນແອັບທີ່ຖືກປັບແກ້ຂອງທ່ານ. ຖ້າບໍ່ມີມັນ, ແອັບເຫຼົ່ານັ້ນຈະສາມາດອັບເດດໄດ້ຫຼັງຈາກຖອນການຕິດຕັ້ງເທົ່ານັ້ນ</string>
     <string name="onboarding_swipe_title">ທ່າທາງປັດ</string>
     <string name="onboarding_swipe_desc">ປັດຂວາໃສ່ກາດແອັບເພື່ອເບິ່ງຊຸດແພດທີ່ມີໃຫ້. ປັດຊ້າຍເພື່ອເຊື່ອງກາດຈາກໜ້າຫຼັກ</string>
+    <string name="onboarding_swipe_custom_desc">ປັດບັດແອັບເພື່ອດຳເນີນການຢ່າງວ່ອງໄວ. ເລືອກວ່າແຕ່ລະທິດທາງຈະເຮັດຫຍັງໃນການຕັ້ງຄ່າ, ພາຍໃຕ້ Appearance</string>
     <string name="onboarding_settings_desc">ປັບແຕ່ງ Morphe: ຮູບລັກສະນະ, ຕົວເລືອກຂັ້ນສູງ, ແລະເຄື່ອງມືລະບົບ</string>
     <string name="onboarding_sources_patches_desc">ແຕະເພື່ອເບິ່ງຊຸດແພດທັງໝົດທີ່ມີຈາກແຫຼ່ງນີ້</string>
     <string name="onboarding_sources_version_desc">ແຕະທີ່ເວີຊັນເພື່ອເບິ່ງບັນທຶກການປ່ຽນແປງເຕັມສຳລັບແຫຼ່ງນີ້</string>

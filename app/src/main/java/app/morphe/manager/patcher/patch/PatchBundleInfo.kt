@@ -99,8 +99,14 @@ sealed class PatchBundleInfo {
                     patch.compatibleWith(packageName) && !narrowed[index].compatibleWith(packageName)
                 }
                 .mapTo(mutableSetOf()) { it.name } - keys.toSet()
+            fun PatchInfo.supportsVersion() = supports(packageName, version, versionCode)
+
+            // A source made for this version requires nothing it made for another one. One that does
+            // not name the version may still depend on what it requires, so there it stays required
+            val madeForVersion = forThisPackage.any { it.targetsVersion(packageName, version) && it.supportsVersion() }
             val relevantPatches = forThisPackage.mapIndexed { index, patch ->
-                if (keys[index] == patch.name) patch else patch.copy(name = keys[index])
+                val named = if (keys[index] == patch.name) patch else patch.copy(name = keys[index])
+                if (madeForVersion && !named.supportsVersion()) named.withoutRequiring() else named
             }
             val compatible = mutableListOf<PatchInfo>()
             val incompatible = mutableListOf<PatchInfo>()
@@ -118,7 +124,7 @@ sealed class PatchBundleInfo {
                 // Categorize into compatible / incompatible / universal
                 val targetList = when {
                     patch.isUniversal -> universal
-                    patch.supports(packageName, version, versionCode) -> compatible
+                    patch.supportsVersion() -> compatible
                     else -> incompatible
                 }
                 targetList.add(patch)
@@ -207,6 +213,17 @@ sealed class PatchBundleInfo {
                 yieldAll(universal)
             }
         }
+
+        /** The patches [patchSequence] leaves out, by name. */
+        fun patchesLeftOut(allowIncompatible: Boolean): Set<String> =
+            if (allowIncompatible) emptySet() else incompatible.mapTo(mutableSetOf()) { it.name }
+
+        /**
+         * The patches to warn about as made for other app versions, by name. None where the source
+         * has nothing for this version, which the user is warned about before picking.
+         */
+        fun patchesForOtherVersions(): Set<String> =
+            if (compatible.isEmpty()) emptySet() else patchesLeftOut(allowIncompatible = false)
     }
 
     companion object Extensions {
@@ -231,6 +248,10 @@ sealed class PatchBundleInfo {
         /** Per source, every patch it offers, the snapshot a run records as seen. */
         fun Iterable<Scoped>.patchNamesByUid(): Map<Int, Set<String>> =
             associate { bundle -> bundle.uid to bundle.patches.mapTo(mutableSetOf()) { it.name } }
+
+        /** Per source, the [Scoped.patchesLeftOut] of a run. */
+        fun Iterable<Scoped>.patchesLeftOutByUid(allowIncompatible: Boolean): Map<Int, Set<String>> =
+            associate { it.uid to it.patchesLeftOut(allowIncompatible) }
 
         /** Per source, every patch it carries now by name. */
         fun Iterable<Scoped>.patchesByName(): Map<Int, Map<String, PatchInfo>> =

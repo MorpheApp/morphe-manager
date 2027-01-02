@@ -8,6 +8,7 @@ package app.morphe.manager.domain.repository
 import android.app.Application
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import androidx.room.Room
 import app.morphe.manager.data.room.AppDatabase
 import app.morphe.manager.di.databaseModule
@@ -22,6 +23,7 @@ import app.morphe.manager.domain.bundles.PatchBundleSource
 import app.morphe.manager.domain.bundles.RemotePatchBundle
 import app.morphe.manager.domain.bundles.RemoteSourceRejection
 import app.morphe.manager.domain.bundles.RemoteUrlCheck
+import app.morphe.manager.domain.bundles.makeBundlesDeletable
 import app.morphe.manager.domain.bundles.makeReplaceable
 import app.morphe.manager.domain.manager.AutoUpdates
 import app.morphe.manager.domain.manager.PreferencesManager
@@ -30,11 +32,13 @@ import app.morphe.manager.domain.repository.PatchBundleRepository.Companion.DEFA
 import app.morphe.manager.domain.repository.PatchBundleRepository.LocalFileCheck
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -42,12 +46,16 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.runner.RunWith
 import org.koin.android.ext.koin.androidContext
+import org.koin.core.module.dsl.factoryOf
+import org.koin.core.module.dsl.named
+import org.koin.core.qualifier.named
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.ByteArrayOutputStream
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CountDownLatch
@@ -105,6 +113,8 @@ class PatchBundleRepositoryTest {
             module {
                 single { client }
                 single { Room.inMemoryDatabaseBuilder(get<Context>(), AppDatabase::class.java).build() }
+                // One whose sources nobody has read
+                factoryOf(::PatchBundleRepository) { named("unread") }
             }
         )
     }.koin
@@ -122,9 +132,12 @@ class PatchBundleRepositoryTest {
         }
     }.toByteArray()
 
-    /** Publishes [version] of the source [name] and returns the link it is added by. */
-    private fun publish(name: String, version: String = "1.0.0"): String {
-        val link = "https://$name.example.com/patches-bundle.json"
+    /** Publishes [version] of the source [name] at [link], which it is added by, and returns that. */
+    private fun publish(
+        name: String,
+        version: String = "1.0.0",
+        link: String = "https://$name.example.com/patches-bundle.json"
+    ): String {
         val download = "https://$name.example.com/$version.mpp"
         pages[link] = """{"download_url":"$download","created_at":"2026-01-01T00:00:00","description":"","version":"$version"}"""
             .toByteArray()
@@ -150,6 +163,15 @@ class PatchBundleRepositoryTest {
         return uid
     }
 
+    /** Puts the device on mobile data with the updates held to Wi-Fi. */
+    private suspend fun spareMobileData() {
+        val connectivityManager = app.getSystemService(ConnectivityManager::class.java)
+        val mobileData = ShadowNetworkCapabilities.newInstance()
+        shadowOf(mobileData).removeCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED)
+        shadowOf(connectivityManager).setNetworkCapabilities(connectivityManager.activeNetwork, mobileData)
+        prefs.autoUpdates.update(AutoUpdates.WIFI_ONLY)
+    }
+
     @BeforeTest
     fun setUp() = test {
         repository.reload()
@@ -161,6 +183,17 @@ class PatchBundleRepositoryTest {
         downloads.countDown()
         manifests.countDown()
         koin.close()
+        app.dataDir.makeBundlesDeletable()
+    }
+
+    @Test
+    fun `what an app may be patched from waits for the sources to be read`() = test {
+        val unread = koin.get<PatchBundleRepository>(named("unread"))
+        val offered = async { unread.offeredBundleInfo("com.example.app", version = null) }
+        assertNull(withTimeoutOrNull(300.milliseconds) { offered.await() })
+
+        unread.reload()
+        offered.await()
     }
 
     @Test
@@ -215,7 +248,9 @@ class PatchBundleRepositoryTest {
     @Test
     fun `the same link given twice adds one source`() = test {
         val link = publish("one")
-        assertEquals(1, repository.createRemotes(listOf(link, link)).size)
+        val uid = repository.createRemotes(listOf(link, link)).single()
+        // A download still running would write its bundle after the clean up
+        awaitInstalled(uid, "1.0.0")
     }
 
     @Test
@@ -335,11 +370,112 @@ class PatchBundleRepositoryTest {
         val uid = addSource("one")
         publish("one", "2.0.0")
         prefs.autoUpdates.update(AutoUpdates.CHECK_ONLY)
-        source(uid)!!.clearChangelogCache()
         repository.updateCheck()
 
         assertEquals("2.0.0", repository.pendingUpdates.first { uid in it }[uid])
         assertEquals("1.0.0", source(uid)!!.installedVersionSignature)
+    }
+
+    @Test
+    fun `a changelog read before a release lists it once the release is found`() = test {
+        val repo = "https://raw.githubusercontent.com/one/patches/main"
+        val link = "$repo/patches-bundle.json"
+        val changelog = "$repo/CHANGELOG.md"
+        val before = "# 1.0.0 (2026-01-01)\n\n### Features\n\n* First\n"
+        pages[changelog] = before.toByteArray()
+        val uid = repository.createRemotes(listOf(publish("one", link = link))).single()
+        awaitInstalled(uid, "1.0.0")
+        assertEquals(listOf("1.0.0"), source(uid)!!.fetchChangelogEntries().map { it.version })
+
+        publish("one", "2.0.0", link)
+        pages[changelog] = "# 2.0.0 (2026-01-02)\n\n### Features\n\n* Second\n\n$before".toByteArray()
+        // Kept while nothing tells of the release
+        assertEquals(listOf("1.0.0"), source(uid)!!.fetchChangelogEntries().map { it.version })
+
+        source(uid)!!.checkLatestReleaseInfo()
+        assertEquals(listOf("2.0.0", "1.0.0"), source(uid)!!.fetchChangelogEntries().map { it.version })
+    }
+
+    @Test
+    fun `only what the user asks of a source is downloaded on spared mobile data`() = test {
+        spareMobileData()
+        val uid = addSource("one")
+        source(uid)!!.makeReplaceable()
+        publish("one", "2.0.0")
+        source(uid)!!.clearChangelogCache()
+
+        repository.updateCheckAndAwait()
+        assertEquals("2.0.0", repository.pendingUpdates.value[uid])
+        assertEquals("1.0.0", source(uid)!!.installedVersionSignature)
+
+        repository.updateOrRepair(listOf(source(uid)!!))
+        awaitInstalled(uid, "2.0.0")
+    }
+
+    @Test
+    fun `a source added during an update is downloaded beside a check held to less`() = test {
+        val switchedOff = addSource("off")
+        repository.disable(source(switchedOff)!!)
+        repository.bundleState.first { source(switchedOff)?.enabled == false }
+        spareMobileData()
+        downloads = CountDownLatch(1)
+
+        val first = repository.createRemotes(listOf(publish("one"))).single()
+        repository.activeUpdateUidsFlow.first { first in it }
+        repository.disable(source(switchedOff)!!)
+        val second = repository.createRemotes(listOf(publish("two"))).single()
+        downloads.countDown()
+
+        awaitInstalled(first, "1.0.0")
+        awaitInstalled(second, "1.0.0")
+    }
+
+    @Test
+    fun `an update that reaches no source does not call them up to date`() = test {
+        addSource("one")
+        pages.clear()
+
+        repository.updateCheckAndAwait(reportUpToDate = false)
+
+        val ended = repository.bundleUpdateProgress.value
+        assertEquals(BundleUpdateResult.Error, ended?.result)
+        assertEquals(ended?.total, ended?.failed)
+    }
+
+    @Test
+    fun `an update with nothing new counts the sources it could not reach`() = test {
+        addSource("one")
+        val broken = addSource("two")
+        pages.remove("https://two.example.com/patches-bundle.json")
+
+        repository.updateCheckAndAwait()
+
+        val ended = repository.bundleUpdateProgress.value
+        // Nothing is published for the default source either
+        assertEquals(setOf(DEFAULT_SOURCE_UID, broken), repository.metadataFetchErrors.value.keys)
+        assertEquals(BundleUpdateResult.NoUpdates, ended?.result)
+        assertEquals(3, ended?.total)
+        assertEquals(2, ended?.failed)
+    }
+
+    @Test
+    fun `an update found earlier keeps waiting while its source cannot be reached`() = test {
+        val uid = addSource("one")
+        spareMobileData()
+        // A check right before finds nothing, which must not hide the release that follows it
+        repository.updateCheckAndAwait()
+        assertNull(repository.pendingUpdates.value[uid])
+
+        val link = publish("one", "2.0.0")
+        repository.updateCheckAndAwait()
+        assertEquals("2.0.0", repository.pendingUpdates.value[uid])
+
+        pages.remove(link)
+        repository.updateCheckAndAwait()
+        assertEquals("2.0.0", repository.pendingUpdates.value[uid])
+
+        repository.updateCheckAndAwait(allowUnsafeNetwork = true)
+        assertEquals("2.0.0", repository.pendingUpdates.value[uid])
     }
 
     // The getter of the property the IDE suggests is protected

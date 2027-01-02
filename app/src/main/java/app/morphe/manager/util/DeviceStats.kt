@@ -20,7 +20,7 @@ data class DeviceStats(
     val storageAvailable: Long,
     val storageTotal: Long
 ) {
-    /** Free against total, the form the patch log and the error dialog both report. */
+    /** Free against total, the form the patch log and the failure report both give. */
     val ram get() = "${formatBytesForReport(ramAvailable)} / ${formatBytesForReport(ramTotal)}"
 
     /** Storage is measured on the volume patching stages its APKs on. */

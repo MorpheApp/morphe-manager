@@ -33,6 +33,7 @@ class HomeAppStatusTest {
         )
         assertEquals(HomeAppStatus.Uninstalled, update.copy(isDeleted = true, isInstallStateUnknown = true).status)
         assertEquals(HomeAppStatus.Unverified, update.copy(isInstallStateUnknown = true).status)
+        assertEquals(HomeAppStatus.Unverified, update.copy(isInstallStateUnknown = true, isMountHidden = true).status)
         assertEquals(HomeAppStatus.NewerPatches, update.status)
     }
 
@@ -49,6 +50,20 @@ class HomeAppStatusTest {
 
         assertEquals(HomeAppStatus.NewerVersion("9.13.50"), item.status)
         assertTrue(item.status.offersRebuild)
+    }
+
+    @Test
+    fun `a hidden mount leads an update but still offers it`() {
+        val hidden = patchedAppItem().copy(isMountHidden = true)
+
+        assertEquals(HomeAppStatus.HiddenMount(null), hidden.status)
+        assertFalse(hidden.status.offersRebuild)
+        assertEquals(HomeAppStatus.HiddenMount(HomeAppStatus.NewerPatches), hidden.copy(hasUpdate = true).status)
+        assertEquals(
+            HomeAppStatus.HiddenMount(HomeAppStatus.NewerVersion("9.13.50")),
+            hidden.copy(versionStatus = behind()).status
+        )
+        assertTrue(hidden.copy(hasUpdate = true).status.offersRebuild)
     }
 
     @Test

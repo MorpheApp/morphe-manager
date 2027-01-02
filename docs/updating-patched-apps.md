@@ -1,31 +1,29 @@
 # Updating a patched app
 
-Patches keep improving, and the apps they patch keep changing. Morphe tells you when your
-patched build has fallen behind by putting an update mark on its home card.
+Patches keep improving, and the apps they patch keep changing. When your patched build has
+fallen behind, its home card says so.
 
 Updating means patching again. The result installs straight over the app you already have,
 without uninstalling and without losing its data.
 
-## The update mark
+## When an update is out
 
 <p align="center">
-  <img src="images/updating/01-update-badge.jpg" width="320" alt="Home screen with update marks on the patched apps and the re-patch banner" />
+  <img src="images/updating/01-update-badge.jpg" width="320" alt="Home screen with updates offered on the patched apps and the re-patch banner" />
 </p>
 
-The mark sits on the corner of the app icon and stands for either of two things:
+The line under the app's name says which of two things is out:
 
-- **Newer patches.** The patch source has a version newer than the one this app was patched
+- **New patches** - the patch source has a version newer than the one this app was patched
   with, and that version actually contains changes for this app. Morphe reads the source's
-  changelog to check, so a patch release that only touches other apps does not put a mark on
-  yours.
-- **A newer supported app version.** The sources now cover a release of the app itself newer
-  than the one you are running, see
-  [Moving to a newer app version](#moving-to-a-newer-app-version) below.
+  changelog to check, so a patch release that only touches other apps does not show on yours.
+- **Update to** a version - the sources now cover a release of the app itself newer than the
+  one you are running, see [Moving to a newer app version](#moving-to-a-newer-app-version)
+  below.
 
-For a newer app version the card also prints both numbers, the installed one, an arrow, and
-the newer one, cut short when they do not fit. The app's info dialog spells both versions out
-either way. With several apps behind, a banner above the list offers to re-patch them all at
-once, see [When patches move on](batch-patching.md#when-patches-move-on).
+The button at the end of the card starts the update, as **Patch** on the app's page does. With
+several apps behind, a banner above the list offers to re-patch them all at once, see
+[When patches move on](batch-patching.md#when-patches-move-on).
 
 Morphe can tell you about new releases while it is closed. **Settings → Notifications**
 controls that:
@@ -53,18 +51,18 @@ The **Updates** section of the settings holds the rest:
 
 ## Updating
 
-Tap the app's card to open its info dialog. The card at the top explains what changed and
-offers the shortcut: **Patch update available** for newer patches, **App update available**
-when it is the app itself that moved on.
+Tap the app's card to open its page. The banner at the top explains what changed and offers the
+shortcut: **Patch update available** for newer patches, **App update available** when it is the
+app itself that moved on.
 
 <p align="center">
-  <img src="images/updating/02-app-info-update.jpg" width="320" alt="App info dialog with the patch update card" />
+  <img src="images/updating/02-app-info-update.jpg" width="320" alt="Page of a patched app with the patch update banner" />
 </p>
 
 Tap **Patch** and the normal patching flow starts. Two things make it shorter than the first
 time:
 
-- If Morphe kept the original APK, it offers **Use saved APK** and you skip the download
+- If Morphe kept the original APK, it offers **Use saved copy** and you skip the download
   entirely.
 - Your patch selection and patch options are remembered, so Expert mode opens with the same
   choices as last time.
@@ -98,9 +96,9 @@ the stock app instead of installed. Since the data belongs to the stock app, not
 risk from the signature side at all. See
 [Root mount](installers.md#root-mount-in-detail).
 
-## What else is in the info dialog
+## What else is on the app's page
 
-Below the update card, the dialog shows what the current build is made of:
+Below the update banner, the page shows what the current build is made of:
 
 | Row | Meaning |
 | --- | --- |
@@ -110,17 +108,20 @@ Below the update card, the dialog shows what the current build is made of:
 | **APK size** | Size of the installed patched APK |
 | **CPU architecture** | Architectures kept in the build |
 | **Applied patches** | How many patches were applied, with a button that lists them |
-| **Patch source used** | Which source and version produced this build |
+| **Patch source used** | Which source and version produced this build, with a button for **What's new** in it |
+| **Supported web links** | How many of its web links open in the app, with a button to change that |
 
-The chips at the top show the installer that was used and how long ago the app was patched.
+The badges at the top show the installer that was used, whether the build is a clone, and how
+long ago the app was patched.
 
-Under the update card there can be a second one, **Web links not verified**, when the patched
+Under the update banner there can be a second one, **Web links not verified**, when the patched
 app handles web links Android has not verified for it. **Fix links** opens the system setting
 that lets those links open in the app instead of the browser, and the **Supported web links**
 row lower down shows how many are left.
 
 The buttons at the bottom are:
 
+- **Patch** - patches the app again, also when nothing newer is out.
 - **Open** - launches the patched app.
 - **Reinstall** (or **Install**, when the app is not on the device) - installs the saved
   patched APK again without patching.
@@ -133,19 +134,20 @@ The buttons at the bottom are:
 ## Moving to a newer app version
 
 Patches target specific app versions, so a newer YouTube release is only usable once the
-patches declare support for it. When that happens the card is marked, and the info dialog
-opens with **App update available** and both numbers: the version you are on, and the newest
-one the sources support.
+patches declare support for it. When that happens the card offers the update, and the app's page
+opens with **App update available** and both numbers: the version you are on, and the newest one
+the sources support.
 
 Tap **Patch** to move to it. This time the run works like a first patch rather than a repatch:
 the original APK Morphe kept is of the old version, so it asks for the new one.
 
-**Ignore** turns that particular version down. The mark and the banner go, the **Newest
+**Ignore** turns that particular version down. The card and the banner drop it, the **Newest
 supported** row keeps the number so you can still look it up, and the button beside it brings
 the offer back. A version after it is offered again on its own, so ignoring is about one
-release and not about the app.
+release and not about the app. A patch update can be turned down the same way, and the **Patch
+source used** row brings it back.
 
-In Expert mode you can see every supported version at once in the APK selection dialog,
+In Expert mode you can see every supported version at once when Morphe asks for the APK,
 including **Experimental** ones, see
 [Pick an APK version](patching-expert-mode.md#3-pick-an-apk-version).
 
@@ -160,11 +162,11 @@ and does not affect your patched apps.
 
 | Problem | What to do |
 | --- | --- |
-| No update mark although the source released a new version | The release contains no changes for this app, so there is nothing to repatch for |
-| A mark for an app version you do not want | Open the app and tap **Ignore** in the update banner. The offer comes back for the version after it |
+| The card offers no update although the source released a new version | The release contains no changes for this app, so there is nothing to repatch for |
+| The card offers an app version you do not want | Open the app and tap **Ignore** in the update banner. The offer comes back for the version after it |
 | "Patches may be outdated" before patching | A source has an update that **Automatic updates** left for you to download. Choose **Update & patch**, or tap the update on the home screen first |
 | Signature conflict when installing the update | The keystore changed since the app was patched. Uninstall the patched app, which erases its data, then install the new build |
-| The app was uninstalled outside Morphe | The card shows **Uninstalled**, and its info dialog **App was uninstalled**. Reinstall the saved build or patch it again |
+| The app was uninstalled outside Morphe | The card shows **Uninstalled**, and the app's page **App was uninstalled**. Reinstall the saved build or patch it again |
 | You want the previous build back | Install the APK you exported earlier. Saved copies are listed under **Settings → Storage management → Patched APKs** |
 
 ## Next steps

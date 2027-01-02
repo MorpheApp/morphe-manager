@@ -22,13 +22,16 @@ import androidx.lifecycle.viewModelScope
 import app.morphe.manager.R
 import app.morphe.manager.data.room.apps.installed.InstallType
 import app.morphe.manager.data.room.apps.installed.InstalledApp
+import app.morphe.manager.data.room.apps.installed.reinstallsByMount
 import app.morphe.manager.domain.apk.ApkFormFactorResolver
 import app.morphe.manager.domain.apk.InstalledPatchState
 import app.morphe.manager.domain.apk.LocalApkSources
 import app.morphe.manager.domain.apk.PM
+import app.morphe.manager.domain.apk.TrackedAppSnapshot
 import app.morphe.manager.domain.apk.canRemoveTrackedRecord
 import app.morphe.manager.domain.apk.readableLabel
 import app.morphe.manager.domain.bundles.AppVersionCatalog
+import app.morphe.manager.domain.bundles.BundledAppTarget
 import app.morphe.manager.domain.bundles.supportedFor
 import app.morphe.manager.domain.installer.InstallerManager
 import app.morphe.manager.domain.installer.RootInstaller
@@ -39,14 +42,11 @@ import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.repository.InstalledAppRepository
 import app.morphe.manager.domain.repository.OriginalApkRepository
 import app.morphe.manager.domain.repository.PatchBundleRepository
-import app.morphe.manager.domain.repository.PatchOptionsRepository
 import app.morphe.manager.domain.selection.appliedPatches
 import app.morphe.manager.notification.UserMessages
-import app.morphe.manager.patcher.util.NativeLibs
-import app.morphe.manager.ui.model.AppliedPatchBundleUi
+import app.morphe.manager.ui.model.InstallState
+import app.morphe.manager.ui.model.appliedBundles
 import app.morphe.manager.ui.model.displayedPackageInfo
-import app.morphe.manager.ui.model.patchEntries
-import app.morphe.manager.ui.model.resolveAppliedBundleAttribution
 import app.morphe.manager.ui.model.trackedInstallPresentation
 import app.morphe.manager.util.*
 import app.morphe.patcher.patch.AppTarget
@@ -55,15 +55,23 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
+/**
+ * What is known of the app patched here that is installed as [packageName], and what can be done with it.
+ *
+ * @param homeApps Holds the app's home card, which answers for it until its state is read.
+ * @param installer Installs and mounts the app. Shared by the pages of every app, so an install goes
+ * on once the page is left, and its last result may be that of another app.
+ */
 class InstalledAppInfoViewModel(
     private val packageName: String,
+    homeApps: HomeApps,
+    private val installer: InstallViewModel,
     private val context: Application,
     private val messages: UserMessages,
     private val pm: PM,
@@ -72,44 +80,36 @@ class InstalledAppInfoViewModel(
     private val rootInstaller: RootInstaller,
     private val installerManager: InstallerManager,
     private val originalApkRepository: OriginalApkRepository,
-    private val optionsRepository: PatchOptionsRepository,
     private val applicationScope: AppCoroutineScope,
     private val localApkSources: LocalApkSources,
     private val appLinksManager: AppLinksManager,
     private val prefs: PreferencesManager,
     versionCatalog: AppVersionCatalog
 ) : ViewModel() {
-    private val closeRequestChannel = Channel<Unit>(Channel.CONFLATED)
+    // Null where the page is opened ahead of the home screen, as by a notification
+    private val homeCard = homeApps.homeAppState.value?.installedCard(packageName)
 
-    /** Emits once the app is removed, record and all, which leaves its information nothing to show. */
-    val closeRequests: Flow<Unit> = closeRequestChannel.receiveAsFlow()
-
-    var installedApp: InstalledApp? by mutableStateOf(null)
+    var installedApp: InstalledApp? by mutableStateOf(homeCard?.installedApp)
         private set
-    var appInfo: PackageInfo? by mutableStateOf(null)
+    var appInfo: PackageInfo? by mutableStateOf(homeCard?.packageInfo)
         private set
 
     // The label of [appInfo], which loads the app's resources and so is read off the main thread
-    private var deviceLabel: String? by mutableStateOf(null)
+    private var deviceLabel: String? by mutableStateOf(homeCard?.displayName)
 
     /**
      * The app's name, resolved in the order its home card resolves it, so a record reads the same
-     * in both places.
+     * in both places. Blank until the record is read, where there is no card to take it from.
      */
     val appLabel: StateFlow<String> = combine(
-        snapshotFlow { installedApp to deviceLabel },
+        snapshotFlow { installedApp?.let { it to deviceLabel } }.filterNotNull(),
         patchBundleRepository.appDisplayNames
-    ) { [app, label], sourceNames -> resolveAppLabel(app, label, sourceNames) }.stateIn(
-        viewModelScope,
-        SharingStarted.Eagerly,
-        resolveAppLabel(null, null, patchBundleRepository.appDisplayNames.value)
-    )
-
-    private fun resolveAppLabel(app: InstalledApp?, deviceLabel: String?, sourceNames: Map<String, String>): String =
-        app?.appLabel
-            ?: deviceLabel
-            ?: sourceNames[app?.originalPackageName ?: packageName]
-            ?: KnownApps.getAppName(packageName)
+    ) { [app, label], sourceNames ->
+        app.appLabel
+            ?: label
+            ?: sourceNames[app.originalPackageName]
+            ?: KnownApps.getAppName(app.originalPackageName)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, homeCard?.displayName.orEmpty())
 
     /** Size in bytes of the APK installed under the app's package, null while none is. */
     var installedApkSize: Long? by mutableStateOf(null)
@@ -118,18 +118,18 @@ class InstalledAppInfoViewModel(
     /** The ABIs the installed APK ships native libraries for, empty until read or when it ships none. */
     var installedApkAbis: List<String> by mutableStateOf(emptyList())
         private set
-    private var installedApkAbisJob: Job? = null
     private var usableSavedApk: File? = null
 
-    private val _installedFormFactor = MutableStateFlow<FormFactor?>(null)
-
     /** Build of the install where its sources declare more than one, see [ApkFormFactorResolver.installedBuild]. */
-    val installedFormFactor: StateFlow<FormFactor?> = _installedFormFactor.asStateFlow()
+    val installedFormFactor: StateFlow<FormFactor?>
+        field = MutableStateFlow(homeCard?.installedFormFactor)
 
-    private val _appliedPatches = MutableStateFlow<PatchSelection?>(null)
-    var appliedPatches: PatchSelection?
-        get() = _appliedPatches.value
-        set(value) { _appliedPatches.value = value }
+    private var installedFormFactorJob: Job? = null
+
+    /** The patches the app was built with, null until its state is read. */
+    val appliedPatches: StateFlow<PatchSelection?>
+        field = MutableStateFlow<PatchSelection?>(null)
+
     var isMounted by mutableStateOf(false)
         private set
     var isInstalledOnDevice by mutableStateOf(false)
@@ -139,16 +139,19 @@ class InstalledAppInfoViewModel(
     var hasOriginalApk by mutableStateOf(false)
         private set
 
-    /** Whether a replaced mount can be put back from its root module, see [RootInstaller.restoreFromModule]. */
-    var canRestoreFromModule by mutableStateOf(false)
-        private set
+    // Whether a replaced mount can be put back from its root module, see [RootInstaller.restoreFromModule]
+    private var canRestoreFromModule by mutableStateOf(false)
+    private val canRestoreFromSavedBuilds: Boolean get() = hasSavedCopy && hasOriginalApk
+
+    /** Whether there is anything to put a mount another version replaced back from, see [restoreMount]. */
+    val canRestoreMount: Boolean get() = canRestoreFromSavedBuilds || canRestoreFromModule
 
     /** Web links of the installed app, null while nothing is installed under its package. */
     var appLinksStatus: AppLinksStatus? by mutableStateOf(null)
         private set
 
     /** Packages whose unverified links banner the user turned down. */
-    val ignoredAppLinksPackages = prefs.ignoredAppLinksPackages.flow
+    val ignoredAppLinksPackages = prefs.ignoredAppLinksPackages
 
     /**
      * Whether removing this record is what takes the original APK archive with it, which is not
@@ -171,13 +174,39 @@ class InstalledAppInfoViewModel(
     var isLoading by mutableStateOf(true)
         private set
 
-    val mountsByDefault: Boolean
+    /** Whether the app is gone, record and all, which leaves its information nothing to show. */
+    val isRemoved: Boolean get() = !isLoading && installedApp == null
+
+    private val mountsByDefault: Boolean
         get() = installerManager.mountsByDefault()
 
+    /** Whether installing the saved build would mount an app that was installed another way. */
+    val installSwitchesToMount: Boolean
+        get() = mountsByDefault && installedApp?.installType != InstallType.MOUNT
+
+    private val earlierInstallState = installer.installState
+
+    /** What an install from this page ran into, until it is answered. */
+    val installConflict: InstallState.Conflict?
+        get() = (installer.installState as? InstallState.Conflict).takeIf { it !== earlierInstallState }
+
+    // Counts the changes to the install that its record does not tell
+    private val stateChanges = MutableStateFlow(0)
+
     init {
+        // The home screen has looked into most installs already, which lets their page slide in
+        // filled while all of it is read again
+        installedApp?.let(homeApps::inspected)?.let { inspected ->
+            showInstall(inspected.app, inspected.snapshot)
+            hasOriginalApk = inspected.hasOriginalApk
+            appLinksStatus = inspected.appLinksStatus
+            appliedPatches.value = inspected.app.appliedPatches
+            isLoading = false
+        }
         viewModelScope.launch {
-            // Use Flow to automatically update when app data changes in database
-            installedAppRepository.getAsFlow(packageName).collect { app ->
+            // Use Flow to automatically update when app data changes in database. Only the newest
+            // state is read to its end, so one overtaken by a change never writes over it
+            combine(installedAppRepository.getAsFlow(packageName), stateChanges) { app, _ -> app }.collectLatest { app ->
                 installedApp = app
 
                 // Scoped to this emission and caught, so a failed check cancels its siblings and
@@ -187,13 +216,13 @@ class InstalledAppInfoViewModel(
                         // Run all checks in parallel
                         val deferredOriginalApk = async { originalApkRepository.get(app.originalPackageName) != null }
                         val deferredSiblings = async { installedAppRepository.hasSiblingRecords(app) }
-                        val deferredAppState = async { refreshAppState(app) }
+                        val deferredAppState = async { readAppState(app) }
 
                         // Wait for all to complete
                         hasOriginalApk = deferredOriginalApk.await()
                         deletesOriginalApk = hasOriginalApk && !deferredSiblings.await()
                         deferredAppState.await()
-                        appliedPatches = app.appliedPatches
+                        appliedPatches.value = app.appliedPatches
                     }
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
@@ -204,6 +233,56 @@ class InstalledAppInfoViewModel(
                 isLoading = false
             }
         }
+        observeInstaller()
+        // Also what the installer has no result for, such as an uninstall whose install is then given up on
+        viewModelScope.launch {
+            pm.packageChanges.filter { it == packageName }.collect { refreshAppState() }
+        }
+    }
+
+    /** Follows what the installer does from here on, also while another screen is open over the page. */
+    private fun observeInstaller() {
+        viewModelScope.launch {
+            snapshotFlow { installer.installState }.drop(1).collect { state ->
+                when (state) {
+                    is InstallState.Installed -> refreshAppState()
+                    is InstallState.Error -> messages.show(state.message)
+                    else -> Unit
+                }
+            }
+        }
+        viewModelScope.launch {
+            snapshotFlow { installer.mountOperation }.drop(1).filter { it == null }.collect { refreshAppState() }
+        }
+    }
+
+    /**
+     * Installs the saved patched build again. A mount build is always mounted, and any other one
+     * where apps are mounted by default, see [installSwitchesToMount].
+     */
+    fun installSavedCopy() {
+        val app = installedApp ?: return
+        val savedApk = usableSavedApk ?: return
+        val record: suspend (String, InstallType) -> Boolean = { installedPackageName, installType ->
+            installedAppRepository.recordReinstall(app, installedPackageName, installType)
+            installedAppRepository.notifyAppStateChanged(installedPackageName)
+            true
+        }
+        if (app.reinstallsByMount(mountsByDefault)) {
+            installer.installSavedMount(savedApk, app.currentPackageName, record)
+        } else {
+            installer.install(savedApk, app.originalPackageName, record)
+        }
+    }
+
+    /**
+     * Puts a mount another version replaced back, reinstalling the matching original first. The builds
+     * Morphe saved come first, and the copies the root module keeps stand in where they are gone.
+     */
+    fun restoreMount() {
+        val app = installedApp ?: return
+        if (canRestoreFromSavedBuilds) installSavedCopy()
+        else installer.restoreMountFromModule(app.currentPackageName, app.version)
     }
 
     fun launch() {
@@ -215,10 +294,10 @@ class InstalledAppInfoViewModel(
                 if (localApkSources.trackedPatchState(app) == InstalledPatchState.Patched) {
                     pm.launch(app.currentPackageName)
                 } else {
-                    // Covers both a package replaced under an open dialog and one whose identity
+                    // Covers both a package replaced under an open page and one whose identity
                     // cannot be established, so the message must not claim which of the two it is
                     messages.show(R.string.launch_app_unverified)
-                    refreshAppState(app)
+                    refreshAppState()
                     installedAppRepository.notifyAppStateChanged(app.currentPackageName)
                 }
             }
@@ -240,17 +319,17 @@ class InstalledAppInfoViewModel(
                     try {
                         if (localApkSources.trackedPatchState(app) != InstalledPatchState.Patched) {
                             messages.show(R.string.uninstall_app_unverified)
-                            refreshAppState(app)
+                            refreshAppState()
                             installedAppRepository.notifyAppStateChanged(app.currentPackageName)
                             return@launch
                         }
                         installerManager.uninstallPackage(app.currentPackageName, app.installType)
-                        refreshCurrentAppState()
+                        refreshAppState()
                         installedAppRepository.notifyAppStateChanged(app.currentPackageName)
                     } catch (_: UninstallCancelledException) {
                         // User dismissed dialog - do nothing
                     } catch (e: Exception) {
-                        // Leaving the dialog cancels the wait, which is no failed uninstall
+                        // Leaving the page cancels the wait, which is no failed uninstall
                         if (e is CancellationException) throw e
                         messages.show(R.string.uninstall_app_fail, e.simpleMessage())
                     }
@@ -260,7 +339,7 @@ class InstalledAppInfoViewModel(
             // No verification gate: unmounting only removes the bind mount and the module files,
             // so it never touches whichever package currently owns the name
             InstallType.MOUNT -> applicationScope.launch {
-                // Detached from viewModelScope: dialog dismissal must not abort the cleanup. That
+                // Detached from viewModelScope: leaving the page must not abort the cleanup. That
                 // scope has no handler, so a failed root command is reported rather than thrown
                 try {
                     rootInstaller.uninstall(app.currentPackageName)
@@ -272,7 +351,6 @@ class InstalledAppInfoViewModel(
                 // Delete record and APK but preserve selection and options
                 deleteRecordAndApk(app)
                 installedAppRepository.notifyAppStateChanged(app.currentPackageName)
-                closeRequestChannel.trySend(Unit)
             }
         }
     }
@@ -282,33 +360,17 @@ class InstalledAppInfoViewModel(
      * Patch selection and options are preserved for future patching.
      */
     fun removeAppCompletely() = applicationScope.launch {
-        // Detached from viewModelScope: dialog dismissal must not abort the cleanup
+        // Detached from viewModelScope: leaving the page must not abort the cleanup
         val app = installedApp ?: return@launch
-        // The archive is kept under the app's own package name and answers for every record of
-        // it, so it only leaves along with the last record that could repatch from it
-        val keepsOriginalApk = installedAppRepository.hasSiblingRecords(app)
-        deleteRecordAndApk(app)
-
-        withContext(Dispatchers.IO) {
-            if (!keepsOriginalApk) {
-                originalApkRepository.get(app.originalPackageName)?.let { originalApk ->
-                    originalApkRepository.delete(originalApk)
-                }
-            }
-        }
+        localApkSources.forget(app)
 
         withContext(Dispatchers.Main) {
-            installedApp = null
-            appInfo = null
-            deviceLabel = null
-            appliedPatches = null
-            isInstalledOnDevice = false
+            usableSavedApk = null
             messages.show(R.string.saved_app_removed_toast)
             installedAppRepository.notifyAppStateChanged(app.currentPackageName)
             if (app.originalPackageName != app.currentPackageName) {
                 installedAppRepository.notifyAppStateChanged(app.originalPackageName)
             }
-            closeRequestChannel.trySend(Unit)
         }
     }
 
@@ -323,49 +385,18 @@ class InstalledAppInfoViewModel(
         hasSavedCopy = false
     }
 
-    /**
-     * Records that the installer finished installing [installedPackageName] as [installType]. The
-     * installer is shared, so an install of another app it still reports is not this record's.
-     */
-    fun onInstalled(installedPackageName: String, installType: InstallType) {
-        val app = installedApp
-        if (app != null &&
-            installedPackageName != app.currentPackageName &&
-            installedPackageName != app.originalPackageName
-        ) return
-        viewModelScope.launch {
-            // A build only saved so far is installed the default way once it is
-            updateInstallType(
-                installedPackageName,
-                installType.takeUnless { it == InstallType.SAVED } ?: InstallType.DEFAULT
-            )
-            installedAppRepository.notifyAppStateChanged(installedPackageName)
-        }
-    }
-
-    suspend fun updateInstallType(packageName: String, newInstallType: InstallType) {
-        val app = installedApp ?: return
-        // Update in database
-        withContext(Dispatchers.IO) {
-            installedAppRepository.recordReinstall(app, packageName, newInstallType)
-        }
-        // Refresh app state to update UI
-        refreshAppState(app.copy(installType = newInstallType, currentPackageName = packageName))
-    }
-
     fun savedApkFile(): File? = usableSavedApk
 
-    private suspend fun refreshAppState(app: InstalledApp) {
-        val snapshot = localApkSources.trackedAppSnapshot(app)
+    /** Has the state of the install read again, once it changed without its record. */
+    private fun refreshAppState() = stateChanges.update { it + 1 }
+
+    /** Shows what [snapshot] tells of the install of [app] and nothing more has to be read for. */
+    private fun showInstall(app: InstalledApp, snapshot: TrackedAppSnapshot) {
         val installedInfo = snapshot.installedPackageInfo
         val installedApk = installedInfo?.applicationInfo?.sourceDir?.let(::File)
         installedApkSize = installedApk?.length()
-        readInstalledApkAbis(installedApk)
+        installedApkAbis = snapshot.installedAbis
         usableSavedApk = snapshot.savedPatchedApk
-        _installedFormFactor.value = (installedApk ?: usableSavedApk)?.let { apk ->
-            val declared = patchBundleRepository.appMetadata.value[app.originalPackageName]?.formFactors.orEmpty()
-            ApkFormFactorResolver.installedBuild(declared, apk)
-        }
         hasSavedCopy = usableSavedApk != null
         val trackedPatchState = snapshot.patchState
         val trackedPresentation = trackedInstallPresentation(app.installType, trackedPatchState)
@@ -377,19 +408,27 @@ class InstalledAppInfoViewModel(
             installedPackageInfo = installedInfo,
             savedPackageInfo = snapshot.savedPatchedApkInfo
         )
+        isAppDeleted = trackedPresentation.isDeleted
+        isInstallStateNotPatched = trackedPresentation.isNotPatched
+        isInstallStateUnknown = trackedPresentation.isUnknown
+        canRemoveRecord = canRemoveTrackedRecord(app.installType, trackedPatchState, hasSavedCopy)
+        snapshot.mounted?.let { isMounted = it }
+    }
+
+    private suspend fun readAppState(app: InstalledApp) {
+        val snapshot = localApkSources.trackedAppSnapshot(app)
+        showInstall(app, snapshot)
+        val installedInfo = snapshot.installedPackageInfo
+        val installedApk = installedInfo?.applicationInfo?.sourceDir?.let(::File)
+        readInstalledFormFactor(app, installedApk ?: usableSavedApk)
         deviceLabel = appInfo?.let { info ->
             withContext(Dispatchers.IO) { info.readableLabel(context.packageManager) }
         }
-        isAppDeleted = trackedPresentation.isDeleted
-        isInstallStateNotPatched = trackedPresentation.isNotPatched
         isReplacedByPlayStore = isInstallStateNotPatched &&
                 pm.getInstallerPackageName(app.currentPackageName) == PLAY_STORE_INSTALLER_PACKAGE
-        isInstallStateUnknown = trackedPresentation.isUnknown
         // Asked only of a mount another version replaced, the one case it is restored for
         canRestoreFromModule = app.installType == InstallType.MOUNT && isInstallStateNotPatched &&
                 rootInstaller.hasModuleCopies(app.currentPackageName)
-
-        canRemoveRecord = canRemoveTrackedRecord(app.installType, trackedPatchState, hasSavedCopy)
 
         // Update mounted state, which a mount install already read for its patch state
         isMounted = snapshot.mounted
@@ -398,12 +437,15 @@ class InstalledAppInfoViewModel(
         appLinksStatus = installedInfo?.let { appLinksManager.getStatus(app.currentPackageName) }
     }
 
-    // Listing the native libraries walks the whole APK, which for the largest apps would hold the
-    // rest of the state back, so they are read on their own and the row comes in once they are
-    private fun readInstalledApkAbis(apk: File?) {
-        installedApkAbisJob?.cancel()
-        installedApkAbisJob = viewModelScope.launch {
-            installedApkAbis = apk?.let { withContext(Dispatchers.IO) { NativeLibs.abisOf(it) } }.orEmpty()
+    // Needs the sources, which details opened from a notification can be ahead of, so it is read on
+    // its own and holds nothing else back
+    private fun readInstalledFormFactor(app: InstalledApp, apk: File?) {
+        installedFormFactorJob?.cancel()
+        installedFormFactorJob = viewModelScope.launch {
+            installedFormFactor.value = apk?.let {
+                val metadata = patchBundleRepository.awaitSnapshot().appMetadata[app.originalPackageName]
+                ApkFormFactorResolver.installedBuild(metadata?.formFactors.orEmpty(), it)
+            }
         }
     }
 
@@ -422,14 +464,6 @@ class InstalledAppInfoViewModel(
         }
     }
 
-    /** Manually refresh app state (e.g., after app installation/uninstallation) */
-    fun refreshCurrentAppState() {
-        val app = installedApp ?: return
-        viewModelScope.launch {
-            refreshAppState(app)
-        }
-    }
-
     /** Count of all patches across all enabled bundles. */
     val availablePatches: StateFlow<Int> = patchBundleRepository.availablePatchCount
 
@@ -440,79 +474,44 @@ class InstalledAppInfoViewModel(
     val supportedVersion: StateFlow<AppTarget?> =
         combine(
             installedAppRepository.getAsFlow(packageName),
-            versionCatalog.compatibleVersions,
-            _appliedPatches,
-            _installedFormFactor
-        ) { app, versions, patches, build ->
-            // Unknown until the applied patches load, so no banner offers a version meanwhile
-            patches ?: return@combine null
-            versions[app?.originalPackageName ?: packageName].orEmpty().supportedFor(build, patches.keys)
-        }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+            versionCatalog.loadedVersions,
+            appliedPatches,
+            installedFormFactor,
+            ::supportedVersionOf
+        ).stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            supportedVersionOf(
+                installedApp, versionCatalog.loadedVersions.value, appliedPatches.value, installedFormFactor.value
+            )
+        )
 
-    /**
-     * UI model for each bundle that was used to patch the current app.
-     * Combines applied patches, bundle metadata and stored bundle versions from DB.
-     * Recomputed reactively when any input changes.
-     */
-    val appliedBundles: StateFlow<List<AppliedPatchBundleUi>> =
-        combine(
-            installedAppRepository.getAsFlow(packageName).filterNotNull(),
-            patchBundleRepository.allBundlesInfoFlow,
-            patchBundleRepository.sources,
-            _appliedPatches
-        ) { app, bundleInfo, sources, patches ->
-            if (patches.isNullOrEmpty()) return@combine emptyList()
+    private fun supportedVersionOf(
+        app: InstalledApp?,
+        versions: Map<String, List<BundledAppTarget>>?,
+        patches: PatchSelection?,
+        build: FormFactor?
+    ): AppTarget? {
+        // Unknown until the applied patches load, so no banner offers a version meanwhile
+        patches ?: return null
+        return versions?.get(app?.originalPackageName ?: packageName)?.supportedFor(build, patches.keys)
+    }
 
-            patches.entries.mapNotNull { [bundleUid, bundlePatches] ->
-                if (bundlePatches.isEmpty()) return@mapNotNull null
-                val info = bundleInfo[bundleUid]
-                val source = sources.firstOrNull { it.uid == bundleUid }
-                val fallbackName = if (bundleUid == 0) {
-                    context.getString(R.string.home_app_info_patches_name_default)
-                } else {
-                    context.getString(R.string.home_app_info_patches_source_removed)
-                }
-                val attribution = resolveAppliedBundleAttribution(
-                    sourceTitle = source?.displayTitle,
-                    bundleName = info?.name,
-                    bundleVersion = info?.version,
-                    recorded = app.selectionPayload?.bundles?.firstOrNull { it.bundleUid == bundleUid },
-                    fallbackTitle = fallbackName
-                )
-                val title = attribution.title
-                val version = attribution.version
-                // Scoped to the app the patches were picked for, so keys match what was stored
-                val patchInfos = info?.forPackage(app.originalPackageName, null)?.patches
-                    ?.filter { it.name in bundlePatches }
-                    ?.sortedBy { it.name }
-                    ?: emptyList()
-                val displayNames = patchInfos.associate { it.name to it.displayName }
-                // Patches the source no longer has, listed under the names they were stored by
-                val missingNames = bundlePatches.filterNot(displayNames::containsKey).sorted()
-                AppliedPatchBundleUi(
-                    uid = bundleUid,
-                    title = title,
-                    version = version,
-                    // Options are stored under the selection key, which is suffixed on duplicate names
-                    entries = patchEntries(
-                        keys = patchInfos.map { it.name } + missingNames,
-                        options = optionsRepository.getDisplayedOptions(app.originalPackageName, bundleUid),
-                        displayName = displayNames::get,
-                        dimmed = missingNames.toSet()::contains
-                    )
-                )
-            }.sortedBy { it.title }
+    /** The sources the app was patched from with their versions, a line for each. Empty until read. */
+    val bundlesUsedSummary: StateFlow<String> = combine(
+        installedAppRepository.getAsFlow(packageName).filterNotNull(),
+        patchBundleRepository.snapshot,
+        ::summaryOfBundles
+    )
+        .flowOn(Dispatchers.Default)
+        .stateIn(
+            viewModelScope,
+            SharingStarted.Eagerly,
+            installedApp?.let { summaryOfBundles(it, patchBundleRepository.snapshot.value) }.orEmpty()
+        )
+
+    private fun summaryOfBundles(app: InstalledApp, sources: PatchBundleRepository.SourcesSnapshot?): String =
+        app.appliedBundles(sources, context.resources).joinToString("\n") { [_, bundle] ->
+            if (bundle.version != null) "${bundle.title} (${bundle.version})" else bundle.title
         }
-            .flowOn(Dispatchers.IO)
-            .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-
-    /** Human-readable summary of applied bundles with versions for display in the dialog. */
-    val bundlesUsedSummary: StateFlow<String> = appliedBundles
-        .map { bundles ->
-            bundles.joinToString("\n") { bundle ->
-                val version = bundle.version?.takeIf { it.isNotBlank() }
-                if (version != null) "${bundle.title} ($version)" else bundle.title
-            }
-        }
-        .stateIn(viewModelScope, SharingStarted.Lazily, "")
 }

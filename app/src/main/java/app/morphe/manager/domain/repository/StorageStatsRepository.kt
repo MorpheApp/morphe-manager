@@ -17,7 +17,6 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -68,14 +67,14 @@ class StorageStatsRepository(
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    private val _stats = MutableStateFlow(StorageStats.Empty)
-    val stats: StateFlow<StorageStats> = _stats.asStateFlow()
+    val stats: StateFlow<StorageStats>
+        field = MutableStateFlow(StorageStats.Empty)
 
     private val refreshTrigger = MutableSharedFlow<Unit>(replay = 1).apply { tryEmit(Unit) }
 
     init {
         scope.launch {
-            refreshTrigger.collect { _stats.value = computeStats() }
+            refreshTrigger.collect { stats.value = computeStats() }
         }
     }
 

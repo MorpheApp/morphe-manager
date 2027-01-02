@@ -10,6 +10,7 @@ import app.morphe.manager.domain.apk.PM
 import app.morphe.manager.domain.bundles.PatchBundleSource.Extensions.asRemoteOrNull
 import app.morphe.manager.domain.manager.HomeAppButtonPreferences
 import app.morphe.manager.domain.repository.PatchBundleRepository
+import app.morphe.manager.domain.repository.PatchBundleRepository.SourcesSnapshot
 import app.morphe.manager.domain.selection.bundleVersions
 import app.morphe.manager.patcher.patch.BundleAppMetadata
 import app.morphe.manager.patcher.patch.PatchBundleInfo
@@ -108,14 +109,13 @@ class AppPatchUpdateChecker(
                 .filter { runCatching { it.fetchChangelogEntries() }.isSuccess }
                 .associateBy { it.uid }
 
-            val bundlesInfo = snapshot.info
-            val soleApps = soleAppByUid(bundlesInfo)
+            val soleApps = soleAppByUid(snapshot.info)
 
             val updates = mutableMapOf<String, List<AppPatchUpdate>>()
 
             installedApps.forEach { app ->
                 val storedVersions = storedVersionsByApp.getValue(app)
-                val appNames = changelogNames(app.originalPackageName, snapshot.appMetadata)
+                val appNames = changelogNames(app.originalPackageName, snapshot)
 
                 // Every bundle used for this app that has been updated
                 val appUpdates = storedVersions.mapNotNull { [bundleUid, storedVersion] ->
@@ -129,13 +129,13 @@ class AppPatchUpdateChecker(
                         // Nothing to tell by without the changelog, or a name to match its scopes against
                         val source = readableByUid[bundleUid]?.takeIf { appNames.isNotEmpty() }
                         // The same releases the update's changelog lists, so the update never
-                        // promises changes the dialog does not show, nor misses ones it does
+                        // promises changes the list does not show, nor misses ones it does
                         val entries = source?.let { runCatching { it.fetchChangelogSince(storedVersion) }.getOrNull() }
                         entries?.let {
                             ChangelogParser.hasChangesFor(
                                 entries = it,
                                 installedVersion = storedVersion,
-                                subject = scopedSubject(app, bundleUid, appNames, bundlesInfo, snapshot.allAppMetadata),
+                                subject = scopedSubject(app, bundleUid, appNames, snapshot),
                             )
                         }
                     }
@@ -175,27 +175,26 @@ class AppPatchUpdateChecker(
         app: InstalledApp,
         bundleUid: Int,
         appNames: Set<String>,
-        bundlesInfo: Map<Int, PatchBundleInfo>
+        sources: SourcesSnapshot
     ): ChangelogSubject? {
-        if (bundlesInfo[bundleUid]?.listedApps?.singleOrNull() == app.originalPackageName) return null
+        if (sources.info[bundleUid]?.listedApps?.singleOrNull() == app.originalPackageName) return null
         if (appNames.isEmpty()) return null
-        return scopedSubject(app, bundleUid, appNames, bundlesInfo, patchBundleRepository.allAppMetadata.value)
+        return scopedSubject(app, bundleUid, appNames, sources)
     }
 
     private fun scopedSubject(
         app: InstalledApp,
         bundleUid: Int,
         appNames: Set<String>,
-        bundlesInfo: Map<Int, PatchBundleInfo>,
-        appMetadata: Map<String, BundleAppMetadata>
+        sources: SourcesSnapshot
     ) = ChangelogSubject(
         appNames = appNames,
         patchNames = app.selectionPayload?.bundles
             ?.find { it.bundleUid == bundleUid }?.patches.orEmpty().toSet(),
         packageName = app.originalPackageName,
-        otherAppNames = bundlesInfo[bundleUid]?.listedApps.orEmpty()
+        otherAppNames = sources.info[bundleUid]?.listedApps.orEmpty()
             .minus(app.originalPackageName)
-            .mapNotNullTo(mutableSetOf()) { appMetadata[it]?.displayName }
+            .mapNotNullTo(mutableSetOf()) { sources.allAppMetadata[it]?.displayName }
     )
 
     /**
@@ -212,11 +211,9 @@ class AppPatchUpdateChecker(
      * canonical English name ("Chess.com"), and also tolerates author drift when
      * the bundle displayName and the changelog scope diverge slightly.
      */
-    fun changelogNames(packageName: String) = changelogNames(packageName, patchBundleRepository.appMetadata.value)
-
-    private fun changelogNames(packageName: String, appMetadata: Map<String, BundleAppMetadata>): Set<String> {
+    fun changelogNames(packageName: String, sources: SourcesSnapshot): Set<String> {
         val names = mutableSetOf<String>()
-        appMetadata[packageName]?.displayName?.let { names += it }
+        sources.appMetadata[packageName]?.displayName?.let { names += it }
         pm.getPackageInfo(packageName)?.let { with(pm) { it.label() } }?.let { names += it }
         return names
     }

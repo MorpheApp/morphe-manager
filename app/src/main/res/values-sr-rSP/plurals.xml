@@ -6,6 +6,12 @@
         <item quantity="few">%s корисника</item>
         <item quantity="other">%s корисника</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s поддержаваоц на Open Collective</item>
+        <item quantity="few">%s поддержаваоца на Open Collective</item>
+        <item quantity="other">%s поддержаваоца на Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s комит</item>
@@ -14,8 +20,8 @@
     </plurals>
     <plurals name="patch_count">
         <item quantity="one">%s патч</item>
-        <item quantity="few">%s исправка</item>
-        <item quantity="other">%s патича</item>
+        <item quantity="few">%s закрпе</item>
+        <item quantity="other">%s закрпа</item>
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s универзална закрпа</item>
@@ -29,9 +35,9 @@
         <item quantity="other">%s библиотеки</item>
     </plurals>
     <plurals name="option_count">
-        <item quantity="one">%s опција патича</item>
-        <item quantity="few">%s опција поправке</item>
-        <item quantity="other">%s опција патича</item>
+        <item quantity="one">%s опција закрпе</item>
+        <item quantity="few">%s опције закрпе</item>
+        <item quantity="other">%s опција закрпа</item>
     </plurals>
     <!-- How many files and folders a folder holds, under its name in the file picker -->
     <plurals name="file_picker_item_count">
@@ -51,15 +57,21 @@
         <item quantity="few">Додај %s извора</item>
         <item quantity="other">Додај %s извора</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Извори закрпа за %s апликацијy</item>
-        <item quantity="few">Извори закрпа за %s апликацијe</item>
-        <item quantity="other">Извори закрпа за %s апликацијa</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Извор %s није могао бити ажуриран</item>
+        <item quantity="few">%s извора нису могла бити ажурирана</item>
+        <item quantity="other">%s извора није могло бити ажурирано</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s извор је скривен за ову апликацију. Изаберите апликацију на картици Апликације и отворите Исправка извора да га вратите назад</item>
-        <item quantity="few">%s извора су скривена за ову апликацију. Изаберите апликацију на картици Апликације и отворите Исправка извора да их вратите назад</item>
-        <item quantity="other">%s извора је скривено за ову апликацију. Изаберите апликацију на картици Апликације и отворите Исправка извора да их вратите назад</item>
+        <item quantity="one">%s извор је скривен за ову апликацију. Изаберите апликацију на картици Апликације и отворите Извори закрпа да га вратите назад</item>
+        <item quantity="few">%s извора су скривена за ову апликацију. Изаберите апликацију на картици Апликације и отворите Извори закрпа да их вратите назад</item>
+        <item quantity="other">%s извора је скривено за ову апликацију. Изаберите апликацију на картици Апликације и отворите Извори закрпа да их вратите назад</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s изабрани патч је направљен за друге верзије апликације и може изазвати грешку</item>
+        <item quantity="few">%s изабрана патча су направљена за друге верзије апликације и могу изазвати грешку</item>
+        <item quantity="other">%s изабраних патчева су направљени за друге верзије апликације и могу изазвати грешку</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s извор сакривен. Додирните да бисте приказали</item>
@@ -68,7 +80,7 @@
     </plurals>
     <plurals name="source_count">
         <item quantity="one">%s извор</item>
-        <item quantity="few">%s извор</item>
+        <item quantity="few">%s извора</item>
         <item quantity="other">%s извора</item>
     </plurals>
     <plurals name="selection_set_count">
@@ -76,15 +88,10 @@
         <item quantity="few">%s сета</item>
         <item quantity="other">%s сетова</item>
     </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s пакет</item>
-        <item quantity="few">%s пакет</item>
-        <item quantity="other">%s пакета</item>
-    </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Извршена %s закрпа</item>
         <item quantity="few">Извршене %s закрпе</item>
-        <item quantity="other">Извршене %s закрпе</item>
+        <item quantity="other">Извршено %s закрпа</item>
     </plurals>
     <plurals name="settings_system_apks_count">
         <item quantity="one">%s АПК датотека</item>
@@ -92,9 +99,9 @@
         <item quantity="other">%s АПК датотека</item>
     </plurals>
     <plurals name="batch_install_summary">
-        <item quantity="one">Инсталирано %s апликација</item>
+        <item quantity="one">Инсталирана %s апликација</item>
         <item quantity="few">Инсталиране %s апликације</item>
-        <item quantity="other">Инсталиране %s апликација</item>
+        <item quantity="other">Инсталирано %s апликација</item>
     </plurals>
     <plurals name="batch_mount_summary">
         <item quantity="one">Монтирана %s апликација</item>
@@ -116,6 +123,16 @@
         <item quantity="few">Уклонити %s апликације?</item>
         <item quantity="other">Уклонити %s апликација?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Избрисана је %s апликација</item>
+        <item quantity="few">Избрисано је %s апликације</item>
+        <item quantity="other">Избрисано је %s апликација</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Обрисати %s апликацију?</item>
+        <item quantity="few">Обрисати %s апликације?</item>
+        <item quantity="other">Обрисати %s апликација?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s апликација спремна за закрпу</item>
         <item quantity="few">%s апликације спремне за закрпу</item>
@@ -129,18 +146,18 @@
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">
-        <item quantity="one">%s апликација је пачирована са упозорењима</item>
-        <item quantity="few">%s апликација је исправљено са упозорењима</item>
+        <item quantity="one">%s апликација је закрпљена уз упозорења</item>
+        <item quantity="few">%s апликације су закрпљене уз упозорења</item>
         <item quantity="other">%s апликација је исправљено са упозорењима</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
-        <item quantity="one">%s апликација ће бити занемарена све док не буде имала APK из којего се може направити патч</item>
+        <item quantity="one">%s апликација ће бити изостављена све док не добије APK из којег се може закрпити</item>
         <item quantity="few">%s апликација ће бити занемарена све док не буду имале APK из којег се може направити патч</item>
         <item quantity="other">%s апликација ће бити занемарена све док не буду имале APK из којег се може направити патч</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s апликација у реду</item>
-        <item quantity="few">%s апликација у реду</item>
+        <item quantity="few">%s апликације у реду</item>
         <item quantity="other">%s апликација у реду</item>
     </plurals>
     <plurals name="home_alerts_snoozed_count">
@@ -150,13 +167,13 @@
     </plurals>
     <plurals name="repatch_available_count">
         <item quantity="one">%s апликација може бити ажурирана</item>
-        <item quantity="few">%s апликација могу бити ажуриране</item>
+        <item quantity="few">%s апликације могу бити ажуриране</item>
         <item quantity="other">%s апликација могу бити ажуриране</item>
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
         <item quantity="one">још %s апликација може бити ажурирана</item>
-        <item quantity="few">Још %s апликација може бити ажурирано</item>
+        <item quantity="few">Још %s апликације могу бити ажуриране</item>
         <item quantity="other">Још %s апликација може бити ажурирано</item>
     </plurals>
     <plurals name="batch_skipped_summary">
@@ -175,9 +192,9 @@
         <item quantity="other">%s извора инсталирано</item>
     </plurals>
     <plurals name="home_apps_hidden_count">
-        <item quantity="one">%s скршена апликација</item>
-        <item quantity="few">%s скршене апликације</item>
-        <item quantity="other">%s скршених апликација</item>
+        <item quantity="one">%s сакривена апликација</item>
+        <item quantity="few">%s сакривене апликације</item>
+        <item quantity="other">%s сакривених апликација</item>
     </plurals>
     <plurals name="home_apps_shown_count">
         <item quantity="one">%s приказана апликација</item>
@@ -192,12 +209,12 @@
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s скривена апликација</item>
         <item quantity="few">%s скривене апликације</item>
-        <item quantity="other">%s скривене апликације</item>
+        <item quantity="other">%s скривених апликација</item>
     </plurals>
     <plurals name="home_category_app_count">
-        <item quantity="one">%s aplikacija</item>
-        <item quantity="few">%s aplikacije</item>
-        <item quantity="other">%s aplikacija</item>
+        <item quantity="one">%s апликација</item>
+        <item quantity="few">%s апликације</item>
+        <item quantity="other">%s апликација</item>
     </plurals>
     <plurals name="expert_mode_selected_count">
         <item quantity="one">%s изабран</item>
@@ -234,16 +251,23 @@
         <item quantity="few">%s измене</item>
         <item quantity="other">%s измена</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s од %2$s апликација</item>
+        <item quantity="few">%1$s од %2$s апликација</item>
+        <item quantity="other">%1$s од %2$s апликација</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d ново</item>
         <item quantity="few">%1$s · %2$d нова</item>
         <item quantity="other">%1$s · %2$d нових</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s ново издање</item>
-        <item quantity="few">%s нова издања</item>
-        <item quantity="other">%s нових издања</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s ново издање од %2$s</item>
+        <item quantity="few">%1$s нова издања од %2$s</item>
+        <item quantity="other">%1$s нових издања од %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d линк омогућен</item>
@@ -251,7 +275,7 @@
         <item quantity="other">%d линкова омогућено</item>
     </plurals>
     <plurals name="app_links_count_unverified">
-        <item quantity="one">%d неверификовани линк</item>
+        <item quantity="one">%d неверификован линк</item>
         <item quantity="few">%d неверификована линка</item>
         <item quantity="other">%d неверификованих линкова</item>
     </plurals>

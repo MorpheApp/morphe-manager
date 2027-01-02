@@ -304,14 +304,8 @@ class OriginalApkRepository(
     /**
      * Delete original APK for package
      */
-    suspend fun delete(packageName: String) = withContext(Dispatchers.IO) {
-        val existing = dao.get(packageName) ?: return@withContext
-        val file = File(existing.filePath)
-        if (file.exists()) {
-            file.delete()
-        }
-        dao.deleteByPackage(packageName)
-        Log.d(TAG, "Deleted original APK for $packageName")
+    suspend fun delete(packageName: String) {
+        dao.get(packageName)?.let { delete(it) }
     }
 
     /**

@@ -12,7 +12,6 @@ import androidx.compose.runtime.Stable
 import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.serialization.Serializable
 import kotlin.random.Random
 
@@ -57,8 +56,8 @@ data class CategoryState(
 /** Keeps the [CategoryState] of one list in [prefs], and makes every change to it. */
 @Stable
 open class CategoryStore(private val prefs: SharedPreferences) {
-    private val _state = MutableStateFlow(load())
-    val state: StateFlow<CategoryState> = _state.asStateFlow()
+    val state: StateFlow<CategoryState>
+        field = MutableStateFlow(load())
 
     /**
      * Create a new category with the given user-entered [name]. Returns the new category's
@@ -66,7 +65,7 @@ open class CategoryStore(private val prefs: SharedPreferences) {
      */
     fun create(name: String): String? {
         val trimmed = normalizeName(name) ?: return null
-        val current = _state.value
+        val current = state.value
         // Random suffix guards against millisecond-level collisions from rapid programmatic creation
         val existingIds = current.categories.mapTo(mutableSetOf()) { it.id }
         var id: String
@@ -87,7 +86,7 @@ open class CategoryStore(private val prefs: SharedPreferences) {
 
     /** Delete a category, whose items fall back to uncategorized. */
     fun delete(categoryId: String) {
-        val current = _state.value
+        val current = state.value
         replace(current.copy(categories = current.categories.filterNot { it.id == categoryId }))
     }
 
@@ -96,7 +95,7 @@ open class CategoryStore(private val prefs: SharedPreferences) {
      * from [categoryIds] are appended at the end in their original order.
      */
     fun saveOrder(categoryIds: List<String>) {
-        val current = _state.value
+        val current = state.value
         val byId = current.categories.associateBy { it.id }
         val ordered = categoryIds.mapNotNull { byId[it] }
         replace(current.copy(categories = (ordered + current.categories).distinctBy { it.id }))
@@ -105,7 +104,7 @@ open class CategoryStore(private val prefs: SharedPreferences) {
     /** Folds or unfolds the category [categoryId], or the uncategorized bucket when that is null. */
     fun toggleCollapsed(categoryId: String?) {
         if (categoryId == null) {
-            val current = _state.value
+            val current = state.value
             replace(current.copy(uncategorizedCollapsed = !current.uncategorizedCollapsed))
         } else {
             update(categoryId) { it.copy(collapsed = !it.collapsed) }
@@ -117,7 +116,7 @@ open class CategoryStore(private val prefs: SharedPreferences) {
      * refers to an unknown category.
      */
     fun assign(items: Set<String>, categoryId: String?) {
-        val current = _state.value
+        val current = state.value
         val others = current.assignments - items
         replace(
             current.copy(
@@ -145,11 +144,11 @@ open class CategoryStore(private val prefs: SharedPreferences) {
             )
             putBoolean(KEY_UNCATEGORIZED_COLLAPSED, clean.uncategorizedCollapsed)
         }
-        _state.value = clean
+        this.state.value = clean
     }
 
     private fun update(categoryId: String, change: (Category) -> Category) {
-        val current = _state.value
+        val current = state.value
         replace(current.copy(categories = current.categories.map { if (it.id == categoryId) change(it) else it }))
     }
 

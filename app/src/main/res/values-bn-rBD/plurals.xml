@@ -5,6 +5,11 @@
         <item quantity="one">%s জন ব্যবহারকারী</item>
         <item quantity="other">%s জন ব্যবহারকারী</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">Open Collective-এ %s জন সমর্থক</item>
+        <item quantity="other">Open Collective-এ %s জন সমর্থক</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s কমিট</item>
@@ -42,13 +47,18 @@
         <item quantity="one">%sটি উৎস যোগ করুন</item>
         <item quantity="other">%sটি উৎস যোগ করুন</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">%sটি অ্যাপের জন্য প্যাচ সোর্স</item>
-        <item quantity="other">%sটি অ্যাপের জন্য প্যাচ সোর্স</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s সোর্স আপডেট করা যায়নি</item>
+        <item quantity="other">%s সোর্সগুলো আপডেট করা যায়নি</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s সোর্স এই অ্যাপের জন্য গোপন করা হয়েছে। এটি ফিরিয়ে আনতে Apps ট্যাবে অ্যাপটি নির্বাচন করুন এবং Patch sources ওপেন করুন</item>
         <item quantity="other">%s সোর্সগুলো এই অ্যাপের জন্য গোপন করা হয়েছে। এগুলো ফিরিয়ে আনতে Apps ট্যাবে অ্যাপটি নির্বাচন করুন এবং Patch sources ওপেন করুন</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s নির্বাচিত প্যাচটি অ্যাপের অন্যান্য ভার্সনের জন্য তৈরি করা হয়েছে এবং এটি ব্যর্থ হতে পারে</item>
+        <item quantity="other">%s নির্বাচিত প্যাচগুলো অ্যাপের অন্যান্য ভার্সনের জন্য তৈরি করা হয়েছে এবং এগুলো ব্যর্থ হতে পারে</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%sটি সোর্স লুকানো। দেখানোর জন্য আলতো চাপুন</item>
@@ -62,13 +72,9 @@
         <item quantity="one">%s সেট</item>
         <item quantity="other">%s সেট</item>
     </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s প্যাকেজ</item>
-        <item quantity="other">%s টি প্যাকেজ</item>
-    </plurals>
     <plurals name="patches_executed">
-        <item quantity="one">%s টি প্যাচ প্রয়োগ করুন</item>
-        <item quantity="other">%s টি প্যাচ প্রয়োগ করুন</item>
+        <item quantity="one">%s টি প্যাচ প্রয়োগ করা হয়েছে</item>
+        <item quantity="other">%s টি প্যাচ প্রয়োগ করা হয়েছে</item>
     </plurals>
     <plurals name="settings_system_apks_count">
         <item quantity="one">%s টি APK ফাইল</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">%s অ্যাপ আনইনস্টল করবেন?</item>
         <item quantity="other">%s অ্যাপ আনইনস্টল করবেন?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s টি অ্যাপ ডিলিট করা হয়েছে</item>
+        <item quantity="other">%s টি অ্যাপ ডিলিট করা হয়েছে</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s টি অ্যাপ ডিলিট করবেন?</item>
+        <item quantity="other">%s টি অ্যাপ ডিলিট করবেন?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s অ্যাপ প্যাচ করার জন্য প্রস্তুত</item>
@@ -150,8 +164,8 @@
         <item quantity="other">%s অ্যাপ্লিকেশন দেখানো</item>
     </plurals>
     <plurals name="home_apps_unhide_title">
-        <item quantity="one">%s অ্যাপটি অনাদ্যাকৃত করা হবে?</item>
-        <item quantity="other">%s অ্যাপগুলি অনাদ্যাকৃত করা হবে?</item>
+        <item quantity="one">%s অ্যাপটি লুকানো বন্ধ করা হবে?</item>
+        <item quantity="other">%s অ্যাপগুলি লুকানো বন্ধ করা হবে?</item>
     </plurals>
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s লুকানো অ্যাপ্লিকেশন</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%sটি পরিবর্তন</item>
         <item quantity="other">%sটি পরিবর্তন</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s টি অ্যাপের মধ্যে %1$s টি</item>
+        <item quantity="other">%2$s টি অ্যাপের মধ্যে %1$s টি</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d নতুন</item>
         <item quantity="other">%1$s · %2$d নতুন</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%sটি নতুন রিলিজ</item>
-        <item quantity="other">%sটি নতুন রিলিজ</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%2$s এর পর থেকে %1$s টি নতুন রিলিজ</item>
+        <item quantity="other">%2$s এর পর থেকে %1$s টি নতুন রিলিজ</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%dটি লিংক সক্রিয়</item>

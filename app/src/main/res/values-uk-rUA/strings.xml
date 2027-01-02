@@ -7,6 +7,7 @@
     <string name="home_unpatched_version_installed">Встановлено непропатчену версію</string>
     <string name="home_app_status_newer_version">Оновити до %s</string>
     <string name="home_app_status_newer_patches">Нові патчі</string>
+    <string name="home_app_status_mount_hidden">Патч приховано із застосунку</string>
     <!-- Mark on the card of an app built for a device other than a phone -->
     <string name="form_factor_tv">ТВ</string>
     <!-- Named beside the other marks when one app has a build for a phone and for another device -->
@@ -50,6 +51,8 @@
     <!-- Home Screen - Update Notifications -->
     <string name="home_update_available">Доступне оновлення Morphe</string>
     <string name="home_update_available_subtitle">Нова версія готова до встановлення</string>
+    <string name="home_whats_new_subtitle">Натисніть, щоб побачити, що нового</string>
+    <string name="home_manager_update_failed_subtitle">Натисніть, щоб дізнатися, що пішло не так</string>
     <string name="home_blocked_source_title">Виявлено заблоковане джерело патчів</string>
     <string name="home_blocked_source_subtitle">Натисніть, щоб переглянути та видалити</string>
     <string name="home_metadata_errors_title">Деякі джерела патчів недоступні</string>
@@ -62,6 +65,7 @@
     <string name="home_source_updates_subtitle">Натисніть, щоб завантажити їх</string>
     <string name="home_repatch_available_subtitle">Нові патчі або версії застосунків</string>
     <string name="home_repatch_available_add_subtitle">Натисніть, щоб додати до черги</string>
+    <string name="home_update_incomplete">Оновлення неповне</string>
     <string name="home_update_error">Помилка оновлення</string>
     <string name="home_update_error_subtitle">Під час оновлення джерел сталася помилка</string>
     <string name="home_updating_sources">Оновлення джерел…</string>
@@ -189,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Не вдалося експортувати файл патчів</string>
     <string name="sources_management_failed_to_open_url">Не вдалося відкрити URL</string>
     <string name="sources_apps">Застосунки</string>
-    <string name="sources_apps_description">Позначені застосунки надходять із цього джерела. Натисніть на застосунок, щоб виключити його або повернути, проведіть по ньому, щоб переглянути його патчі. Застосунок, якого не надає жодне джерело, зникає з головного екрана, якщо ви його не пропатчили</string>
+    <string name="sources_apps_description">Позначені застосунки надходять із цього джерела. Застосунок, якого не надає жодне джерело, зникає з головного екрана, якщо ви його не пропатчили</string>
     <string name="sources_apps_brought">Додано цим джерелом</string>
     <string name="sources_apps_left_out">Виключено з цього джерела</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -220,6 +224,7 @@
     <string name="sources_management_metadata_unavailable_hint">Не вдалося перевірити останній реліз. Патчинг з установленим пакетом усе одно працює, а наступна перевірка оновлень спробує ще раз</string>
     <string name="sources_management_metadata_unavailable_hint_missing">Не вдалося завантажити пакет патчів. Можливо, URL-адреса джерела неправильна або файл не існує</string>
     <string name="sources_management_metadata_unavailable_hint_missing_editable">Не вдалося завантажити пакет патчів. Імовірно, URL джерела неправильний або файл не існує. Натисніть, щоб змінити його</string>
+    <string name="sources_management_awaits_download_hint">Пакет патчів ще не завантажено. Натисніть, щоб завантажити його</string>
     <string name="sources_management_outdated_manager_badge">Оновити Morphe</string>
     <string name="sources_management_outdated_manager_hint">Це джерело створено для патчера %1$s, але Morphe %2$s містить патчер %3$s. Оновіть Morphe, щоб використовувати його</string>
     <string name="sources_management_held_back_badge">Збій</string>
@@ -270,7 +275,8 @@
     <string name="sources_signing_key_changed_local">Файл не підписано ключем, який це джерело використовувало раніше. Щоб довіряти йому, видаліть джерело та додайте файл знову</string>
     <string name="sources_release_incomplete_named">\"%s\" не оновлено, бо його останній реліз не містить патчів, які Morphe може завантажити</string>
     <string name="sources_release_incomplete_local">Файл не містить патчів, які Morphe може завантажити. Імовірно, його зібрано без підтримки Android</string>
-    <string name="sources_signing_key_trust_title">Довіряти новому ключу?</string>
+    <string name="sources_signing_key_changed">Ключ підпису змінено</string>
+    <string name="sources_signing_key_missing">Реліз не підписано</string>
     <string name="sources_signing_key_trust_message">Останній реліз підписано іншим ключем. Або розробник замінив свій ключ, або цей реліз опублікував хтось інший. Довіряйте йому лише якщо розробник оголосив про новий ключ</string>
     <string name="sources_signing_key_trust_message_unsigned">Останній реліз не підписано. Або розробник припинив підписувати релізи, або цей реліз опублікував хтось інший. Довіряйте йому лише якщо розробник оголосив про це</string>
     <string name="sources_signing_key_trusted">Довірений ключ</string>
@@ -345,8 +351,6 @@
     <string name="home_download_instructions_copy_link">Копіювати посилання</string>
     <string name="home_download_instructions_link_copied">Посилання скопійовано</string>
     <!-- Home Screen - Dialog 3: File Picker Prompt -->
-    <!-- %s is the name of the app whose APK was just downloaded -->
-    <string name="home_file_picker_prompt_app_title">Виберіть APK %s</string>
     <string name="home_file_picker_prompt_where">Браузери зазвичай зберігають його в теку \"Завантаження\"</string>
     <string name="home_file_picker_prompt_open_apk">Відкрити файл APK</string>
     <string name="home_recommended_version">Рекомендована версія</string>
@@ -389,9 +393,13 @@
     <string name="expert_mode_universal_patches">Універсальні патчі</string>
     <!-- Heads the app versions that the patches listed under it are made for -->
     <string name="app_patches_compatible_versions">Сумісні версії</string>
+    <!-- Button under the warning about selected patches made for other app versions -->
+    <string name="expert_mode_other_versions_deselect">Скасувати їхній вибір</string>
     <string name="expert_mode_new_patches">Новий</string>
     <string name="expert_mode_options_customized">Налаштовано</string>
     <string name="expert_mode_patch_required_by_installer">Обов\'язково для вибраного типу встановлення</string>
+    <!-- %s is one or more patch names. Shown on a patch that is not selected -->
+    <string name="expert_mode_patch_required_by_patches">Все одно застосовано, цього вимагає %s</string>
     <string name="expert_mode_patch_unavailable_for_installer">Недоступно для вибраного типу встановлення</string>
     <string name="expert_mode_patch_unavailable_for_architecture">Потрібен APK, зібраний для %s</string>
     <string name="expert_mode_multiple_sources_warning_title">Вибрано декілька джерел патчів</string>
@@ -411,13 +419,14 @@
 
 Для найкращих результатів рекомендується патчити &lt;b&gt;повний APK&lt;/b&gt;"</string>
     <string name="home_split_apk_warning_pick_another">Виберіть інший файл APK</string>
+    <!-- Button beside "Pick another APK" that shows which website to download the right APK from -->
+    <string name="home_apk_download_another">Завантажити інший файл APK</string>
     <string name="home_foreign_abi_warning_title">APK для іншого пристрою</string>
     <string name="home_foreign_abi_warning_message">"Цей APK містить нативний код лише для &lt;b&gt;%1$s&lt;/b&gt;, який цей пристрій (&lt;b&gt;%2$s&lt;/b&gt;) не може запустити.
 
 Пропатчений застосунок не буде встановлено тут. Замість цього виберіть APK, зібраний для цього пристрою"</string>
     <string name="home_dialog_unsupported_version_experimental_label">Експериментальна</string>
     <string name="home_dialog_unsupported_version_experimental_description">Ця версія має експериментальну підтримку та може бути нестабільною або неповною</string>
-    <string name="morphe_experimental_app_version_dialog_title">Ви хочете експериментувати? 🧪</string>
     <string name="morphe_experimental_app_version_dialog_message">"Ця версія &lt;b&gt;%s&lt;/b&gt; має ранню експериментальну підтримку.
 
 🔧 Очікуйте дивної поведінки застосунку або невизначених помилок, поки патчі вдосконалюються для цієї версії застосунку"</string>
@@ -425,7 +434,6 @@
     <string name="home_dialog_unsupported_version_dialog_description">Цей файл APK має нерекомендовану версію застосунку. Продовження може призвести до некоректної роботи застосунку</string>
     <!-- Label of a footer button beside "Cancel". Keep it short, a longer one moves the buttons onto two rows -->
     <string name="home_dialog_unsupported_version_dialog_proceed">Продовжити все одно</string>
-    <string name="home_dialog_unsupported_version_compatible_versions">Сумісні версії:</string>
     <string name="home_dialog_unsupported_version_unsupported_label">Непідтримувана</string>
     <string name="home_version_copy">Копіювати версію</string>
     <string name="home_version_copied">Версію скопійовано</string>
@@ -434,8 +442,8 @@
     <string name="home_dialog_unsupported_version_build_mismatch_description">Це інша збірка тієї ж версії. Патчі вимагають конкретної збірки</string>
     <string name="home_dialog_wrong_package_title">Вибрано неправильний пакет</string>
     <string name="home_dialog_wrong_package_description">Вибраний файл APK не відповідає застосунку, який ви збиралися пропатчити</string>
-    <string name="home_dialog_expected_package">Очікуваний пакет:</string>
-    <string name="home_dialog_selected_package">Вибраний пакет:</string>
+    <string name="home_dialog_expected_package">Очікуваний пакет</string>
+    <string name="home_dialog_selected_package">Вибраний пакет</string>
     <string name="home_outdated_patches_dialog_title">Патчі можуть бути застарілими</string>
     <string name="home_outdated_patches_dialog_message">Доступні новіші патчі, але вони ще не завантажені</string>
     <string name="home_outdated_patches_dialog_warning">Патчинг застарілими патчами може призвести до несправності застосунку</string>
@@ -472,11 +480,9 @@
     <string name="adaptive_icon_select_image">Вибрати зображення</string>
     <string name="adaptive_icon_change_image">Змінити зображення</string>
     <string name="image_load_failed">Не вдалося завантажити це зображення</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Значок застосунку</string>
     <string name="adaptive_icon_gesture_hint">Перетягуйте, щоб перемістити, зводьте пальці, щоб змінити розмір</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Попередній перегляд</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Стандартний</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -495,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">Вирізається з видимої частини зображення та має такий самий розмір, як і інші значки рядка стану, незалежно від полів файлу. Налаштуйте його повзунком під попереднім переглядом. Android показує його в одному кольорі.</string>
     <string name="adaptive_icon_guide_monochrome_title">Тематичний значок</string>
     <string name="adaptive_icon_guide_monochrome_body">Вирізається із зображення з тим самим положенням і розміром, що й значок застосунку. На Android 13 і новіших лаунчери з увімкненими тематичними значками фарбують його за кольорами шпалер.</string>
-    <string name="notification_icon_preview">Сповіщення</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Створити власний заголовок</string>
-    <string name="header_creator_light_theme">Заголовок для світлої теми</string>
-    <string name="header_creator_dark_theme">Заголовок для темної теми</string>
     <string name="header_creator_success">Заголовок успішно створено</string>
     <string name="header_creator_failed">Не вдалося створити заголовок</string>
     <string name="header_creator_guide">Інструкція зі створення заголовка</string>
@@ -515,6 +518,7 @@
     <string name="batch_patch_planning">Підготовка черги…</string>
     <string name="batch_patch_preparing_next">Підготовка наступного застосунку…</string>
     <string name="batch_patch_progress_counter">Патчинг %1$s із %2$s</string>
+    <string name="batch_patch_stopped_title">Патчинг зупинено</string>
     <string name="batch_patch_summary">%1$s пропатчено, %2$s невдало, %3$s пропущено</string>
     <string name="batch_patch_saved_hint">Пропатчені файли APK збережено. Встановіть їх зараз або пізніше з головного екрана</string>
     <string name="batch_patch_not_kept_hint">Пропатчені файли APK не зберігаються. Встановіть або експортуйте їх, перш ніж закрити цей екран</string>
@@ -558,6 +562,9 @@
     <string name="batch_patch_in_progress">Пакетний патчинг вже виконується</string>
     <string name="batch_patch_nothing_outdated">Усі пропатчені застосунки актуальні</string>
     <string name="batch_queue_add_action">Додати до черги</string>
+    <string name="batch_queue_app_added">%s додано до черги</string>
+    <string name="batch_queue_app_already_added">%s уже в черзі</string>
+    <string name="batch_queue_finished_unseen">Спочатку перевірте завершену чергу, а потім додавайте нові застосунки</string>
     <string name="batch_queue_pending_subtitle">Натисніть, щоб переглянути та почати</string>
     <string name="batch_queue_clear_title">Очистити чергу?</string>
     <string name="batch_queue_clear_description">Усі застосунки буде видалено з черги</string>
@@ -572,6 +579,7 @@
     <string name="home_app_info_uninstall_title">Видалити цей застосунок?</string>
     <string name="home_app_info_uninstall_removes_data">Застосунок і його дані буде видалено з цього пристрою</string>
     <string name="batch_uninstall_confirm_body">Вибрані застосунки будуть остаточно видалені з пристрою</string>
+    <string name="batch_delete_confirm_body">Застосунки, які досі є на цьому пристрої, буде видалено разом з їхніми даними. Збережені пропатчені та оригінальні файли APK також буде видалено</string>
     <string name="home_app_info_remove_app_warning">Це назавжди видалить:</string>
     <string name="home_app_info_delete_item_database">Запис бази даних</string>
     <string name="home_app_info_delete_item_patched_apk">Пропатчений файл APK</string>
@@ -603,6 +611,8 @@
     <string name="home_app_info_not_patched_description">Версія без патчів замінила ту, яку пропатчив Morphe. Пропатчте її знову, щоб повернути патчі</string>
     <string name="home_app_info_mount_replaced_description">Інша версія замінила змонтований застосунок, тому патч більше не застосовується. Відновлення поверне пропатчену версію</string>
     <string name="home_app_info_mount_replaced_by_play_store_description">Google Play оновив змонтований застосунок, тому патч більше не застосовується. Відновлення поверне пропатчену версію. Вимкніть для нього автооновлення в Google Play, щоб він залишався пропатченим</string>
+    <string name="home_app_info_mount_hidden">Застосунок змонтовано, але він запускається непропатченим, бо не бачить монтування. Перезапустіть застосунок. Якщо проблема не зникне, вимкніть для нього відмонтування модулів або приховування у вашому root-менеджері</string>
+    <string name="home_app_info_mount_hidden_by_nomount">Застосунок змонтовано, але він відкривається непропатченим, бо є у списку винятків NoMount. Приберіть його зі списку, а потім перезапустіть застосунок</string>
     <string name="app_links_title">Підтримувані вебпосилання</string>
     <string name="app_links_description">На Android 12+ посилання на підтримувані домени типово відкриваються у браузері, якщо їх не схвалено</string>
     <string name="app_links_unverified_banner_title">Вебпосилання не підтверджено</string>
@@ -640,6 +650,7 @@
     <!-- "%1$s" is where the setting is, such as "Settings > Installation > Patch mode", built from the names on those screens. "%2$s" is the option it is set to, such as "Ask every time". -->
     <string name="root_pre_patch_installer_hint">Запитується, коли для %1$s вибрано %2$s. Режим патчингу не можна змінити після патчингу</string>
     <!-- Patcher Screen -->
+    <string name="patcher_in_progress">Застосунок уже патчиться</string>
     <string name="patcher_error_copied">Помилку скопійовано у буфер обміну</string>
     <string name="patcher_error_log">Журнал помилок</string>
     <string name="patcher_error_technical">Технічні деталі</string>
@@ -698,10 +709,11 @@
     <string name="patcher_split_step_writing">Запис об\'єднаного файлу APK</string>
     <string name="patcher_split_step_finalizing">Завершення об\'єднаного файлу APK</string>
     <string name="patcher_conflict_title">Конфлікт пакетів</string>
-    <string name="patcher_conflict_subtitle">Вам потрібно видалити наявну версію</string>
-    <string name="patcher_conflict_unremovable_subtitle">Поточну версію неможливо видалити звідси</string>
-    <string name="patcher_conflict_permissions_subtitle">Інші застосунки мають дозволи, які оголошує цей застосунок</string>
-    <string name="patcher_conflict_hint">Пропатчений застосунок використовує інший підпис, ніж встановлена версія. Після видалення всі дані застосунку буде втрачено</string>
+    <string name="patcher_conflict_hint">Установлений застосунок підписано іншим ключем, тому Android не може його оновити. Спочатку видаліть його. Це зітре його дані</string>
+    <!-- "%1$s" is where the setting is, such as "Settings > Signing key", built from the names on those screens. -->
+    <string name="patcher_conflict_other_key_hint">Схоже, установлений застосунок уже пропатчений, але з іншим ключем підпису. Щоб зберегти його дані, імпортуйте той ключ тут: %1$s, а потім перепатчіть застосунок. Без ключа спочатку видаліть застосунок. Це зітре його дані</string>
+    <string name="patcher_conflict_newer_hint">Android не може замінити установлений застосунок старішою версією. Пропатчіть таку саму або новішу версію, щоб зберегти дані, або спочатку видаліть застосунок</string>
+    <string name="patcher_conflict_key_installed">Ключ установленого застосунку</string>
     <!-- The patched APK is for another kind of device, such as TV or Wear OS, so it may not start on this one -->
     <string name="patcher_built_for_other_device">Створено для %s, тому тут може не запуститися. Збережіть файл, щоб встановити його на той пристрій</string>
     <string name="patcher_installed_conflict_title">Потрібно видалити застосунок</string>
@@ -804,6 +816,8 @@
     <!-- Shown when a run fills the heap it was given. "%1$s" is the heap in megabytes. -->
     <string name="patcher_out_of_memory_message">Патчеру не вистачило пам\'яті з купою %1$s МБ. Цей застосунок завеликий для вибраних патчів. Спробуйте пропатчити з меншою кількістю джерел патчів або виберіть менше патчів</string>
     <string name="install_app_success">Встановлено успішно</string>
+    <!-- Shown when the install itself went well, but Morphe failed to save its own record of the app. -->
+    <string name="install_app_not_recorded">Застосунок встановлено, але Morphe не вдалося додати його до ваших пропатчених застосунків</string>
     <string name="install_app_fail">Не вдалося встановити застосунок: %s</string>
     <string name="install_ignore_signature">Все одно встановити</string>
     <string name="install_ignore_signature_description">Зберігає дані застосунку, але працює лише якщо модуль root вимикає перевірку підпису Android</string>
@@ -858,7 +872,6 @@
     <string name="automatic">Автоматична</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Анімація фону</string>
-    <string name="settings_appearance_background_description">Анімація, що відтворюється за екранами застосунку</string>
     <string name="settings_appearance_background_circles">Кола</string>
     <string name="settings_appearance_background_rings">Кільця</string>
     <string name="settings_appearance_background_mesh">Полігони</string>
@@ -899,11 +912,20 @@
     <string name="settings_appearance_color_accents_description">Використовує колір кожного застосунку та джерела замість акцентного</string>
     <string name="settings_appearance_outlines">Контури</string>
     <string name="settings_appearance_outlines_description">Малює тонкий контур навколо карток, панелей та кнопок</string>
+    <string name="settings_appearance_hide_buttons">Приховувати кнопки під час прокручування</string>
+    <string name="settings_appearance_hide_buttons_description">Приховує вкладки та другорядні кнопки під час прокручування вниз</string>
+    <string name="settings_appearance_glass">Стиль скла</string>
     <string name="settings_appearance_blur">Розмиття</string>
+    <string name="settings_appearance_glass_solid">Суцільне</string>
+    <string name="settings_appearance_glass_solid_description">Приховує вміст, що прокручується під заголовками, панелями та вікнами</string>
+    <!-- Glass that blurs what is behind it -->
+    <string name="settings_appearance_glass_frosted">Матове</string>
+    <!-- Clear glass that bends what is behind it at its edges, like a drop of water -->
+    <string name="settings_appearance_glass_liquid">Рідке</string>
+    <string name="settings_appearance_glass_liquid_description">Викривляє вміст, що прокручується під заголовками, панелями та вікнами, як лінза</string>
     <string name="settings_appearance_blur_description">Розмиває вміст, що прокручується під заголовками, панелями та вікнами</string>
     <!-- Settings - Appearance Tab - Language Selector -->
     <string name="settings_appearance_app_language">Мова застосунку</string>
-    <string name="settings_appearance_app_language_current">Поточна мова</string>
     <!-- The language that changelogs and patch descriptions, written in English, are translated into -->
     <string name="settings_appearance_translation_language">Перекладати вміст на</string>
     <string name="settings_appearance_translation_language_automatic_description">Мова застосунку або мова пристрою, якщо застосунок використовує англійську</string>
@@ -911,17 +933,30 @@
     <string name="settings_appearance_translations_info_title">Переклади деяких мов можуть бути відсутніми або неповними</string>
     <!-- Settings - Appearance Tab - Interface Scale -->
     <string name="settings_appearance_ui_scale">Масштаб інтерфейсу</string>
-    <!-- Settings - Appearance Tab - Screens Section -->
+    <!-- Settings - Appearance Tab - Home Screen Section -->
     <string name="settings_appearance_home_screen">Головний екран</string>
-    <string name="settings_appearance_screens">Екрани</string>
     <string name="settings_appearance_greeting_phrases">Вітальні фрази</string>
     <string name="settings_appearance_greeting_phrases_subtitle">Показує вітальне повідомлення</string>
     <string name="settings_appearance_repatch_notice">Сповіщення про перепатчинг</string>
     <string name="settings_appearance_repatch_notice_description">Показує банер, коли пропатчені застосунки можна оновити</string>
+    <string name="settings_appearance_swipes">Жести на картках</string>
+    <string name="settings_appearance_swipes_left">Жест ліворуч</string>
+    <string name="settings_appearance_swipes_right">Жест праворуч</string>
+    <string name="home_swipe_none">Немає</string>
+    <string name="home_swipe_switch_page">Перемкнути сторінку</string>
+    <string name="home_swipe_patches_description">Показує доступні патчі для застосунку</string>
+    <string name="home_swipe_whats_new_description">Показує примітки до патчів пропатченого застосунку</string>
+    <string name="home_swipe_patch_description">Починає патчинг застосунку або перепатчує його, якщо він уже пропатчений</string>
+    <string name="home_swipe_queue_description">Додає застосунок до черги пакетної обробки, яка чекатиме на головному екрані, доки ви її не запустите</string>
+    <string name="home_swipe_open_description">Відкриває застосунок, якщо він встановлений</string>
+    <string name="home_swipe_reinstall_description">Повторно встановлює збережений пропатчений APK після того, як застосунок було видалено</string>
+    <string name="home_swipe_sources_description">Визначає, які джерела патчать застосунок</string>
+    <string name="home_swipe_hide_description">Приховує картку з головного екрана</string>
+    <string name="home_swipe_delete_description">Видаляє пропатчений застосунок із пристрою та з Morphe</string>
+    <string name="home_swipe_switch_page_description">Перемикає на наступну сторінку, як і жест поруч із картками</string>
+    <string name="home_swipe_none_description">Залишає картку нерухомою, щоб нічого не спрацювало випадково</string>
     <string name="settings_appearance_more_apps_card">Картка \"Більше застосунків\"</string>
     <string name="settings_appearance_more_apps_card_description">Показує картку під застосунками, що веде до патчів спільноти</string>
-    <string name="settings_appearance_games_button">Кнопка \"Ігри\"</string>
-    <string name="settings_appearance_games_button_description">Показує кнопку міні ігор під час патчингу та на екрані результату</string>
     <string name="settings_appearance_app_card_colors">Кольори карток</string>
     <string name="settings_appearance_app_card_colors_default">Типовий</string>
     <string name="settings_appearance_app_card_colors_default_description">Надати кожному застосунку та джерелу власний колір</string>
@@ -939,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">Використовувати тут власний колір кожного застосунку чи джерела, автоматично відтінений для відповідності</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Значок застосунку</string>
-    <string name="settings_appearance_app_icon_selector_description">Як Morphe виглядає на головному екрані та в списку застосунків</string>
     <string name="settings_appearance_app_icon_default">Типовий</string>
     <string name="settings_appearance_app_icon_light_2">Небо</string>
     <string name="settings_appearance_app_icon_light_3">Захід сонця</string>
@@ -977,7 +1011,6 @@
 Це не стосується патчів: увімкніть передрелізні версії патчів для кожного джерела у списку джерел патчів"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Автоматичні оновлення</string>
-    <string name="settings_auto_updates_description">Що Morphe робить щодо оновлень під час відкриття. Потягування вниз для оновлення завжди виконує перевірку</string>
     <string name="settings_auto_updates_download">Завантажувати автоматично</string>
     <string name="settings_auto_updates_download_description">Перевіряє наявність оновлень під час відкриття Morphe та завантажує оновлення патчів у будь-якій мережі</string>
     <string name="settings_auto_updates_wifi_only">Завантажувати лише через Wi-Fi</string>
@@ -999,6 +1032,8 @@
     <string name="settings_advanced_update_interval_battery_warning">Фонові перевірки можуть працювати ненадійно на пристроях, які обмежують фонові застосунки, наприклад Xiaomi, Huawei, Samsung і OnePlus</string>
     <string name="settings_advanced_external_batch_patch">Дозволити зовнішні тригери</string>
     <string name="settings_advanced_external_batch_patch_description">Дозволяє застосункам автоматизації запускати пакетний патчинг</string>
+    <string name="settings_appearance_games_button">Кнопка \"Ігри\"</string>
+    <string name="settings_appearance_games_button_description">Показує кнопку міні ігор під час патчингу та на екрані результату</string>
     <string name="external_batch_patch_title">Почати пакетний патчинг?</string>
     <string name="external_batch_patch_description">%s хоче, щоб Morphe пропатчив і встановив застосунки</string>
     <string name="external_batch_patch_trust_caller">Завжди дозволяти цьому застосунку</string>
@@ -1055,7 +1090,6 @@
     <string name="settings_advanced_patch_options_expert_mode_notice">У режимі експерта параметри патчів будуть доступні під час процесу патчингу</string>
     <string name="settings_advanced_patch_options_loading">Завантаження параметрів патчів…</string>
     <string name="settings_advanced_patch_options_waiting_for_source">Очікування оновлення джерела патчів</string>
-    <string name="settings_advanced_patch_options_load_error">Не вдалося завантажити параметри патчів</string>
     <string name="settings_advanced_patch_options_no_available">Для цього патчу немає доступних параметрів</string>
     <!-- Settings - Advanced Tab - Patch Options Section: Custom Branding -->
     <string name="settings_advanced_patch_options_custom_branding">Власний брендинг</string>
@@ -1152,9 +1186,8 @@ morphe_header_custom_dark.png
     <string name="installer_status_shizuku_unsupported">Версія встановленого Shizuku не підтримується</string>
     <string name="installer_action_open_shizuku">Відкрити Shizuku</string>
     <string name="installer_hint_generic">Не вдалося встановити. Спробуйте ще раз або перейдіть на інший інсталятор</string>
-    <string name="installer_hint_conflict">Інший застосунок із такою назвою пакета вже встановлено. Видаліть його, перш ніж продовжити</string>
     <string name="installer_hint_conflict_system">Встановлено системний застосунок з такою самою назвою пакета, а системні застосунки не можна видалити. Пропатчіть його під власною назвою пакета або змонтуйте за допомогою root</string>
-    <string name="installer_hint_conflict_elsewhere">В іншому профілі, наприклад робочому або приватному просторі, встановлено копію цього застосунку з іншим підписом. Це також може бути застосунок, видалений зі збереженням даних. Видаліть цю копію, щоб продовжити</string>
+    <string name="installer_hint_conflict_elsewhere">Копію цього застосунку з іншим підписом установлено для іншого користувача цього пристрою або в іншому профілі, як-от робочому профілі чи приватному просторі. Це також може бути копія, видалена зі збереженням даних. Видаліть цю копію, щоб продовжити</string>
     <string name="installer_hint_conflict_permissions">Ці застосунки мають спільні дозволи з цим застосунком і підписані інакше: %s. Видаліть їх або пропатчіть цей застосунок під власною назвою пакета</string>
     <string name="installer_hint_conflict_permissions_unremovable">Ці застосунки мають спільні дозволи з цим застосунком, але підписані інакше: %s. Деякі з них не можна видалити звідси, тому пропатчіть цей застосунок під власною назвою пакета</string>
     <string name="installer_confirm_notification_title">Підтвердьте встановлення</string>
@@ -1163,9 +1196,10 @@ morphe_header_custom_dark.png
     <string name="installer_external_launched">Відкривається %s…</string>
     <string name="installer_external_timeout">%s не підтвердив встановлення. Перевірте інший застосунок і спробуйте знову</string>
     <string name="installer_external_success">%s повідомив про успішне встановлення</string>
-    <string name="installer_unavailable_title">%s недоступний</string>
+    <string name="installer_unavailable_badge">Інсталятор недоступний</string>
     <string name="installer_unavailable_message">Ваш бажаний інсталятор (%s) зараз недоступний. Ви можете усунути проблему та повторити спробу або натомість скористатися стандартним інсталятором</string>
-    <string name="installer_unavailable_shizuku_hint">Переконайтеся, що Shizuku запущено, і менеджеру Morphe надано дозвіл</string>
+    <!-- Takes the place of the reason once Shizuku was started, above a "Retry" button -->
+    <string name="installer_unavailable_ready">Можна повторити встановлення</string>
     <string name="installer_choose_another">Виберіть інший інсталятор</string>
     <string name="installer_play_store_warning_title">Встановити як Play Store?</string>
     <string name="installer_play_store_warning_message">Пропатчений застосунок буде записано як встановлений із Google Play Store. Це може допомогти сервісам на кшталт Android Auto розпізнати його як застосунок із Play Store, але це не гарантовано для кожного застосунку чи пристрою. Поведінка може залежати від версії Android, прошивки, бренду пристрою та перевірок самого застосунку</string>
@@ -1199,7 +1233,6 @@ morphe_header_custom_dark.png
     <string name="installer_shizuku_status_supported">Підтримується</string>
     <string name="installer_shizuku_status_running">Запущено</string>
     <string name="installer_shizuku_status_permission">Дозвіл</string>
-    <string name="installer_shizuku_status_mode">Режим</string>
     <string name="installer_shizuku_status_provider">Постачальник</string>
     <string name="installer_shizuku_status_granted">Надано</string>
     <string name="installer_shizuku_status_missing">Відсутній</string>
@@ -1237,16 +1270,24 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Ключ підпису</string>
     <string name="settings_system_signing_key_description">Створює резервну копію або відновлює ключ, яким підписуються пропатчені застосунки</string>
-    <string name="settings_system_signing_key_dialog_description">Кожен застосунок, який патчить Morphe, підписується цим ключем. Зберігайте копію: без нього пропатчені застосунки можна оновити лише після їх видалення</string>
     <string name="settings_system_signing_key_missing">Morphe створює його при першому патчингу</string>
     <string name="settings_system_signing_key_created">Створено %s</string>
     <string name="settings_system_signing_key_fingerprint">Відбиток SHA-256</string>
+    <!-- "%s" is a date, such as "Dec 23, 2026" -->
+    <string name="settings_system_signing_key_copied">Резервну копію створено %s</string>
+    <string name="settings_system_signing_key_not_copied">Копії ще немає. Експортуйте ключ і зберігайте його в надійному місці: без нього пропатчені застосунки можна оновити лише після їх видалення</string>
+    <string name="settings_system_signing_key_apps">Підписано цим ключем</string>
+    <string name="settings_system_signing_key_other_apps">Підписано іншим ключем</string>
+    <string name="settings_system_signing_key_other_apps_hint">Ці застосунки можна оновити лише за допомогою ключа, яким вони підписані. Імпортуйте цей ключ або спочатку видаліть застосунки, що призведе до стирання їхніх даних</string>
+    <string name="settings_system_signing_key_replace_title">Замінити ключ підпису?</string>
+    <string name="settings_system_signing_key_replace_message">Поточний ключ не має збереженої копії. Після заміни його буде втрачено назавжди, а застосунки, підписані ним, можна буде оновити лише після їх видалення. Спочатку експортуйте його, щоб зберегти копію</string>
+    <string name="settings_system_signing_key_replace">Замінити</string>
     <string name="settings_system_backup_appearance_description">Тема, кольори та мова</string>
     <string name="settings_system_backup_home_description">Групи, приховані застосунки, сортування та перемикачі</string>
     <string name="settings_system_backup_patching">Патчинг та встановлення</string>
     <string name="settings_system_backup_patching_description">Інсталятор, патчер та збережені APK</string>
     <string name="settings_system_backup_updates_description">Передрелізи та перевірка оновлень</string>
-    <string name="settings_system_backup_sources_description">Власні джерела та токен GitHub</string>
+    <string name="settings_system_backup_sources_description">Власні джерела та токени доступу</string>
     <string name="settings_system_backup_patch_selections_description">Вибрані патчі для кожного застосунку</string>
     <string name="settings_system_backup_signing_key_note">Резервна копія ключа підпису створюється окремо</string>
     <string name="settings_system_import_keystore_dialog_title">Введіть облікові дані сховища ключів</string>
@@ -1260,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">Не вдалося експортувати сховище ключів</string>
     <string name="settings_system_show_password_field">Показати пароль</string>
     <string name="settings_system_hide_password_field">Приховати пароль</string>
-    <string name="settings_system_morphe_settings">Налаштування Morphe</string>
+    <string name="settings_system_settings_backup">Резервне копіювання налаштувань</string>
     <string name="settings_system_import_manager_settings_description">Створює резервну копію та відновлює ваші налаштування Morphe</string>
     <string name="settings_system_export_manager_settings_title">Експорт налаштувань Morphe</string>
     <string name="settings_system_export_manager_settings_description">Зберігає вибрані вами налаштування у файл</string>
@@ -1448,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">Пошук їхніх комітів на GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Підтримувачі</string>
-    <string name="supporters_description">Спонсори в Open Collective</string>
     <string name="supporters_become">Стати підтримувачем</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">І ще %s</string>
@@ -1497,9 +1537,7 @@ morphe_header_custom_dark.png
     <string name="reset">Скинути</string>
     <string name="reset_all">Скинути все</string>
     <string name="apply">Застосувати</string>
-    <string name="confirm">Підтвердити</string>
     <string name="warning">Попередження</string>
-    <string name="error_">Помилка</string>
     <string name="failed">Не вдалося</string>
     <string name="canceled">Скасовано</string>
     <string name="ready">Готово</string>
@@ -1643,10 +1681,10 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">Менше</string>
     <string name="no_network_toast">Немає підключення до Інтернету</string>
     <string name="download_waiting_for_network">Очікування мережі</string>
-    <string name="update_available">Доступне оновлення</string>
-    <string name="ready_to_install_update">Готово до встановлення оновлення</string>
     <string name="update_completed">Оновлення встановлено</string>
     <string name="install_update_manager_failed">Не вдалося встановити оновлення</string>
+    <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
+    <string name="manager_update_key_conflict">Установлений Morphe підписано іншим ключем, тому Android не може його оновити. Створіть резервну копію тут: %1$s, видаліть його, а потім установіть нову версію з %2$s</string>
     <string name="installing_manager_update">Встановлення оновлення…</string>
     <string name="installing_manager_update_hint">Morphe закриється, щоб завершити оновлення</string>
     <string name="downloading_manager_update">Завантаження оновлення…</string>
@@ -1669,6 +1707,7 @@ morphe_header_custom_dark.png
     <string name="onboarding_signing_key_desc">Створіть резервну копію ключа, яким підписуються ваші пропатчені застосунки. Без нього їх можна оновити лише після видалення</string>
     <string name="onboarding_swipe_title">Жести</string>
     <string name="onboarding_swipe_desc">Проведіть праворуч по картці застосунку, щоб переглянути доступні патчі. Проведіть ліворуч, щоб приховати картку з головного екрана</string>
+    <string name="onboarding_swipe_custom_desc">Проведіть по картці застосунку для швидких дій. Виберіть дію для кожного напрямку в Налаштуваннях у розділі \"Вигляд\"</string>
     <string name="onboarding_settings_desc">Налаштуйте Morphe: зовнішній вигляд, розширені параметри та системні інструменти</string>
     <string name="onboarding_sources_patches_desc">Натисніть, щоб переглянути всі патчі з цього джерела</string>
     <string name="onboarding_sources_version_desc">Натисніть на версію, щоб переглянути повний список змін для цього джерела</string>

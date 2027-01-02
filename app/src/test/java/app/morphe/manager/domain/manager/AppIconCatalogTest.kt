@@ -68,6 +68,18 @@ class AppIconCatalogTest {
     }
 
     @Test
+    fun `an icon on another background keeps its mark only where the two read together`() {
+        AppIcon.entries.forEach { icon ->
+            IconBackground.entries.forEach { background ->
+                val kept = AppIcon.of(background, icon.mark)
+                val moved = icon.on(background)
+                assertEquals(background, moved.background)
+                assertEquals(if (kept != null) icon.mark else background.baseMark, moved.mark)
+            }
+        }
+    }
+
+    @Test
     fun `the default icon comes first, as the one the manifest enables`() {
         assertEquals(AppIcon.DEFAULT, AppIcon.entries.first())
         assertEquals("app.morphe.manager.MainActivity_Default", AppIcon.DEFAULT.aliasName)

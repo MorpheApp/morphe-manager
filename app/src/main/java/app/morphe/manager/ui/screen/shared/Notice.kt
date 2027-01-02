@@ -33,11 +33,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import app.morphe.manager.util.breakable
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
 
 /**
- * How much room a notice takes. [Comfortable] is the standalone warning a dialog is built
+ * How much room a notice takes. [Comfortable] is the standalone warning a question is built
  * around, [Compact] the aside that sits between other content.
  */
 enum class NoticeDensity {
@@ -133,7 +134,7 @@ class NoticeAction(
 )
 
 /**
- * Full-width tinted block carrying what stands on its own: a dialog's warning, the state of what it
+ * Full-width tinted block carrying what stands on its own: a question's warning, the state of what it
  * is about, a banner heading a list or a message with an action. A remark following what it is
  * about is a [Footnote] instead.
  *
@@ -175,10 +176,7 @@ fun Notice(
     val contentColor = tone.content
     val textAlign = if (isCentered) TextAlign.Center else TextAlign.Start
 
-    // Add zero-width space so long tokens can break at "/" and "." - cached per text value
-    val breakableText = remember(text) {
-        text.replace("/", "/​").replace(".", ".​")
-    }
+    val breakableText = remember(text) { text.breakable() }
 
     var cutShort by remember(breakableText, maxLines) { mutableStateOf(false) }
 

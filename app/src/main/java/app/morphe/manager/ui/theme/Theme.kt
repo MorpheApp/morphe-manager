@@ -273,10 +273,13 @@ fun ManagerTheme(
             motionScheme = MotionScheme.expressive(),
             typography = Typography
         ) {
-            // A ring rather than a tint marks the focused control, which a remote or a keyboard
-            // has nothing else to go by, and a tint barely shows through the translucent surfaces
             CompositionLocalProvider(
+                // A ring rather than a tint marks the focused control, which a remote or a keyboard
+                // has nothing else to go by, and a tint barely shows through the translucent surfaces
                 LocalRippleThemeConfiguration provides RippleDefaults.InsetFocusRingThemeConfiguration,
+                // Pages lie on a painted background with no Surface under them to say what text is
+                // drawn in, and black is what Material falls back to
+                LocalContentColor provides finalScheme.onSurface,
                 content = content
             )
         }

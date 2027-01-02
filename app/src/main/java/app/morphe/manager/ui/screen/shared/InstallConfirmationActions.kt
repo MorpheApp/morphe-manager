@@ -14,7 +14,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import app.morphe.manager.R
-import app.morphe.manager.ui.viewmodel.InstallViewModel.InstallState
+import app.morphe.manager.ui.model.InstallState
 
 /**
  * Whether this install waits on a system dialog that is no longer on screen. Some systems close
@@ -31,7 +31,7 @@ fun InstallState.awaitsHiddenConfirmation(): Boolean {
 /** What a screen offers in place of its footer while [awaitsHiddenConfirmation] holds. */
 @Composable
 fun InstallConfirmationActions(onReopen: () -> Unit, onCancel: () -> Unit) {
-    AppDialogButtonRow(
+    AppButtonRow(
         primaryText = stringResource(R.string.installer_reopen),
         onPrimaryClick = onReopen,
         secondaryText = stringResource(android.R.string.cancel),

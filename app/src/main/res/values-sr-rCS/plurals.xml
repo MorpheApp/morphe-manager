@@ -6,6 +6,12 @@
         <item quantity="few">%s korisnika</item>
         <item quantity="other">%s korisnika</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s podržavalac na Open Collective</item>
+        <item quantity="few">%s podržavaoca na Open Collective</item>
+        <item quantity="other">%s podržavalaca na Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -13,9 +19,9 @@
         <item quantity="other">+%s commitova</item>
     </plurals>
     <plurals name="patch_count">
-        <item quantity="one">%s patch</item>
-        <item quantity="few">%s zakrpa</item>
-        <item quantity="other">%s patches</item>
+        <item quantity="one">%s zakrpa</item>
+        <item quantity="few">%s zakrpe</item>
+        <item quantity="other">%s zakrpa</item>
     </plurals>
     <plurals name="universal_patch_count">
         <item quantity="one">%s univerzalna zakrpa</item>
@@ -51,15 +57,21 @@
         <item quantity="few">Dodaj %s izvora</item>
         <item quantity="other">Dodaj %s izvora</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Izvori zakrpa za %s aplikaciju</item>
-        <item quantity="few">Izvori zakrpa za %s aplikacije</item>
-        <item quantity="other">Izvori zakrpa za %s aplikacija</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Izvor %s nije mogao biti ažuriran</item>
+        <item quantity="few">%s izvora nije moglo biti ažurirano</item>
+        <item quantity="other">%s izvora nije moglo biti ažurirano</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">Izvor %s je sakriven za ovu aplikaciju. Izaberite aplikaciju na kartici Aplikacije i otvorite Korekcija izvora da bi se ponovo prikazao</item>
-        <item quantity="few">Izvori %s su sakriveni za ovu aplikaciju. Izaberite aplikaciju na kartici Aplikacije i otvorite Korekcija izvora da bi se ponovo prikazali</item>
-        <item quantity="other">Izvori %s su sakriveni za ovu aplikaciju. Izaberite aplikaciju na kartici Aplikacije i otvorite Korekcija izvora da bi se ponovo prikazali</item>
+        <item quantity="one">Izvor %s je sakriven za ovu aplikaciju. Izaberite aplikaciju na kartici Aplikacije i otvorite Izvori zakrpa da bi se ponovo prikazao</item>
+        <item quantity="few">Izvori %s su sakriveni za ovu aplikaciju. Izaberite aplikaciju na kartici Aplikacije i otvorite Izvori zakrpa da bi se ponovo prikazali</item>
+        <item quantity="other">Izvori %s su sakriveni za ovu aplikaciju. Izaberite aplikaciju na kartici Aplikacije i otvorite Izvori zakrpa da bi se ponovo prikazali</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s izabrana zakrpa je napravljena za druge verzije aplikacije i može doći do greške</item>
+        <item quantity="few">%s izabrane zakrpe su napravljene za druge verzije aplikacije i može doći do greške</item>
+        <item quantity="other">%s izabranih zakrpi je napravljeno za druge verzije aplikacije i može doći do greške</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">Sakriven je %s izvor. Dodirnite da prikažete</item>
@@ -69,17 +81,12 @@
     <plurals name="source_count">
         <item quantity="one">%s izvor</item>
         <item quantity="few">%s izvora</item>
-        <item quantity="other">%s zakrpe</item>
+        <item quantity="other">%s izvora</item>
     </plurals>
     <plurals name="selection_set_count">
         <item quantity="one">%s set</item>
         <item quantity="few">%s seta</item>
         <item quantity="other">%s setova</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s paket</item>
-        <item quantity="few">%s paketa</item>
-        <item quantity="other">%s paketi</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Izvršen %s patch</item>
@@ -89,7 +96,7 @@
     <plurals name="settings_system_apks_count">
         <item quantity="one">%s APK datoteka</item>
         <item quantity="few">%s APK datoteke</item>
-        <item quantity="other">%s APK datoteke</item>
+        <item quantity="other">%s APK datoteka</item>
     </plurals>
     <plurals name="batch_install_summary">
         <item quantity="one">Instalirana %s aplikacija</item>
@@ -115,6 +122,16 @@
         <item quantity="one">Deinstalirati %s aplikaciju?</item>
         <item quantity="few">Deinstalirati %s aplikacije?</item>
         <item quantity="other">Deinstalirati %s aplikacija?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Izbrisana %s aplikacija</item>
+        <item quantity="few">Izbrisano %s aplikacije</item>
+        <item quantity="other">Izbrisano %s aplikacija</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Izbrisati %s aplikaciju?</item>
+        <item quantity="few">Izbrisati %s aplikacije?</item>
+        <item quantity="other">Izbrisati %s aplikacija?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplikacija je spremna za zakrpu</item>
@@ -192,7 +209,7 @@
     <plurals name="home_app_show_hidden_count">
         <item quantity="one">%s sakrivena aplikacija</item>
         <item quantity="few">%s sakrivene aplikacije</item>
-        <item quantity="other">%s sakrivene aplikacije</item>
+        <item quantity="other">%s sakrivenih aplikacija</item>
     </plurals>
     <plurals name="home_category_app_count">
         <item quantity="one">%s aplikacija</item>
@@ -205,8 +222,8 @@
         <item quantity="other">%s izabranih</item>
     </plurals>
     <plurals name="expert_mode_copy_from_bundle_done">
-        <item quantity="one">Kopirano %s zakrpa iz odabranog paketa</item>
-        <item quantity="few">Kopirano %s zakrpa iz odabranog paketa</item>
+        <item quantity="one">Kopirana %s zakrpa iz odabranog paketa</item>
+        <item quantity="few">Kopirane %s zakrpe iz odabranog paketa</item>
         <item quantity="other">Kopirano %s zakrpa iz odabranog paketa</item>
     </plurals>
     <plurals name="core_count">
@@ -225,14 +242,20 @@
         <item quantity="other">%s ispravki</item>
     </plurals>
     <plurals name="changelog_performance_count">
-        <item quantity="one">Od:\"Jedne\"%s</item>
-        <item quantity="few">Od: %sX</item>
-        <item quantity="other">Od: %s\"druge\"</item>
+        <item quantity="one">%s optimizacija</item>
+        <item quantity="few">%s optimizacije</item>
+        <item quantity="other">%s optimizacija</item>
     </plurals>
     <plurals name="changelog_change_count">
         <item quantity="one">%s promena</item>
         <item quantity="few">%s promene</item>
         <item quantity="other">%s promena</item>
+    </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s od %2$s aplikacija</item>
+        <item quantity="few">%1$s od %2$s aplikacija</item>
+        <item quantity="other">%1$s od %2$s aplikacija</item>
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
@@ -240,10 +263,11 @@
         <item quantity="few">%1$s · %2$d nova</item>
         <item quantity="other">%1$s · %2$d novih</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s novo izdanje</item>
-        <item quantity="few">%s nova izdanja</item>
-        <item quantity="other">%s novih izdanja</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s novo izdanje od %2$s</item>
+        <item quantity="few">%1$s nova izdanja od %2$s</item>
+        <item quantity="other">%1$s novih izdanja od %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d omogućen link</item>

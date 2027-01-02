@@ -27,12 +27,12 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
 import java.io.File
 import kotlin.math.max
 import kotlin.time.Duration.Companion.milliseconds
@@ -47,6 +47,7 @@ import kotlin.time.Duration.Companion.minutes
  * @param log Every entry the run logged, as its log panel listed them.
  */
 @Immutable
+@Serializable
 data class PatchRunReport(
     val warnings: List<String>,
     val log: List<Pair<LogLevel, String>>
@@ -93,21 +94,21 @@ class PatchRunProgress(
 
     private val appContext: Context = context.applicationContext
 
-    private val _state = MutableStateFlow(
-        PatchRunState(
-            steps = restoredSteps ?: generatePatchSteps(context, splitStepActive),
-            totalPatches = totalPatches,
-            completedPatches = restoredCompletedPatches,
-            failedPatch = restoredFailedPatch
+    override val state: StateFlow<PatchRunState>
+        field = MutableStateFlow(
+            PatchRunState(
+                steps = restoredSteps ?: generatePatchSteps(context, splitStepActive),
+                totalPatches = totalPatches,
+                completedPatches = restoredCompletedPatches,
+                failedPatch = restoredFailedPatch
+            )
         )
-    )
-    override val state: StateFlow<PatchRunState> = _state.asStateFlow()
 
-    private val _usage = MutableStateFlow(PatchRunUsage())
-    override val usage: StateFlow<PatchRunUsage> = _usage.asStateFlow()
+    override val usage: StateFlow<PatchRunUsage>
+        field = MutableStateFlow(PatchRunUsage())
 
-    private val _logItems = MutableStateFlow<List<LogItem>>(emptyList())
-    override val logItems: StateFlow<List<LogItem>> = _logItems.asStateFlow()
+    override val logItems: StateFlow<List<LogItem>>
+        field = MutableStateFlow<List<LogItem>>(emptyList())
 
     /** Every entry the run logged, kept intact for [report], and the lock on what is made of it. */
     private val recordedLog = ArrayList<Pair<LogLevel, String>>()
@@ -124,10 +125,9 @@ class PatchRunProgress(
 
     private var stallWatchJob: Job? = null
 
-    private val _showLongStepWarning = MutableStateFlow(false)
-
     /** True once the current step has been running for over a minute without progress. */
-    val showLongStepWarning: StateFlow<Boolean> = _showLongStepWarning.asStateFlow()
+    val showLongStepWarning: StateFlow<Boolean>
+        field = MutableStateFlow(false)
 
     /**
      * The last progress of each task that is not taken over yet, and the last of all of them. The patcher
@@ -152,13 +152,13 @@ class PatchRunProgress(
     }
 
     /** Takes over how many patches the run applies once some of the picked ones turn out to be gone. */
-    fun setTotalPatches(count: Int) = _state.update { it.copy(totalPatches = count) }
+    fun setTotalPatches(count: Int) = state.update { it.copy(totalPatches = count) }
 
     /**
      * Takes over what the worker says about its current step, null for what stays as it is, and
      * moves on to the next one once it is completed.
      */
-    fun onProgress(name: String?, state: State?, message: String?) = _state.update { run ->
+    fun onProgress(name: String?, state: State?, message: String?) = this.state.update { run ->
         val updated = run.withStep(run.currentStepIndex) {
             it.copy(name = name ?: it.name, state = state ?: it.state, message = message ?: it.message)
         }
@@ -183,7 +183,7 @@ class PatchRunProgress(
                 val fractions = pendingTaskProgress.mapValues { [_, status] ->
                     if (status.total > 0) status.done.toFloat() / status.total else 0f
                 }
-                _state.update { run ->
+                state.update { run ->
                     run.copy(
                         taskFractions = run.taskFractions + fractions.mapValues { [task, fraction] ->
                             max(run.taskFractions[task] ?: 0f, fraction)
@@ -201,9 +201,9 @@ class PatchRunProgress(
         lastTaskProgress = null
     }
 
-    fun onPatchCompleted() = _state.update { it.copy(completedPatches = it.completedPatches + 1) }
+    fun onPatchCompleted() = state.update { it.copy(completedPatches = it.completedPatches + 1) }
 
-    fun onPatchFailed(patchName: String) = _state.update { it.copy(failedPatch = patchName) }
+    fun onPatchFailed(patchName: String) = state.update { it.copy(failedPatch = patchName) }
 
     /**
      * Drops everything the abandoned attempt reported and puts the pipeline back at its first
@@ -216,7 +216,7 @@ class PatchRunProgress(
         synchronized(recordedLog) { attemptStart = recordedLog.size }
         synchronized(pendingTaskProgress) {
             dropPendingTaskProgress()
-            _state.update { run ->
+            state.update { run ->
                 PatchRunState(
                     steps = generatePatchSteps(
                         context = appContext,
@@ -227,8 +227,8 @@ class PatchRunProgress(
             }
         }
         // A fallback to ART reports a heap limit of its own
-        _usage.value = PatchRunUsage()
-        _showLongStepWarning.value = false
+        usage.value = PatchRunUsage()
+        showLongStepWarning.value = false
     }
 
     /**
@@ -244,7 +244,7 @@ class PatchRunProgress(
             ?: merged
             || file?.let(SplitArchive::isSplitArchive) == true
 
-        _state.update { run ->
+        state.update { run ->
             when {
                 !needsSplit -> run.withoutSplitStep()
                 merged -> run.withSplitStep(buildSplitStep(appContext)).withSplitMerged()
@@ -262,9 +262,9 @@ class PatchRunProgress(
         stallWatchJob = scope.launch {
             // Cancels the wait on every move of the progress, and starts it over
             state.map { it.progress }.distinctUntilChanged().collectLatest {
-                _showLongStepWarning.value = false
+                showLongStepWarning.value = false
                 delay(STALL_THRESHOLD)
-                _showLongStepWarning.value = true
+                showLongStepWarning.value = true
             }
         }
     }
@@ -285,7 +285,7 @@ class PatchRunProgress(
     }
 
     /** Moves the opening step between waiting and running, leaving one past that point alone. */
-    private fun setOpeningStepState(state: State) = _state.update { run ->
+    private fun setOpeningStepState(state: State) = this.state.update { run ->
         run.withStep(0) {
             if (it.state == State.WAITING || it.state == State.RUNNING) it.copy(state = state) else it
         }
@@ -295,7 +295,7 @@ class PatchRunProgress(
     fun stopStallWatch() {
         stallWatchJob?.cancel()
         stallWatchJob = null
-        _showLongStepWarning.value = false
+        showLongStepWarning.value = false
     }
 
     private fun record(level: LogLevel, message: String) {
@@ -304,14 +304,14 @@ class PatchRunProgress(
         if (message.startsWith(LOG_HEAP_LIMIT_PREFIX)) {
             val mb = message.removePrefix(LOG_HEAP_LIMIT_PREFIX)
                 .substringBefore("MB").trim().toIntOrNull()
-            if (mb != null) _usage.update { it.copy(heapLimitMb = mb) }
+            if (mb != null) usage.update { it.copy(heapLimitMb = mb) }
             // Still passed through to the log panel
         }
 
         if (message.startsWith(LOG_MEMORY_PREFIX_CURRENT)) {
             val mb = message.removePrefix(LOG_MEMORY_PREFIX_CURRENT)
                 .substringBefore("MB").toIntOrNull()
-            if (mb != null) _usage.update { it.copy(heapSamples = it.heapSamples.plusSample(mb)) }
+            if (mb != null) usage.update { it.copy(heapSamples = it.heapSamples.plusSample(mb)) }
             return // Raw heap polls would drown out the log panel
         }
 
@@ -322,7 +322,7 @@ class PatchRunProgress(
             val read = message.logField(LOG_USAGE_FIELD_IO_READ)?.toIntOrNull()
             val write = message.logField(LOG_USAGE_FIELD_IO_WRITE)?.toIntOrNull()
 
-            _usage.update { usage ->
+            usage.update { usage ->
                 usage.copy(
                     cpuCoreLoads = coreLoads?.ifEmpty { null } ?: usage.cpuCoreLoads,
                     ioSamples = if (read != null && write != null) {
@@ -339,7 +339,7 @@ class PatchRunProgress(
 
         synchronized(recordedLog) {
             recordedLog.add(level to message)
-            _logItems.value = accumulator.append(level, message)
+            logItems.value = accumulator.append(level, message)
         }
     }
 

@@ -5,8 +5,6 @@
 
 package app.morphe.manager.ui.screen.home
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,11 +14,8 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import app.morphe.manager.R
-import app.morphe.manager.ui.screen.shared.Defaults
-import app.morphe.manager.ui.screen.shared.dialogSecondaryTextColor
+import app.morphe.manager.ui.screen.shared.AppButtonRow
 import app.morphe.manager.ui.screen.shared.AppDialog
-import app.morphe.manager.ui.screen.shared.AppDialogButtonRow
-import app.morphe.manager.ui.screen.shared.DialogHostScope
 import app.morphe.manager.ui.screen.shared.SelectionCheckRow
 import com.composables.icons.materialsymbols.MaterialSymbols
 import com.composables.icons.materialsymbols.rounded.*
@@ -32,7 +27,7 @@ import com.composables.icons.materialsymbols.rounded.*
  * The user can trust the calling app once, which stores it in the allowlist.
  */
 @Composable
-fun DialogHostScope.ExternalBatchPatchDialog(
+fun ExternalBatchPatchDialog(
     callerPackage: String?,
     packageCount: Int,
     onConfirm: (trustCaller: Boolean) -> Unit,
@@ -47,7 +42,7 @@ fun DialogHostScope.ExternalBatchPatchDialog(
         title = stringResource(R.string.external_batch_patch_title),
         description = stringResource(R.string.external_batch_patch_description, caller),
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = stringResource(R.string.continue_),
                 primaryIcon = MaterialSymbols.Rounded.Check,
                 onPrimaryClick = { onConfirm(trustCaller && callerPackage != null) },
@@ -56,29 +51,24 @@ fun DialogHostScope.ExternalBatchPatchDialog(
             )
         }
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(Defaults.SpaceMedium)
-        ) {
-            Text(
-                text = pluralStringResource(
-                    R.plurals.batch_patch_ready_count,
-                    packageCount,
-                    packageCount.toString()
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = dialogSecondaryTextColor(),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
+        Text(
+            text = pluralStringResource(
+                R.plurals.batch_patch_ready_count,
+                packageCount,
+                packageCount.toString()
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+        )
 
-            if (callerPackage != null) {
-                SelectionCheckRow(
-                    text = stringResource(R.string.external_batch_patch_trust_caller),
-                    checked = trustCaller,
-                    onCheckedChange = { trustCaller = it }
-                )
-            }
+        if (callerPackage != null) {
+            SelectionCheckRow(
+                text = stringResource(R.string.external_batch_patch_trust_caller),
+                checked = trustCaller,
+                onCheckedChange = { trustCaller = it }
+            )
         }
     }
 }

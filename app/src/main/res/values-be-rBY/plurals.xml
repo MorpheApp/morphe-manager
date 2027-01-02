@@ -2,15 +2,22 @@
 <resources>
     <!-- Under the title of the contributors, how many are listed for the period picked -->
     <plurals name="contributor_count">
-        <item quantity="one">%s карытальнік</item>
-        <item quantity="few">%s карытальнікаў</item>
-        <item quantity="many">%s карытальнікаў</item>
-        <item quantity="other">%s карытальнікаў</item>
+        <item quantity="one">%s карыстальнік</item>
+        <item quantity="few">%s карыстальнікі</item>
+        <item quantity="many">%s карыстальнікаў</item>
+        <item quantity="other">%s карыстальнікаў</item>
+    </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s спонсар на Open Collective</item>
+        <item quantity="few">%s спонсараў на Open Collective</item>
+        <item quantity="many">%s спонсараў на Open Collective</item>
+        <item quantity="other">%s спонсараў на Open Collective</item>
     </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s каміт</item>
-        <item quantity="few">+%s камітаў</item>
+        <item quantity="few">+%s каміты</item>
         <item quantity="many">+%s камітоў</item>
         <item quantity="other">+%s камітаў</item>
     </plurals>
@@ -60,17 +67,24 @@
         <item quantity="many">Дадаць %s крыніц</item>
         <item quantity="other">Дадаць %s крыніцы</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Крыніцы патчаў для %s дадатка</item>
-        <item quantity="few">Крыніцы патчаў для %s дадаткаў</item>
-        <item quantity="many">Крыніцы патчаў для %s дадаткаў</item>
-        <item quantity="other">Крыніцы патчаў для %s дадатка</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">Крыніца %s не была абноўлена</item>
+        <item quantity="few">Крыніцы %s не былі абноўлены</item>
+        <item quantity="many">%s крыніц не ўдалося абнавіць</item>
+        <item quantity="other">%s крыніц не ўдалося абнавіць</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">%s крыніца схавана для гэтага дадатка. Выберыце дадатак на ўкладцы «Дадаткі» і адкрыйце «Крыніцы патчаў», каб вярнуць яе</item>
         <item quantity="few">%s крыніцы схаваны для гэтага дадатка. Выберыце дадатак на ўкладцы «Дадаткі» і адкрыйце «Крыніцы патчаў», каб вярнуць іх</item>
         <item quantity="many">%s крыніц схавана для гэтага дадатка. Выберыце дадатак на ўкладцы «Дадаткі» і адкрыйце «Крыніцы патчаў», каб вярнуць іх</item>
         <item quantity="other">%s крыніцы схавана для гэтага дадатка. Выберыце дадатак на ўкладцы «Дадаткі» і адкрыйце «Крыніцы патчаў», каб вярнуць іх</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s выбраны патч створаны для іншых версій праграмы і можа працаваць няправільна</item>
+        <item quantity="few">%s выбраныя патчы створаны для іншых версій праграмы і могуць працаваць няправільна</item>
+        <item quantity="many">%s выбраных патчаў створаны для іншых версій праграмы і могуць працаваць няправільна</item>
+        <item quantity="other">%s выбраных патчаў створаны для іншых версій праграмы і могуць працаваць няправільна</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s крыніца схавана. Націсніце, каб паказаць</item>
@@ -89,12 +103,6 @@
         <item quantity="few">%s наборы</item>
         <item quantity="many">%s набораў</item>
         <item quantity="other">%s набораў</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s пакет</item>
-        <item quantity="few">%s пакета</item>
-        <item quantity="many">%s пакетаў</item>
-        <item quantity="other">%s пакетаў</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Выкананы %s патч</item>
@@ -138,6 +146,18 @@
         <item quantity="many">Выдаліць %s праграм?</item>
         <item quantity="other">Выдаліць %s праграм?</item>
     </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">Выдалена %s праграма</item>
+        <item quantity="few">Выдалена %s праграмы</item>
+        <item quantity="many">Выдалена %s праграм</item>
+        <item quantity="other">Выдалена %s праграмы</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">Выдаліць %s праграму?</item>
+        <item quantity="few">Выдаліць %s праграмы?</item>
+        <item quantity="many">Выдаліць %s праграм?</item>
+        <item quantity="other">Выдаліць %s праграм?</item>
+    </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s праграма, гатовая да патчынгу</item>
         <item quantity="few">%s праграмы, гатовыя да патчынгу</item>
@@ -153,20 +173,20 @@
     </plurals>
     <!-- Notice on a finished queue: how many of its apps were patched with warnings -->
     <plurals name="batch_patch_warned_count">
-        <item quantity="one">%s праграма была патчана з папярэджаннімі</item>
-        <item quantity="few">%s праграмы былі патчаны з папярэджаннімі</item>
-        <item quantity="many">%s праграм было патчана з папярэджаннімі</item>
-        <item quantity="other">%s праграмы былі патчаны з папярэджаннімі</item>
+        <item quantity="one">%s праграма была патчана з папярэджаннямі</item>
+        <item quantity="few">%s праграмы былі патчаны з папярэджаннямі</item>
+        <item quantity="many">%s праграм было патчана з папярэджаннямі</item>
+        <item quantity="other">%s праграмы былі патчаны з папярэджаннямі</item>
     </plurals>
     <plurals name="batch_patch_left_out_count">
         <item quantity="one">%s праграма будзе прапушчана, пакуль для яе не з\'явіцца APK, з якога можна будзе зрабіць патч</item>
         <item quantity="few">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>
-        <item quantity="many">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>
-        <item quantity="other">%s праграм будуць прапушчаны, пакуль для іх не з\'явяцься APK, з якіх можна будзе зрабіць патч</item>
+        <item quantity="many">%s праграм будуць прапушчаны, пакуль для іх не з\'явіцца APK, з якіх можна будзе зрабіць патч</item>
+        <item quantity="other">%s праграм будуць прапушчаны, пакуль для іх не з\'явіцца APK, з якіх можна будзе зрабіць патч</item>
     </plurals>
     <plurals name="batch_queue_pending_count">
         <item quantity="one">%s праграма ў чарзе</item>
-        <item quantity="few">%s праграм у чарзе</item>
+        <item quantity="few">%s праграмы у чарзе</item>
         <item quantity="many">%s праграм у чарзе</item>
         <item quantity="other">%s праграм у чарзе</item>
     </plurals>
@@ -178,16 +198,16 @@
     </plurals>
     <plurals name="repatch_available_count">
         <item quantity="one">%s праграму можна абнавіць</item>
-        <item quantity="few">%s праграм можна абнавіць</item>
+        <item quantity="few">%s праграмы можна абнавіць</item>
         <item quantity="many">%s праграм можна абнавіць</item>
         <item quantity="other">%s праграм можна абнавіць</item>
     </plurals>
     <!-- Shown beside a waiting queue, counting the apps not in it yet -->
     <plurals name="repatch_available_more_count">
         <item quantity="one">яшчэ %s праграму можна абнавіць</item>
-        <item quantity="few">Яшчэ %s праграмаў можна абнавіць</item>
-        <item quantity="many">Яшчэ %s праграмаў можна абнавіць</item>
-        <item quantity="other">Яшчэ %s праграмаў можна абнавіць</item>
+        <item quantity="few">Яшчэ %s праграмы можна абнавіць</item>
+        <item quantity="many">Яшчэ %s праграм можна абнавіць</item>
+        <item quantity="other">Яшчэ %s праграмы можна абнавіць</item>
     </plurals>
     <plurals name="batch_skipped_summary">
         <item quantity="one">Прапушчана %s праграма</item>
@@ -196,10 +216,10 @@
         <item quantity="other">Прапушчана %s праграм</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
-        <item quantity="one">Імпартавана, за выключэннем выбараў з %s крыніцы, якая не дададзена на гэтай прыладнасці</item>
+        <item quantity="one">Імпартавана, за выключэннем выбараў з %s крыніцы, якая не дададзена на гэтай прыладзе</item>
         <item quantity="few">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладнасці</item>
-        <item quantity="many">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладнасці</item>
-        <item quantity="other">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладнасці</item>
+        <item quantity="many">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладзе</item>
+        <item quantity="other">Імпартавана, за выключэннем выбараў з %s крыніц, якія не дададзены на гэтай прыладзе</item>
     </plurals>
     <plurals name="sources_management_subtitle">
         <item quantity="one">%s крыніца ўсталявана</item>
@@ -279,6 +299,13 @@
         <item quantity="many">%s змен</item>
         <item quantity="other">%s змены</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s з %2$s праграм</item>
+        <item quantity="few">%1$s з %2$s праграм</item>
+        <item quantity="many">%1$s з %2$s праграм</item>
+        <item quantity="other">%1$s з %2$s праграм</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d новы</item>
@@ -286,11 +313,12 @@
         <item quantity="many">%1$s · %2$d новых</item>
         <item quantity="other">%1$s · %2$d новага</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s новы рэліз</item>
-        <item quantity="few">%s новыя рэлізы</item>
-        <item quantity="many">%s новых рэлізаў</item>
-        <item quantity="other">%s новага рэлізу</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s новы рэліз пасля %2$s</item>
+        <item quantity="few">%1$s новыя рэлізы пасля %2$s</item>
+        <item quantity="many">%1$s новых рэлізаў пасля %2$s</item>
+        <item quantity="other">%1$s новых рэлізаў пасля %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d спасылка ўключана</item>

@@ -36,11 +36,11 @@ val InstalledApp.bundleVersions: Map<Int, String?>
 object PatchSelectionUtils {
 
     /**
-     * Every patch of these bundles with whether [selection] holds it, as the expert dialog lists
+     * Every patch of these bundles with whether [selection] holds it, as the expert screen lists
      * them: each bundle's patches by name, and the bundles that name the APK's version themselves
      * first, as the version was found through one of them, then those with the most patches for it.
      * The [leadingBundleUid] the user chose goes ahead of all of them, then the bundles the app is
-     * patched from, read off the selection as the dialog [openedWith] so no tab moves while patches
+     * patched from, read off the selection as the screen [openedWith] so no tab moves while patches
      * are ticked. A bundle without a patch for the app is left out.
      */
     fun List<PatchBundleInfo.Scoped>.listedWith(
@@ -61,6 +61,34 @@ object PatchSelectionUtils {
                 .thenByDescending { [bundle, _] -> bundle.targetsVersion }
                 .thenByDescending { [bundle, _] -> bundle.compatible.size }
         )
+
+    /**
+     * The patches of one bundle that are applied, although they are not selected, each with the
+     * selected patches that depend on it.
+     */
+    fun List<Pair<PatchInfo, Boolean>>.requiredUnselected(): Map<String, List<String>> {
+        val [selected, unselected] = partition { [_, enabled] -> enabled }
+        val dependents = selected
+            .flatMap { [patch, _] -> patch.dependencies.map { it to patch.displayName } }
+            .groupBy({ it.first }, { it.second })
+        return unselected.mapNotNull { [patch, _] ->
+            dependents[patch.displayName]?.let { patch.name to it }
+        }.toMap()
+    }
+
+    /**
+     * The selected ones of [patches] made for other app versions, those locked on aside, see
+     * [PatchBundleInfo.Scoped.patchesForOtherVersions].
+     */
+    fun PatchBundleInfo.Scoped.selectedForOtherVersions(
+        patches: List<Pair<PatchInfo, Boolean>>,
+        lockStateOf: (PatchInfo) -> PatchLockState
+    ): List<Pair<PatchInfo, Boolean>> {
+        val otherVersions = patchesForOtherVersions()
+        return patches.filter { [patch, enabled] ->
+            enabled && patch.name in otherVersions && lockStateOf(patch) != PatchLockState.LockedOn
+        }
+    }
 
     /**
      * Puts [patches] under [bundleUid], dropping the entry when nothing is left selected.
@@ -187,7 +215,7 @@ object PatchSelectionUtils {
      * Strips UI-only empty strings from options before they are handed to the patcher engine.
      *
      * When the user clears a text field via the ✕ button, we store "" in [Options] so the
-     * repository does not re-inject the bundled default on the next dialog open.
+     * repository does not re-inject the bundled default the next time the options open.
      * However, the patcher itself should receive null / no key for such fields
      * so it falls back to its own default instead of receiving a literal empty string.
      */

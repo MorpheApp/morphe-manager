@@ -5,6 +5,11 @@
         <item quantity="one">%s کاربر</item>
         <item quantity="other">%s کاربر</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s حامی در Open Collective</item>
+        <item quantity="other">%s حامی در Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s کامیت</item>
@@ -42,13 +47,18 @@
         <item quantity="one">افزودن %s منبع</item>
         <item quantity="other">افزودن %s منبع</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">منابع پچ برای %s برنامه</item>
-        <item quantity="other">منابع پچ برای %s برنامه</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">منبع %s به‌روزرسانی نشد</item>
+        <item quantity="other">منابع %s به‌روزرسانی نشدند</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
         <item quantity="one">منبع %s برای این برنامه مخفی شده است. برنامه را در تب برنامه‌ها انتخاب و Patch sources را باز کنید تا برگردد</item>
         <item quantity="other">منابع %s برای این برنامه مخفی شده است. برنامه را در تب برنامه‌ها انتخاب و Patch sources را باز کنید تا برگردند</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s پچ انتخاب‌شده برای نسخه‌های دیگر برنامه ساخته شده است و ممکن است با خطا مواجه شود</item>
+        <item quantity="other">%s پچ انتخاب‌شده برای نسخه‌های دیگر برنامه ساخته شده‌اند و ممکن است با خطا مواجه شوند</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s منبع مخفی است. برای نمایش ضربه بزنید</item>
@@ -61,10 +71,6 @@
     <plurals name="selection_set_count">
         <item quantity="one">%s ست</item>
         <item quantity="other">%s ست</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s بسته</item>
-        <item quantity="other">%s بسته</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s پچ اجرا شد</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">%s برنامه حذف شود؟</item>
         <item quantity="other">%s برنامه حذف شود؟</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s برنامه حذف شد</item>
+        <item quantity="other">%s برنامه حذف شدند</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s برنامه حذف شود؟</item>
+        <item quantity="other">%s برنامه حذف شوند؟</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s برنامه آمادهٔ پچ است</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s تغییر</item>
         <item quantity="other">%s تغییر</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s از %2$s اپلیکیشن</item>
+        <item quantity="other">%1$s از %2$s اپلیکیشن</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d جدید</item>
         <item quantity="other">%1$s · %2$d جدید</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s نسخه جدید</item>
-        <item quantity="other">%s نسخه جدید</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s نسخه جدید از %2$s</item>
+        <item quantity="other">%1$s نسخه جدید از %2$s</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d پیوند فعال</item>

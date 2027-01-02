@@ -7,7 +7,6 @@ package app.morphe.manager.ui.screen.shared
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -38,18 +37,20 @@ data class ConfirmItem(
  * all read alike.
  *
  * @param message What the action does: plain text, or an [AnnotatedString] for one with emphasis.
+ * @param dismissOnTapBeside See [AppDialog].
  * @param subject The one thing the action is about, see [ConfirmSubject].
  * @param accentColor Color of that thing, which the dialog then wears as its other dialogs do.
  * @param items What the action removes, in a card headed by [itemsTitle], each with its size.
  * @param notice What the action leaves in place or makes harder later.
  */
 @Composable
-fun DialogHostScope.ConfirmDialog(
+fun ConfirmDialog(
     title: String,
     primaryText: String,
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     message: CharSequence? = null,
+    dismissOnTapBeside: Boolean = true,
     isPrimaryDestructive: Boolean = true,
     secondaryText: String = stringResource(android.R.string.cancel),
     subject: (@Composable () -> Unit)? = null,
@@ -58,14 +59,14 @@ fun DialogHostScope.ConfirmDialog(
     itemsTitle: String? = null,
     notice: String? = null
 ) {
-    val hasContent = subject != null || items.isNotEmpty() || notice != null
     AppDialog(
         onDismissRequest = onDismiss,
         title = title,
         description = message,
+        dismissOnTapBeside = dismissOnTapBeside,
         accentColor = accentColor,
         footer = {
-            AppDialogButtonRow(
+            AppButtonRow(
                 primaryText = primaryText,
                 onPrimaryClick = onConfirm,
                 isPrimaryDestructive = isPrimaryDestructive,
@@ -74,29 +75,21 @@ fun DialogHostScope.ConfirmDialog(
             )
         }
     ) {
-        if (hasContent) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(Defaults.SpaceLarge)
+        subject?.invoke()
+        if (items.isNotEmpty()) {
+            LabeledSection(
+                title = itemsTitle,
+                icon = MaterialSymbols.Rounded.Delete.takeIf { itemsTitle != null }
             ) {
-                subject?.invoke()
-                if (items.isNotEmpty()) {
-                    LabeledSection(
-                        title = itemsTitle,
-                        icon = MaterialSymbols.Rounded.Delete.takeIf { itemsTitle != null }
-                    ) {
-                        items.forEach { DeleteListItem(icon = it.icon, text = it.text, detail = it.detail) }
-                    }
-                }
-                if (notice != null) {
-                    Footnote(
-                        text = notice,
-                        tone = SemanticTone.Warning,
-                        icon = MaterialSymbols.Rounded.Info
-                    )
-                }
+                items.forEach { DeleteListItem(icon = it.icon, text = it.text, detail = it.detail) }
             }
+        }
+        if (notice != null) {
+            Footnote(
+                text = notice,
+                tone = SemanticTone.Warning,
+                icon = MaterialSymbols.Rounded.Info
+            )
         }
     }
 }
@@ -116,7 +109,7 @@ fun ConfirmSubject(
             text = name,
             style = MaterialTheme.typography.titleLarge,
             fontWeight = FontWeight.SemiBold,
-            color = dialogTextColor(),
+            color = MaterialTheme.colorScheme.onSurface,
             textAlign = TextAlign.Center
         )
     }

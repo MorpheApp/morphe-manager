@@ -51,7 +51,8 @@ class BrandingImageWriterTest {
     private fun filesIn(folder: File) =
         folder.walk().filter { it.isFile }.map { it.relativeTo(folder).invariantSeparatorsPath }.toSet()
 
-    private fun read(file: File): Bitmap = BitmapFactory.decodeFile(file.path)
+    // Not decodeFile, which holds the file open on a host, and Windows then keeps the folder
+    private fun read(file: File): Bitmap = file.readBytes().let { BitmapFactory.decodeByteArray(it, 0, it.size) }
 
     @Test
     fun `an icon is written for every density where it was placed`() {

@@ -89,7 +89,7 @@ done < "$stock_paths"
 # disk is the stock one already, so a mount over it would only show up in the mount table. The
 # driver may load after this script, and service.sh then lifts the mount itself.
 find_nomount() {
-  for nm in /data/adb/modules/nomount/bin/nm /data/adb/ksu/bin/nm /data/adb/ap/bin/nm; do
+  for nm in /data/adb/modules/nomount/bin/nm /data/adb/ksu/bin/nm /data/adb/ap/bin/nm "$module_dir/nm"; do
     [ -x "$nm" ] || continue
     protocol="$("$nm" version 2>/dev/null)" || continue
     if [ "${protocol%% *}" -ge 22 ] 2>/dev/null; then

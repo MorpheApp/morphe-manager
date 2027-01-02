@@ -120,7 +120,6 @@ fun HueSlider(
     hue: Float,
     onChange: (Float) -> Unit,
     modifier: Modifier = Modifier,
-    height: Dp = HueStripHeight,
     contentDescription: String? = null
 ) {
     var width by remember { mutableFloatStateOf(0f) }
@@ -133,7 +132,7 @@ fun HueSlider(
     Canvas(
         modifier = modifier
             .fillMaxWidth()
-            .height(height)
+            .height(HueStripHeight)
             .semantics { contentDescription?.let { this.contentDescription = it } }
             .pointerInput(Unit) {
                 detectTapGestures { report(it.x) }

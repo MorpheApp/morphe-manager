@@ -106,6 +106,5 @@ data class Option(
         }
     }
 
-    class SerializationException(message: String, cause: Throwable? = null) :
-        Exception(message, cause)
+    class SerializationException(message: String) : Exception(message)
 }

@@ -11,19 +11,12 @@ import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import app.morphe.manager.R
 
 /**
  * Lays [items] out [columns] to a row, padding a short last row so every tile keeps one width.
@@ -34,16 +27,15 @@ fun <T> OptionGrid(
     items: List<T>,
     columns: Int,
     modifier: Modifier = Modifier,
-    spacing: Dp = 8.dp,
     item: @Composable (item: T, modifier: Modifier) -> Unit
 ) {
-    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing)) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)) {
         items.chunked(columns).forEach { row ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(spacing)
+                horizontalArrangement = Arrangement.spacedBy(Defaults.SpaceSmall)
             ) {
                 row.forEach { item(it, Modifier.weight(1f).fillMaxHeight()) }
                 repeat(columns - row.size) {
@@ -78,82 +70,73 @@ fun <T> OptionGroup(
 }
 
 /**
- * An icon over a label, for a choice among a few: the appearance settings lay their themes,
- * backgrounds and modes out in these, and the color picker its modes.
+ * One choice of an [IconOptionGroup].
  *
- * @param compact Shorter, with a smaller icon, for a row of choices that sits inline on the tab
- *        rather than in a picker of its own.
+ * @param description What picking it does, or what it is set to, where that takes more than its [label].
  */
+@Immutable
+data class IconOption<T>(val value: T, val icon: ImageVector, val label: String, val description: String? = null)
+
+/** An [OptionGroup] of named choices, each tile an icon over its label. */
 @Composable
-fun ModernIconOptionCard(
-    selected: Boolean,
-    onClick: () -> Unit,
-    icon: ImageVector,
-    label: String,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    compact: Boolean = false,
-    shape: CornerBasedShape = SelectionTileShape,
-    interactionSource: MutableInteractionSource? = null
+fun <T> IconOptionGroup(
+    options: List<IconOption<T>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    val windowSize = rememberWindowSize()
-    val iconSize = when {
-        compact -> 22.dp
-        windowSize.widthSizeClass == WindowWidthSizeClass.Compact -> 32.dp
-        windowSize.widthSizeClass == WindowWidthSizeClass.Medium -> 36.dp
-        else -> 40.dp
-    }
-
-    // A floor rather than a fixed height, so a label under a large font scale grows the tile
-    val cardHeight = when {
-        compact -> if (isLandscape()) 72.dp else 64.dp
-        else -> if (isLandscape()) 92.dp else 80.dp
-    }
-
-    SelectionTile(
-        selected = selected,
-        onClick = onClick,
-        enabled = enabled,
-        stateDescription = stringResource(
-            if (selected) R.string.state_selected else R.string.state_not_selected
-        ),
-        modifier = modifier.heightIn(min = cardHeight),
-        shape = shape,
-        interactionSource = interactionSource
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(Defaults.SpaceMedium),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+    OptionGroup(items = options, modifier = modifier) { option, shape, interactionSource, itemModifier ->
+        val isSelected = option.value == selected
+        SelectionTile(
+            selected = isSelected,
+            onClick = { onSelect(option.value) },
+            label = option.label,
+            minHeight = if (isLandscape()) 72.dp else 64.dp,
+            modifier = itemModifier,
+            shape = shape,
+            interactionSource = interactionSource
         ) {
             Icon(
-                imageVector = icon,
+                imageVector = option.icon,
                 contentDescription = null,
                 // Selected tiles carry what the tile resolved against its own fill, the rest keep
                 // the accent they are drawn in
-                tint = if (selected) {
-                    LocalContentColor.current
-                } else {
-                    MaterialTheme.colorScheme.primary
-                }.copy(alpha = if (enabled) 1f else 0.5f),
-                modifier = Modifier.size(iconSize)
+                tint = if (isSelected) LocalContentColor.current else MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(22.dp)
             )
-            Spacer(modifier = Modifier.height(Defaults.SpaceExtraSmall))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodySmall,
-                color = if (selected) {
-                    LocalContentColor.current
-                } else {
-                    MaterialTheme.colorScheme.onSurface
-                }.copy(alpha = if (enabled) 1f else 0.5f),
-                maxLines = 2, // Allow 2 lines for text wrapping
-                overflow = TextOverflow.Ellipsis,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                textAlign = TextAlign.Center,
-                lineHeight = MaterialTheme.typography.bodySmall.fontSize * 1.2
+        }
+    }
+}
+
+/**
+ * An [IconOptionGroup] for a few things set up one at a time, each tile wide enough to tell what its
+ * own is set to. The [selected] one is what the controls below it are for.
+ */
+@Composable
+fun <T> DescribedOptionGroup(
+    options: List<IconOption<T>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    OptionGroup(items = options, modifier = modifier) { option, shape, interactionSource, itemModifier ->
+        SelectionTile(
+            selected = option.value == selected,
+            onClick = { onSelect(option.value) },
+            minHeight = 60.dp,
+            modifier = itemModifier,
+            shape = shape,
+            interactionSource = interactionSource
+        ) {
+            IconTextRow(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = Defaults.SpaceLarge, vertical = Defaults.SpaceSmall),
+                leadingContent = { ThemedIcon(icon = option.icon) },
+                title = option.label,
+                description = option.description,
+                titleColor = LocalContentColor.current,
+                descriptionColor = LocalContentColor.current
             )
         }
     }

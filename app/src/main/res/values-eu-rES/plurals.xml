@@ -5,6 +5,11 @@
         <item quantity="one">%s erabiltzaile</item>
         <item quantity="other">%s erabiltzaile</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s laguntzaile Open Collective-en</item>
+        <item quantity="other">%s laguntzaile Open Collective-en</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s commit</item>
@@ -34,21 +39,26 @@
     </plurals>
     <!-- Button that confirms the files checked in the file picker -->
     <plurals name="file_picker_select_count">
-        <item quantity="one">hautatu %s fitxari</item>
-        <item quantity="other">hautatu %s fitxari</item>
+        <item quantity="one">Hautatu %s fitxategi</item>
+        <item quantity="other">Hautatu %s fitxategi</item>
     </plurals>
     <!-- Button that adds every source waiting in the add source dialog -->
     <plurals name="sources_dialog_add_count">
         <item quantity="one">%s iturri gehitu</item>
         <item quantity="other">%s iturri gehitu</item>
     </plurals>
-    <plurals name="home_app_patch_sources_title">
-        <item quantity="one">Patch iturriak %s aplikaziorako</item>
-        <item quantity="other">Patch iturriak %s aplikaziorako</item>
+    <!-- Under "Update incomplete" or "Update failed" on the card telling how an update of the sources ended -->
+    <plurals name="home_update_failed_sources">
+        <item quantity="one">%s iturria ezin da eguneratu</item>
+        <item quantity="other">%s iturriak ezin dira eguneratu</item>
     </plurals>
     <plurals name="home_apk_availability_hidden_sources">
-        <item quantity="one">%s iturria ezkututa dago aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
-        <item quantity="other">%s iturriak ezkututa daude aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
+        <item quantity="one">%s iturria ezkutatuta dago aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
+        <item quantity="other">%s iturriak ezkutatuta daude aplikazio honentzat. Hautatu aplikazioa Aplikazioak fitxan eta ireki Patch iturriak berreskuratzeko</item>
+    </plurals>
+    <plurals name="expert_mode_other_versions_notice">
+        <item quantity="one">%s hautatutako patch-a beste aplikazio-bertsioentzat egin da eta huts egin dezake</item>
+        <item quantity="other">%s hautatutako patch-ak beste aplikazio-bertsioentzat egin dira eta huts egin dezakete</item>
     </plurals>
     <plurals name="expert_mode_hidden_sources_notice">
         <item quantity="one">%s iturri ezkutatuta. Sakatu erakusteko</item>
@@ -62,17 +72,13 @@
         <item quantity="one">%s multzo</item>
         <item quantity="other">%s multzo</item>
     </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s pakete</item>
-        <item quantity="other">%s pakete</item>
-    </plurals>
     <plurals name="patches_executed">
         <item quantity="one">%s patch exekutatuta</item>
         <item quantity="other">%s patch exekutatuta</item>
     </plurals>
     <plurals name="settings_system_apks_count">
         <item quantity="one">%s APK fitxategi</item>
-        <item quantity="other">%s APK fitxailu</item>
+        <item quantity="other">%s APK fitxategi</item>
     </plurals>
     <plurals name="batch_install_summary">
         <item quantity="one">%s app instalatuta</item>
@@ -93,6 +99,14 @@
     <plurals name="batch_uninstall_confirm_title">
         <item quantity="one">%s aplikazioa ezabatu?</item>
         <item quantity="other">%s aplikazioak ezabatu?</item>
+    </plurals>
+    <plurals name="batch_delete_summary">
+        <item quantity="one">%s aplikazioa ezabatu da</item>
+        <item quantity="other">%s aplikazio ezabatu dira</item>
+    </plurals>
+    <plurals name="batch_delete_confirm_title">
+        <item quantity="one">%s aplikazioa ezabatu?</item>
+        <item quantity="other">%s aplikazio ezabatu?</item>
     </plurals>
     <plurals name="batch_patch_ready_count">
         <item quantity="one">%s aplikazioa patching egiteko prest</item>
@@ -130,8 +144,8 @@
         <item quantity="other">%s aplikazio gehiago eguneratu daitezke</item>
     </plurals>
     <plurals name="batch_skipped_summary">
-        <item quantity="one">%s aplikazioa bostatu da</item>
-        <item quantity="other">%s aplikazioak bostatu dira</item>
+        <item quantity="one">%s aplikazioa saltatu da</item>
+        <item quantity="other">%s aplikazioak saltatu dira</item>
     </plurals>
     <plurals name="settings_system_import_skipped_sources">
         <item quantity="one">Importatu egin da, gailu honetan gehitu gabeko %s iturriko aukerak izanik</item>
@@ -189,14 +203,20 @@
         <item quantity="one">%s aldaketa</item>
         <item quantity="other">%s aldaketa</item>
     </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%2$s aplikaziotik %1$s</item>
+        <item quantity="other">%2$s aplikaziotik %1$s</item>
+    </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">
         <item quantity="one">%1$s · %2$d berria</item>
         <item quantity="other">%1$s · %2$d berriak</item>
     </plurals>
-    <plurals name="changelog_new_releases">
-        <item quantity="one">%s bertsio berri</item>
-        <item quantity="other">%s bertsio berri</item>
+    <!-- Under the version of an available update. "%1$s" is the number of releases, "%2$s" the installed version. -->
+    <plurals name="changelog_new_releases_since">
+        <item quantity="one">%1$s bertsio berri %2$s-tik aurrera</item>
+        <item quantity="other">%1$s bertsio berri %2$s-tik aurrera</item>
     </plurals>
     <plurals name="app_links_count_enabled">
         <item quantity="one">%d esteka aktibatuta</item>

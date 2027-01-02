@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
  * While TalkBack runs the new string swaps in place, so the main thread isn't busy animating when
  * it is announced. A null [text] draws nothing.
  *
+ * @param contentKey What tells one text from the next, so one it calls the same changes in place.
  * @param animated Whether to ease at all, or to swap each string in place.
  */
 @Composable
@@ -38,6 +39,7 @@ fun CrossfadeText(
     maxLines: Int = Int.MAX_VALUE,
     overflow: TextOverflow = TextOverflow.Clip,
     transitionSpec: AnimatedContentTransitionScope<String?>.() -> ContentTransform = Animations.fadeCrossfade(),
+    contentKey: (String?) -> Any? = { it },
     label: String = "crossfadeText",
     animated: Boolean = true
 ) {
@@ -64,6 +66,7 @@ fun CrossfadeText(
             targetState = text,
             transitionSpec = transitionSpec,
             modifier = modifier,
+            contentKey = contentKey,
             label = label
         ) { shown -> content(shown, Modifier) }
     }

@@ -21,6 +21,8 @@ import app.morphe.manager.domain.manager.AppCardColorMode
 import app.morphe.manager.domain.manager.AppIcon
 import app.morphe.manager.domain.manager.AppIconManager
 import app.morphe.manager.domain.manager.BackgroundType
+import app.morphe.manager.domain.manager.GlassStyle
+import app.morphe.manager.domain.manager.HomeSwipeAction
 import app.morphe.manager.domain.manager.PreferencesManager
 import app.morphe.manager.domain.manager.RandomInterval
 import app.morphe.manager.domain.manager.Theme
@@ -88,12 +90,16 @@ class ThemeSettingsViewModel(
         prefs.showRepatchNotice.update(!current)
     }
 
-    fun toggleShowMoreAppsCard(current: Boolean) = viewModelScope.launch {
-        prefs.showMoreAppsCard.update(!current)
+    fun setSwipeTowardStart(action: HomeSwipeAction) = viewModelScope.launch {
+        prefs.swipeTowardStart.update(action)
     }
 
-    fun toggleShowGamesButton(current: Boolean) = viewModelScope.launch {
-        prefs.showGamesButton.update(!current)
+    fun setSwipeTowardEnd(action: HomeSwipeAction) = viewModelScope.launch {
+        prefs.swipeTowardEnd.update(action)
+    }
+
+    fun toggleShowMoreAppsCard(current: Boolean) = viewModelScope.launch {
+        prefs.showMoreAppsCard.update(!current)
     }
 
     fun setPureBlackTheme(enabled: Boolean) = viewModelScope.launch {
@@ -108,8 +114,16 @@ class ThemeSettingsViewModel(
         prefs.outlines.update(!current)
     }
 
-    fun toggleBlur(current: Boolean) = viewModelScope.launch {
-        prefs.blur.update(!current)
+    fun toggleHideButtonsOnScroll(current: Boolean) = viewModelScope.launch {
+        prefs.hideButtonsOnScroll.update(!current)
+    }
+
+    fun setGlassStyle(style: GlassStyle) = viewModelScope.launch {
+        prefs.glassStyle.update(style)
+    }
+
+    fun setGlassBlur(percent: Int) = viewModelScope.launch {
+        prefs.glassBlur.update(percent)
     }
 
     fun setBackgroundType(type: BackgroundType) = viewModelScope.launch {
