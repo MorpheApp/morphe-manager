@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">প্যাচ ফাইল এক্সপোর্ট করতে ব্যর্থ হয়েছে</string>
     <string name="sources_management_failed_to_open_url">URL খুলতে ব্যর্থ হয়েছে</string>
     <string name="sources_apps">অ্যাপস</string>
-    <string name="sources_apps_description">টিক করা অ্যাপগুলো এই সোর্স থেকে এসেছে। কোনো অ্যাপ বাদ দিতে বা পুনরায় ফিরিয়ে আনতে সেটিতে ট্যাপ করুন, এর প্যাচগুলো দেখতে সোয়াইপ করুন। সোর্সহীন অ্যাপ হোম স্ক্রিন থেকে চলে যায়, যদি না আপনি সেটিকে প্যাচ করে থাকেন</string>
+    <string name="sources_apps_description">টিক করা অ্যাপগুলো এই উৎস থেকে এসেছে। কোনো উৎসহীন অ্যাপ হোম স্ক্রিন থেকে চলে যায়, যদি না আপনি সেটিকে প্যাচ করেন</string>
     <string name="sources_apps_brought">এই সোর্স থেকে আনা</string>
     <string name="sources_apps_left_out">এই সোর্স থেকে বাদ দেওয়া</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">ছবি নির্বাচন করুন</string>
     <string name="adaptive_icon_change_image">ছবি পরিবর্তন করুন</string>
     <string name="image_load_failed">এই ছবিটি লোড করা যায়নি</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">লঞ্চার আইকন</string>
     <string name="adaptive_icon_gesture_hint">সরাতে টেনে আনুন, আকার পরিবর্তন করতে চিমটি করুন</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">পূর্বরূপ</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">স্ট্যান্ডার্ড</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">ছবির দৃশ্যমান অংশ থেকে কাটা হয় এবং ফাইলের মার্জিন যাই হোক না কেন, অন্যান্য স্ট্যাটাস বার আইকনের মতো আকার দেওয়া হয়। প্রিভিউয়ের নিচের স্লাইডার দিয়ে এটি সামঞ্জস্য করুন। Android এটি একটি একক রঙে দেখায়।</string>
     <string name="adaptive_icon_guide_monochrome_title">থিমযুক্ত আইকন</string>
     <string name="adaptive_icon_guide_monochrome_body">লঞ্চার আইকনের মতো একই অবস্থান এবং আকারে ছবি থেকে কাটা হয়। Android 13 এবং পরবর্তী সংস্করণে, থিমযুক্ত আইকন চালু থাকা লঞ্চারগুলো ওয়ালপেপার থেকে এতে রঙ করে।</string>
-    <string name="notification_icon_preview">নোটিফিকেশন</string>
     <!-- Header Creator -->
     <string name="header_creator_create">কাস্টম হেডার তৈরি করুন</string>
-    <string name="header_creator_light_theme">লাইট থিম হেডার</string>
-    <string name="header_creator_dark_theme">ডার্ক থিম হেডার</string>
     <string name="header_creator_success">হেডার সফলভাবে তৈরি হয়েছে</string>
     <string name="header_creator_failed">হেডার তৈরি করতে ব্যর্থ হয়েছে</string>
     <string name="header_creator_guide">হেডার তৈরি করার নির্দেশিকা</string>
@@ -877,7 +872,6 @@
     <string name="automatic">স্বয়ংক্রিয়</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ব্যাকগ্রাউন্ড অ্যানিমেশন</string>
-    <string name="settings_appearance_background_description">অ্যাপের স্ক্রিনগুলির পিছনে যে অ্যানিমেশনটি চলে</string>
     <string name="settings_appearance_background_circles">বৃত্ত</string>
     <string name="settings_appearance_background_rings">রিং</string>
     <string name="settings_appearance_background_mesh">মেশ</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">পুনরায় প্যাচ বিজ্ঞপ্তি</string>
     <string name="settings_appearance_repatch_notice_description">প্যাচ করা অ্যাপগুলো আপডেট করা গেলে একটি ব্যানার দেখায়</string>
     <string name="settings_appearance_swipes">কার্ড সোয়াইপ</string>
-    <string name="settings_appearance_swipes_description">একটি অ্যাপ কার্ড সোয়াইপ করলে প্রতিটি দিকে কী হবে তা নির্বাচন করুন, তারপর এই কার্ডে এটি চেষ্টা করুন</string>
     <string name="settings_appearance_swipes_left">বামে সোয়াইপ করুন</string>
     <string name="settings_appearance_swipes_right">ডানে সোয়াইপ করুন</string>
     <string name="home_swipe_none">কিছু নয়</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">এখানে প্রতিটি অ্যাপ বা সোর্সের নিজস্ব রঙ ব্যবহার করুন, যা স্বয়ংক্রিয়ভাবে মানানসই শেডে পরিবর্তিত হবে</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">অ্যাপ আইকন</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe আপনার হোম স্ক্রিনে এবং অ্যাপ ড্রয়ারে কেমন দেখায়</string>
     <string name="settings_appearance_app_icon_default">ডিফল্ট</string>
     <string name="settings_appearance_app_icon_light_2">স্কাই</string>
     <string name="settings_appearance_app_icon_light_3">সানসেট</string>
@@ -1019,7 +1011,6 @@
 প্যাচগুলো প্রভাবিত হয় না: প্যাচ উৎস তালিকায় প্রতিটি উৎসের জন্য প্রি-রিলিজ প্যাচ সক্রিয় করুন।"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">স্বয়ংক্রিয় আপডেট</string>
-    <string name="settings_auto_updates_description">Morphe খোলার সময় আপডেটের ক্ষেত্রে কী করবে। পুল টু রিফ্রেশ সব সময় পরীক্ষা করে</string>
     <string name="settings_auto_updates_download">স্বয়ংক্রিয়ভাবে ডাউনলোড করুন</string>
     <string name="settings_auto_updates_download_description">Morphe খোলার সময় আপডেটের জন্য চেক করে এবং যেকোনো নেটওয়ার্কের মাধ্যমে প্যাচ আপডেট ডাউনলোড করে</string>
     <string name="settings_auto_updates_wifi_only">শুধুমাত্র ওয়াই-ফাই-এ ডাউনলোড করুন</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">স্বাক্ষর কী</string>
     <string name="settings_system_signing_key_description">প্যাচ করা অ্যাপগুলিকে সাইন করা কী ব্যাকআপ বা রিস্টোর করে</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe প্যাচ করা প্রতিটি অ্যাপ এই কী দিয়ে স্বাক্ষরিত হয়। একটি কপি রাখুন: এটি ছাড়া, প্যাচ করা অ্যাপগুলো কেবল আনইনস্টল করার পরে আপডেট করা যাবে।</string>
     <string name="settings_system_signing_key_missing">Morphe আপনার প্রথম প্যাচ করার সময় একটি তৈরি করে দেয়</string>
     <string name="settings_system_signing_key_created">তৈরি হয়েছে %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 ফিঙ্গারপ্রিন্ট</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">%s তারিখে ব্যাকআপ করা হয়েছে</string>
-    <string name="settings_system_signing_key_not_copied">এখনো কোনো কপি রেকর্ড করা হয়নি। কী-টি এক্সপোর্ট করুন এবং ফাইলটি নিরাপদ কোথাও রাখুন</string>
+    <string name="settings_system_signing_key_not_copied">এখনো কোনো কপি রেকর্ড করা হয়নি। কী-টি এক্সপোর্ট করুন এবং নিরাপদ রাখুন: এটি ছাড়া, প্যাচ করা অ্যাপগুলো আনইনস্টল করার পরেই কেবল আপডেট করা যাবে</string>
     <string name="settings_system_signing_key_apps">এই কী দিয়ে স্বাক্ষরিত</string>
     <string name="settings_system_signing_key_other_apps">অন্য কী দিয়ে স্বাক্ষরিত</string>
     <string name="settings_system_signing_key_other_apps_hint">এই অ্যাপগুলো শুধুমাত্র সেই কী দিয়ে আপডেট করা যাবে যা দিয়ে সেগুলো স্বাক্ষরিত। সেই কী-টি আমদানি করুন, অথবা প্রথমে অ্যাপগুলো আনইনস্টল করুন, যা তাদের ডেটা মুছে ফেলবে</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">কীস্টোর এক্সপোর্ট করা যায়নি</string>
     <string name="settings_system_show_password_field">পাসওয়ার্ড দেখান</string>
     <string name="settings_system_hide_password_field">পাসওয়ার্ড লুকান</string>
-    <string name="settings_system_morphe_settings">Morphe সেটিংস</string>
+    <string name="settings_system_settings_backup">সেটিংস ব্যাকআপ</string>
     <string name="settings_system_import_manager_settings_description">আপনার Morphe সেটিংসের ব্যাকআপ এবং পুনরুদ্ধার করে।</string>
     <string name="settings_system_export_manager_settings_title">Morphe সেটিংস রপ্তানি করুন</string>
     <string name="settings_system_export_manager_settings_description">আপনার বাছাই করা সেটিংসগুলি একটি ফাইলে সংরক্ষণ করে</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">GitHub-এ তাদের কমিটগুলি খুঁজুন</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">সমর্থক</string>
-    <string name="supporters_description">Open Collective-এ ব্যাককাররা</string>
     <string name="supporters_become">একজন সমর্থক হয়ে উঠুন</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">এবং আরও %s জন</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">কম দেখুন</string>
     <string name="no_network_toast">ইন্টারনেট সংযোগ উপলব্ধ নয়</string>
     <string name="download_waiting_for_network">নেটওয়ার্কের জন্য অপেক্ষা করা হচ্ছে</string>
-    <string name="update_available">একটি আপডেট উপলব্ধ</string>
-    <string name="ready_to_install_update">আপডেট ইনস্টল করার জন্য প্রস্তুত</string>
     <string name="update_completed">আপডেট ইনস্টল করা হয়েছে</string>
     <string name="install_update_manager_failed">আপডেট ইনস্টল করতে ব্যর্থ</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

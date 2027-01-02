@@ -6,6 +6,12 @@
         <item quantity="two">%s משתמשים</item>
         <item quantity="other">%s משתמשים</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s תומך ב-Open Collective</item>
+        <item quantity="two">%s תומכים ב-Open Collective</item>
+        <item quantity="other">%s תומכים ב-Open Collective</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s קומיט</item>
@@ -81,11 +87,6 @@
         <item quantity="one">%s סט</item>
         <item quantity="two">%s סטים</item>
         <item quantity="other">%s סטים</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">חבילה אחת</item>
-        <item quantity="two">שתי חבילות</item>
-        <item quantity="other">%s חבילות</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">הופעל תיקון %s</item>
@@ -249,6 +250,12 @@
         <item quantity="one">%s שינוי</item>
         <item quantity="two">%s שינויים</item>
         <item quantity="other">%s שינויים</item>
+    </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s מתוך %2$s אפליקציה</item>
+        <item quantity="two">%1$s מתוך %2$s אפליקציות</item>
+        <item quantity="other">%1$s מתוך %2$s אפליקציות</item>
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">

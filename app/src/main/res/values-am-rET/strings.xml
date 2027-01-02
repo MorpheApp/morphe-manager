@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">የፓች ፋይሎችን ለመላክ አልተቻለም</string>
     <string name="sources_management_failed_to_open_url">URL-ን ለመክፈት አልተቻለም</string>
     <string name="sources_apps">መተግበሪያዎች</string>
-    <string name="sources_apps_description">ምልክት የተደረገላቸው መተግበሪያዎች ከዚህ ምንጭ የተገኙ ናቸው። አንድን መተግበሪያ ለማስወገድ ወይም ለመመለስ ይጫኑት፣ ፓቾቹን ለማየት ደግሞ ወደ ጎን ይሳቡት። አንድ መተግበሪያ ምንም ምንጭ ካላመጣው ከዋናው ስክሪን ላይ ይወገዳል፣ እርስዎ ካስተካከሉት ግን ይቀራል</string>
+    <string name="sources_apps_description">ምልክት የተደረገላቸው መተግበሪያዎች ከዚህ ምንጭ ይመጣሉ። ምንጭ የሌለው መተግበሪያ፣ ፓች ካላደረጉት በስተቀር ከቤት ስክሪኑ ይጠፋ</string>
     <string name="sources_apps_brought">በዚህ ምንጭ የመጡ</string>
     <string name="sources_apps_left_out">ከዚህ ምንጭ የተተዉ</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">ምስል ይምረጡ</string>
     <string name="adaptive_icon_change_image">ምስል ይቀይሩ</string>
     <string name="image_load_failed">ይህ ምስል ሊጫን አልቻለም</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">የላውንቸር አዶ</string>
     <string name="adaptive_icon_gesture_hint">ለማንቀሳቀስ ይጎትቱ፣ መጠን ለመቀየር በጣትዎ ይጭመቁ</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">ቅድመእይታ</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">መደበኛ</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">ከምስሉ የሚታየው ክፍል ተቆርጦ ፋይሉ ምንም ዓይነት ጠርዞች ቢኖሩትም እንደሌሎች የሁኔታ አሰርጥ አዶዎች መጠን ይሰጠዋል። ከቅድመ እይታው ስር ባለው ስላይደር ያስተካክሉት። Android ያሳየው በአንድ ቀለም ብቻ ነው።</string>
     <string name="adaptive_icon_guide_monochrome_title">ገጽታ ያለው አዶ</string>
     <string name="adaptive_icon_guide_monochrome_body">ከምስሉ ጋር በተመሳሳይ ቦታ እና መጠን እንደ ላንቸር አዶ ተቆርጦ ይዘጋጃል። በAndroid 13 እና ከዚያ በላይ በሆኑ ስሪቶች ላይ፣ የቲም አዶዎች እንዲበሩ የተደረጉ ላንቸሮች ቀለሙን ከዎልፔፐሩ ያደርጉታል።</string>
-    <string name="notification_icon_preview">ማሳወቂያ</string>
     <!-- Header Creator -->
     <string name="header_creator_create">የተበጀ ራስጌ ፍጠር</string>
-    <string name="header_creator_light_theme">የብርሃን ጭብጥ ራስጌ</string>
-    <string name="header_creator_dark_theme">የጨለማ ጭብጥ ራስጌ</string>
     <string name="header_creator_success">ራስጌው በስኬት ተፈጥሯል</string>
     <string name="header_creator_failed">ራስጌውን መፍጠር አልተቻለም</string>
     <string name="header_creator_guide">የራስጌ ፈጠራ መመሪያ</string>
@@ -877,7 +872,6 @@
     <string name="automatic">ራስ-ሰር</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">የጀርባ አኒሜሽን</string>
-    <string name="settings_appearance_background_description">በመተግበሪያው ስክሪኖች ጀርባ የሚጫወተው አኒሜሽን</string>
     <string name="settings_appearance_background_circles">ክበቦች</string>
     <string name="settings_appearance_background_rings">ቀለበቶች</string>
     <string name="settings_appearance_background_mesh">ሜሽ</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">እንደገና ፓች የማድረግ ማሳሰቢያ</string>
     <string name="settings_appearance_repatch_notice_description">የተፓች አፕሊኬሽኖች ሊዘመኑ ሲችሉ ባነር ያሳያል</string>
     <string name="settings_appearance_swipes">የካርድ ስዊፕስ</string>
-    <string name="settings_appearance_swipes_description">የመተግበሪያ ካርድን በየአቅጣጫው ስዊፕ ማድረግ ምን እንዲያደርግ እንደሚፈልጉ ይምረጡ፣ ከዚያም በዚህ ካርድ ላይ ይሞክሩት</string>
     <string name="settings_appearance_swipes_left">ወደ ግራ ስላይድ ያድርጉ</string>
     <string name="settings_appearance_swipes_right">ወደ ቀኝ ስላይድ ያድርጉ</string>
     <string name="home_swipe_none">የለም</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">እዚህ ላይ የእያንዳንዱን መተግበሪያ ወይም ምንጭ የራሱን ቀለም ይጠቀሙ፣ ይህም በራስ-ሰር እንዲስማማ ተደርጎ ይቀለማል</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">የመተግበሪያ አዶ</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe በቤት ስክሪንዎ እና በመተግበሪያ መሳቢያው ላይ እንዴት እንደሚታይ</string>
     <string name="settings_appearance_app_icon_default">መደበኛ</string>
     <string name="settings_appearance_app_icon_light_2">ሰማያዊ</string>
     <string name="settings_appearance_app_icon_light_3">የፀሐይ መግቢያ</string>
@@ -1019,7 +1011,6 @@
 ፓቾች በዚህ አይነኩም፦ ለእያንዳንዱ ምንጭ ቅድመ-ልቀት ፓቾችን በፓች ምንጮች ዝርዝር ውስጥ ያብሩ"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">ራስ-ሰር ማዘመኛዎች</string>
-    <string name="settings_auto_updates_description">Morphe ሲከፈት ስለ ማዘመኛዎች የሚያደርገው ነገር። ወደ ታች በመሳብ ማደስ ሁልጊዜ ያረጋግጣል</string>
     <string name="settings_auto_updates_download">በራስ-ሰር አውርድ</string>
     <string name="settings_auto_updates_download_description">Morphe ሲከፈት ማዘመኛዎችን ያረጋግጣል እና በማንኛውም የኔትወርክ ግንኙነት የፓች ማዘመኛዎችን ያወርዳል</string>
     <string name="settings_auto_updates_wifi_only">በ Wi-Fi ብቻ አውርድ</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">የፊርማ ቁልፍ</string>
     <string name="settings_system_signing_key_description">የተስተካከሉ መተግበሪያዎችን የሚፈርመውን ቁልፍ ያስቀድማል ወይም ወደ ነበረበት ይመልሳል</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe ፓች የሚያደርገው እያንዳንዱ መተግበሪያ በዚህ ቁልፍ ይፈርማል። ቅጂ ያስቀምጡ፡ ያለ እሱ ፓች የተደረጉ መተግበሪያዎች ሊዘመኑ የሚችሉት ከተራገፉ በኋላ ብቻ ነው</string>
     <string name="settings_system_signing_key_missing">Morphe ከመጀመሪያው ፓችዎ ጋር አንድ ይፈጥራል</string>
     <string name="settings_system_signing_key_created">የተፈጠረው %s</string>
     <string name="settings_system_signing_key_fingerprint">የSHA-256 የጣት አሻራ</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">በ %s ተጠባብቆ ተቀምጧል</string>
-    <string name="settings_system_signing_key_not_copied">እስካሁን ምንም ኮፒ በመዝገብ ላይ የለም። ቁልፉን ወደ ውጭ ይላኩ እና ፋይሉን ደህንነቱ በተጠበቀ ቦታ ያስቀምጡ</string>
+    <string name="settings_system_signing_key_not_copied">እስካሁን ምንም ቅጂ አልተመዘገበም። ቁልፉን ኤክስፖርት ያድርጉ እና በጥንቃቄ ያስቀምጡት፡ ያለ እሱ ፓች የተደረጉ መተግበሪያዎች ሊዘመኑ የሚችሉት ከተራገፉ በኋላ ብቻ ነው</string>
     <string name="settings_system_signing_key_apps">በዚህ ቁልፍ የተፈረመ</string>
     <string name="settings_system_signing_key_other_apps">በሌላ ቁልፍ የተፈረመ</string>
     <string name="settings_system_signing_key_other_apps_hint">እነዚህ መተግበሪያዎች ሊዘመኑ የሚችሉት በተፈረሙበት ቁልፍ ብቻ ነው። ያንን ቁልፍ ያስመሩ፣ ወይም መጀመሪያ መተግበሪያዎቹን ያጥፉ፤ ይህም መረጃቸውን ያጠፋዋል</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">የኪይስቶር ኤክስፖርት ማድረግ አልተቻለም</string>
     <string name="settings_system_show_password_field">የይለፍ ቃሉን አሳይ</string>
     <string name="settings_system_hide_password_field">የይለፍ ቃሉን ደብቅ</string>
-    <string name="settings_system_morphe_settings">የMorphe ቅንብሮች</string>
+    <string name="settings_system_settings_backup">የቅንብሮች ምትኬ</string>
     <string name="settings_system_import_manager_settings_description">የMorphe ቅንብሮችዎን ምትኬ ያስቀምጣል እንዲሁም ይመልሳል</string>
     <string name="settings_system_export_manager_settings_title">የMorphe ቅንብሮችን ላክ</string>
     <string name="settings_system_export_manager_settings_description">የመረጧቸውን ቅንብሮች ወደ ፋይል ያስቀምጣል</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">በGitHub ላይ የእነሱን ኮሚቶችን ይፈልጉ</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">ደጋፊዎች</string>
-    <string name="supporters_description">በ Open Collective ላይ ደጋፊዎች</string>
     <string name="supporters_become">ደጋፊ ይሁኑ</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">እና %s ተጨማሪ</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">ያነሰ አሳይ</string>
     <string name="no_network_toast">የኢንተርኔት ግንኙነት የለም</string>
     <string name="download_waiting_for_network">ኔትወርክ እየተጠባበቀ ነው</string>
-    <string name="update_available">አዲስ ማሻሻያ ይገኛል</string>
-    <string name="ready_to_install_update">ማሻሻያውን ለመጫን ዝግጁ ነው</string>
     <string name="update_completed">ማሻሻያው ተጫኗል</string>
     <string name="install_update_manager_failed">ማሻሻያውን ለመጫን አልተሳካም</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

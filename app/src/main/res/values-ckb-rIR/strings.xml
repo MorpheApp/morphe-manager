@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">هەناردەکردنی فایلی پینەکان سەرکەوتوو نەبوو</string>
     <string name="sources_management_failed_to_open_url">شکستی هێنا لەکردنەوەی بەستەر</string>
     <string name="sources_apps">بەرنامەکان</string>
-    <string name="sources_apps_description">ئەپە نیشانەکراوەکان لەم سەرچاوەیە دێن. کلیک لەسەر ئەپێک بکە بۆ لادانی یان گەڕاندنەوەی، پێی بسکڕە بۆ بینینی پاتچەکانی. ئەپێک لە شاشەی سەرەکی نامێنێت ئەگەر هیچ سەرچاوەیەک نەهێنێت، مەگەر ئەوەی پاتچت کردبێت</string>
+    <string name="sources_apps_description">ئەپڵیکەیشنە نیشانەکراوەکان لەم سەرچاوەیەوە دێن. ئەپڵیکەیشنێک کە هیچ سەرچاوەیەکی نەبێت لە شاشەی سەرەکی لادەبێت، مەگەر ئەگەر پاتچی کردبێت</string>
     <string name="sources_apps_brought">لە ڕێگەی ئەم سەرچاوەیەوە هێنراوە</string>
     <string name="sources_apps_left_out">لە ئەم سەرچاوەیە جیاکراونەتەوە</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -481,11 +481,9 @@
     <string name="adaptive_icon_select_image">وێنە دیاریبکە</string>
     <string name="adaptive_icon_change_image">گۆڕینی وێنە</string>
     <string name="image_load_failed">نەتوانرا ئەم وێنەیە باربکرێت</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">ئایکۆنی لانچەر</string>
     <string name="adaptive_icon_gesture_hint">ڕابکێشە بۆ گواستنەوە، پەنجەکانت لێکنزیک بکەرەوە بۆ گۆڕینی قەبارە</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">پێشبینین</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">ستاندارد</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -504,11 +502,8 @@
     <string name="adaptive_icon_guide_notification_body">لە بەشە دیارەکەی وێنەکە دەبڕێت و قەبارەکەی وەک ئایکۆنەکانی شریتی پێگە دەبێت، بەبێ گوێدانە هەر مارجینێک کە فایلەکە هەبێت. بە ڕێکخەرەکەی ژێر پێشبینینەکە ڕێکی پێ بخە. ئەندرۆید بە ڕەنگێکی تاک نیشانی دەدات.</string>
     <string name="adaptive_icon_guide_monochrome_title">ئایکۆنی تێمەکراو</string>
     <string name="adaptive_icon_guide_monochrome_body">لە وێنەکەوە دەبڕێت بە هەمان پێگەی و قەبارەی ئایکۆنی لانچەرەکە. لە ئەندڕۆید 13 و نوێتر، ئەو لانچەرانەی ئایکۆنی تێمەکراویان چالاک کردووە، ڕەنگی لە وەڵپەپەرەکەوە وەردەگرێت.</string>
-    <string name="notification_icon_preview">ئاگانامە</string>
     <!-- Header Creator -->
     <string name="header_creator_create">دروستکردنی سەرپەڕی تایبەت</string>
-    <string name="header_creator_light_theme">سەرپەڕەی ڕووکاری ڕووناک</string>
-    <string name="header_creator_dark_theme">سەرپەڕەی ڕووکاری تاریک</string>
     <string name="header_creator_success">سەرپەڕە بە سەرکەوتوویی دروستکرا</string>
     <string name="header_creator_failed">شکستی هێنا لە دروستکردنی سەرپەڕە</string>
     <string name="header_creator_guide">ڕێبەری دروستکردنی سەرنووس</string>
@@ -878,7 +873,6 @@
     <string name="automatic">خۆکار</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">ئەنیمەیشتی پاشخان</string>
-    <string name="settings_appearance_background_description">ئەو ئەنیمەیشنەی کە لە پشت شاشەکانی ئەپەکە لێدەدرێت</string>
     <string name="settings_appearance_background_circles">بازنەکان</string>
     <string name="settings_appearance_background_rings">ئەڵقەکان</string>
     <string name="settings_appearance_background_mesh">تۆڕ</string>
@@ -947,7 +941,6 @@
     <string name="settings_appearance_repatch_notice">ئاگاداری دووبارە پاتچکردن</string>
     <string name="settings_appearance_repatch_notice_description">بەنەرێکی پیشان دەدات کاتێک ئەپەکانی پاتچکراو دەکرێت نوێبکرێنەوە</string>
     <string name="settings_appearance_swipes">سەرکشانى کارتەکان</string>
-    <string name="settings_appearance_swipes_description">دیاری بکە کە سەرکشانی کارتی ئەپڵیکەیشن لە هەر لایەکدا چی بکات، پاشان لەسەر ئەم کارتە تاقی بکەرەوە</string>
     <string name="settings_appearance_swipes_left">سۆپێکی چەپ</string>
     <string name="settings_appearance_swipes_right">سۆپێکی ڕاست</string>
     <string name="home_swipe_none">هیچ</string>
@@ -982,7 +975,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">ڕەنگی هەر ئەپێک یان سەرچاوەیەک لێرە بەکاربهێنە، کە بە شێوەیەکی ئۆتۆماتیکی ڕەنگی دەگۆڕێت بۆ گونجان</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">وێنۆچکەی ئەپ</string>
-    <string name="settings_appearance_app_icon_selector_description">شێوەی دەرکەوتنی Morphe لە شاشەی سەرەکی و لە ناو لیستی ئەپەکاندا</string>
     <string name="settings_appearance_app_icon_default">بنەڕەت</string>
     <string name="settings_appearance_app_icon_light_2">ئاسمان</string>
     <string name="settings_appearance_app_icon_light_3">خۆرئاوابوون</string>
@@ -1020,7 +1012,6 @@
 پاتچەکان کاریگەرییان لێناکەوێت: پاتچی پێش بڵاوکردنەوە بۆ هەر سەرچاوەیەک لە لیستی سەرچاوەکانی پاتچدا چالاک بکە"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">نوێکردنەوەی ئۆتۆماتیکی</string>
-    <string name="settings_auto_updates_description">ئەوەی Morphe دەیکات سەبارەت بە نوێکردنەوەکان کاتێک دەیکرێتەوە. ڕاکێشان بۆ نوێکردنەوە هەمیشە پشکنین دەکات</string>
     <string name="settings_auto_updates_download">بە شێوەی ئۆتۆماتیکی داگرتن</string>
     <string name="settings_auto_updates_download_description">کاتێک Morphe دەکرێتەوە بەدوای نوێکارییەکاندا دەگەڕێت و نوێکارییەکانی پاتچ لەسەر هەر تۆڕێک بێت دایگرت دەکات</string>
     <string name="settings_auto_updates_wifi_only">تەنها لەسەر Wi-Fi دایگرتن</string>
@@ -1280,13 +1271,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">کلیلی واژۆ</string>
     <string name="settings_system_signing_key_description">پاشەکەوتکردن یان گەڕاندنەوەی ئەو کلیلەی کە واژۆی ئەپە پاتچکراوەکان دەکات</string>
-    <string name="settings_system_signing_key_dialog_description">هەموو ئەو بەرنامانەی کە Morphe پاتچی بۆ دەکات بەم کلیلە واژۆ کراون. کۆپییەکی لای خۆت بهێڵە: بەبێ ئەوە، بەرنامە پاتچکراوەکان تەنها دوای سڕینەوەیان دەتوانرێت نوێ بکرێنەوە</string>
     <string name="settings_system_signing_key_missing">Morphe یەکێکی دروست دەکات لە کاتی یەکەم پاتچی تۆدا</string>
     <string name="settings_system_signing_key_created">دروستکراوە %s</string>
     <string name="settings_system_signing_key_fingerprint">پەنجەمۆری SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">باکئەپ کۆکراوە بۆ %s</string>
-    <string name="settings_system_signing_key_not_copied">هیچ کۆپییەک تۆمارنەکراوە. کلیلەکە ئێکسپۆرت بکە و فایلەکە لە شوێنێکی سەلامەتدا بیپارێزە</string>
+    <string name="settings_system_signing_key_not_copied">تا ئێستا هیچ کۆپیاسێک تۆمارنەکراوە. کلیلەکەh ئێکسپۆرت بکە و بە سەلامەتی بیپارێزە: بەبێ ئەو، ئەپڵیکەیشنە پاتچکراوەکان تەنها دوای سڕینەوەیان دەتوانرێت نوێ بکرێنەوە</string>
     <string name="settings_system_signing_key_apps">بەو کلیلە واژۆکراوە</string>
     <string name="settings_system_signing_key_other_apps">بەکلیلێکی تر واژۆکراوە</string>
     <string name="settings_system_signing_key_other_apps_hint">ئەم ئەپڵیکەیشنانە تەنها دەکرێت بەو کلیلە نوێ بکرێنەوە کە پێیان واژۆ کراوە. ئەو کلیلە بهێنە ناوەوە، یان سەرەتا ئەپڵیکەیشنانە بسڕەوە، کە ئەمەش داتاکانیان دەسڕێتەوە</string>
@@ -1312,7 +1302,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">هەناردەکردنی keystore سەرکەوتوو نەبوو</string>
     <string name="settings_system_show_password_field">پیشاندانی وشەی نهێنی</string>
     <string name="settings_system_hide_password_field">شاردنەوەی وشەی نهێنی</string>
-    <string name="settings_system_morphe_settings">ڕێکخستنەکانی Morphe</string>
+    <string name="settings_system_settings_backup">پاشکەوتکردنی ڕێکخستنەکان</string>
     <string name="settings_system_import_manager_settings_description">کۆپی و گەڕانەوەی ڕێکخستنەکانی Morphe</string>
     <string name="settings_system_export_manager_settings_title">هەناردەکردنی ڕێکخستنەکانی Morphe</string>
     <string name="settings_system_export_manager_settings_description">ڕێکخستنەکانی هەڵبژاردووت پاشکەوت دەکات بۆ فایلێک</string>
@@ -1500,7 +1490,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">گەڕان بەدوای کۆمیتەکانیان لە GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">پشتیوەران</string>
-    <string name="supporters_description">پشتیوەران لە Open Collective</string>
     <string name="supporters_become">ببە بە پشتگیر</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">و %s کەسی تر</string>
@@ -1693,8 +1682,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">کەمتر نیشان بدە</string>
     <string name="no_network_toast">هیچ پەیوەندییەکی ئینتەرنێت بەردەست نییە</string>
     <string name="download_waiting_for_network">چاوەڕوانی تۆڕ</string>
-    <string name="update_available">نوێکردنەوە بەردەستە</string>
-    <string name="ready_to_install_update">ئامادەیە بۆ دامەزراندنی نوێکردنەوە</string>
     <string name="update_completed">نوێکردنەوەکە دامەزرا</string>
     <string name="install_update_manager_failed">دامەزراندنی نوێکردنەوەکە سەرکەوتوو نەبوو</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

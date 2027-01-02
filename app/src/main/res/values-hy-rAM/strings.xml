@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Փատչերի ֆայլի արտահանումը ձախողվեց</string>
     <string name="sources_management_failed_to_open_url">Չհաջողվեց բացել URL-ը</string>
     <string name="sources_apps">Հավելվածներ</string>
-    <string name="sources_apps_description">Նշված հավելվածները գալիս են այս աղբյուրից: Հպեք հավելվածին՝ այն հեռացնելու կամ վերադարձնելու համար, սլայդեք այն՝ նրա փեթչերը տեսնելու համար: Հավելվածը հեռանում է գլխավոր էկրանից, եթե ոչ մի աղբյուր չի բերում այն, եթե դուք այն չեք փեթչել</string>
+    <string name="sources_apps_description">Նշված հավելվածները գալիս են այս աղբյուրից: Առանց աղբյուրի հավելվածը հեռանում է գլխավոր էկրանից, եթե այն չեք պատչել</string>
     <string name="sources_apps_brought">Բերված է այս աղբյուրից</string>
     <string name="sources_apps_left_out">Բաց թողնված է այս աղբյուրից</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">Ընտրել պատկերը</string>
     <string name="adaptive_icon_change_image">Փոխել պատկերը</string>
     <string name="image_load_failed">Չհաջողվեց բեռնել այս պատկերը</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Գործարկիչի սիմվոլ</string>
     <string name="adaptive_icon_gesture_hint">Քաշեք տեղափոխելու, սեղմեք չափսը փոխելու համար</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Նախադիտում</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Ստանդարտ</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">Կտրեք պատկերի տեսանելի մասից և չափսավորեք այն կարգավիճակի տողի մյուս սիկոնների նման, անկախ նրանից, թե ինչ լուսանցուկներ ունի ֆայլը: Կարգավորեք այն նախադիտման տակ գտնվող սլայդերով: Android-ը ցուցադրում է այն միակ գույնով:</string>
     <string name="adaptive_icon_guide_monochrome_title">Թեմատիկ սիկոն</string>
     <string name="adaptive_icon_guide_monochrome_body">Կտրեք պատկերից՝ նույն դիրքով և չափսով, ինչ լանչերի սիկոնը: Android 13-ում և ավելի ուշ տարբերակներում, թեմատիկ սիկոններ միացված լանչերները գունավորում են այն ըստ պատկերասրահի:</string>
-    <string name="notification_icon_preview">Ծանուցում</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Ստեղծել անհատական վերնագիր</string>
-    <string name="header_creator_light_theme">Վերնագրի լուսավոր թեմա</string>
-    <string name="header_creator_dark_theme">Վերնագրի մուգ թեմա</string>
     <string name="header_creator_success">Վերնագիրը հաջողությամբ ստեղծվեց</string>
     <string name="header_creator_failed">Վերնագրի ստեղծումը ձախողվեց</string>
     <string name="header_creator_guide">Վերնագրի ստեղծման ուղեցույց</string>
@@ -877,7 +872,6 @@
     <string name="automatic">Ավտոմատ</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Ֆոնի անիմացիա</string>
-    <string name="settings_appearance_background_description">Անիմացիան, որը ցուցադրվում է հավելվածի էկրանների հետևում</string>
     <string name="settings_appearance_background_circles">Շրջաններ</string>
     <string name="settings_appearance_background_rings">Օղակներ</string>
     <string name="settings_appearance_background_mesh">Ցանց</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">Վերապատչավորման ծանուցում</string>
     <string name="settings_appearance_repatch_notice_description">Ցուցադրում է բաններ, երբ փոփոխված հավելվածները կարող են թարմացվել</string>
     <string name="settings_appearance_swipes">Քարտի սլայդներ</string>
-    <string name="settings_appearance_swipes_description">Ընտրեք, թե ինչ է անում հավելվածի քարտի սլայդը յուրաքանչյուր ուղղությամբ, ապա փորձեք այն այս քարտի վրա</string>
     <string name="settings_appearance_swipes_left">Սլայդ դեպի ձախ</string>
     <string name="settings_appearance_swipes_right">Սլայդ դեպի աջ</string>
     <string name="home_swipe_none">Ոչինչ</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">Այստեղ օգտագործեք յուրաքանչյուր հավելվածի կամ աղբյուրի սեփական գույնը, որն ավտոմատ կերպով կհարմարեցվի</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Հավելվածի սիմվոլ</string>
-    <string name="settings_appearance_app_icon_selector_description">Ինչպես է Morphe-ը երևում ձեր գլխավոր էկրանին և հավելվածների ցանկում</string>
     <string name="settings_appearance_app_icon_default">Լռելյայն</string>
     <string name="settings_appearance_app_icon_light_2">Երկինք</string>
     <string name="settings_appearance_app_icon_light_3">Մայրամուտ</string>
@@ -1019,7 +1011,6 @@
 Փաթեթները չեն ազդի. միացրեք նախնական փաթեթները յուրաքանչյուր աղբյուրի համար փաթեթների աղբյուրների ցուցակում"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Ավտոմատ թարմացումներ</string>
-    <string name="settings_auto_updates_description">Ինչ է անում Morphe-ը թարմացումների հետ բացվելիս: «Քաշելու համար թարմացնել»-ը միշտ ստուգում է</string>
     <string name="settings_auto_updates_download">Ներբեռնել ավտոմատ կերպով</string>
     <string name="settings_auto_updates_download_description">Ստուգում է թարմացումները, երբ Morphe-ը բացվում է, և ներբեռնում է պատչերի թարմացումները ցանկացած ցանցի միջոցով</string>
     <string name="settings_auto_updates_wifi_only">Ներբեռնել միայն Wi-Fi-ով</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Ստորագրման բանալի</string>
     <string name="settings_system_signing_key_description">Պահպանում է կամ վերականգնում բանալին, որով ստորագրվում են փոփոխված հավելվածները</string>
-    <string name="settings_system_signing_key_dialog_description">Յուրաքանչյուր հավելված, որը Morphe-ը պատչում է, ստորագրվում է այս բանալիով: Պահեք պատճենը. առանց դրա պատչված հավելվածները կարելի է թարմացնել միայն հեռացնելուց հետո</string>
     <string name="settings_system_signing_key_missing">Morphe-ը կստեղծի մեկը ձեր առաջին փեթչի ժամանակ</string>
     <string name="settings_system_signing_key_created">Ստեղծվել է %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 մատնահետք</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Պահուստային պատճենը ստեղծվել է %s</string>
-    <string name="settings_system_signing_key_not_copied">Պատճենը դեռևս գրանցված չէ: Արտահանեք բանալին և պահեք ֆայլը ապահով վայրում</string>
+    <string name="settings_system_signing_key_not_copied">Պատճենը դեռևս գրանցված չէ: Արտահանեք բանալին և պահեք այն ապահով. առանց դրա պատչված հավելվածները կարելի է թարմացնել միայն հեռացնելուց հետո</string>
     <string name="settings_system_signing_key_apps">Ստորագրված է այս բանալիով</string>
     <string name="settings_system_signing_key_other_apps">Ստորագրված է այլ բանալիով</string>
     <string name="settings_system_signing_key_other_apps_hint">Այս հավելվածները կարող են թարմացվել միայն այն բանալիով, որով դրանք ստորագրված են: Ներմուծեք այդ բանալին կամ նախ հեռացրեք հավելվածները, ինչը կջնջի դրանց տվյալները</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">Բանալիների պահոցի արտահանումը ձախողվեց</string>
     <string name="settings_system_show_password_field">Ցուցադրել գաղտնաբառը</string>
     <string name="settings_system_hide_password_field">Թաքցնել գաղտնաբառը</string>
-    <string name="settings_system_morphe_settings">Morphe-ի կարգավորումներ</string>
+    <string name="settings_system_settings_backup">Կարգավորումների and պահպանում</string>
     <string name="settings_system_import_manager_settings_description">Պահպանում և վերականգնում է ձեր Morphe կարգավորումները</string>
     <string name="settings_system_export_manager_settings_title">Արտահանել Morphe-ի կարգավորումները</string>
     <string name="settings_system_export_manager_settings_description">Պահպանում է ձեր ընտրած կարգավորումները ֆայլի մեջ</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">Փնտրել նրանց կոմիտները GitHub-ում</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Աջակիցներ</string>
-    <string name="supporters_description">Աջակիցներ Open Collective-ում</string>
     <string name="supporters_become">Դարձիր աջակից</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Եվ ևս %s</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">Ցուցադրել ավելի քիչ</string>
     <string name="no_network_toast">Ինտերնետ կապ չկա</string>
     <string name="download_waiting_for_network">Սպասում ենք ցանցին</string>
-    <string name="update_available">Հասանելի է թարմացում</string>
-    <string name="ready_to_install_update">Պատրաստ է թարմացման տեղադրմանը</string>
     <string name="update_completed">Թարմացումը տեղադրված է</string>
     <string name="install_update_manager_failed">Չհաջողվեց տեղադրել թարմացումը</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

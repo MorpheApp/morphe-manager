@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Không thể xuất tệp vá</string>
     <string name="sources_management_failed_to_open_url">Không thể mở URL</string>
     <string name="sources_apps">Ứng dụng</string>
-    <string name="sources_apps_description">Các ứng dụng được đánh dấu đến từ nguồn này. Nhấn vào một ứng dụng để loại bỏ hoặc đưa nó trở lại, vuốt ứng dụng đó để xem các bản vá của nó. Một ứng dụng không có nguồn sẽ rời khỏi màn hình chính, trừ khi bạn đã vá nó</string>
+    <string name="sources_apps_description">Các ứng dụng được đánh dấu đến từ nguồn này. Một ứng dụng không có nguồn sẽ rời khỏi màn hình chính, trừ khi bạn đã vá nó</string>
     <string name="sources_apps_brought">Được nguồn này đưa vào</string>
     <string name="sources_apps_left_out">Đã loại khỏi nguồn này</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="adaptive_icon_select_image">Chọn ảnh</string>
     <string name="adaptive_icon_change_image">Đổi ảnh</string>
     <string name="image_load_failed">Không thể tải hình ảnh này</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Biểu tượng trình khởi chạy</string>
     <string name="adaptive_icon_gesture_hint">Kéo để di chuyển, chụm để thay đổi kích thước</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Xem trước</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Tiêu chuẩn</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Tốt nhất bạn nên chuyển sang &lt;b&gt;APK đầy đủ&lt;/b&gt; để 
     <string name="adaptive_icon_guide_notification_body">Được cắt từ phần nhìn thấy được của hình ảnh và có kích thước giống các biểu tượng thanh trạng thái khác, bất kể lề của tệp là bao nhiêu. Điều chỉnh nó bằng thanh trượt bên dưới bản xem trước. Android hiển thị biểu tượng này bằng một màu duy nhất.</string>
     <string name="adaptive_icon_guide_monochrome_title">Biểu tượng theo chủ đề</string>
     <string name="adaptive_icon_guide_monochrome_body">Được cắt từ hình ảnh ở cùng vị trí và kích thước với biểu tượng trình khởi chạy. Trên Android 13 trở lên, các trình khởi chạy đã bật biểu tượng theo chủ đề sẽ lấy màu từ hình nền để tô nó.</string>
-    <string name="notification_icon_preview">Thông báo</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Tạo logo tùy chỉnh</string>
-    <string name="header_creator_light_theme">Logo chủ đề sáng</string>
-    <string name="header_creator_dark_theme">Logo chủ đề tối</string>
     <string name="header_creator_success">Đã tạo logo thành công</string>
     <string name="header_creator_failed">Không thể tạo logo</string>
     <string name="header_creator_guide">Hướng dẫn tạo logo đầu trang</string>
@@ -877,7 +872,6 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="automatic">Tự động</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Hiệu ứng nền</string>
-    <string name="settings_appearance_background_description">Hoạt ảnh phát phía sau màn hình của ứng dụng</string>
     <string name="settings_appearance_background_circles">Hình tròn</string>
     <string name="settings_appearance_background_rings">Vòng tròn</string>
     <string name="settings_appearance_background_mesh">Lưới</string>
@@ -946,7 +940,6 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="settings_appearance_repatch_notice">Thông báo vá lại</string>
     <string name="settings_appearance_repatch_notice_description">Hiển thị biểu ngữ khi các ứng dụng đã vá có thể cập nhật</string>
     <string name="settings_appearance_swipes">Vuốt thẻ</string>
-    <string name="settings_appearance_swipes_description">Chọn hành động khi vuốt thẻ ứng dụng theo mỗi hướng, sau đó dùng thử trên thẻ này</string>
     <string name="settings_appearance_swipes_left">Vuốt sang trái</string>
     <string name="settings_appearance_swipes_right">Vuốt sang phải</string>
     <string name="home_swipe_none">Không có</string>
@@ -981,7 +974,6 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="settings_appearance_app_card_colors_bundle_description">Sử dụng màu riêng của từng ứng dụng hoặc nguồn tại đây, tự động điều chỉnh sắc độ cho phù hợp</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Biểu tượng</string>
-    <string name="settings_appearance_app_icon_selector_description">Cách Morphe hiển thị trên màn hình chính và trong ngăn kéo ứng dụng</string>
     <string name="settings_appearance_app_icon_default">Mặc định</string>
     <string name="settings_appearance_app_icon_light_2">Bầu trời</string>
     <string name="settings_appearance_app_icon_light_3">Hoàng hôn</string>
@@ -1017,7 +1009,6 @@ Gỡ cài đặt sẽ xóa vĩnh viễn toàn bộ dữ liệu ứng dụng"</st
     <string name="settings_advanced_updates_prerelease_warning_message">"Các phiên bản thử nghiệm của Morphe vẫn đang được phát triển và có thể không ổn định.\n\nBản vá không bị ảnh hưởng: hãy bật bản vá thử nghiệm cho từng nguồn trong danh sách nguồn vá"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Tự động cập nhật</string>
-    <string name="settings_auto_updates_description">Những gì Morphe thực hiện đối với các bản cập nhật khi mở ứng dụng. Thao tác kéo để làm mới sẽ luôn kiểm tra</string>
     <string name="settings_auto_updates_download">Tự động tải xuống</string>
     <string name="settings_auto_updates_download_description">Kiểm tra cập nhật khi Morphe mở và tải xuống các bản vá cập nhật trên mọi mạng</string>
     <string name="settings_auto_updates_wifi_only">Chỉ tải xuống qua Wi-Fi</string>
@@ -1280,13 +1271,12 @@ Chi tiết: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Khóa ký</string>
     <string name="settings_system_signing_key_description">Sao lưu hoặc khôi phục khóa ký các ứng dụng đã vá</string>
-    <string name="settings_system_signing_key_dialog_description">Mọi ứng dụng mà Morphe vá đều được ký bằng khóa này. Hãy giữ một bản sao: nếu không có nó, các ứng dụng đã vá chỉ có thể được cập nhật sau khi gỡ cài đặt chúng</string>
     <string name="settings_system_signing_key_missing">Morphe tạo một khóa trong lần vá đầu tiên của bạn</string>
     <string name="settings_system_signing_key_created">Đã tạo %s</string>
     <string name="settings_system_signing_key_fingerprint">Dấu vân tay SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Đã sao lưu %s</string>
-    <string name="settings_system_signing_key_not_copied">Chưa có bản sao lưu nào được ghi lại. Hãy xuất khóa và lưu tệp ở nơi an toàn</string>
+    <string name="settings_system_signing_key_not_copied">Chưa có bản sao nào được ghi lại. Hãy xuất khóa và giữ nó an toàn: nếu không có nó, các ứng dụng đã vá chỉ có thể được cập nhật sau khi gỡ cài đặt chúng</string>
     <string name="settings_system_signing_key_apps">Đã ký bằng khóa này</string>
     <string name="settings_system_signing_key_other_apps">Đã ký bằng khóa khác</string>
     <string name="settings_system_signing_key_other_apps_hint">Các ứng dụng này chỉ có thể được cập nhật bằng khóa mà chúng được ký. Hãy nhập khóa đó, hoặc gỡ cài đặt các ứng dụng trước, việc này sẽ xóa dữ liệu của chúng</string>
@@ -1312,7 +1302,7 @@ Chi tiết: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Không thể xuất kho khóa</string>
     <string name="settings_system_show_password_field">Hiện mật khẩu</string>
     <string name="settings_system_hide_password_field">Ẩn mật khẩu</string>
-    <string name="settings_system_morphe_settings">Cài đặt Morphe</string>
+    <string name="settings_system_settings_backup">Sao lưu cài đặt</string>
     <string name="settings_system_import_manager_settings_description">Sao lưu và khôi phục lại cài đặt Morphe của bạn</string>
     <string name="settings_system_export_manager_settings_title">Xuất cài đặt Morphe</string>
     <string name="settings_system_export_manager_settings_description">Lưu các cài đặt bạn chọn vào một tệp</string>
@@ -1500,7 +1490,6 @@ Chi tiết: %2$s"</string>
     <string name="contributor_commits_search">Tìm kiếm các commit của họ trên GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Người ủng hộ</string>
-    <string name="supporters_description">Người hỗ trợ trên Open Collective</string>
     <string name="supporters_become">Trở thành người ủng hộ</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Và %s người khác</string>
@@ -1693,8 +1682,6 @@ Chi tiết: %2$s"</string>
     <string name="changelog_show_less">Thu gọn</string>
     <string name="no_network_toast">Không có kết nối mạng</string>
     <string name="download_waiting_for_network">Đang chờ kết nối mạng</string>
-    <string name="update_available">Đã có bản cập nhật mới</string>
-    <string name="ready_to_install_update">Sẵn sàng cài đặt bản cập nhật</string>
     <string name="update_completed">Đã cài đặt bản cập nhật</string>
     <string name="install_update_manager_failed">Không thể cài đặt bản cập nhật</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

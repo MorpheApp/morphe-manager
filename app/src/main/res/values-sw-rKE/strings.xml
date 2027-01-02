@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Imeshindwa kutoa faili ya viraka</string>
     <string name="sources_management_failed_to_open_url">Imeshindwa kufungua URL</string>
     <string name="sources_apps">Programu</string>
-    <string name="sources_apps_description">Programu zilizochaguliwa zinatoka kwenye chanzo hiki. Gusa programu ili kuiondoa au kuirudisha, telezesha ili kuona viraka vyake. Programu isiyo na chanzo huondoka kwenye skrini ya kuanzia, isipokuwa kama uliiraka</string>
+    <string name="sources_apps_description">Programu zilizochaguliwa zinatoka kwenye chanzo hiki. Programu isiyo na chanzo huondoka kwenye skrini ya nyumbani, isipokuwa kama umeifanyia marekebisho</string>
     <string name="sources_apps_brought">Iletwa na chanzo hiki</string>
     <string name="sources_apps_left_out">Imeachwa nje ya chanzo hiki</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Programu iliyorekebishwa haitaidhinishwa hapa. Badala yake chagua APK iliyojengw
     <string name="adaptive_icon_select_image">Chagua picha</string>
     <string name="adaptive_icon_change_image">Badilisha picha</string>
     <string name="image_load_failed">Hakuweza kupakia picha hii</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Aikoni ya kizindua</string>
     <string name="adaptive_icon_gesture_hint">Buruta kusogeza, kaza vidole kubadilisha ukubwa</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Onyesho</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Kawaida</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Programu iliyorekebishwa haitaidhinishwa hapa. Badala yake chagua APK iliyojengw
     <string name="adaptive_icon_guide_notification_body">Imekatwa kutoka sehemu inayoonekana ya picha na kuwekwa ukubwa kama ikoni nyingine za upau wa hali, bila kujali nafasi ya pembeni ambayo faili ina. Irekebishe kwa kutumia slaidi chini ya onyesho. Android huonyesha kwa rangi moja.</string>
     <string name="adaptive_icon_guide_monochrome_title">Ikoni ya mandhari</string>
     <string name="adaptive_icon_guide_monochrome_body">Imekatwa kutoka kwenye picha ikiwa na nafasi na ukubwa sawa na ikoni ya kizinduli. Kuanzia Android 13 na baada ya hapo, vizinduli vyenye ikoni za mandhari vilizowashwa hupaka rangi kutoka kwenye picha ya ukuta.</string>
-    <string name="notification_icon_preview">Taarifa</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Tengeneza kichwa cha habari cha kibinafsi</string>
-    <string name="header_creator_light_theme">Kichwa cha mandhari ya mwanga</string>
-    <string name="header_creator_dark_theme">Kichwa cha mandhari ya giza</string>
     <string name="header_creator_success">Kichwa kimeundwa kwa mafanikio</string>
     <string name="header_creator_failed">Imeshindwa kuunda kichwa</string>
     <string name="header_creator_guide">Mwongozo wa utengenezaji wa kichwa</string>
@@ -877,7 +872,6 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <string name="automatic">Kiotomatiki</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Uhuishaji wa mandhari</string>
-    <string name="settings_appearance_background_description">Animation inayocheza nyuma ya skrini za programu</string>
     <string name="settings_appearance_background_circles">Miduara</string>
     <string name="settings_appearance_background_rings">Pete</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
@@ -946,7 +940,6 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <string name="settings_appearance_repatch_notice">Taarifa ya kupatch upya</string>
     <string name="settings_appearance_repatch_notice_description">Inaonyesha bango wakati programu zilizorekebishwa zinapoweza kusasishwa</string>
     <string name="settings_appearance_swipes">Kupapasa kadi</string>
-    <string name="settings_appearance_swipes_description">Chagua kitendo cha kutelezesha kadi ya programu kila upande, kisha ujaribu kwenye kadi hii</string>
     <string name="settings_appearance_swipes_left">Swipe kushoto</string>
     <string name="settings_appearance_swipes_right">Swipe kulia</string>
     <string name="home_swipe_none">Hakuna</string>
@@ -981,7 +974,6 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Tumia rangi ya programu au chanzo hapa, ikififishwa kiotomatiki ili kuendana</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Aikoni ya programu</string>
-    <string name="settings_appearance_app_icon_selector_description">Jinsi Morphe inavyoonekana kwenye skrini yako ya nyumbani na kwenye droo ya programu</string>
     <string name="settings_appearance_app_icon_default">Kawaida</string>
     <string name="settings_appearance_app_icon_light_2">Anga</string>
     <string name="settings_appearance_app_icon_light_3">Machweo</string>
@@ -1019,7 +1011,6 @@ Kuondoa programu kutaondoa data zote za programu kabisa"</string>
 Patch haziaathiriwi: wezesha patch za matoleo ya awali kwa kila chanzo katika orodha ya vyanzo vya patch"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Sasisho za kiotomatiki</string>
-    <string name="settings_auto_updates_description">Kile Morphe kinachofanya kuhusu sasisho inapofunguliwa. Kuvuta ili kuburudisha huchunguza kila wakati</string>
     <string name="settings_auto_updates_download">Pakua kiotomatiki</string>
     <string name="settings_auto_updates_download_description">Huchunguza sasisho wakati Morphe inapofunguliwa na kupakua sasisho za patch kwenye mtandao wowote</string>
     <string name="settings_auto_updates_wifi_only">Pakua kwenye Wi-Fi pekee</string>
@@ -1279,13 +1270,12 @@ Maelezo: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Ufunguo wa saini</string>
     <string name="settings_system_signing_key_description">Huhifadhi nakala au kurejesha ufunguo unaotia saini programu zilizopatchwa</string>
-    <string name="settings_system_signing_key_dialog_description">Kila programu ambayo Morphe inafanyia patch imesainiwa kwa ufunguo huu. Weka nakala: bila huo, programu zilizofanyiwa patch zinaweza kusasishwa tu baada ya kuziondoa</string>
     <string name="settings_system_signing_key_missing">Morphe hutengeneza moja pamoja na patch yako ya kwanza</string>
     <string name="settings_system_signing_key_created">Imeundwa %s</string>
     <string name="settings_system_signing_key_fingerprint">Alama ya kidole ya SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Imehifadhiwa %s</string>
-    <string name="settings_system_signing_key_not_copied">Hakuna nakala iliyorekodiwa bado. Eksporti ufunguo na uhifadhi faili mahali salama</string>
+    <string name="settings_system_signing_key_not_copied">Hakuna nakala iliyohifadhiwa bado. Exporta ufunguo na uuhifadhi salama: bila huo, programu zilizofanyiwa marekebisho zinaweza kusasishwa tu baada ya kuzifuta</string>
     <string name="settings_system_signing_key_apps">Imesainiwa kwa ufunguo huu</string>
     <string name="settings_system_signing_key_other_apps">Imesainiwa kwa ufunguo mwingine</string>
     <string name="settings_system_signing_key_other_apps_hint">Programu hizi zinaweza kusasishwa tu kwa ufunguo zilizosainiwa nao. Ingiza ufunguo huo, au ondoa programu kwanza, jambo ambalo litafuta data zao</string>
@@ -1311,7 +1301,7 @@ Maelezo: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Imeshindwa kusafirisha keystore</string>
     <string name="settings_system_show_password_field">Onyesha nywila</string>
     <string name="settings_system_hide_password_field">Ficha nywila</string>
-    <string name="settings_system_morphe_settings">Mipangilio ya Morphe</string>
+    <string name="settings_system_settings_backup">Nakala ya ziada ya mipangilio</string>
     <string name="settings_system_import_manager_settings_description">Huhifadhi na kurejesha mipangilio yako ya Morphe</string>
     <string name="settings_system_export_manager_settings_title">Export mipangilio ya Morphe</string>
     <string name="settings_system_export_manager_settings_description">Hifadhi mipangilio uliyochagua kwenye faili</string>
@@ -1499,7 +1489,6 @@ Maelezo: %2$s"</string>
     <string name="contributor_commits_search">Tafuta commit zao kwenye GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Wafadhili</string>
-    <string name="supporters_description">Wafadhili kwenye Open Collective</string>
     <string name="supporters_become">Kuwa mfadhili</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Na %s zaidi</string>
@@ -1692,8 +1681,6 @@ Maelezo: %2$s"</string>
     <string name="changelog_show_less">Onyesha kidogo</string>
     <string name="no_network_toast">Hakuna muunganisho wa intaneti unaopatikana</string>
     <string name="download_waiting_for_network">Inasubiri mtandao</string>
-    <string name="update_available">Sasisho lipo</string>
-    <string name="ready_to_install_update">Tayari kusakinisha sasisho</string>
     <string name="update_completed">Sasisho limesakinishwa</string>
     <string name="install_update_manager_failed">Imeshindwa kusakinisha sasisho</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

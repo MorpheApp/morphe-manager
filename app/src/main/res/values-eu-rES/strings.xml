@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Patch-en fitxategia esportatzeak huts egin du</string>
     <string name="sources_management_failed_to_open_url">Ezin izan da URLa ireki</string>
     <string name="sources_apps">Aplikazioak</string>
-    <string name="sources_apps_description">Markatutako aplikazioak iturri honetatik datoz. Sakatu aplikazio bat kanpora uzteko edo berriz sartzeko, eta irrastu haren patchak ikusteko. Aplikazio bat etxeko pantailatik desagertzen da iturri batek ekartzen ez duenean, baldin eta patchatu ez baduzu</string>
+    <string name="sources_apps_description">Markatutako aplikazioak iturri honekoa dira. Itsurik gabeko aplikazio batek pantaila nagusia utziko du, patchatu ez baduzu</string>
     <string name="sources_apps_brought">Iturri honek ekarria</string>
     <string name="sources_apps_left_out">Iturri honetatik kanpo utzia</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="adaptive_icon_select_image">Aukeratu irudia</string>
     <string name="adaptive_icon_change_image">Aldatu irudia</string>
     <string name="image_load_failed">Ezin izan da irudi hau kargatu</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Abiarazlearen ikonoa</string>
     <string name="adaptive_icon_gesture_hint">Arrastatu mugitzeko, pinch-atu tamaina aldatzeko</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Aurrebista</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Estandar</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Patchatutako aplikazioa ez da hemen instalatuko. Gailu honentzat buildatutako AP
     <string name="adaptive_icon_guide_notification_body">Irudiaren zati ikusgarritik moztuta eta beste egoera-barra ikonoen neurrian, fitxategiak duen marjina edozein izanda ere. Doitu aurrebistaren azpian dagoen irristagailuarekin. Android-ek kolore bakarrean erakutsiko du.</string>
     <string name="adaptive_icon_guide_monochrome_title">Ikono tematizatua</string>
     <string name="adaptive_icon_guide_monochrome_body">Iruditik moztu, launcher-ikonoaren posizio eta neurri berekin. Android 13 eta berriagoetan, ikono tematizatuak aktibatuta dituzten launcher-ek wallpaper-tik hartuko dute kolorea.</string>
-    <string name="notification_icon_preview">Jakinarazpena</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Sortu goiburu pertsonalizatua</string>
-    <string name="header_creator_light_theme">Goiburu argi temarako</string>
-    <string name="header_creator_dark_theme">Goiburu iluna temarako</string>
     <string name="header_creator_success">Goiburua ongi sortu da</string>
     <string name="header_creator_failed">Goiburua sortzeak huts egin du</string>
     <string name="header_creator_guide">Goiburuak sortzeko gida</string>
@@ -877,7 +872,6 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="automatic">Automatikoa</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Atzeko planoko animazioa</string>
-    <string name="settings_appearance_background_description">Aplikazioaren pantailen atzean erreproduzitzen den animazioa</string>
     <string name="settings_appearance_background_circles">Zirkuluak</string>
     <string name="settings_appearance_background_rings">Eraztunak</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
@@ -946,7 +940,6 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="settings_appearance_repatch_notice">Berriz patchatzearen abisua</string>
     <string name="settings_appearance_repatch_notice_description">Patchatutako aplikazioak eguneratu daitezkeenean banner bat erakusten du</string>
     <string name="settings_appearance_swipes">Txartel irrastek</string>
-    <string name="settings_appearance_swipes_description">Aukeratu aplikazio txartel bat irristatzean zer gertatzen den bakoitzean, eta probatu honek nola funtzionatzen duen</string>
     <string name="settings_appearance_swipes_left">Irristatu ezkerrera</string>
     <string name="settings_appearance_swipes_right">Irristatu eskuinean</string>
     <string name="home_swipe_none">Bat ere ez</string>
@@ -981,7 +974,6 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Erabili hemen aplikazio edo iturri bakoitzaren kolorea, automatikoki moldatuta</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Aplikazioaren ikona</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe zure hasierako pantailan eta aplikazioen zerrendan nola agertzen den</string>
     <string name="settings_appearance_app_icon_default">Lehenetsia</string>
     <string name="settings_appearance_app_icon_light_2">Zerua</string>
     <string name="settings_appearance_app_icon_light_3">Ilunabarra</string>
@@ -1019,7 +1011,6 @@ Desinstalatzeak aplikazioaren datu guztiak betiko ezabatuko ditu"</string>
 Patch-ak ez dira eraginduak: gaitu aurre-lanzamenduko patchak iturri bakoitzaren patch-iturrien zerrendan"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Eguneratze automatikoak</string>
-    <string name="settings_auto_updates_description">Morphe-k eguneratzeekin egiten duena irekitzean. Beheko bultzada batek beti egiaztatzen du</string>
     <string name="settings_auto_updates_download">Deskargatu automatikoki</string>
     <string name="settings_auto_updates_download_description">Eguneratzeak egiaztatzen ditu Morphe irekitzean eta patch-en eguneratzeak edozein sarean deskargatzen ditu</string>
     <string name="settings_auto_updates_wifi_only">Wi-Fi bidez bakarrik deskargatu</string>
@@ -1279,13 +1270,12 @@ Xehetasunak: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Sinatzeko giltzea</string>
     <string name="settings_system_signing_key_description">Egin segurtasun-kopia edo berreskuratu patchatutako aplikazioak sinatzen dituen gakoa</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe-k patchatutako aplikazio guztiak giltza honekin sinatzen dira. Gorde kopia bat: giltzarik gabe, patchatutako aplikazioak ez dira eguneratu ahal izango desinstalatu ondoren soilik</string>
     <string name="settings_system_signing_key_missing">Morphe-k bat sortuko du zure lehen patch-arekin</string>
     <string name="settings_system_signing_key_created">%s sortuta</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 hatz-marka</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">%s eguneko kopia egina da</string>
-    <string name="settings_system_signing_key_not_copied">Ez dago kopiarik erregistratuta. Esportatu giltza eta gordetu fitxategia leku seguru batean</string>
+    <string name="settings_system_signing_key_not_copied">Ordezko kopiarik ez dago oraindik. Esportatu giltza eta gorde ziurtasuntsuz: giltzarik gabe, patchatutako aplikazioak desinstalatu ondoren soilik eguneratu ahal izango dira</string>
     <string name="settings_system_signing_key_apps">Giltza honekin sinatuta</string>
     <string name="settings_system_signing_key_other_apps">Beste giltza batekin sinatuta</string>
     <string name="settings_system_signing_key_other_apps_hint">Aplikazio hauek sinatu dituzten giltzailearekin bakarrik eguneratu daitezke. Inportatu giltza hori, edo uninstall aplikazioak lehenik, horrek haien datuak ezabatuko ditu</string>
@@ -1311,7 +1301,7 @@ Xehetasunak: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Gordetako gakoen fitxategia esportatzeak huts egin du</string>
     <string name="settings_system_show_password_field">Erakutsi pasahitza</string>
     <string name="settings_system_hide_password_field">Ezkutatu pasahitza</string>
-    <string name="settings_system_morphe_settings">Morphe konfigurazioak</string>
+    <string name="settings_system_settings_backup">Konfigurazioen babeskopia</string>
     <string name="settings_system_import_manager_settings_description">Zure Morphe konfigurazioaren babes-kopia egiten du eta berrezartzen du</string>
     <string name="settings_system_export_manager_settings_title">Esportatu Morphe-ren konfigurazioak</string>
     <string name="settings_system_export_manager_settings_description">Hautatzen dituzun konfigurazioak fitxategi batean gordetzen ditu</string>
@@ -1499,7 +1489,6 @@ Xehetasunak: %2$s"</string>
     <string name="contributor_commits_search">Bilatu haien commit-ak GitHuben</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Sarea</string>
-    <string name="supporters_description">Open Collective-ko babesleak</string>
     <string name="supporters_become">Bifesi laguntzaile bat</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Eta %s gehiago</string>
@@ -1692,8 +1681,6 @@ Xehetasunak: %2$s"</string>
     <string name="changelog_show_less">Gutxiago erakutsi</string>
     <string name="no_network_toast">Ez dago interneteko konexiorik</string>
     <string name="download_waiting_for_network">Sarearen zain</string>
-    <string name="update_available">Eguneratze bat dago eskuragarri</string>
-    <string name="ready_to_install_update">Eguneratzea instalatzeko prest</string>
     <string name="update_completed">Eguneratzea instalatuta</string>
     <string name="install_update_manager_failed">Eguneratzea instalatzeak huts egin du</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

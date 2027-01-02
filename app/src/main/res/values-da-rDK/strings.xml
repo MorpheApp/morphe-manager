@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Kunne ikke eksportere patches-fil</string>
     <string name="sources_management_failed_to_open_url">Kunne ikke åbne URL</string>
     <string name="sources_apps">Apps</string>
-    <string name="sources_apps_description">Markerede apps kommer fra denne kilde. Tryk på en app for at udelade den eller bringe den tilbage, swipe den for at se dens patches. En app uden kilde forlader hjemmeskærmen, medmindre du har patchet den</string>
+    <string name="sources_apps_description">Markerede apps kommer fra denne kilde. En app uden kilde fjernes fra startskærmen, medmindre du har patchet den</string>
     <string name="sources_apps_brought">Leveret af denne kilde</string>
     <string name="sources_apps_left_out">Udeladt fra denne kilde</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="adaptive_icon_select_image">Vælg billede</string>
     <string name="adaptive_icon_change_image">Ændre billede</string>
     <string name="image_load_failed">Kunne ikke indlæse dette billede</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Launcher-ikon</string>
     <string name="adaptive_icon_gesture_hint">Træk for at flytte, knib for at ændre størrelsen</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Forhåndsvisning</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Den patchede app kan ikke installeres her. Vælg i stedet en APK bygget til denn
     <string name="adaptive_icon_guide_notification_body">Det klippes fra den synlige del af billedet og får samme størrelse som andre statuslinjeikoner, uanset hvilken margen filen har. Juster det med skyderen under forhåndsvisningen. Android viser det i en enkelt farve.</string>
     <string name="adaptive_icon_guide_monochrome_title">Tematiseret ikon</string>
     <string name="adaptive_icon_guide_monochrome_body">Det klippes fra billedet med samme placering og størrelse som launcher-ikonet. På Android 13 og nyere farver launchere, der har tematiserede ikoner slået til, det ud fra tapetet.</string>
-    <string name="notification_icon_preview">Notifikation</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Opret tilpasset sidehoved</string>
-    <string name="header_creator_light_theme">Lys tema sidehoved</string>
-    <string name="header_creator_dark_theme">Mørk tema sidehoved</string>
     <string name="header_creator_success">Sidehoved oprettet med succes</string>
     <string name="header_creator_failed">Kunne ikke oprette sidehoved</string>
     <string name="header_creator_guide">Guide til header-oprettelse</string>
@@ -877,7 +872,6 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="automatic">Automatisk</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Baggrundsanimation</string>
-    <string name="settings_appearance_background_description">Animationen, der afspilles bag appens skærme</string>
     <string name="settings_appearance_background_circles">Cirkler</string>
     <string name="settings_appearance_background_rings">Ringe</string>
     <string name="settings_appearance_background_mesh">Net</string>
@@ -946,7 +940,6 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="settings_appearance_repatch_notice">Meddelelse om gen-patch</string>
     <string name="settings_appearance_repatch_notice_description">Viser et banner, når patchede apps kan opdateres</string>
     <string name="settings_appearance_swipes">Kort-swipes</string>
-    <string name="settings_appearance_swipes_description">Vælg, hvad det skal gøre at swipe et app-kort i hver retning, og prøv det derefter på dette kort</string>
     <string name="settings_appearance_swipes_left">Stryg til venstre</string>
     <string name="settings_appearance_swipes_right">Stryg til højre</string>
     <string name="home_swipe_none">Ingen</string>
@@ -981,7 +974,6 @@ Afinstallation sletter permanent alle appdata."</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Brug hver apps eller kildes egen farve her, automatisk nuanceret for at passe</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Appikon</string>
-    <string name="settings_appearance_app_icon_selector_description">Sådan ser Morphe ud på din startskærm og i app-skuffen</string>
     <string name="settings_appearance_app_icon_default">Standard</string>
     <string name="settings_appearance_app_icon_light_2">Himmel</string>
     <string name="settings_appearance_app_icon_light_3">Solnedgang</string>
@@ -1019,7 +1011,6 @@ Afinstallation sletter permanent alle appdata."</string>
 Patcher er ikke påvirket: aktivér præ-release-patcher for hver kilde i patch-kildelisten"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automatiske opdateringer</string>
-    <string name="settings_auto_updates_description">Hvad Morphe gør ved opdateringer, når den åbnes. Træk for at opdatere tjekker altid</string>
     <string name="settings_auto_updates_download">Download automatisk</string>
     <string name="settings_auto_updates_download_description">Tjekker for opdateringer, når Morphe åbnes, og downloader patchopdateringer på ethvert netværk</string>
     <string name="settings_auto_updates_wifi_only">Download kun via Wi-Fi</string>
@@ -1279,13 +1270,12 @@ Detaljer: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Signeringsnøgle</string>
     <string name="settings_system_signing_key_description">Sikkerhedskopierer eller gendanner nøglen, der signerer patchede apps</string>
-    <string name="settings_system_signing_key_dialog_description">Hver app, som Morphe patcher, er signeret med denne nøgle. Gem en kopi: uden den kan patchede apps kun opdateres efter at have afinstalleret dem.</string>
     <string name="settings_system_signing_key_missing">Morphe opretter en med din første patch.</string>
     <string name="settings_system_signing_key_created">Oprettet %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256-fingeraftryk</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Sikkerhedskopi oprettet %s</string>
-    <string name="settings_system_signing_key_not_copied">Ingen kopi registreret endnu. Eksporter nøglen og opbevar filen et sikkert sted</string>
+    <string name="settings_system_signing_key_not_copied">Ingen kopi registreret endnu. Eksporter nøglen og opbevar den sikkert: uden den kan patchede apps kun opdateres efter at være blevet afinstalleret</string>
     <string name="settings_system_signing_key_apps">Signeret med denne nøgle</string>
     <string name="settings_system_signing_key_other_apps">Signeret med en anden nøgle</string>
     <string name="settings_system_signing_key_other_apps_hint">Disse apps kan kun opdateres med den nøgle, de er signeret med. Importer den nøgle, eller afinstaller appsene først, hvilket sletter deres data</string>
@@ -1311,7 +1301,7 @@ Detaljer: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Fejl under eksport af nøglelager</string>
     <string name="settings_system_show_password_field">Vis adgangskode</string>
     <string name="settings_system_hide_password_field">Skjul adgangskode</string>
-    <string name="settings_system_morphe_settings">Morphe-indstillinger</string>
+    <string name="settings_system_settings_backup">Sikkerhedskopiering af indstillinger</string>
     <string name="settings_system_import_manager_settings_description">Sikkerhedskopierer og gendanner dine Morphe-indstillinger</string>
     <string name="settings_system_export_manager_settings_title">Eksporter Morphe-indstillinger</string>
     <string name="settings_system_export_manager_settings_description">Gemmer de indstillinger, du vælger, til en fil</string>
@@ -1499,7 +1489,6 @@ Detaljer: %2$s"</string>
     <string name="contributor_commits_search">Søg efter deres commits på GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Støtter</string>
-    <string name="supporters_description">Backere på Open Collective</string>
     <string name="supporters_become">Bliv støtte</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Og %s flere</string>
@@ -1692,8 +1681,6 @@ Detaljer: %2$s"</string>
     <string name="changelog_show_less">Vis mindre</string>
     <string name="no_network_toast">Ingen internetforbindelse tilgængelig</string>
     <string name="download_waiting_for_network">Venter på netværk</string>
-    <string name="update_available">En opdatering er tilgængelig</string>
-    <string name="ready_to_install_update">Klar til at installere opdatering</string>
     <string name="update_completed">Opdatering installeret</string>
     <string name="install_update_manager_failed">Kunne ikke installere opdatering</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

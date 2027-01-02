@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Izvoz datoteke zakrpa nije uspio</string>
     <string name="sources_management_failed_to_open_url">Neuspješno otvaranje URL-a</string>
     <string name="sources_apps">Aplikacije</string>
-    <string name="sources_apps_description">Označene aplikacije dolaze iz ovog izvora. Dodirnite aplikaciju da je isključite ili vratite, prevucite je da vidite njene zakrpe. Aplikacija bez izvora nestaje sa početnog ekrana, osim ako je niste zakrpali</string>
+    <string name="sources_apps_description">Označene aplikacije dolaze iz ovog izvora. Aplikacija bez izvora napušta početni ekran, osim ako je niste patchovali</string>
     <string name="sources_apps_brought">Donosio ovaj izvor</string>
     <string name="sources_apps_left_out">Izostavljeno iz ovog izvora</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Zakrpljena aplikacija se ovdje neće instalirati. Umjesto toga, odaberite APK iz
     <string name="adaptive_icon_select_image">Odaberi sliku</string>
     <string name="adaptive_icon_change_image">Promijeni sliku</string>
     <string name="image_load_failed">Slika nije mogla biti učitana</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Ikona pokretača</string>
     <string name="adaptive_icon_gesture_hint">Povucite za pomjeranje, stisnite za promjenu veličine</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Pregled</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standardno</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Zakrpljena aplikacija se ovdje neće instalirati. Umjesto toga, odaberite APK iz
     <string name="adaptive_icon_guide_notification_body">Izrezano iz vidljivog dijela slike i veličinom prilagođeno ostalim ikonama trake statusa, bez obzira na marginu datoteke. Prilagodite to klizačem ispod pregleda. Android to prikazuje u jednoj boji.</string>
     <string name="adaptive_icon_guide_monochrome_title">Tematska ikona</string>
     <string name="adaptive_icon_guide_monochrome_body">Izrezano iz slike s istim položajem i veličinom kao ikona pokretača. Na Androidu 13 i novijim verzijama, pokretači sa uključenim tematskim ikonama boje je prema pozadini.</string>
-    <string name="notification_icon_preview">Obavještenje</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Kreiraj prilagođeno zaglavlje</string>
-    <string name="header_creator_light_theme">Zaglavlje svijetle teme</string>
-    <string name="header_creator_dark_theme">Zaglavlje tamne teme</string>
     <string name="header_creator_success">Zaglavlje je uspješno kreirano</string>
     <string name="header_creator_failed">Neuspjelo kreiranje zaglavlja</string>
     <string name="header_creator_guide">Vodič za kreiranje zaglavlja</string>
@@ -877,7 +872,6 @@ Deinstalacija će trajno izbrisati sve podatke aplikacije"</string>
     <string name="automatic">Automatski</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Pozadinska animacija</string>
-    <string name="settings_appearance_background_description">Animacija koja se prikazuje iza ekrana aplikacije</string>
     <string name="settings_appearance_background_circles">Krugovi</string>
     <string name="settings_appearance_background_rings">Prstenovi</string>
     <string name="settings_appearance_background_mesh">Mreža</string>
@@ -946,7 +940,6 @@ Deinstalacija će trajno izbrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_repatch_notice">Obavještenje o ponovnom zakrpljivanju</string>
     <string name="settings_appearance_repatch_notice_description">Prikazuje baner kada se zakrpljene aplikacije mogu ažurirati</string>
     <string name="settings_appearance_swipes">Prevlačenje kartica</string>
-    <string name="settings_appearance_swipes_description">Odaberite šta prevlačenje kartice aplikacije radi u svakom smjeru, zatim to isprobajte na ovoj kartici</string>
     <string name="settings_appearance_swipes_left">Prevucite lijevo</string>
     <string name="settings_appearance_swipes_right">Prevucite desno</string>
     <string name="home_swipe_none">Nema</string>
@@ -981,7 +974,6 @@ Deinstalacija će trajno izbrisati sve podatke aplikacije"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Ovdje koristite vlastitu boju svake aplikacije ili izvora, automatski nijansiranu kako bi odgovarala</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Ikona aplikacije</string>
-    <string name="settings_appearance_app_icon_selector_description">Kako Morphe izgleda na vašem početnom ekranu i u pregledniku aplikacija</string>
     <string name="settings_appearance_app_icon_default">Zadana</string>
     <string name="settings_appearance_app_icon_light_2">Nebo</string>
     <string name="settings_appearance_app_icon_light_3">Zalazak sunca</string>
@@ -1019,7 +1011,6 @@ Deinstalacija će trajno izbrisati sve podatke aplikacije"</string>
 Zakrpe nisu pogođene: omogući pre-release zakrpe za svaki izvor u listi izvora zakrpa"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automatska ažuriranja</string>
-    <string name="settings_auto_updates_description">Šta Morphe radi s ažuriranjima pri otvaranju. Povlačenje za osvježavanje uvijek provjerava</string>
     <string name="settings_auto_updates_download">Automatski preuzmi</string>
     <string name="settings_auto_updates_download_description">Provjerava ažuriranja kada se Morphe otvori i preuzima ažuriranja zakrpa na bilo kojoj mreži</string>
     <string name="settings_auto_updates_wifi_only">Preuzimaj samo putem Wi-Fi mreže</string>
@@ -1279,13 +1270,12 @@ Detalji: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Potpisni ključ</string>
     <string name="settings_system_signing_key_description">Pravi sigurnosnu kopiju ili vraća ključ koji potpisuje zakrpljene aplikacije</string>
-    <string name="settings_system_signing_key_dialog_description">Svaka aplikacija koju Morphe zakrpi potpisana je ovim ključem. Sačuvajte kopiju: bez nje, zakrpljene aplikacije mogu se ažurirati samo nakon što ih deinstalirate</string>
     <string name="settings_system_signing_key_missing">Morphe će kreirati jedan prilikom vašeg prvog zakrpljivanja</string>
     <string name="settings_system_signing_key_created">Kreirano %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 otisak</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Rezervirano %s</string>
-    <string name="settings_system_signing_key_not_copied">Još uvijek nema kopije u zapisu. Izvezite ključ i čuvajte datoteku na sigurnom mjestu</string>
+    <string name="settings_system_signing_key_not_copied">Još uvijek nema kopije u evidenciji. Izvezite ključ i čuvajte ga: bez njega, patchovane aplikacije se mogu ažurirati samo nakon njihovog deinstaliranja</string>
     <string name="settings_system_signing_key_apps">Potpisano ovim ključem</string>
     <string name="settings_system_signing_key_other_apps">Potpisano drugim ključem</string>
     <string name="settings_system_signing_key_other_apps_hint">Ove aplikacije se mogu ažurirati samo ključem kojim su potpisane. Uvezite taj ključ ili prvo deinstalirajte aplikacije, čime će se izbrisati njihovi podaci</string>
@@ -1311,7 +1301,7 @@ Detalji: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Izvoz keystore-a nije uspio</string>
     <string name="settings_system_show_password_field">Prikaži lozinku</string>
     <string name="settings_system_hide_password_field">Sakrij lozinku</string>
-    <string name="settings_system_morphe_settings">Morphe postavke</string>
+    <string name="settings_system_settings_backup">Backup postavki</string>
     <string name="settings_system_import_manager_settings_description"> Pravi sigurnosnu kopiju i vraća vaše Morphe postavke</string>
     <string name="settings_system_export_manager_settings_title">Izvezi Morphe postavke</string>
     <string name="settings_system_export_manager_settings_description">Spremi postavke koje odaberete u datoteku</string>
@@ -1499,7 +1489,6 @@ Detalji: %2$s"</string>
     <string name="contributor_commits_search">Pretražite njihove commit-ove na GitHubu</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Podršivači</string>
-    <string name="supporters_description">Podršivači na Open Collective</string>
     <string name="supporters_become">Postani podržavač</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">I još %s</string>
@@ -1692,8 +1681,6 @@ Detalji: %2$s"</string>
     <string name="changelog_show_less">Prikaži manje</string>
     <string name="no_network_toast">Nema dostupne internet veze</string>
     <string name="download_waiting_for_network">Čekanje na mrežu</string>
-    <string name="update_available">Dostupno je ažuriranje</string>
-    <string name="ready_to_install_update">Spreman za instalaciju ažuriranja</string>
     <string name="update_completed">Ažuriranje je instalirano</string>
     <string name="install_update_manager_failed">Neuspjela instalacija ažuriranja</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

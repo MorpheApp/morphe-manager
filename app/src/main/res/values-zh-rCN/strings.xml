@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">导出补丁文件失败</string>
     <string name="sources_management_failed_to_open_url">无法打开URL</string>
     <string name="sources_apps">应用</string>
-    <string name="sources_apps_description">勾选的应用来自此来源。点击应用以将其移除或恢复，滑动应用以查看其补丁。没有来源的应用将离开主屏幕，除非您对其进行了补丁处理</string>
+    <string name="sources_apps_description">勾选的应用程序来自此来源。没有来源的应用程序将从主屏幕消失，除非您对其进行了补丁处理</string>
     <string name="sources_apps_brought">由该来源提供</string>
     <string name="sources_apps_left_out">已从该来源中排除</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">选择图像</string>
     <string name="adaptive_icon_change_image">更改图像</string>
     <string name="image_load_failed">无法加载此图片</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">启动器图标</string>
     <string name="adaptive_icon_gesture_hint">拖动以移动，双指缩放以调整大小</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">预览</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">标准</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">从图片的可见部分裁剪，并像其他状态栏图标一样调整大小，无论文件留白多少。使用预览下方的滑块进行调整。Android 会以单色显示。</string>
     <string name="adaptive_icon_guide_monochrome_title">主题图标</string>
     <string name="adaptive_icon_guide_monochrome_body">从图片中按与启动器图标相同的位置和大小裁剪。在 Android 13 及以上版本中，开启了主题图标功能的启动器会从壁纸中取色为其着色。</string>
-    <string name="notification_icon_preview">通知</string>
     <!-- Header Creator -->
     <string name="header_creator_create">创建自定义标头</string>
-    <string name="header_creator_light_theme">浅色主题标题</string>
-    <string name="header_creator_dark_theme">深色主题标题</string>
     <string name="header_creator_success">标题创建成功</string>
     <string name="header_creator_failed">创建标题失败</string>
     <string name="header_creator_guide">页眉创建指南</string>
@@ -877,7 +872,6 @@
     <string name="automatic">自动</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">背景动画</string>
-    <string name="settings_appearance_background_description">应用屏幕后面播放的动画</string>
     <string name="settings_appearance_background_circles">圆圈</string>
     <string name="settings_appearance_background_rings">环形</string>
     <string name="settings_appearance_background_mesh">网格</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">重新打补丁通知</string>
     <string name="settings_appearance_repatch_notice_description">当已打补丁的应用可以更新时显示横幅</string>
     <string name="settings_appearance_swipes">卡片滑动</string>
-    <string name="settings_appearance_swipes_description">选择向每个方向滑动应用卡片的操作，然后在该卡片上尝试</string>
     <string name="settings_appearance_swipes_left">向左滑动</string>
     <string name="settings_appearance_swipes_right">向右滑动</string>
     <string name="home_swipe_none">无</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">此处使用每个应用或来源自身的颜色，并自动调整阴影以适应</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">应用图标</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe 在主屏幕和应用抽屉中的外观</string>
     <string name="settings_appearance_app_icon_default">默认</string>
     <string name="settings_appearance_app_icon_light_2">天空</string>
     <string name="settings_appearance_app_icon_light_3">日落</string>
@@ -1019,7 +1011,6 @@
 补丁不受影响：为补丁来源列表中的每个来源启用预发布补丁。"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">自动更新</string>
-    <string name="settings_auto_updates_description">Morphe 打开时如何处理更新。下拉刷新始终会检查</string>
     <string name="settings_auto_updates_download">自动下载</string>
     <string name="settings_auto_updates_download_description">在 Morphe 打开时检查更新，并在任何网络环境下下载补丁更新</string>
     <string name="settings_auto_updates_wifi_only">仅在 Wi-Fi 下下载</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">签名密钥</string>
     <string name="settings_system_signing_key_description">备份或恢复用于签署修补应用的密钥</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe 修补的每个应用都使用此密钥签名。请保存一份副本：没有它，修补后的应用只能先卸载再更新。</string>
     <string name="settings_system_signing_key_missing">Morphe 会在首次修补时自动创建一个。</string>
     <string name="settings_system_signing_key_created">创建于 %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 指纹</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">已于 %s 备份</string>
-    <string name="settings_system_signing_key_not_copied">尚无备份记录。请导出密钥并将文件保存在安全的地方</string>
+    <string name="settings_system_signing_key_not_copied">目前尚无备份记录。请导出密钥并妥善保管：如果没有它，补丁应用程序只能在卸载后才能更新</string>
     <string name="settings_system_signing_key_apps">使用此密钥签名</string>
     <string name="settings_system_signing_key_other_apps">使用另一个密钥签名</string>
     <string name="settings_system_signing_key_other_apps_hint">这些应用只能使用其签名的密钥进行更新。请导入该密钥，或先卸载这些应用，这将清除其数据</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">密钥库导出失败</string>
     <string name="settings_system_show_password_field">显示密码</string>
     <string name="settings_system_hide_password_field">隐藏密码</string>
-    <string name="settings_system_morphe_settings">Morphe 设置</string>
+    <string name="settings_system_settings_backup">设置备份</string>
     <string name="settings_system_import_manager_settings_description">备份和还原您的 Morphe 设置</string>
     <string name="settings_system_export_manager_settings_title">导出 Morphe 设置</string>
     <string name="settings_system_export_manager_settings_description">将您选择的设置保存到文件中</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">在 GitHub 上搜索其提交</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">支持者</string>
-    <string name="supporters_description">Open Collective 上的赞助者</string>
     <string name="supporters_become">成为支持者</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">以及另外 %s 位</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">显示更少</string>
     <string name="no_network_toast">无可用网络连接</string>
     <string name="download_waiting_for_network">等待网络</string>
-    <string name="update_available">有可用更新</string>
-    <string name="ready_to_install_update">准备安装更新</string>
     <string name="update_completed">更新已安装</string>
     <string name="install_update_manager_failed">安装更新失败</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

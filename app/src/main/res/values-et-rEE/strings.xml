@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Paranduste faili eksportimine nurjus</string>
     <string name="sources_management_failed_to_open_url">URL-i avamine ebaõnnestus</string>
     <string name="sources_apps">Rakendused</string>
-    <string name="sources_apps_description">Märgitud rakendused tulevad sellest allikast. Puuduta rakendust, et see eemaldada või tagasi tuua, pühki seda, et näha selle paigandusi. Rakendus kaob avalehelt, kui ükski allikas seda ei paku, välja arvatud juhul, kui oled seda paiganud</string>
+    <string name="sources_apps_description">Märgitud rakendused tulevad sellest allikast. Rakendus ilma allikata kaob avalehelt, unless olete seda paigutanud</string>
     <string name="sources_apps_brought">Pärineb sellest allikast</string>
     <string name="sources_apps_left_out">Selle allikast välja jäetud</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="adaptive_icon_select_image">Vali pilt</string>
     <string name="adaptive_icon_change_image">Muuda pilt</string>
     <string name="image_load_failed">Seda pilti ei õnnestunud laadida</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Käivitusikoon</string>
     <string name="adaptive_icon_gesture_hint">Liigutamiseks lohista, suuruse muutmiseks näpista</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Eelvaade</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Parandatud rakendust ei installita siia. Vali selle asemel selle seadme jaoks eh
     <string name="adaptive_icon_guide_notification_body">Lõika pildi nähtavast osast ja määra suurus nagu teiste olekuriba ikoonide puhul, olenemata faili marginaalist. Reguleeri seda eelvaate all oleva liuguriga. Android kuvab selle ühe värviga.</string>
     <string name="adaptive_icon_guide_monochrome_title">Temaatiline ikoon</string>
     <string name="adaptive_icon_guide_monochrome_body">Lõika pildist sama asukoha ja suurusega nagu käivitusikoon. Androidi versioonis 13 ja uuemas värvitakse temaatilised ikoonid taustapildi järgi, kui käivitajas on need sisse lülitatud.</string>
-    <string name="notification_icon_preview">Teavitus</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Loo kohandatud päis</string>
-    <string name="header_creator_light_theme">Heleda teema päis</string>
-    <string name="header_creator_dark_theme">Tumeda teema päis</string>
     <string name="header_creator_success">Päis loodi edukalt</string>
     <string name="header_creator_failed">Päise loomine ebaõnnestus</string>
     <string name="header_creator_guide">Päise loomise juhend</string>
@@ -877,7 +872,6 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="automatic">Automaatne</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Taustaanimatsioon</string>
-    <string name="settings_appearance_background_description">Animatsioon, mis mängib rakenduse akende taustal</string>
     <string name="settings_appearance_background_circles">Ringid</string>
     <string name="settings_appearance_background_rings">Ringid</string>
     <string name="settings_appearance_background_mesh">Taustavõrk</string>
@@ -946,7 +940,6 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_repatch_notice">Uuesti paikamise teavitus</string>
     <string name="settings_appearance_repatch_notice_description">Kuvab teavituse, kui parandatud rakendusi saab uuendada</string>
     <string name="settings_appearance_swipes">Kaardi libistamised</string>
-    <string name="settings_appearance_swipes_description">Valige, mida rakenduskaardi pühkimine vastavalt suunale teeb, ja proovige seda siis sellel kaardil</string>
     <string name="settings_appearance_swipes_left">Pühi vasakule</string>
     <string name="settings_appearance_swipes_right">Pühi paremale</string>
     <string name="home_swipe_none">Pole</string>
@@ -981,7 +974,6 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Kasuta siin iga rakenduse või allika oma värvi, mis kohandatakse automaatselt sobivaks</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Rakenduse ikoon</string>
-    <string name="settings_appearance_app_icon_selector_description">Kuidas Morphe näeb välja sinu avakuval ja rakenduste loendis</string>
     <string name="settings_appearance_app_icon_default">Vaikimisi</string>
     <string name="settings_appearance_app_icon_light_2">Taevas</string>
     <string name="settings_appearance_app_icon_light_3">Päikeseloojang</string>
@@ -1019,7 +1011,6 @@ Rakenduse eemaldamine kustutab kõik rakenduse andmed jäädavalt"</string>
 Paiku see ei mõjuta: luba paikade eelversioonid iga allika jaoks paikade allikate loendis"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automaatsed uuendused</string>
-    <string name="settings_auto_updates_description">Mida Morphe teeb avamisel uuendustega. Allatõmbamisel kontrollitakse alati värskeid andmeid</string>
     <string name="settings_auto_updates_download">Laadi automaatselt alla</string>
     <string name="settings_auto_updates_download_description">Kontrollib uuendusi Morphe avamisel ja laadib paikade uuendused alla igas võrgus</string>
     <string name="settings_auto_updates_wifi_only">Laadi alla ainult Wi-Fi võrgus</string>
@@ -1279,13 +1270,12 @@ Piltide mõõdud peavad olema järgmised:
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Allkirjavõti</string>
     <string name="settings_system_signing_key_description">Varundab või taastab võtme, millega on allkirjastatud paigatud rakendused</string>
-    <string name="settings_system_signing_key_dialog_description">Iga Morphe poolt paigatud rakendus on allkirjastatud selle võtmega. Hoia koopiat alles: ilma selleta saab paigtaud rakendusi uuendada alles pärast nende eemaldamist</string>
     <string name="settings_system_signing_key_missing">Morphe loob selle esimesel paikamisel</string>
     <string name="settings_system_signing_key_created">Loodud %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 sõrmejälg</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Varundatud %s</string>
-    <string name="settings_system_signing_key_not_copied">Kopeeriat ei ole veel kirjas. Eksporteerige võti ja hoidke faili turvalises kohas</string>
+    <string name="settings_system_signing_key_not_copied">Koopiati ei ole veel registreeritud. Eksporteerige võtme ja hoidke seda turvaliselt: ilma selleta saab paigutatud rakendusi uuendada alles pärast nende eemaldamist</string>
     <string name="settings_system_signing_key_apps">Allkirjastatud selle võtiga</string>
     <string name="settings_system_signing_key_other_apps">Allkirjastatud teise võtiga</string>
     <string name="settings_system_signing_key_other_apps_hint">Neid rakendusi saab uuendada ainult võtiga, millega need on allkirjastatud. Importige see võti või uninstallige rakendused esmalt, mis kustutab nende andmed</string>
@@ -1311,7 +1301,7 @@ Piltide mõõdud peavad olema järgmised:
     <string name="settings_system_export_keystore_failed">Võtmehoidla eksportimine nurjus</string>
     <string name="settings_system_show_password_field">Kuva parool</string>
     <string name="settings_system_hide_password_field">Peida parool</string>
-    <string name="settings_system_morphe_settings">Morphe seaded</string>
+    <string name="settings_system_settings_backup">Seadete varundamine</string>
     <string name="settings_system_import_manager_settings_description">Varundab ja taastab Morphe seaded</string>
     <string name="settings_system_export_manager_settings_title">Ekspordi Morphe seaded</string>
     <string name="settings_system_export_manager_settings_description">Salvestab valitud seaded faili</string>
@@ -1499,7 +1489,6 @@ Piltide mõõdud peavad olema järgmised:
     <string name="contributor_commits_search">Otsi nende commitid GitHubist</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Toetajad</string>
-    <string name="supporters_description">Toetajad Open Collectives</string>
     <string name="supporters_become">Saage toetajaks</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Ja veel %s</string>
@@ -1692,8 +1681,6 @@ Piltide mõõdud peavad olema järgmised:
     <string name="changelog_show_less">Näita vähem</string>
     <string name="no_network_toast">Internetiühendus puudub</string>
     <string name="download_waiting_for_network">Oodatakse võrgühendust</string>
-    <string name="update_available">Uuendus on saadaval</string>
-    <string name="ready_to_install_update">Valmis uuenduse installimiseks</string>
     <string name="update_completed">Uuendus on installitud</string>
     <string name="install_update_manager_failed">Uuenduse installimine ebaõnnestus</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

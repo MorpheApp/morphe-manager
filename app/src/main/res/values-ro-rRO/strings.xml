@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Exportarea fișierului de patch-uri a eșuat</string>
     <string name="sources_management_failed_to_open_url">Eroarea la deschiderea URL-ului</string>
     <string name="sources_apps">Aplicații</string>
-    <string name="sources_apps_description">Aplicațiile bifate provin din această sursă. Apasă pe o aplicație pentru a o exclude sau a o readuce, gliseaz-o pentru a vedea patch-urile sale. O aplicație fără sursă părăsește ecranul principal, cu excepția cazului în care a fost patch-uită</string>
+    <string name="sources_apps_description">Aplicațiile selectate provin din această sursă. O aplicație fără sursă părăsește ecranul principal, cu excepția cazului în care a fost patch-uită</string>
     <string name="sources_apps_brought">Aduse de această sursă</string>
     <string name="sources_apps_left_out">Excluse din această sursă</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Aplicația patch-uită nu se va instala aici. Alege în schimb un APK creat pent
     <string name="adaptive_icon_select_image">Selectează imagine</string>
     <string name="adaptive_icon_change_image">Schimbă imagine</string>
     <string name="image_load_failed">Nu s-a putut încărca această imagine</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Pictogramă de lansator</string>
     <string name="adaptive_icon_gesture_hint">Trageți pentru a muta, ciupiți pentru a redimensiona</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Previzualizare</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Aplicația patch-uită nu se va instala aici. Alege în schimb un APK creat pent
     <string name="adaptive_icon_guide_notification_body">Decupată din partea vizibilă a imaginii și dimensionată ca celelalte pictograme din bara de stare, indiferent de marginile din fișier. Reglați-o cu glisorul de sub previzualizare. Android o afișează într-o singură culoare.</string>
     <string name="adaptive_icon_guide_monochrome_title">Pictogramă tematică</string>
     <string name="adaptive_icon_guide_monochrome_body">Decupată din imagine, cu aceeași poziție și dimensiune ca pictograma lansatorului. Pe Android 13 și versiunile ulterioare, lansatoarele cu pictograme tematice activate o colorează pe baza imaginii de fundal.</string>
-    <string name="notification_icon_preview">Notificări</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Creează antet personalizat</string>
-    <string name="header_creator_light_theme">Antet temă luminoasă</string>
-    <string name="header_creator_dark_theme">Antet temă întunecată</string>
     <string name="header_creator_success">Antet creat cu succes</string>
     <string name="header_creator_failed">Eroare la crearea antetului</string>
     <string name="header_creator_guide">Ghid de creare antet</string>
@@ -877,7 +872,6 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
     <string name="automatic">Automat</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animație de fond</string>
-    <string name="settings_appearance_background_description">Animația care se redă în spatele ecranelor aplicației</string>
     <string name="settings_appearance_background_circles">Cercuri</string>
     <string name="settings_appearance_background_rings">Ringe</string>
     <string name="settings_appearance_background_mesh">Rețea</string>
@@ -946,7 +940,6 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
     <string name="settings_appearance_repatch_notice">Notificare privind repatch-uirea</string>
     <string name="settings_appearance_repatch_notice_description">Afișează un banner atunci când aplicațiile cu patch-uri pot fi actualizate</string>
     <string name="settings_appearance_swipes">Glisări de card</string>
-    <string name="settings_appearance_swipes_description">Alege ce face glisarea unui card de aplicație în fiecare direcție, apoi încearcă pe acest card</string>
     <string name="settings_appearance_swipes_left">Glisează stânga</string>
     <string name="settings_appearance_swipes_right">Glisează dreapta</string>
     <string name="home_swipe_none">Niciunul</string>
@@ -981,7 +974,6 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Folosește aici culoarea proprie a fiecărei aplicații sau surse, nuanțată automat pentru a se potrivi</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Pictogramă aplicație</string>
-    <string name="settings_appearance_app_icon_selector_description">Cum arată Morphe pe ecranul de pornire și în sertarul de aplicații</string>
     <string name="settings_appearance_app_icon_default">Implicit</string>
     <string name="settings_appearance_app_icon_light_2">Cer</string>
     <string name="settings_appearance_app_icon_light_3">Amurg</string>
@@ -1019,7 +1011,6 @@ Dezinstalarea va șterge definitiv toate datele aplicației."</string>
 Patch-urile nu sunt afectate: activați patch-urile pre-lansare pentru fiecare sursă din lista surselor de patch-uri"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Actualizări automate</string>
-    <string name="settings_auto_updates_description">Ce face Morphe în legătură cu actualizările când se deschide. O tragere pentru refresh verifică întotdeauna</string>
     <string name="settings_auto_updates_download">Descărcați automat</string>
     <string name="settings_auto_updates_download_description">Verifică actualizările când se deschide Morphe și descarcă actualizările de patch pe orice rețea</string>
     <string name="settings_auto_updates_wifi_only">Descărcați doar prin Wi-Fi</string>
@@ -1279,13 +1270,12 @@ Detalii: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Cheie de semnare</string>
     <string name="settings_system_signing_key_description">Face copie de rezervă sau restaurează cheia care semnează aplicațiile patch-uite</string>
-    <string name="settings_system_signing_key_dialog_description">Fiecare aplicație pe care Morphe o patch-uiește este semnată cu această cheie. Păstrează o copie: fără ea, aplicațiile patch-uite pot fi actualizate doar după dezinstalarea lor.</string>
     <string name="settings_system_signing_key_missing">Morphe creează una odată cu primul tău patch.</string>
     <string name="settings_system_signing_key_created">Creată %s</string>
     <string name="settings_system_signing_key_fingerprint">Amprenta SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Backup realizat pe %s</string>
-    <string name="settings_system_signing_key_not_copied">Nu există nicio copie înregistrată. Exportă cheia și păstrează fișierul într-un loc sigur</string>
+    <string name="settings_system_signing_key_not_copied">Nu există încă nicio copie înregistrată. Exportați cheia și păstrați-o în siguranță: fără aceasta, aplicațiile patch-uite pot fi actualizate doar după dezinstalare</string>
     <string name="settings_system_signing_key_apps">Semnat cu această cheie</string>
     <string name="settings_system_signing_key_other_apps">Semnat cu o altă cheie</string>
     <string name="settings_system_signing_key_other_apps_hint">Aceste aplicații pot fi actualizate doar cu cheia cu care sunt semnate. Importați acea cheie sau dezinstalați aplicațiile mai întâi, ceea ce va șterge datele acestora</string>
@@ -1311,7 +1301,7 @@ Detalii: %2$s"</string>
     <string name="settings_system_export_keystore_failed">A eșuat exportul keystore-ului</string>
     <string name="settings_system_show_password_field">Arată parolă</string>
     <string name="settings_system_hide_password_field">Ascunde parolă</string>
-    <string name="settings_system_morphe_settings">Setări Morphe</string>
+    <string name="settings_system_settings_backup">Copiere de rezervă a setărilor</string>
     <string name="settings_system_import_manager_settings_description">Realizează copii de rezervă și restaurează setările Morphe</string>
     <string name="settings_system_export_manager_settings_title">Exportă setările Morphe</string>
     <string name="settings_system_export_manager_settings_description">Salvează setările alese într-un fișier</string>
@@ -1499,7 +1489,6 @@ Detalii: %2$s"</string>
     <string name="contributor_commits_search">Caută commit-urile acestuia pe GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Susținători</string>
-    <string name="supporters_description">Susținători pe Open Collective</string>
     <string name="supporters_become">Devino un susținător</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Și încă %s</string>
@@ -1692,8 +1681,6 @@ Detalii: %2$s"</string>
     <string name="changelog_show_less">Afișează mai puține</string>
     <string name="no_network_toast">Nu există conexiune la internet</string>
     <string name="download_waiting_for_network">Așteptare rețea</string>
-    <string name="update_available">Este disponibilă o actualizare</string>
-    <string name="ready_to_install_update">Actualizare pregătită pentru instalare</string>
     <string name="update_completed">Actualizare instalată</string>
     <string name="install_update_manager_failed">Eroare la instalarea actualizării</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Αποτυχία εξαγωγής του αρχείου τροποποιήσεων</string>
     <string name="sources_management_failed_to_open_url">Αποτυχία ανοίγματος της διεύθυνσης URL</string>
     <string name="sources_apps">Εφαρμογές</string>
-    <string name="sources_apps_description">Οι επιλεγμένες εφαρμογές προέρχονται από αυτήν την πηγή. Πατήστε μια εφαρμογή για να την εξαιρέσετε ή να την επαναφέρετε, σύρετέ τη για να δείτε τις τροποποιήσεις της. Οι εφαρμογές χωρίς πηγή αφαιρούνται από την αρχική οθόνη, εκτός αν τις έχετε τροποποιήσει</string>
+    <string name="sources_apps_description">Οι επιλεγμένες εφαρμογές προέρχονται από αυτή την πηγή. Μια εφαρμογή χωρίς πηγή απομακρύνεται από την αρχική οθόνη, εκτός αν την έχετε τροποποιήσει</string>
     <string name="sources_apps_brought">Παρέχονται από αυτήν την πηγή</string>
     <string name="sources_apps_left_out">Εξαιρούνται από αυτήν την πηγή</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">Επιλογή εικόνας</string>
     <string name="adaptive_icon_change_image">Αλλαγή εικόνας</string>
     <string name="image_load_failed">Δεν ήταν δυνατή η φόρτωση αυτής της εικόνας</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Εικονίδιο εκκινητή</string>
     <string name="adaptive_icon_gesture_hint">Σύρετε για μετακίνηση, τσιμπήστε για αλλαγή μεγέθους</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Προεπισκόπηση</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Κανονικό</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">Κόβεται από το ορατό τμήμα της εικόνας και έχει το ίδιο μέγεθος με τα άλλα εικονίδια της γραμμής κατάστασης, όποιο περιθώριο κι αν έχει το αρχείο. Προσαρμόστε το με το ρυθμιστικό κάτω από την προεπισκόπηση. Το Android το εμφανίζει με ένα μόνο χρώμα.</string>
     <string name="adaptive_icon_guide_monochrome_title">Θεματικό εικονίδιο</string>
     <string name="adaptive_icon_guide_monochrome_body">Κόβεται από την εικόνα με την ίδια θέση και μέγεθος με το εικονίδιο του εκκινητή. Στο Android 13 και νεότερες εκδόσεις, οι εκκινητές με ενεργοποιημένα τα θεματικά εικονίδια το χρωματίζουν με βάση την ταπετσαρία.</string>
-    <string name="notification_icon_preview">Ειδοποίηση</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Δημιουργία προσαρμοσμένης επικεφαλίδας</string>
-    <string name="header_creator_light_theme">Επικεφαλίδα ανοιχτόχρωμου θέματος</string>
-    <string name="header_creator_dark_theme">Επικεφαλίδα σκουρόχρωμου θέματος</string>
     <string name="header_creator_success">Επιτυχής δημιουργία επικεφαλίδας</string>
     <string name="header_creator_failed">Αποτυχία δημιουργίας επικεφαλίδας</string>
     <string name="header_creator_guide">Οδηγός δημιουργίας επικεφαλίδας</string>
@@ -877,7 +872,6 @@
     <string name="automatic">Αυτόματο</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Εφέ κίνησης ταπετσαρίας</string>
-    <string name="settings_appearance_background_description">Το εφέ κίνησης πίσω από τις οθόνες της εφαρμογής</string>
     <string name="settings_appearance_background_circles">Κύκλοι</string>
     <string name="settings_appearance_background_rings">Δακτύλιοι</string>
     <string name="settings_appearance_background_mesh">Πλέγμα</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">Ειδοποίηση νέων τροποποιήσεων</string>
     <string name="settings_appearance_repatch_notice_description">Εμφανίζει ένα μήνυμα όταν υπάρχουν ενημερώσεις για τροποποιημένες εφαρμογές</string>
     <string name="settings_appearance_swipes">Σύρσιμο καρτών</string>
-    <string name="settings_appearance_swipes_description">Επιλέξτε τι κάνει το σύρσιμο μιας κάρτας εφαρμογής για κάθε κατεύθυνση, και στη συνέχεια δοκιμάστε το σε αυτή την κάρτα</string>
     <string name="settings_appearance_swipes_left">Σύρσιμο αριστερά</string>
     <string name="settings_appearance_swipes_right">Σύρσιμο δεξιά</string>
     <string name="home_swipe_none">Καμία</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">Χρήση του χρώματος της κάθε εφαρμογής ή πηγής εδώ, με αυτόματη σκίαση για προσαρμογή</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Εικονίδιο εφαρμογής</string>
-    <string name="settings_appearance_app_icon_selector_description">Τρόπος εμφάνισης του Morphe στην αρχική οθόνη και στο συρτάρι εφαρμογών</string>
     <string name="settings_appearance_app_icon_default">Προεπιλογή</string>
     <string name="settings_appearance_app_icon_light_2">Ουρανός</string>
     <string name="settings_appearance_app_icon_light_3">Ηλιοβασίλεμα</string>
@@ -1019,7 +1011,6 @@
 Οι τροποποιήσεις δεν επηρεάζονται: ενεργοποιήστε τις πρώιμες τροποποιήσεις για κάθε πηγή στη λίστα πηγών τροποποιήσεων"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Αυτόματες ενημερώσεις</string>
-    <string name="settings_auto_updates_description">Ο τρόπος με τον οποίο ενεργεί το Morphe, όσον αφορά τις ενημερώσεις, όταν ανοίγει. Μπορείτε πάντα να κάνετε έλεγχο με τράβηγμα προς τα κάτω</string>
     <string name="settings_auto_updates_download">Αυτόματη λήψη</string>
     <string name="settings_auto_updates_download_description">Έλεγχος για ενημερώσεις κατά το άνοιγμα του Morphe και λήψη ενημερώσεων τροποποιήσεων σε οποιοδήποτε δίκτυο</string>
     <string name="settings_auto_updates_wifi_only">Λήψη μόνο μέσω Wi-Fi</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Κλειδί υπογραφής</string>
     <string name="settings_system_signing_key_description">Δημιουργεί αντίγραφο ασφαλείας ή επαναφέρει το κλειδί που υπογράφει τις διορθωμένες εφαρμογές</string>
-    <string name="settings_system_signing_key_dialog_description">Κάθε εφαρμογή που επιδιορθώνει το Morphe υπογράφεται με αυτό το κλειδί. Φυλάξτε ένα αντίγραφο: χωρίς αυτό, οι επιδιορθωμένες εφαρμογές μπορούν να ενημερωθούν μόνο μετά την απεγκατάστασή τους.</string>
     <string name="settings_system_signing_key_missing">Το Morphe δημιουργεί ένα με την πρώτη σας επιδιόρθωση.</string>
     <string name="settings_system_signing_key_created">Δημιουργήθηκε %s</string>
     <string name="settings_system_signing_key_fingerprint">Αποτύπωμα SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Αντίγραφο ασφαλείας δημιουργήθηκε στις %s</string>
-    <string name="settings_system_signing_key_not_copied">Δεν υπάρχει ακόμη αντίγραφο στην Aufzeichnung. Εξάγετε το κλειδί και φυλάξτε το αρχείο σε ασφαλές μέρος</string>
+    <string name="settings_system_signing_key_not_copied">Δεν υπάρχει ακόμα αντίγραφο στην Aufγραφή. Εξάγετε το κλειδί και φυλάξτε το με ασφάλεια: χωρίς αυτό, οι τροποποιημένες εφαρμογές μπορούν να ενημερωθούν μόνο μετά την απεγκατάστασή τους</string>
     <string name="settings_system_signing_key_apps">Υπογεγραμμένο με αυτό το κλειδί</string>
     <string name="settings_system_signing_key_other_apps">Υπογεγραμμένο με άλλο κλειδί</string>
     <string name="settings_system_signing_key_other_apps_hint">Αυτές οι εφαρμογές μπορούν να ενημερωθούν μόνο με το κλειδί με το οποίο υπογράφηκαν. Εισαγάγετε αυτό το κλειδί ή απεγκαταστήστε πρώτα τις εφαρμογές, πράγμα που θα διαγράψει τα δεδομένα τους</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">Απέτυχε η εξαγωγή χώρου αποθήκευσης κλειδιών</string>
     <string name="settings_system_show_password_field">Εμφάνιση κωδικού πρόσβασης</string>
     <string name="settings_system_hide_password_field">Απόκρυψη κωδικού πρόσβασης</string>
-    <string name="settings_system_morphe_settings">Ρυθμίσεις Morphe</string>
+    <string name="settings_system_settings_backup">Αντίγραφο ασφαλείας ρυθμίσεων</string>
     <string name="settings_system_import_manager_settings_description">Δημιουργεί αντίγραφα ασφαλείας και επαναφέρει τις ρυθμίσεις του Morphe</string>
     <string name="settings_system_export_manager_settings_title">Εξαγωγή ρυθμίσεων του Morphe</string>
     <string name="settings_system_export_manager_settings_description">Αποθηκεύει τις ρυθμίσεις που επιλέγετε σε ένα αρχείο</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">Αναζήτηση των commits τους στο GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Υποστηρικτές</string>
-    <string name="supporters_description">Χρηματοδότες στο Open Collective</string>
     <string name="supporters_become">Γίνετε υποστηρικτής</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Και άλλοι %s</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">Εμφάνιση λιγότερων</string>
     <string name="no_network_toast">Δεν υπάρχει διαθέσιμη σύνδεση στο διαδίκτυο</string>
     <string name="download_waiting_for_network">Αναμονή για δίκτυο</string>
-    <string name="update_available">Μία ενημέρωση είναι διαθέσιμη</string>
-    <string name="ready_to_install_update">Έτοιμο για εγκατάσταση ενημέρωσης</string>
     <string name="update_completed">Η ενημέρωση εγκαταστάθηκε</string>
     <string name="install_update_manager_failed">Η εγκατάσταση της ενημέρωσης απέτυχε</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

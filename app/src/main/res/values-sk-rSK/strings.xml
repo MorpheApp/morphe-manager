@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Nepodarilo sa exportovať súbor záplat</string>
     <string name="sources_management_failed_to_open_url">Nepodarilo sa otvoriť URL</string>
     <string name="sources_apps">Aplikácie</string>
-    <string name="sources_apps_description">Zaškrtnuté aplikácie pochádzajú z tohto zdroja. Klepnutím na aplikáciu ju vynechajte alebo vráťte, potiahnutím zistíte jej patche. Aplikácia bez zdroja opustí domovskú obrazovku, pokiaľ ste ju nepatchovali</string>
+    <string name="sources_apps_description">Zaškrtnuté aplikácie pochádzajú z tohto zdroja. Aplikácia bez zdroja zmizne z domovkej obrazovky, pokiaľ ste ju neupravili</string>
     <string name="sources_apps_brought">Prinášané týmto zdrojom</string>
     <string name="sources_apps_left_out">Vynechané z tohto zdroja</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Upravená aplikácia sa sem nenainštaluje. Vyberte namiesto toho APK vytvorený
     <string name="adaptive_icon_select_image">Vybrať obrázok</string>
     <string name="adaptive_icon_change_image">Zmeniť obrázok</string>
     <string name="image_load_failed">Nepodarilo sa načítať tento obrázok</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Ikona spúšťača</string>
     <string name="adaptive_icon_gesture_hint">Potiahnutím presuniete, štipnutím zmeníte veľkosť</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Náhľad</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Štandardná</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Upravená aplikácia sa sem nenainštaluje. Vyberte namiesto toho APK vytvorený
     <string name="adaptive_icon_guide_notification_body">Vyrezáva sa z viditeľnej časti obrázka a má veľkosť ako ostatné ikony stavového riadku, nech už má súbor akékoľvek okraje. Upravte ho posuvníkom pod náhľadom. Android ho zobrazuje v jednej farbe.</string>
     <string name="adaptive_icon_guide_monochrome_title">Tematická ikona</string>
     <string name="adaptive_icon_guide_monochrome_body">Vyrezaná z obrázka s rovnakou polohou a veľkosťou ako ikona spúšťača. V systéme Android 13 a novšom spúšťače so zapnutými tematickými ikonami ju vyfarbia podľa tapety.</string>
-    <string name="notification_icon_preview">Upozornenia</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Vytvoriť vlastnú hlavičku</string>
-    <string name="header_creator_light_theme">Hlavička svetlého motívu</string>
-    <string name="header_creator_dark_theme">Hlavička tmavého motívu</string>
     <string name="header_creator_success">Hlavička úspešne vytvorená</string>
     <string name="header_creator_failed">Hlavičku sa nepodarilo vytvoriť</string>
     <string name="header_creator_guide">Sprievodca vytváraním záhlavia</string>
@@ -877,7 +872,6 @@ Odinštalovanie trvalo vymaže všetky údaje aplikácie."</string>
     <string name="automatic">Automaticky</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Animácia pozadia</string>
-    <string name="settings_appearance_background_description">Animácia, ktorá sa prehráva za obrazovkami aplikácie</string>
     <string name="settings_appearance_background_circles">Kruhy</string>
     <string name="settings_appearance_background_rings">Prstence</string>
     <string name="settings_appearance_background_mesh">Mriežka</string>
@@ -946,7 +940,6 @@ Odinštalovanie trvalo vymaže všetky údaje aplikácie."</string>
     <string name="settings_appearance_repatch_notice">Upozornenie na opätovné záplatovanie</string>
     <string name="settings_appearance_repatch_notice_description">Zobrazí banner, keď je možné aktualizovať zaplatované aplikácie</string>
     <string name="settings_appearance_swipes">Potiahnutia kariet</string>
-    <string name="settings_appearance_swipes_description">Vyberte si, čo potiahnutie karty aplikácie urobí v každom smere, a potom si to vyskúšajte na tejto karte</string>
     <string name="settings_appearance_swipes_left">Potiahne doľava</string>
     <string name="settings_appearance_swipes_right">Potiahne doprava</string>
     <string name="home_swipe_none">Žiadna</string>
@@ -981,7 +974,6 @@ Odinštalovanie trvalo vymaže všetky údaje aplikácie."</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Použite vlastnú farbu každej aplikácie alebo zdroja, ktorá sa automaticky prispôsobí</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Ikona aplikácie</string>
-    <string name="settings_appearance_app_icon_selector_description">Ako vyzerá Morphe na vašej domovskej obrazovke a v zásuvke aplikácií</string>
     <string name="settings_appearance_app_icon_default">Predvolená</string>
     <string name="settings_appearance_app_icon_light_2">Obloha</string>
     <string name="settings_appearance_app_icon_light_3">Súmrak</string>
@@ -1019,7 +1011,6 @@ Odinštalovanie trvalo vymaže všetky údaje aplikácie."</string>
 Záplaty tým nie sú ovplyvnené: povoľte predbežné záplaty pre každý zdroj v zozname zdrojov záplat."</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automatické aktualizácie</string>
-    <string name="settings_auto_updates_description">Čo Morphe robí s aktualizáciami pri otvorení. Potiahnutie nadol na obnovenie vždy kontroluje</string>
     <string name="settings_auto_updates_download">Sťahovať automaticky</string>
     <string name="settings_auto_updates_download_description">Pri otvorení Morphe kontroluje aktualizácie a sťahuje aktualizácie záplaty v každej sieti</string>
     <string name="settings_auto_updates_wifi_only">Sťahovať iba cez Wi-Fi</string>
@@ -1279,13 +1270,12 @@ Podrobnosti: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Podpisový kľúč</string>
     <string name="settings_system_signing_key_description">Zálohuje alebo obnovuje kľúč, ktorým sú podpísané opravené aplikácie</string>
-    <string name="settings_system_signing_key_dialog_description">Každá aplikácia, ktorú Morphe patchuje, je podpísaná týmto kľúčom. Uložte si kópiu: bez nej možno patchované aplikácie aktualizovať len po ich odinštalovaní.</string>
     <string name="settings_system_signing_key_missing">Morphe ho vytvorí pri vašom prvom patchovaní.</string>
     <string name="settings_system_signing_key_created">Vytvorené %s</string>
     <string name="settings_system_signing_key_fingerprint">Odtlačok SHA-256</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Zálohované %s</string>
-    <string name="settings_system_signing_key_not_copied">Zatiaľ nebola zaznamenaná žiadna kópiou. Exportujte kľúč a uložte súbor na bezpečné miesto</string>
+    <string name="settings_system_signing_key_not_copied">Kópia zatiaľ nie je zaznamenaná. Exportujte kľúč a uchovajte ho v bezpečí: bez neho môžu byť upravené aplikácie aktualizované až po ich odinštalovaní</string>
     <string name="settings_system_signing_key_apps">Podpísané týmto kľúčom</string>
     <string name="settings_system_signing_key_other_apps">Podpísané iným kľúčom</string>
     <string name="settings_system_signing_key_other_apps_hint">Tieto aplikácie možno aktualizovať len pomocou kľúča, ktorým sú podpísané. Importujte daný kľúč alebo najprv odinštalujte aplikácie, čím sa vymažú ich údaje</string>
@@ -1311,7 +1301,7 @@ Podrobnosti: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Nepodarilo sa exportovať keystore</string>
     <string name="settings_system_show_password_field">Zobraziť heslo</string>
     <string name="settings_system_hide_password_field">Skryť heslo</string>
-    <string name="settings_system_morphe_settings">Nastavenia Morphe</string>
+    <string name="settings_system_settings_backup">Záloha nastavení</string>
     <string name="settings_system_import_manager_settings_description">Zálohuje a obnovuje nastavenia Morphe</string>
     <string name="settings_system_export_manager_settings_title">Exportovať nastavenia Morphe</string>
     <string name="settings_system_export_manager_settings_description">Uloží vybrané nastavenia do súboru</string>
@@ -1499,7 +1489,6 @@ Podrobnosti: %2$s"</string>
     <string name="contributor_commits_search">Hľadať ich commity na GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Podporovatelia</string>
-    <string name="supporters_description">Podporovatelia na Open Collective</string>
     <string name="supporters_become">Staňte sa podporovateľom</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">A ešte %s</string>
@@ -1692,8 +1681,6 @@ Podrobnosti: %2$s"</string>
     <string name="changelog_show_less">Zobraziť menej</string>
     <string name="no_network_toast">Žiadne internetové pripojenie</string>
     <string name="download_waiting_for_network">Čakanie na sieť</string>
-    <string name="update_available">Je dostupná aktualizácia</string>
-    <string name="ready_to_install_update">Inštalácia aktualizácie je pripravená.</string>
     <string name="update_completed">Aktualizácia nainštalovaná</string>
     <string name="install_update_manager_failed">Nepodarilo sa nainštalovať aktualizáciu</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

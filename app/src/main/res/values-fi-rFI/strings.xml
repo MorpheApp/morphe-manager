@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Paikkaustiedoston vienti epäonnistui</string>
     <string name="sources_management_failed_to_open_url">URL-osoitteen avaaminen epäonnistui</string>
     <string name="sources_apps">Sovellukset</string>
-    <string name="sources_apps_description">Valitut sovellukset tulevat tästä lähteestä. Napauta sovellusta jättääksesi sen pois tai palauttaaksesi sen, pyyhkäise nähdäksesi sen paikkaukset. Sovellus poistuu aloitusnäytöstä, kun mikään lähde ei tuo sitä, paitsi jos olet paikannut sen</string>
+    <string name="sources_apps_description">Valitut sovellukset tulevat tästä lähteestä. Sovellus, jolla ei ole lähdettä, poistuu aloitusnäytöltä, ellet ole patchannut sitä</string>
     <string name="sources_apps_brought">Tämän lähteen tuomat</string>
     <string name="sources_apps_left_out">Tästä lähteestä pois jätetyt</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Muokattua sovellusta ei voida asentaa tähän. Valitse sen sijaan tälle laittee
     <string name="adaptive_icon_select_image">Valitse kuva</string>
     <string name="adaptive_icon_change_image">Vaihda kuva</string>
     <string name="image_load_failed">Tätä kuvaa ei voitu ladata</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Käynnistyskuvake</string>
     <string name="adaptive_icon_gesture_hint">Siirrä vetämällä, muuta kokoa nipistämällä</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Esikatselu</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Vakio</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Muokattua sovellusta ei voida asentaa tähän. Valitse sen sijaan tälle laittee
     <string name="adaptive_icon_guide_notification_body">Se leikataan kuvan näkyvästä osasta ja skaalataan muiden tilapalkin kuvakkeiden kokoiseksi tiedoston marginaalista riippumatta. Säädä sitä esikatselun alla olevalla liukusäätimellä. Android näyttää sen yksivärisenä.</string>
     <string name="adaptive_icon_guide_monochrome_title">Teemakuvake</string>
     <string name="adaptive_icon_guide_monochrome_body">Se leikataan kuvasta samassa kohdassa ja samankokoisena kuin käynnistinkuvake. Android 13:ssa ja sitä uudemmissa versioissa käynnistimet, joissa teemakuvakkeet on otettu käyttöön, värittävät sen taustakuvan väreillä.</string>
-    <string name="notification_icon_preview">Ilmoitus</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Luo oma ylätunniste</string>
-    <string name="header_creator_light_theme">Vaalean teeman ylätunniste</string>
-    <string name="header_creator_dark_theme">Tumman teeman ylätunniste</string>
     <string name="header_creator_success">Ylätunniste on luotu</string>
     <string name="header_creator_failed">Ylätunnisteen luominen epäonnistui</string>
     <string name="header_creator_guide">Ylätunnuksen luontiopas</string>
@@ -877,7 +872,6 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <string name="automatic">Automaattinen</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Taustaanimaatio</string>
-    <string name="settings_appearance_background_description">Animaatio, joka toistuu sovelluksen näyttöjen taustalla</string>
     <string name="settings_appearance_background_circles">Ympyrät</string>
     <string name="settings_appearance_background_rings">Renkaat</string>
     <string name="settings_appearance_background_mesh">Verkko</string>
@@ -946,7 +940,6 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <string name="settings_appearance_repatch_notice">Uudelleenkorjausilmoitus</string>
     <string name="settings_appearance_repatch_notice_description">Näyttää bannerin, kun paikattuja sovelluksia voi päivittää</string>
     <string name="settings_appearance_swipes">Kortin pyyhkäisyt</string>
-    <string name="settings_appearance_swipes_description">Valitse, mitä sovelluskortin pyyhkäisy tekee kumpaankin suuntaan, ja kokeile sitä tällä kortilla</string>
     <string name="settings_appearance_swipes_left">Pyyhkäise vasemmalle</string>
     <string name="settings_appearance_swipes_right">Pyyhkäise oikealle</string>
     <string name="home_swipe_none">Ei mitään</string>
@@ -981,7 +974,6 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Käytä tässä kunkin sovelluksen tai lähteen omaa väriä, joka säätyy automaattisesti sopivaksi</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Sovelluskuvake</string>
-    <string name="settings_appearance_app_icon_selector_description">Miltä Morphe näyttää aloitusnäytöllä ja sovelluslokerossa</string>
     <string name="settings_appearance_app_icon_default">Oletus</string>
     <string name="settings_appearance_app_icon_light_2">Taivas</string>
     <string name="settings_appearance_app_icon_light_3">Auringonlasku</string>
@@ -1019,7 +1011,6 @@ Poistaminen poistaa pysyvästi kaikki sovelluksen tiedot."</string>
 Paikkaukset eivät ole vaikutuksen alaisia: ota käyttöön esijulkaisupaikkaukset jokaiselle lähteelle paikkauslähteiden luettelossa"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automaattiset päivitykset</string>
-    <string name="settings_auto_updates_description">Mitä Morphe tekee päivitysten suhteen avautuessaan. Vedä alas päivittääksesi tarkistaa aina päivitykset</string>
     <string name="settings_auto_updates_download">Lataa automaattisesti</string>
     <string name="settings_auto_updates_download_description">Tarkistaa päivitykset, kun Morphe avautuu, ja lataa lisäosien päivitykset missä tahansa verkossa</string>
     <string name="settings_auto_updates_wifi_only">Lataa vain Wi-Fi-verkossa</string>
@@ -1279,13 +1270,12 @@ Yksityiskohdat: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Allekirjoitusavain</string>
     <string name="settings_system_signing_key_description">Varmuuskopioi tai palauttaa paikattujen sovellusten allekirjoitusavaimen</string>
-    <string name="settings_system_signing_key_dialog_description">Jokainen Morphen korjaama sovellus allekirjoitetaan tällä avaimella. Säilytä kopio: ilman sitä korjattuja sovelluksia voi päivittää vain poistamalla ne</string>
     <string name="settings_system_signing_key_missing">Morphe luo avaimen ensimmäisen korjauksesi yhteydessä</string>
     <string name="settings_system_signing_key_created">Luotu %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256-sormenjälki</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Varmuuskopioitu %s</string>
-    <string name="settings_system_signing_key_not_copied">Kopioita ei vielä löydy. Vie avain ja säilytä tiedosto turvallisessa paikassa</string>
+    <string name="settings_system_signing_key_not_copied">Kopiota ei ole vielä tallennettu. Vie avain ja säilytä se turvassa: ilman sitä patchatut sovellukset voidaan päivittää vain niiden poistamisen jälkeen</string>
     <string name="settings_system_signing_key_apps">Allekirjoitettu tällä avaimella</string>
     <string name="settings_system_signing_key_other_apps">Allekirjoitettu toisella avaimella</string>
     <string name="settings_system_signing_key_other_apps_hint">Nämä sovellukset voidaan päivittää vain niillä avaimilla, joilla ne on allekirjoitettu. Tuo kyseinen avain tai poista sovellukset ensin, jolloin niiden tiedot poistetaan</string>
@@ -1311,7 +1301,7 @@ Yksityiskohdat: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Avainsäilön vienti epäonnistui</string>
     <string name="settings_system_show_password_field">Näytä salasana</string>
     <string name="settings_system_hide_password_field">Piilota salasana</string>
-    <string name="settings_system_morphe_settings">Morphe-asetukset</string>
+    <string name="settings_system_settings_backup">Asetusten varmuuskopiointi</string>
     <string name="settings_system_import_manager_settings_description">Varmuuskopioi ja palauta Morphen asetukset</string>
     <string name="settings_system_export_manager_settings_title">Vie Morphen asetukset</string>
     <string name="settings_system_export_manager_settings_description">Tallentaa valitsemasi asetukset tiedostoon</string>
@@ -1499,7 +1489,6 @@ Yksityiskohdat: %2$s"</string>
     <string name="contributor_commits_search">Hae heidän committejaan GitHubista</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Tukijat</string>
-    <string name="supporters_description">Tukijat Open Collectivessa</string>
     <string name="supporters_become">Tule tukijaksi</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Ja %s muuta</string>
@@ -1692,8 +1681,6 @@ Yksityiskohdat: %2$s"</string>
     <string name="changelog_show_less">Näytä vähemmän</string>
     <string name="no_network_toast">Ei internetyhteyttä</string>
     <string name="download_waiting_for_network">Odotetaan verkkoa</string>
-    <string name="update_available">Päivitys on saatavilla</string>
-    <string name="ready_to_install_update">Valmis asentamaan päivityksen</string>
     <string name="update_completed">Päivitys asennettu</string>
     <string name="install_update_manager_failed">Päivityksen asentaminen epäonnistui</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

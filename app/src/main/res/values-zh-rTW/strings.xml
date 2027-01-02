@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">無法匯出修補程式檔案</string>
     <string name="sources_management_failed_to_open_url">無法開啟網址</string>
     <string name="sources_apps">應用程式</string>
-    <string name="sources_apps_description">勾選項目為此來源提供的應用程式。輕觸應用程式可排除或重新加入，滑動可查看修補程式。如果應用程式沒有任何來源提供，且尚未修補，Morphe 會從主畫面移除此應用程式</string>
+    <string name="sources_apps_description">勾選的應用程式來自此來源。沒有來源的應用程式會從主螢幕消失，除非您已對其進行修補</string>
     <string name="sources_apps_brought">由此來源提供</string>
     <string name="sources_apps_left_out">已從此來源排除</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@
     <string name="adaptive_icon_select_image">選取圖片</string>
     <string name="adaptive_icon_change_image">變更圖片</string>
     <string name="image_load_failed">無法載入此圖片</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">主畫面圖示</string>
     <string name="adaptive_icon_gesture_hint">拖曳以移動，雙指縮放以調整大小</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">預覽</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">標準</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@
     <string name="adaptive_icon_guide_notification_body">Morphe 會擷取圖片中的可視部分，並調整成與其他狀態列圖示相同的大小，同時忽略檔案原有的邊距。您可以使用預覽下方的滑桿微調。Android 會以單色顯示此圖示。</string>
     <string name="adaptive_icon_guide_monochrome_title">主題化圖示</string>
     <string name="adaptive_icon_guide_monochrome_body">Morphe 會依照主畫面圖示的位置和大小，從圖片中擷取此圖示。在 Android 13 以上版本中，如果您已開啟主題化圖示，主畫面應用程式會依桌布色彩為圖示著色。</string>
-    <string name="notification_icon_preview">通知</string>
     <!-- Header Creator -->
     <string name="header_creator_create">建立自訂標頭</string>
-    <string name="header_creator_light_theme">淺色主題標頭</string>
-    <string name="header_creator_dark_theme">深色主題標頭</string>
     <string name="header_creator_success">已成功建立標頭</string>
     <string name="header_creator_failed">無法建立標頭</string>
     <string name="header_creator_guide">標頭建立指南</string>
@@ -877,7 +872,6 @@
     <string name="automatic">自動</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">背景動畫</string>
-    <string name="settings_appearance_background_description">在應用程式畫面後方播放的動畫</string>
     <string name="settings_appearance_background_circles">圓圈</string>
     <string name="settings_appearance_background_rings">圓環</string>
     <string name="settings_appearance_background_mesh">網面</string>
@@ -946,7 +940,6 @@
     <string name="settings_appearance_repatch_notice">重新修補通知</string>
     <string name="settings_appearance_repatch_notice_description">當修補後的應用程式有可用更新時，顯示橫幅通知</string>
     <string name="settings_appearance_swipes">卡片滑動</string>
-    <string name="settings_appearance_swipes_description">選擇滑動應用程式卡片在各個方向的動作，然後在此卡片上嘗試</string>
     <string name="settings_appearance_swipes_left">向左滑動</string>
     <string name="settings_appearance_swipes_right">向右滑動</string>
     <string name="home_swipe_none">無</string>
@@ -981,7 +974,6 @@
     <string name="settings_appearance_app_card_colors_bundle_description">此處使用各應用程式或來源的品牌色彩，並自動調整深淺以融入整體配色</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">應用程式圖示</string>
-    <string name="settings_appearance_app_icon_selector_description">Morphe 在主畫面與應用程式抽屜中的外觀</string>
     <string name="settings_appearance_app_icon_default">預設</string>
     <string name="settings_appearance_app_icon_light_2">天空</string>
     <string name="settings_appearance_app_icon_light_3">日落</string>
@@ -1019,7 +1011,6 @@
 修補程式不受影響：請在修補來源清單中為每個來源啟用預先發行修補程式"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">自動更新</string>
-    <string name="settings_auto_updates_description">Morphe 在開啟時對更新的處理方式。下拉重新整理將始終檢查更新</string>
     <string name="settings_auto_updates_download">自動下載</string>
     <string name="settings_auto_updates_download_description">在 Morphe 開啟時檢查更新，並在任何網路環境下下載修補程式更新</string>
     <string name="settings_auto_updates_wifi_only">僅限透過 Wi-Fi 下載</string>
@@ -1279,13 +1270,12 @@ morphe_header_custom_dark.png
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">簽署金鑰</string>
     <string name="settings_system_signing_key_description">備份或還原用於簽署已修補應用程式的金鑰</string>
-    <string name="settings_system_signing_key_dialog_description">Morphe 會以此金鑰簽署修補的每個應用程式。請保留一份複本：若缺少此金鑰，必須先解除安裝已修補的應用程式，才能更新</string>
     <string name="settings_system_signing_key_missing">Morphe 會在您首次修補時產生一把金鑰</string>
     <string name="settings_system_signing_key_created">建立於 %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 指紋</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">已於 %s 備份</string>
-    <string name="settings_system_signing_key_not_copied">尚未有備份記錄。請匯出金鑰並將檔案保存在安全的地方</string>
+    <string name="settings_system_signing_key_not_copied">目前尚無紀錄複本。請匯出金鑰並妥善保存：若缺少此金鑰，必須先解除安裝已修補的應用程式，才能更新</string>
     <string name="settings_system_signing_key_apps">使用此金鑰簽署</string>
     <string name="settings_system_signing_key_other_apps">使用其他金鑰簽署</string>
     <string name="settings_system_signing_key_other_apps_hint">這些應用程式只能使用其簽署的金鑰進行更新。請匯入該金鑰，或先解除安裝這些應用程式，這將會清除其數據</string>
@@ -1311,7 +1301,7 @@ morphe_header_custom_dark.png
     <string name="settings_system_export_keystore_failed">無法匯出金鑰儲存庫</string>
     <string name="settings_system_show_password_field">顯示密碼</string>
     <string name="settings_system_hide_password_field">隱藏密碼</string>
-    <string name="settings_system_morphe_settings">Morphe 設定</string>
+    <string name="settings_system_settings_backup">設定備份</string>
     <string name="settings_system_import_manager_settings_description">備份和還原 Morphe 設定</string>
     <string name="settings_system_export_manager_settings_title">匯出 Morphe 設定</string>
     <string name="settings_system_export_manager_settings_description">將您選擇的設定儲存至檔案</string>
@@ -1499,7 +1489,6 @@ morphe_header_custom_dark.png
     <string name="contributor_commits_search">在 GitHub 上搜尋其提交</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">贊助者</string>
-    <string name="supporters_description">Open Collective 上的贊助者</string>
     <string name="supporters_become">成為贊助者</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">以及其他 %s 人</string>
@@ -1692,8 +1681,6 @@ morphe_header_custom_dark.png
     <string name="changelog_show_less">顯示較少</string>
     <string name="no_network_toast">沒有可用的網際網路連線</string>
     <string name="download_waiting_for_network">等待網路</string>
-    <string name="update_available">有可用的更新</string>
-    <string name="ready_to_install_update">準備安裝更新</string>
     <string name="update_completed">更新已安裝</string>
     <string name="install_update_manager_failed">無法安裝更新</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

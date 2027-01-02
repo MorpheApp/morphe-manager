@@ -7,6 +7,13 @@
         <item quantity="many">%s vartotojų</item>
         <item quantity="other">%s vartotojų</item>
     </plurals>
+    <!-- Under the title of the supporters, how many donate through Open Collective, which is the name of a website -->
+    <plurals name="supporter_count">
+        <item quantity="one">%s rėmėjas „Open Collective“</item>
+        <item quantity="few">%s rėmėjai „Open Collective“</item>
+        <item quantity="many">%s rėmėjų „Open Collective“</item>
+        <item quantity="other">%s rėmėjų „Open Collective“</item>
+    </plurals>
     <!-- Beside the name on the card a tapped contributor opens, how many commits they made in the period picked. %s is the number -->
     <plurals name="contributor_commits">
         <item quantity="one">+%s įsipareigojimas</item>
@@ -96,12 +103,6 @@
         <item quantity="few">%s rinkiniai</item>
         <item quantity="many">%s rinkinių</item>
         <item quantity="other">%s rinkinių</item>
-    </plurals>
-    <plurals name="package_count">
-        <item quantity="one">%s paketas</item>
-        <item quantity="few">%s paketai</item>
-        <item quantity="many">%s paketai</item>
-        <item quantity="other">%s paketai</item>
     </plurals>
     <plurals name="patches_executed">
         <item quantity="one">Įvykdyta %s pataisa</item>
@@ -297,6 +298,13 @@
         <item quantity="few">%s pakeitimai</item>
         <item quantity="many">%s pakeitimų</item>
         <item quantity="other">%s pakeitimų</item>
+    </plurals>
+    <!-- Under the name of a source, over the list of its apps. "%1$s" is how many of them come from it, "%2$s" how many it has, which the form goes by -->
+    <plurals name="sources_apps_brought_count">
+        <item quantity="one">%1$s iš %2$s programėlės</item>
+        <item quantity="few">%1$s iš %2$s programėlių</item>
+        <item quantity="many">%1$s iš %2$s programėlių</item>
+        <item quantity="other">%1$s iš %2$s programėlių</item>
     </plurals>
     <!-- Value of the Apps row on a source card when apps were left out on arrival, for example "3/232 · 2 new". %1$s is the app count, %2$d the new apps -->
     <plurals name="sources_apps_count_with_new">

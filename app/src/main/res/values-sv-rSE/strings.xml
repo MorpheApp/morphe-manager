@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Misslyckades med att exportera patch-fil</string>
     <string name="sources_management_failed_to_open_url">Det gick inte att öppna webbadressen</string>
     <string name="sources_apps">Appar</string>
-    <string name="sources_apps_description">De markerade apparna kommer från den här källan. Tryck på en app för att utesluta den eller inkludera den igen, svep på den för att se dess modifieringar. En app tas bort från startskärmen om ingen källa inkluderar den, förutom om du har modifierat den</string>
+    <string name="sources_apps_description">Markerade appar kommer från den här källan. En app utan källa lämnar hemskärmen, om du inte har modifierat den</string>
     <string name="sources_apps_brought">Tillhandahålls av den här källan</string>
     <string name="sources_apps_left_out">Utesluts från den här källan</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -480,11 +480,9 @@ Den patchade appen kommer inte att installeras här. Välj istället en APK bygg
     <string name="adaptive_icon_select_image">Välj bild</string>
     <string name="adaptive_icon_change_image">Ändra bild</string>
     <string name="image_load_failed">Det gick inte att läsa in den här bilden</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Ikon i startprogrammet</string>
     <string name="adaptive_icon_gesture_hint">Dra för att flytta, nyp för att ändra storlek</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Förhandsgranskning</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Standard</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -503,11 +501,8 @@ Den patchade appen kommer inte att installeras här. Välj istället en APK bygg
     <string name="adaptive_icon_guide_notification_body">Klipps ut från den synliga delen av bilden och anpassas till samma storlek som andra ikoner i statusfältet, oavsett vilken marginal filen har. Justera den med reglaget under förhandsvisningen. Android visar den i en enda färg.</string>
     <string name="adaptive_icon_guide_monochrome_title">Temaanpassad ikon</string>
     <string name="adaptive_icon_guide_monochrome_body">Klipps ut från bilden med samma position och storlek som ikonen i startprogrammet. På Android 13 och senare färgas den utifrån bakgrundsbilden i startprogram som har temaanpassade ikoner aktiverade.</string>
-    <string name="notification_icon_preview">Avisering</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Skapa anpassat sidhuvud</string>
-    <string name="header_creator_light_theme">Sidhuvud för ljust tema</string>
-    <string name="header_creator_dark_theme">Sidhuvud för mörkt tema</string>
     <string name="header_creator_success">Sidhuvud har skapats</string>
     <string name="header_creator_failed">Det gick inte att skapa sidhuvud</string>
     <string name="header_creator_guide">Guide för skapande av sidhuvuden</string>
@@ -877,7 +872,6 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <string name="automatic">Automatiskt</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Bakgrundsanimation</string>
-    <string name="settings_appearance_background_description">Animationen som spelas bakom appens skärmar</string>
     <string name="settings_appearance_background_circles">Cirklar</string>
     <string name="settings_appearance_background_rings">Ringar</string>
     <string name="settings_appearance_background_mesh">Nät</string>
@@ -946,7 +940,6 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <string name="settings_appearance_repatch_notice">Meddelande om att modifiera igen</string>
     <string name="settings_appearance_repatch_notice_description">Visa en banner när modifierade appar kan uppdateras</string>
     <string name="settings_appearance_swipes">Svep på kort</string>
-    <string name="settings_appearance_swipes_description">Välj vad svepning av ett appkort ska göra åt varje håll, och prova sedan på det här kortet</string>
     <string name="settings_appearance_swipes_left">Svep åt vänster</string>
     <string name="settings_appearance_swipes_right">Svep åt höger</string>
     <string name="home_swipe_none">Ingen</string>
@@ -981,7 +974,6 @@ Om du avinstallerar raderas alla appdata permanent"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Använd varje apps eller källas egen färg här, tonas automatiskt för att passa</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">Appikon</string>
-    <string name="settings_appearance_app_icon_selector_description">Hur Morphe ser ut på din startskärm och i panelen med appar</string>
     <string name="settings_appearance_app_icon_default">Standard</string>
     <string name="settings_appearance_app_icon_light_2">Himmel</string>
     <string name="settings_appearance_app_icon_light_3">Solnedgång</string>
@@ -1019,7 +1011,6 @@ Om du avinstallerar raderas alla appdata permanent"</string>
 Tillägg påverkas inte: aktivera förhandsversioner av tillägg för varje källa i listan över tilläggskällor"</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Automatiska uppdateringar</string>
-    <string name="settings_auto_updates_description">Vad Morphe gör med uppdateringar när appen öppnas. Dra för att uppdatera kontrollerar alltid</string>
     <string name="settings_auto_updates_download">Ladda ned automatiskt</string>
     <string name="settings_auto_updates_download_description">Letar efter uppdateringar när Morphe öppnas och laddar ned tilläggsuppdateringar i alla nätverk</string>
     <string name="settings_auto_updates_wifi_only">Hämta endast via Wi-Fi</string>
@@ -1279,13 +1270,12 @@ Information: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Signeringsnyckel</string>
     <string name="settings_system_signing_key_description">Säkerhetskopierar eller återställer nyckeln som signerar modifierade appar</string>
-    <string name="settings_system_signing_key_dialog_description">Varje app som Morphe modifierar signeras med den här nyckeln. Spara en kopia: utan den kan modifierade appar bara uppdateras efter att de har avinstallerats</string>
     <string name="settings_system_signing_key_missing">Morphe skapar en i samband med din första modifiering</string>
     <string name="settings_system_signing_key_created">Skapad %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256-fingeravtryck</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Säkerhetskopierad %s</string>
-    <string name="settings_system_signing_key_not_copied">Ingen kopia registrerad ännu. Exportera nyckeln och spara filen på ett säkert ställe</string>
+    <string name="settings_system_signing_key_not_copied">Ingen kopia finns registrerad än. Exportera nyckeln och förvara den säkert: utan den kan modifierade appar bara uppdateras efter att de har avinstallerats</string>
     <string name="settings_system_signing_key_apps">Signerad med den här nyckeln</string>
     <string name="settings_system_signing_key_other_apps">Signerad med en annan nyckel</string>
     <string name="settings_system_signing_key_other_apps_hint">Dessa appar kan endast uppdateras med den nyckel de är signerade med. Importera den nyckeln, eller avinstallera apparna först, vilket raderar deras data</string>
@@ -1311,7 +1301,7 @@ Information: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Det gick inte att exportera nyckellager</string>
     <string name="settings_system_show_password_field">Visa lösenord</string>
     <string name="settings_system_hide_password_field">Dölj lösenord</string>
-    <string name="settings_system_morphe_settings">Morphe-inställningar</string>
+    <string name="settings_system_settings_backup">Säkerhetskopiering av inställningar</string>
     <string name="settings_system_import_manager_settings_description">Säkerhetskopierar och återställer dina Morphe-inställningar</string>
     <string name="settings_system_export_manager_settings_title">Exportera Morphe-inställningar</string>
     <string name="settings_system_export_manager_settings_description">Sparar de inställningar du väljer till en fil</string>
@@ -1499,7 +1489,6 @@ Information: %2$s"</string>
     <string name="contributor_commits_search">Sök efter deras commits på GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Supportrar</string>
-    <string name="supporters_description">Backers på Open Collective</string>
     <string name="supporters_become">Bli en supportrare</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Och %s till</string>
@@ -1692,8 +1681,6 @@ Information: %2$s"</string>
     <string name="changelog_show_less">Visa mindre</string>
     <string name="no_network_toast">Ingen internetanslutning är tillgänglig</string>
     <string name="download_waiting_for_network">Väntar på nätverk</string>
-    <string name="update_available">En uppdatering är tillgänglig</string>
-    <string name="ready_to_install_update">Redo att installera uppdateringen</string>
     <string name="update_completed">Uppdatering installerades</string>
     <string name="install_update_manager_failed">Det gick inte att installera uppdateringen</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->

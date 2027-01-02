@@ -193,7 +193,7 @@
     <string name="sources_management_export_patches_failed">Mistókst að flytja út plástraskrá</string>
     <string name="sources_management_failed_to_open_url">Ekki tókst að opna vefslóð</string>
     <string name="sources_apps">Forrit</string>
-    <string name="sources_apps_description">Öpp sem eru hakuð koma frá þessari uppsprettu. Ýttu á app til að sleppa því eða taka það aftur með, renndu yfir það til að sjá plástra þess. App hverfur af heimaskjánum ef engin uppspretta ber það, nema þú hafir plástrað það</string>
+    <string name="sources_apps_description">Merktar forrit koma frá þessum uppspretta. Forrit án uppsprettu hverfa af heimaskjánum, nema þau hafi verið patchuð</string>
     <string name="sources_apps_brought">Frá þessari uppsprettu</string>
     <string name="sources_apps_left_out">Undanskilin þessari uppsprettu</string>
     <!-- Under an app left out of a source that keeps its home screen card because the user has patched it -->
@@ -479,11 +479,9 @@ Plástraða forritið verður ekki hægt að setja upp hér. Veldu frekar APK se
     <string name="adaptive_icon_select_image">Velja mynd</string>
     <string name="adaptive_icon_change_image">Breyta mynd</string>
     <string name="image_load_failed">Ekki tókst að hlaða þessa mynd</string>
-    <!-- Card of the adaptive icon creator where the picture is placed on the icon -->
+    <!-- Title over what places the picture on the icon in the adaptive icon creator -->
     <string name="adaptive_icon_launcher">Tákn ræsis</string>
     <string name="adaptive_icon_gesture_hint">Dragðu til að færa, klípdu til að breyta stærð</string>
-    <!-- Card of the adaptive icon creator showing the icons as the device draws them -->
-    <string name="adaptive_icon_preview">Forskoðun</string>
     <!-- Caption under the launcher icon in its own colors -->
     <string name="adaptive_icon_standard">Staðaltákn</string>
     <!-- Caption under the launcher icon recolored by the system theme -->
@@ -502,11 +500,8 @@ Plástraða forritið verður ekki hægt að setja upp hér. Veldu frekar APK se
     <string name="adaptive_icon_guide_notification_body">Skorið úr sýnilega hlutanum af myndinni og í sömu stærð og önnur stöðustikutákn, hver sem spássía skráarinnar er. Stilltu það með rennistikunni undir forskoðuninni. Android sýnir það í einum lit.</string>
     <string name="adaptive_icon_guide_monochrome_title">Þematákn</string>
     <string name="adaptive_icon_guide_monochrome_body">Skorið úr myndinni með sömu staðsetningu og stærð og heimaskjástáknið. Á Android 13 og nýrri lita heimaskjáir með virkjuðum þematáknum það með litum úr veggfóðrinu.</string>
-    <string name="notification_icon_preview">Tilkynning</string>
     <!-- Header Creator -->
     <string name="header_creator_create">Búa til sérsniðinn haus</string>
-    <string name="header_creator_light_theme">Ljóst þema haus</string>
-    <string name="header_creator_dark_theme">Dökk þema haus</string>
     <string name="header_creator_success">Haus búið til með árangri</string>
     <string name="header_creator_failed">Ekki tókst að búa til haus</string>
     <string name="header_creator_guide">Leiðbeiningar um gerð hauss</string>
@@ -876,7 +871,6 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="automatic">Sjálfvirkt</string>
     <!-- Settings - Appearance Tab - Background animation -->
     <string name="settings_appearance_background">Bakgrunnshreyfing</string>
-    <string name="settings_appearance_background_description">Hreyfimyndin sem spilar á bak við skjái appsins</string>
     <string name="settings_appearance_background_circles">Hringir</string>
     <string name="settings_appearance_background_rings">Plánetuhringir</string>
     <string name="settings_appearance_background_mesh">Mesh</string>
@@ -945,7 +939,6 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="settings_appearance_repatch_notice">Tilkynning um endurplástrun</string>
     <string name="settings_appearance_repatch_notice_description">Sýnir borða þegar hægt er að uppfæra plástraðar öpp</string>
     <string name="settings_appearance_swipes">Kortasveiflanir</string>
-    <string name="settings_appearance_swipes_description">Veldu hvað gerist þegar sveift er yfir forritarkort í hverja átt, og prófaðu það svo á þessu korti</string>
     <string name="settings_appearance_swipes_left">Strjúktu til vinstri</string>
     <string name="settings_appearance_swipes_right">Strjúka til hægri</string>
     <string name="home_swipe_none">Neitt</string>
@@ -980,7 +973,6 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
     <string name="settings_appearance_app_card_colors_bundle_description">Notar eigin lit hvers apps eða uppsprettu hér, sjálfkrafa dökkvaður til að passa</string>
     <!-- Settings - Appearance Tab - App Icon Selector -->
     <string name="settings_appearance_app_icon_selector_title">App tákn</string>
-    <string name="settings_appearance_app_icon_selector_description">Hvernig Morphe lítur út á heimaskjánum þínum og í appaskúffunni</string>
     <string name="settings_appearance_app_icon_default">Sjálfgefið</string>
     <string name="settings_appearance_app_icon_light_2">Himinn</string>
     <string name="settings_appearance_app_icon_light_3">Sólsetur</string>
@@ -1018,7 +1010,6 @@ Með því að fjarlægja appið eyðast öll gögn þess varanlega"</string>
 Plástrar verða ekki fyrir áhrifum: virkjaðu forútgáfuplástra fyrir hverja uppsprettu í lista yfir uppsprettur."</string>
     <!-- How far Morphe keeps itself and its patch sources up to date when it opens. A pull to refresh always checks -->
     <string name="settings_auto_updates">Sjálfvirk uppfærslur</string>
-    <string name="settings_auto_updates_description">Hvað Morphe gerir varðandi uppfærslur þegar það opnast. Dragið til að endurnýja athugar alltaf</string>
     <string name="settings_auto_updates_download">Hlaða niður sjálfkrafa</string>
     <string name="settings_auto_updates_download_description">Athugar uppfærslur þegar Morphe opnast og hleður plástruppfærslum niður á öllum netum</string>
     <string name="settings_auto_updates_wifi_only">Hlaða niður aðeins á Wi-Fi</string>
@@ -1278,13 +1269,12 @@ Nánari upplýsingar: %2$s"</string>
     <!-- Settings - System Tab - Import and Export Section -->
     <string name="settings_system_signing_key">Undirritunarlykill</string>
     <string name="settings_system_signing_key_description">Tekur öryggisafrit af eða endurheimtir lykilinn sem undirritar plástruð öpp</string>
-    <string name="settings_system_signing_key_dialog_description">Sérhvert forrit sem Morphe plástrar er undirritað með þessum lykli. Geymdu afrit: án þess geta plástruð forrit aðeins verið uppfærð eftir að þau eru fjarlægð.</string>
     <string name="settings_system_signing_key_missing">Morphe býr til einn þegar þú plástrar í fyrsta sinn</string>
     <string name="settings_system_signing_key_created">Búið til %s</string>
     <string name="settings_system_signing_key_fingerprint">SHA-256 fingrafar</string>
     <!-- "%s" is a date, such as "Dec 23, 2026" -->
     <string name="settings_system_signing_key_copied">Öryggirsafritun gert þann %s</string>
-    <string name="settings_system_signing_key_not_copied">Engin afrit skráð enn. Utfira lykilinn og geymdu skrána á öru stað</string>
+    <string name="settings_system_signing_key_not_copied">Engin afrit skráð ennþá. Exportaðu lykilinn og geymdu hann örugglega: án hans geta patchuð forrit aðeins verið uppfærð eftir að hafa verið afstalld</string>
     <string name="settings_system_signing_key_apps">Undirritað með þessum lykli</string>
     <string name="settings_system_signing_key_other_apps">Undirritað með öðrum lykli</string>
     <string name="settings_system_signing_key_other_apps_hint">Hægt er að uppfæra þessar forrit aðeins með þeim lykli sem þau eru undirrituð með. Flyttu þann lykil inn, eða afuppsett forritin fyrst, sem eyðir gögnum þeirra</string>
@@ -1310,7 +1300,7 @@ Nánari upplýsingar: %2$s"</string>
     <string name="settings_system_export_keystore_failed">Ekki tókst að flytja út lykilgeymslu</string>
     <string name="settings_system_show_password_field">Sýna lykilorð</string>
     <string name="settings_system_hide_password_field">Fela lykilorð</string>
-    <string name="settings_system_morphe_settings">Morphe stillingar</string>
+    <string name="settings_system_settings_backup">Öframæli fyrir stillingar</string>
     <string name="settings_system_import_manager_settings_description">Tekur öryggisafrit og endurheimtir Morphe-stillingar</string>
     <string name="settings_system_export_manager_settings_title">Flytja út Morphe-stillingar</string>
     <string name="settings_system_export_manager_settings_description">Vista stillingum sem þú velur í skrá</string>
@@ -1498,7 +1488,6 @@ Nánari upplýsingar: %2$s"</string>
     <string name="contributor_commits_search">Leita að commits þeirra á GitHub</string>
     <!-- People who donate to Morphe -->
     <string name="supporters">Stuðningsmenn</string>
-    <string name="supporters_description">Stuðningsmenn á Open Collective</string>
     <string name="supporters_become">Verðu stuðningsmaður</string>
     <!-- Row under a list of people, leading to the rest of them. %s is how many more there are -->
     <string name="people_more">Og %s fleiri</string>
@@ -1691,8 +1680,6 @@ Nánari upplýsingar: %2$s"</string>
     <string name="changelog_show_less">Sýna minna</string>
     <string name="no_network_toast">Engin nettenging í boði</string>
     <string name="download_waiting_for_network">Bíð eftir nettengingu</string>
-    <string name="update_available">Uppfærsla er til staðar</string>
-    <string name="ready_to_install_update">Tilbúið til að setja upp uppfærslu</string>
     <string name="update_completed">Uppfærsla uppsett</string>
     <string name="install_update_manager_failed">Ekki tókst að setja upp uppfærslu</string>
     <!-- Shown above the keys of both. "%1$s" is where the backups are, such as "Settings > Backup", built from the names on those screens, "%2$s" the website, "morphe.software". -->
