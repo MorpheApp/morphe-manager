@@ -846,15 +846,7 @@ class InstallViewModel(
             ?: selectedInstallerToken
             ?: installerManager.getPreferredToken()
 
-        return withContext(Dispatchers.IO) {
-            when {
-                token.usesShizuku && sessionInstaller.shizukuAvailability().available ->
-                    sessionInstaller::uninstallShizuku
-                token == InstallerManager.Token.Dhizuku && sessionInstaller.dhizukuStatus().availability.available ->
-                    sessionInstaller::uninstallDhizuku
-                else -> null
-            }
-        }
+        return installerManager.silentUninstallThrough(token)
     }
 
     /**

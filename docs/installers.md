@@ -58,8 +58,17 @@ it, with buttons to request permission or open that app.
 
 Installs silently through [Dhizuku](https://github.com/iamr0s/Dhizuku), with no confirmation
 dialog. Dhizuku shares the rights of the device owner, so it has to be installed, activated as the
-device owner, and have granted Morphe permission. It stays active after a reboot and does not need
-USB debugging to stay on. Morphe tells you what is missing and offers the button to fix it.
+device owner, and have granted Morphe permission. Once activated it stays the device owner after a
+reboot, without USB debugging. Morphe tells you what is missing and offers the buttons to fix it.
+
+> [!WARNING]
+> Activating Dhizuku through Shizuku can delete your private space and everything in it, without
+> asking first ([Dhizuku#359](https://github.com/iamr0s/Dhizuku/issues/359)). Back up what you keep
+> there before you activate it this way.
+
+Dhizuku 2.14.0 can forget the permission it granted Morphe after a reboot
+([Dhizuku#386](https://github.com/iamr0s/Dhizuku/issues/386)). If installs stop working after one,
+grant it again.
 
 Android only lets a device owner install under its own name, so Dhizuku shows up as the install
 source and **Install as Play Store** is not available. Android also shows a notification that the
@@ -214,6 +223,7 @@ with a **Mount** badge and offers **Remount** and **Unmount**, an unmounted one 
 | "Uninstall required" or a signature conflict | The unpatched app is still installed. Uninstall it, which erases its data, or use root mount instead. On rooted devices you can also try **Install anyway** |
 | Shizuku option is greyed out | Install Shizuku, Shizuku+ or Sui first |
 | Shizuku option carries a warning | Shizuku is not running, or has not granted Morphe permission. **Open Shizuku** leads to its app, and **Status** shows what is missing |
+| Dhizuku option carries a warning | Dhizuku is not active, or has not granted Morphe permission. If **Request permission** shows nothing, Dhizuku may be set to turn requests down, so tap **Open Dhizuku** and allow Morphe there |
 | "Installer unavailable" | Fix the underlying issue and tap **Retry**, or **Choose another installer** |
 | Play Store replaced the patched app with the original | Turn off updates for that app on its Play Store page. Tap the notification or open the app in Morphe and use **Restore** to reinstall the matching stock version and remount |
 | Mount fails with a version mismatch | Install the stock version that matches the patched APK, then mount again |

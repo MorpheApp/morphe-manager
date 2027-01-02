@@ -228,15 +228,16 @@ class UpdateViewModel(
         }
 
         val apk = managerUpdateRepository.downloadedApk
-        val plan = installerManager.resolvePlanWithStatus(
-            apk,
-            app.packageName
-        ).plan
+        // Set before the plan is resolved, which leaves the main thread free for a second tap on the button
+        state = State.INSTALLING
+        // Asks Shizuku, Dhizuku or root whether it can install, so this stays off the main thread
+        val plan = withContext(Dispatchers.IO) {
+            installerManager.resolvePlanWithStatus(apk, app.packageName).plan
+        }
 
         (plan as? InstallerManager.InstallPlan.External)?.let {
             messages.show(R.string.installer_external_launched, it.installerLabel)
         }
-        state = State.INSTALLING
         try {
             foregroundWork.hold(OngoingContent(app.getText(R.string.installing_manager_update))).use {
                 handleInstallResult(apkInstaller.install(plan, apk, app.packageName), apk)

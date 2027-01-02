@@ -219,43 +219,34 @@ class InstallerManager(
             return
         }
 
-        when (val preferredToken = getPreferredToken()) {
-            Token.Shizuku,
-            Token.ShizukuPlayStore -> {
-                if (availabilityFor(preferredToken, checkRoot = true).available) {
-                    when (val result = sessionInstaller.uninstallShizuku(packageName)) {
-                        UninstallResult.Success -> return
-                        is UninstallResult.Failure -> throw Exception(
-                            result.message ?: app.getString(R.string.installer_hint_generic)
-                        )
-                    }
+        val preferredToken = getPreferredToken()
+        val silentUninstall = silentUninstallThrough(preferredToken)
+        when {
+            silentUninstall != null -> {
+                val result = silentUninstall(packageName)
+                if (result is UninstallResult.Failure) {
+                    throw Exception(result.message ?: app.getString(R.string.installer_hint_generic))
                 }
-                sessionInstaller.uninstall(packageName)
             }
 
-            Token.Dhizuku -> {
-                val available = withContext(Dispatchers.IO) { availabilityFor(preferredToken).available }
-                if (available) {
-                    when (val result = sessionInstaller.uninstallDhizuku(packageName)) {
-                        UninstallResult.Success -> return
-                        is UninstallResult.Failure -> throw Exception(
-                            result.message ?: app.getString(R.string.installer_hint_generic)
-                        )
-                    }
-                }
-                sessionInstaller.uninstall(packageName)
-            }
-
-            Token.Root,
-            Token.RootPlayStore -> {
-                if (availabilityFor(preferredToken, checkRoot = true).available) {
-                    rootInstaller.uninstallPackage(packageName)
-                } else {
-                    sessionInstaller.uninstall(packageName)
-                }
-            }
+            preferredToken.usesRoot && availabilityFor(preferredToken, checkRoot = true).available ->
+                rootInstaller.uninstallPackage(packageName)
 
             else -> sessionInstaller.uninstall(packageName)
+        }
+    }
+
+    /**
+     * Uninstalls without asking through the privileged service [token] stands for, null where it
+     * stands for none or that one can't be used right now.
+     */
+    suspend fun silentUninstallThrough(token: Token): (suspend (String) -> UninstallResult)? {
+        if (!token.usesPrivilegedService) return null
+        val available = withContext(Dispatchers.IO) { availabilityFor(token, checkRoot = true).available }
+        return when {
+            !available -> null
+            token.usesShizuku -> sessionInstaller::uninstallShizuku
+            else -> sessionInstaller::uninstallDhizuku
         }
     }
 

@@ -64,7 +64,8 @@ fun InstallerUnavailableScreen(
                             icon = MaterialSymbols.Rounded.Key
                         )
                     } else null,
-                    if (dhizukuStatus?.installed == true && !dhizukuStatus.active) {
+                    // Offered next to the request too, which Dhizuku can be set to turn down without showing it
+                    if (dhizukuStatus?.installed == true && !isReady) {
                         ButtonAction(
                             text = stringResource(R.string.installer_action_open_dhizuku),
                             onClick = dhizuku::openApp,
